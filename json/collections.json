@@ -1,0 +1,182 @@
+{
+  "Books": {
+    "_id": "ObjectId",
+    "goodReads_id": "String",
+    "title": "String",
+    "num_pages": 1,
+    "author_ids": ["ObjectId"],
+    "series": {
+      "series_id": "ObjectId",
+      "position_index": 1
+    },
+    "bookFormat": "paperback,Mass Market Paperback , hardcover, large print",
+    "work_id": "ObjectId",
+    "isbn": "String",
+    "isbn13": "String",
+    "genre_ids": ["ObjectId"],
+    "description": "String",
+    "awards": "string",
+    "publication_time": 1,
+    "copies_available": 1,
+    "imageUrl": "String",
+    "inLanguage": "ar, fr, en",
+    "tags": ["String"],
+    "publisher": "string",
+    "aggregateRating": {
+      "ratingValue": 1,
+      "ratingCount": 1,
+      "reviewCount": 1
+    }
+  },
+  "Authors": {
+    "_id": "ObjectId",
+    "name": "String",
+    "bornIn_died": ["bornIn", "died"],
+    "picture": "string",
+    "books_written": ["ObjectId"]
+  },
+  "Series": {
+    "_id": "ObjectId",
+    "goodreads_id": "String",
+    "name": "String",
+    "books": ["ObjectId"],
+    "description": "String"
+  },
+  "Genres": {
+    "_id": "ObjectId",
+    "name": "String",
+    "description": "String"
+  },
+  "BookCopies": {
+    "_id": "ObjectId",
+    "book_id": "ObjectId",
+    "copy_number": "Number",
+    "condition": "new, like new, good, worn",
+    "status": "rented, reserved, available, unavailable",
+    "last_rented_on": "Date",
+    "maintenance_notes": "String",
+    "value_levels": {
+      "level": 1,
+      "status": "pathfinder, voyager, pioneer"
+    },
+    "location": "storage location"
+  },
+  "Users": {
+    "_id": "ObjectId",
+    "username": "String",
+    "email": "String",
+    "phoneNum": "String",
+    "reading_langs": ["string"],
+    "password_hash": "String",
+    "verification": {
+      "isVerified": "boolean",
+      "verification_token": "Number",
+      "verification_token_expiry": "date"
+    },
+    "membership_status": "active, inactive, suspended",
+    "subscription_plan_id": "ObjectId",
+    "subscription_start_date": "Date",
+    "subscription_end_date": "Date",
+    "rental_history": ["ObjectId"],
+    "addresses": {
+      "addresses_list": [
+        {
+          "street1": "street adress, company name",
+          "street2": "apartment, suite , unit, building, floor ets",
+          "city": "string",
+          "postal_code": "string"
+        }
+      ],
+      "active_address_index": "number"
+    },
+    "preferred_genres": ["ObjectId"],
+    "profile_picture_url": "String",
+    "trust_Level": {
+      "level": 1, //1,2,3
+      "status": "new, frequent renter, trusted renter"
+    }
+  },
+  "SubscriptionPlans": {
+    "_id": "ObjectId",
+    "name": "basic, pro, familly",
+    "monthly_fee": "Number",
+    "annuel_fee": "Number",
+    "max_books_per_month": "Number",
+    "max_concurrent_books": "Number",
+    "description": "String",
+    "additional_benefits": "String"
+  },
+  "Rentals": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "book_id": "ObjectId",
+    "copy_id": "ObjectId", // References Book Copies Collection
+    "rented_on": "Date",
+    "due_date": "Date",
+    "returned_on": "Date",
+    "status": "String", //returned, reading, canceled, waiting //shipped
+    "subscription_period": "String" //eg "october 2024, to track usage within a month
+  },
+  "Reservations": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "book_id": "ObjectId",
+    "copy_id": "ObjectId", // References Book Copies Collection
+    "reserved_on": "Date",
+    "status": "String", //collected, pending, canceled
+    "expiry_date": "Date"
+  },
+  "Payments": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "amount": "Number",
+    "payment_date": "Date",
+    "subscription_plan_id": "ObjectId", // References Subscription Plans Collection
+    "payment_method": "String"
+  },
+  "ReviewsAndRatings": {
+    "_id": "ObjectId",
+    "book_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "rating": "Number",
+    "review": "String",
+    "created_on": "Date"
+  },
+  "Notifications": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "message": "String",
+    "type": "String",
+    "created_on": "Date",
+    "is_read": "Boolean"
+  },
+  "UserActivityLogs": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "activity_type": "String",
+    "description": "String",
+    "timestamp": "Date"
+  },
+  "PromotionAndDiscountCodes": {
+    "_id": "ObjectId",
+    "code": "String",
+    "description": "String",
+    "discount_percentage": "Number",
+    "valid_from": "Date",
+    "valid_until": "Date",
+    "usage_limit": "Number"
+  },
+  "MaintenanceAndRepairLogs": {
+    "_id": "ObjectId",
+    "copy_id": "ObjectId", // References Book Copies Collection
+    "description": "String",
+    "performed_on": "Date",
+    "status": "String"
+  },
+  "FavoriteBooks": {
+    "_id": "ObjectId",
+    "user_id": "ObjectId", // References Users Collection
+    "book_id": "ObjectId",
+    "added_on": "Date"
+  }
+}

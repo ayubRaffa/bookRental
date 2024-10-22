@@ -1,0 +1,25 @@
+{
+  "cSpell.words": ["goodreads", "isbn", "upserted"],
+
+  "files.exclude": {
+    "keybindings.json": true,
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/*.js.map": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/Thumbs.db": true,
+    // "index.html": true,
+    // "**/node_modules": true,
+    // "**/package.json": true,
+    // "**/package-lock.json": true,
+    "**/.*ignore": true,
+    // "**/docker*": true,
+    // "**/*.config.js": true,
+    // "**/.eslintrc.json": true,
+    // ".env": true,
+    // "tsconfig.json": true
+    // "googleApi": true
+  }
+}
