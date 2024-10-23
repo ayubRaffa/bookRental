@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "server": "bun server/index.ts",
-    "goodreads": "bun APIS/goodreads.ts"
+    "goodreads": "bun APIS/goodreads.ts",
+    "addCopy": "bun APIS/addCopy.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"

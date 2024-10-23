@@ -55,11 +55,8 @@
     "status": "rented, reserved, available, unavailable",
     "last_rented_on": "Date",
     "maintenance_notes": "String",
-    "value_levels": {
-      "level": 1,
-      "status": "pathfinder, voyager, pioneer"
-    },
-    "location": "storage location"
+    "value_level": 1,
+    "locations": ["string"]
   },
   "Users": {
     "_id": "ObjectId",
@@ -93,7 +90,7 @@
     "profile_picture_url": "String",
     "trust_Level": {
       "level": 1, //1,2,3
-      "status": "new, frequent renter, trusted renter"
+      "status": "pathfinder, voyager, pioneer"
     }
   },
   "SubscriptionPlans": {

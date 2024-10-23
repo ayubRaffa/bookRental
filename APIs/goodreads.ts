@@ -1,13 +1,13 @@
 import axios from "axios";
-import { MongoClient, ObjectId } from 'mongodb'
-import { db } from "../utils/server";
+import { ObjectId } from 'mongodb'
+import { db, mongo } from "../utils/server";
 import { later, readLine } from "../utils/backend";
-import { bookSchema, bookSeriesSchema, primaryContributorSchema, seriesSchema } from "./Shema";
+import { bookCopiesSchema, bookSchema, bookSeriesSchema, primaryContributorSchema, seriesSchema } from "./Schema";
 
-const mongo = await MongoClient.connect('mongodb+srv://raffa4991:WgZMIy5U4Q6qwG3m@bookrenting.ip70j.mongodb.net/?retryWrites=true&w=majority&appName=bookRenting')
-const BookColl = mongo.db(db.bookRentalDb.name).collection(db.bookRentalDb.BookColl)
-const SeriesColl = mongo.db(db.bookRentalDb.name).collection(db.bookRentalDb.SeriesColl)
-const ContributorColl = mongo.db(db.bookRentalDb.name).collection(db.bookRentalDb.ContributorColl)
+export const bookRentalDb = mongo.db(db.bookRentalDb.name)
+const BookColl = bookRentalDb.collection(db.bookRentalDb.BookColl)
+const SeriesColl = bookRentalDb.collection(db.bookRentalDb.SeriesColl)
+const ContributorColl = bookRentalDb.collection(db.bookRentalDb.ContributorColl)
 
 // const games = await BookColl.find({ 'igdb.id': null, 'rawg.rating': { $gt: 0 } }).sort({ "rawg.rating": 1, "uploadDate": 1 }).skip(0).limit(20).toArray()
 
@@ -40,20 +40,23 @@ async function BookData(webUrl: string) {
     const d = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
     const apolloState = d.props.pageProps.apolloState
     const LegacyId = d.props.pageProps.params.book_id
-    // console.log("🚀 ~ LegacyId:", LegacyId)
+
+    const res = await BookColl.findOne({ LegacyId })
+    if (res?._id) throw `book already exist _id: ${res._id}`
+
+    const newBook_id = new ObjectId()
+
+
     const book_id = apolloState.ROOT_QUERY[`getBookByLegacyId({\"legacyId\":\"${LegacyId}\"})`].__ref
 
-    // console.log("🚀 ~ book_id:", book_id)
     const bookRawData = apolloState[book_id]
 
-    // console.log("🚀 ~ bookRawData:", bookRawData)
     const {
       title, titleComplete, description, imageUrl, bookGenres,
       work: { __ref: workId },
       details: { format, numPages, publicationTime, publisher, isbn, isbn13, language },
       primaryContributorEdge: { role, node: { __ref } }
     } = bookRawData
-    // console.log("🚀 ~ format:", format)
 
 
 
@@ -61,7 +64,7 @@ async function BookData(webUrl: string) {
       publicationTime: pt,
     } = apolloState[workId].details
     let quotesUrl = apolloState[workId]["quotes({\"pagination\":{\"limit\":1}})"]
-
+    let primaryContributor_id: string;
     if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com", ""); else quotesUrl = null
 
     const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
@@ -70,6 +73,7 @@ async function BookData(webUrl: string) {
     const work: Work = {
       originalTitle, publicationTime: pt, awardsWon, statsRating: { averageRating, ratingsCount, ratingsCountDist }
     }
+
 
     // ! series
     let bookSeries: BookSeries | null = null
@@ -119,45 +123,53 @@ async function BookData(webUrl: string) {
 
     // ! contributor
     const { name, profileImageUrl, webUrl } = apolloState[__ref]
-    const primaryContributor = {
-      name, profileImageUrl, webUrl: webUrl.replace("https://www.goodreads.com", ""), role
+
+    const primaryContributor: primaryContributor = {
+      name, profileImageUrl, webUrl: webUrl.replace("https://www.goodreads.com", ""), role, booksWritten_id: [newBook_id.toString()]
     }
 
     primaryContributorSchema.parse(primaryContributor)
 
-    const { matchedCount: C_matchedCount, upsertedCount: C_upsertedCount, upsertedId: C_upsertedId } = await ContributorColl.replaceOne({ name }, primaryContributor, { upsert: true })
-    if (C_upsertedCount > 0) console.log("🚀 ~ contributor insertedId:", C_upsertedId)
-    if (C_matchedCount > 0) console.log("contributor already exist")
+    const ContributorRes = await ContributorColl.findOne({ name })
+    if (ContributorRes?._id) {
+      primaryContributor_id = ContributorRes._id.toString()
+      await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id.toString() } })
+
+    } else {
+      const { insertedId } = await ContributorColl.insertOne(primaryContributor)
+      primaryContributor_id = insertedId.toString()
+    }
 
 
     const bookData: Book = {
-      title, titleComplete, description, imageUrl, bookSeries: bookSeries || null, genreIds: bookGenres.map((e: any) => e.genre.name),
-      format, numPages, publicationTime, publisher, isbn, isbn13, inLanguage: language.name, LegacyId,
-      work, quotesUrl, primaryContributor_id: C_upsertedId
+      _id: newBook_id,
+      details: {
+        title, titleComplete, description, imageUrl, bookSeries: bookSeries || null, genres: bookGenres.map((e: any) => e.genre.name),
+        format, numPages, publicationTime, publisher, isbn, isbn13, inLanguage: language.name, LegacyId,
+        work, quotesUrl, primaryContributor_id,
+      },
+      copies_Id: []
     }
 
     bookSchema.parse(bookData)
 
 
-    const { matchedCount, upsertedCount, upsertedId } = await BookColl.replaceOne({ LegacyId }, bookData, { upsert: true })
-    if (upsertedCount > 0) console.log("🚀 ~ insertedId:", upsertedId)
-    if (matchedCount > 0) console.error("book already exist")
-
-
+    const { insertedId } = await BookColl.insertOne(bookData)
+    console.log('insertedId', insertedId)
 
 
   }).catch(er => { console.log('er', er); return null })
 }
 
 
-const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
+// const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
 
-ids.length = 1
+// ids.length = 1
 
-for await (const id of ids) {
-  await BookData(`https://www.goodreads.com/book/show/${id}`)
-  later(5_000)
-}
+// for await (const id of ids) {
+await BookData(`https://www.goodreads.com/book/show/${"6381729"}`)
+//   later(5_000)
+// }
 
 // process.exit()
 
@@ -168,24 +180,28 @@ for await (const id of ids) {
 // }).catch(er => console.log('er', er))
 
 
-interface Book {
-  LegacyId: string;
-  title: string;
-  titleComplete: string;
-  numPages: number;
-  format: "Paperback" | "Mass Market Paperback" | "hardcover" | "large print"
-  bookSeries: BookSeries | null;
-  work: Work;
-  isbn: string;
-  isbn13: string;
-  genreIds: string[];
-  description: string;
-  publicationTime: number;
-  imageUrl: string;
-  inLanguage: string;
-  publisher: string;
-  quotesUrl: string;
-  primaryContributor_id: string
+export interface Book {
+  _id: ObjectId,
+  details: {
+    LegacyId: string;
+    title: string;
+    titleComplete: string;
+    numPages: number;
+    format: "Paperback" | "Mass Market Paperback" | "hardcover" | "large print"
+    bookSeries: BookSeries | null;
+    work: Work;
+    isbn: string;
+    isbn13: string;
+    genres: string[];
+    description: string;
+    publicationTime: number;
+    imageUrl: string;
+    inLanguage: string;
+    publisher: string;
+    quotesUrl: string;
+    primaryContributor_id: string
+  }
+  copies_Id: string[]
 }
 interface BookSeries {
   seriesId: string
@@ -221,5 +237,21 @@ interface Series {
 }
 
 interface primaryContributor {
-  name: string, profileImageUrl: string, webUrl: string, role: "Author"
+  name: string,
+  profileImageUrl: string,
+  webUrl: string,
+  role: "Author"
+  booksWritten_id: string[]
+}
+
+export interface BookCopies {
+  _id: ObjectId;
+  book_id: string;
+  copy_number: number;
+  condition: "new" | "like new" | "good" | "worn";
+  status: "rented" | "reserved" | "available" | "unavailable";
+  last_rented_on: string | null
+  maintenance_notes: string
+  value_level: number;//1,2,3
+  location: string;
 }
