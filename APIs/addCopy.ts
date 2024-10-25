@@ -36,7 +36,7 @@ const copy: BookCopies = {
   maintenance_notes: "",
   value_level: 1,
   status: "available",
-  location: "",
+  location: "home:location1",
 }
 
 const { acknowledged } = await copyColl.insertOne(copy)

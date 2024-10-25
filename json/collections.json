@@ -89,7 +89,7 @@
     "preferred_genres": ["ObjectId"],
     "profile_picture_url": "String",
     "trust_Level": {
-      "level": 1, //1,2,3
+      "level": 1,
       "status": "pathfinder, voyager, pioneer"
     }
   },
@@ -105,43 +105,43 @@
   },
   "Rentals": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "book_id": "ObjectId",
-    "copy_id": "ObjectId", // References Book Copies Collection
+    "copy_id": "ObjectId",
     "rented_on": "Date",
     "due_date": "Date",
     "returned_on": "Date",
-    "status": "String", //returned, reading, canceled, waiting //shipped
-    "subscription_period": "String" //eg "october 2024, to track usage within a month
+    "status": "returned, reading, canceled, pending",
+    "subscription_period": "eg october 2024, to track usage within a month"
   },
   "Reservations": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "book_id": "ObjectId",
-    "copy_id": "ObjectId", // References Book Copies Collection
+    "copy_id": "ObjectId",
     "reserved_on": "Date",
-    "status": "String", //collected, pending, canceled
+    "status": "collected, pending, canceled",
     "expiry_date": "Date"
   },
   "Payments": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "amount": "Number",
     "payment_date": "Date",
-    "subscription_plan_id": "ObjectId", // References Subscription Plans Collection
+    "subscription_plan_id": "ObjectId",
     "payment_method": "String"
   },
   "ReviewsAndRatings": {
     "_id": "ObjectId",
     "book_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "rating": "Number",
     "review": "String",
     "created_on": "Date"
   },
   "Notifications": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "message": "String",
     "type": "String",
     "created_on": "Date",
@@ -149,7 +149,7 @@
   },
   "UserActivityLogs": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "activity_type": "String",
     "description": "String",
     "timestamp": "Date"
@@ -165,14 +165,14 @@
   },
   "MaintenanceAndRepairLogs": {
     "_id": "ObjectId",
-    "copy_id": "ObjectId", // References Book Copies Collection
+    "copy_id": "ObjectId",
     "description": "String",
     "performed_on": "Date",
     "status": "String"
   },
   "FavoriteBooks": {
     "_id": "ObjectId",
-    "user_id": "ObjectId", // References Users Collection
+    "user_id": "ObjectId",
     "book_id": "ObjectId",
     "added_on": "Date"
   }

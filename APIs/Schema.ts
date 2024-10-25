@@ -3,7 +3,7 @@ import { ObjectId } from "mongodb";
 import { z } from "zod";
 
 export const bookSeriesSchema = z.object({
-  seriesId: z.string(),
+  series_id: z.string(),
   position: z.string()
 });
 
@@ -28,14 +28,14 @@ const statsRatingSchema = z.object({
 export const seriesSchema = z.object({
   webUrl: z.string(),
   title: z.string(),
-  booksLegacyIds: z.array(z.string())
+  books_ids: z.array(z.string())
 });
 
-export const primaryContributorSchema = z.object({
+export const ContributorSchema = z.object({
   name: z.string(),
-  profileImageUrl: z.string(),
+  profileImageUrl: z.union([z.string(), z.undefined()]),
   webUrl: z.string(),
-  role: z.literal("Author"),
+  role: z.union([z.literal("Translator"), z.literal("Author")]),
   booksWritten_id: z.array(z.string())
 });
 
@@ -66,7 +66,7 @@ export const bookSchema = z.object({
     title: z.string(),
     titleComplete: z.string(),
     numPages: z.number(),
-    format: z.union([z.literal("Paperback"), z.literal("Mass Market Paperback"), z.literal("hardcover"), z.literal("large print")]),
+    format: z.union([z.literal("Paperback"), z.literal("Kindle Edition"), z.literal("Mass Market Paperback"), z.literal("hardcover"), z.literal("hardcover"), z.literal("large print")]),
     bookSeries: bookSeriesSchema.nullable(),
     work: workSchema,
     isbn: z.string().nullable(),
@@ -78,7 +78,8 @@ export const bookSchema = z.object({
     inLanguage: z.string(),
     publisher: z.string(),
     quotesUrl: z.string(),
-    primaryContributor_id: z.string()
+    primaryContributor_id: z.string(),
+    secondaryContributors_ids: z.array(z.string())
   }),
   copies_Id: z.array(z.string())
 });
