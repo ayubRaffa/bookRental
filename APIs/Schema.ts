@@ -19,6 +19,7 @@ const awardsWonSchema = z.object({
   awardedAt: z.number()
 });
 
+
 const statsRatingSchema = z.object({
   averageRating: z.number(),
   ratingsCount: z.number(),

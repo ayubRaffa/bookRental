@@ -86,7 +86,7 @@
       ],
       "active_address_index": "number"
     },
-    "preferred_genres": ["ObjectId"],
+    "preferred_genres_ids": ["ObjectId"],
     "profile_picture_url": "String",
     "trust_Level": {
       "level": 1,
