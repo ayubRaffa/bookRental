@@ -2,12 +2,12 @@
   "cSpell.words": ["bunx", "goodreads", "hono", "Hono", "isbn", "upserted"],
 
   "files.exclude": {
-    "keybindings.json": true,
-    "**/.git": true,
-    "**/.DS_Store": true,
-    "**/*.js.map": true,
-    "**/.svn": true,
-    "**/.hg": true,
+    // "keybindings.json": true,
+    // "**/.git": true,
+    // "**/.DS_Store": true,
+    // "**/*.js.map": true,
+    // "**/.svn": true,
+    // "**/.hg": true,
     // "**/CVS": true,
     // "**/Thumbs.db": true,
     // "**/node_modules": true,
