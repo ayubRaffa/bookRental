@@ -8,7 +8,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { CACHES } from './utils/variables.ts'
 // import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-import { PersistedClient, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+import { PersistQueryClientProvider, type PersistedClient } from '@tanstack/react-query-persist-client'
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';

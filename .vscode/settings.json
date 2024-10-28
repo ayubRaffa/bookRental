@@ -8,9 +8,9 @@
     "**/*.js.map": true,
     "**/.svn": true,
     "**/.hg": true,
-    "**/CVS": true,
-    "**/Thumbs.db": true,
-    "**/node_modules": true
+    // "**/CVS": true,
+    // "**/Thumbs.db": true,
+    // "**/node_modules": true,
     // "**/.*ignore": true,
     // "index.html": true,
     // "**/package.json": true,
@@ -20,6 +20,5 @@
     // "**/.eslintrc.json": true,
     // ".env": true,
     // "tsconfig.json": true
-    // "googleApi": true
   }
 }
