@@ -2,7 +2,7 @@
   "cSpell.words": ["bunx", "goodreads", "hono", "Hono", "isbn", "upserted"],
 
   "files.exclude": {
-    // "keybindings.json": true,
+    "keybindings.json": true,
     // "**/.git": true,
     // "**/.DS_Store": true,
     // "**/*.js.map": true,
@@ -10,14 +10,14 @@
     // "**/.hg": true,
     // "**/CVS": true,
     // "**/Thumbs.db": true,
-    // "**/node_modules": true,
-    // "**/.*ignore": true,
-    // "index.html": true,
-    // "**/package.json": true,
-    // "**/package-lock.json": true,
-    // "**/docker*": true,
+    "**/node_modules": true,
+    "**/.*ignore": true,
+    "index.html": true,
+    "**/package.json": true,
+    "**/package-lock.json": true,
+    "**/docker*": true,
     // "**/*.config.js": true,
-    // "**/.eslintrc.json": true,
+    "**/.eslintrc.json": true,
     // ".env": true,
     // "tsconfig.json": true
   }

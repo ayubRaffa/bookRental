@@ -1,6 +1,6 @@
 import axios from "axios";
 import { ObjectId } from 'mongodb'
-import { db, mongo } from "../utils/server";
+import { db, mongo } from "../server/mongo/server";
 import { later, readLine } from "../utils/backend";
 import { bookCopiesSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema } from "./schema";
 
@@ -137,7 +137,7 @@ async function BookData(webUrl: string) {
 
     ContributorSchema.parse(primaryContributor)
 
-    const ContributorRes = await ContributorColl.findOne({ name })
+    const ContributorRes = await ContributorColl.findOne({ name, role })
     if (ContributorRes?._id) {
       primaryContributor_id = ContributorRes._id.toString()
       await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id.toString() } })

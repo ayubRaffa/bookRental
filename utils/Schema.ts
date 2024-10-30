@@ -6,6 +6,7 @@ export const bookSeriesSchema = z.object({
   series_id: z.string(),
   position: z.string()
 });
+
 const quotesSchema = z.object({
   webUrl: z.string(),
   totalCount: z.number()
@@ -17,6 +18,7 @@ const awardsWonSchema = z.object({
   name: z.string(),
   awardedAt: z.number()
 });
+
 
 const statsRatingSchema = z.object({
   averageRating: z.number(),
@@ -31,6 +33,7 @@ export const seriesSchema = z.object({
 });
 
 export const ContributorSchema = z.object({
+  _id: z.instanceof(ObjectId),
   name: z.string(),
   profileImageUrl: z.union([z.string(), z.undefined()]),
   webUrl: z.string(),
@@ -59,7 +62,7 @@ const workSchema = z.object({
 
 
 export const bookSchema = z.object({
-  _id: z.any(),
+  _id: z.instanceof(ObjectId),
   details: z.object({
     LegacyId: z.string(),
     title: z.string(),
@@ -82,6 +85,36 @@ export const bookSchema = z.object({
   }),
   copies_Id: z.array(z.string())
 });
+
+// ! retrieved from db
+
+export const BooksFastLookUpSchema = z.object({
+  _id: z.instanceof(ObjectId),
+  details: z.object({
+    title: bookSchema.shape.details.shape.title,
+    publicationTime: bookSchema.shape.details.shape.publicationTime,
+    imageUrl: bookSchema.shape.details.shape.imageUrl,
+  })
+})
+export const contributorFastLookUpSchema = z.object({
+  _id: z.instanceof(ObjectId),
+  name: ContributorSchema.shape.name,
+  role: ContributorSchema.shape.role,
+  profileImageUrl: ContributorSchema.shape.profileImageUrl,
+
+})
+
+
+
+
+
+
+
+
+
+
+
+
 
 // inferred types:
 export type BookCopies = z.infer<typeof bookCopiesSchema>;

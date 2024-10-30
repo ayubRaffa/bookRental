@@ -1,16 +1,25 @@
 
 import { zValidator } from '@hono/zod-validator'
 import { z } from "zod";
-import { bookSchema } from "../../APIs/Schema";
+import { bookSchema } from "../../utils/Schema";
 import { Hono } from 'hono';
-
+import {
+  HTTPException
+} from 'hono/http-exception'
 
 const bookPostSchema = bookSchema.omit({ _id: true })
-type BOOK = z.infer<typeof bookPostSchema>
+// const errorResponse = new Response('Unauthorized', {
+//   status: 401,
+//   statusText: "",
+//   headers: {
+//     Authenticate: 'error="invalid_token"',
+//   },
+// })
 
 export const books = new Hono()
   .get("/", (c) => {
-    return c.json({ message: "all books" })
+    throw new HTTPException(400, {  message: "mmmmmm", cause: "fffff" })
+    return c.json({ message: "all books" }, 401)
   })
   .post("/", zValidator(
     "json",

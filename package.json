@@ -3,14 +3,16 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "server": "cd server && bun run --hot src/index.ts",
-    "dev": "cd frontend && bun dev",
+    "server": "bun run --hot server/app.ts",
+    "dev": "concurrently \"bun run server \" \"bun run client \"",
+    "client": "cd front_end && bun run dev",
     "build": "cd frontend && bun build",
     "goodreads": "bun APIS/goodreads.ts",
     "addCopy": "bun APIS/addCopy.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "concurrently": "^9.0.1"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"

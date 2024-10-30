@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { db, mongo } from "../utils/server";
+import { db, mongo } from "../server/mongo/server";
 import { readLine } from "../utils/backend";
 import { bookRentalDb, type Book, type BookCopies } from "./addBook";
 
