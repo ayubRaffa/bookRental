@@ -1,15 +1,19 @@
 import { ObjectId } from "mongodb";
-import { db, mongo } from "../server/mongo/server";
+import { connect, mongoDbClient } from "../server/mongo/connexions";
 import { readLine } from "../utils/backend";
-import { bookRentalDb, type Book, type BookCopies } from "./addBook";
+import type { bookCopiesSchema, bookSchema } from "../utils/Schema";
+import type { z } from "zod";
 
+const c = await connect(mongoDbClient)
+const BookColl = c.Books()
+const copyColl = c.BookCopies()
 
-const copyColl = bookRentalDb.collection(db.bookRentalDb.BookCopiesColl)
-const BookColl = bookRentalDb.collection(db.bookRentalDb.BookColl)
+type copy = z.infer<typeof bookCopiesSchema>
+type book = z.infer<typeof bookSchema>
 
 const title = await readLine("copy title : ")
 
-const BookRes = await BookColl.find<Book & { _id: ObjectId }>({ "details.title": title }, {}).limit(5).toArray()
+const BookRes = await BookColl.find<book>({ "details.title": title }, {}).limit(5).toArray()
 
 if (BookRes.length === 0) {
   throw "book not exist"
@@ -23,11 +27,11 @@ console.log('res', BookRes.map((e, i) => {
 const i = await readLine("book index : ")
 const book_id = BookRes[i]._id.toString()
 
-const CopiesRes = await copyColl.find<BookCopies>({ book_id }, {}).toArray()
+const CopiesRes = await copyColl.find<copy>({ book_id }, {}).toArray()
 console.log("🚀 ~ CopiesRes:", CopiesRes)
 
 
-const copy: BookCopies = {
+const copy: copy = {
   _id: new ObjectId(),
   book_id: book_id,
   copy_number: CopiesRes.length + 1,

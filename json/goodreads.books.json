@@ -5785,5 +5785,2147 @@
       "yo",
       "za"
     ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "في قلبي أنثى عبرية",
+    "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1387912700i/20316309.jpg",
+    "bookFormat": "Paperback",
+    "numberOfPages": 386,
+    "inLanguage": "Arabic",
+    "isbn": "9789776376441",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "خولة حمدي",
+        "url": "https://www.goodreads.com/author/show/6447490._"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 3.97,
+      "ratingCount": 58361,
+      "reviewCount": 7047
+    }
+  },
+  {
+    "props": {
+      "pageProps": {
+        "params": { "book_id": "20316309" },
+        "jwtToken": null,
+        "dataSource": null,
+        "apolloState": {
+          "ROOT_QUERY": {
+            "__typename": "Query",
+            "getAdsTargeting({\"getAdsTargetingInput\":{\"contextual\":{}}})": {
+              "__typename": "AdsTargeting",
+              "behavioral": null,
+              "contextual": null
+            },
+            "getSiteHeaderBanner": {
+              "__typename": "SiteHeaderBanner",
+              "altText": "Top Horror from the Past Five Years",
+              "clickthroughUrl": "https://www.goodreads.com/blog/show/2846?ref=tophorror24_eb",
+              "desktop1xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1727387711i/449.jpg",
+              "desktop2xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1727387716i/450.jpg",
+              "mobile1xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1727387722i/451.jpg",
+              "mobile2xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1727387727i/452.jpg",
+              "siteStripColor": "#707070"
+            },
+            "getBookByLegacyId({\"legacyId\":\"20316309\"})": {
+              "__ref": "Book:kca://book/amzn1.gr.book.v1.6mMxMpR6aqIO_-pccdjnPQ"
+            },
+            "getPageBanner({\"getPageBannerInput\":{\"id\":\"kca://book/amzn1.gr.book.v1.6mMxMpR6aqIO_-pccdjnPQ\",\"pageName\":\"book_show\"}})": {
+              "__typename": "PageBanner",
+              "type": null,
+              "message": null
+            },
+            "getReviews": {
+              "__typename": "BookReviewsConnection",
+              "totalCount": 7047,
+              "edges": [
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WITUupqcf3ecvzft-Sk6xA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WS1qFZnl92Ba6mEFKXAwZQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.KrUNU3fQlGzmUtiqaEbZhQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5cCGx91V20_HWCElHwP3Kg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.LvpEg2EkagGgBx6_8Xdg2w"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.O-ghiyeD98kUoGpxo29_ew"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.75s1HjF6CTr3pxeSQPxikg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.IdY-uEnDIGqtta_rYctIog"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.kkYu2l92LgoT0eDMrQHf4A"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.oj3Rqd_9-G9dXlUKd0x4Hg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Ijr6RDwfy6Y7xTSdPBPPHw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.badzCwvzURh9sAgnpoaOYA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.qpuCpcY0-pLJtykRvB8ZRg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TjZJ3CN0VCFKC_jGV0C-XA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Kxz_uW2oiGtmsG0XxgbYFg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.lpu4a6a6IVztZtVbeZrPXQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.gxcZg_f4-MsOfIW7Jj4W5Q"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.XMSAw_jhjr0dNKrVYTntww"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.keWVOUyyQpRMzEwk55_YZw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.k4qWPZ8pcEIB_ZLsUtyj9A"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.tPwwBK2IDUDUXVxhobr3tA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.40_MiLunk5G0QJjHaYBGjw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Q_pVYNaPbgohhfqYRJDORg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5mxe5H1NEW8inLVc3lLI3A"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.s2TkHqwILj-8y9VSeqf2VA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.9Y8c1aFVq1v6KgzkfZAUjA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5H_12Tjv9dEGoNFVLgWnNg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.4mRfLTP4kBbQPBchnMtCRw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.tCfwdnmGWqIjBPvHlATHvw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.wSy3LjJJyyTPZQeKdXhrNw"
+                  }
+                }
+              ],
+              "pageInfo": {
+                "__typename": "PageInfo",
+                "prevPageToken": "NjAwMDIsMTM5NjM3NDA1NzAwMA",
+                "nextPageToken": "MzQwMywxMzkzNzcwOTIzMDAw"
+              }
+            }
+          },
+          "User:10973540": {
+            "id": 10973540,
+            "__typename": "User",
+            "legacyId": 10973540,
+            "viewerRelationshipStatus": null,
+            "followersCount": 15200,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1451288586i/10973540._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 59,
+            "name": "خولة حمدي",
+            "webUrl": "https://www.goodreads.com/user/show/10973540",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.hTPeb7acyoQuJiDpWu9D7w"
+            }
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.hTPeb7acyoQuJiDpWu9D7w": {
+            "id": "kca://author/amzn1.gr.author.v1.hTPeb7acyoQuJiDpWu9D7w",
+            "__typename": "Contributor",
+            "legacyId": 6447490,
+            "name": "خولة حمدي",
+            "description": "من مواليد 1984 بتونس العاصمة\u003cbr /\u003e\u003cbr /\u003eأستاذة جامعية في تقنية المعلومات بجامعة الملك سعود بالرياض\u003cbr /\u003e\u003cbr /\u003eمتحصلة على شهادة في الهندسة الصناعية و الماجستير من مدرسة \"المناجم\" في مدينة سانت إتيان الفرنسية سنة 2008\u003cbr /\u003e\u003cbr /\u003eمتحصلة على الدكتوراه في بحوث العمليات (أحد فروع الرياضيات التطبيقية) من جامعة التكنولوجيا بمدينة تروا بفرنسا سنة 2011\u003cbr /\u003e\u003cbr /\u003eروايتها الأولى الصادرة سنة 2012 تحمل عنوان \"في قلبي أنثى عبرية\" و هي مستوحاة من قصة حقيقية ليهودية تونسية دخلت الإسلام بعد تأثرها بشخصية طفلة مسلمة يتيمة الأبوين صمدت في وجه الحياة بشجاعة، و بشخصية شاب لبناني مقاوم ترك بصمة في حياتها",
+            "isGrAuthor": true,
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 8
+            },
+            "profileImageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/authors/1451288587i/6447490._UX200_CR0,0,200,200_.jpg",
+            "webUrl": "https://www.goodreads.com/author/show/6447490._",
+            "user": { "__ref": "User:10973540" },
+            "viewerIsFollowing": null,
+            "followers": {
+              "__typename": "ContributorFollowersConnection",
+              "totalCount": 15200
+            }
+          },
+          "Book:kca://book/amzn1.gr.book.v1.6mMxMpR6aqIO_-pccdjnPQ": {
+            "id": "kca://book/amzn1.gr.book.v1.6mMxMpR6aqIO_-pccdjnPQ",
+            "__typename": "Book",
+            "legacyId": 20316309,
+            "webUrl": "https://www.goodreads.com/book/show/20316309",
+            "title": "في قلبي أنثى عبرية",
+            "titleComplete": "في قلبي أنثى عبرية",
+            "description": "في قلب حارة اليهود في الجنوب التونسي تتشابك الأحداث حول المسلمة اليتيمة التي تربت بين أحضان عائلة يهودية، و بين ثنايا مدينة قانا العتيقة في الجنوب اللبناني تدخل بلبلة غير متوقعة في حياة ندى التي نشأت على اليهودية بعيدا عن والدها المسلم. تتتابع اللقاءات و الأحداث المثيرة حولهما لتخرج كلا منهما من حياة الرتابة و تسير بها إلى موعد مع القدر. (في قلبي أنثى عبرية) رواية مستوحاة من أحداث حقيقية في قالب روائي مشوق",
+            "description({\"stripped\":true})": "في قلب حارة اليهود في الجنوب التونسي تتشابك الأحداث حول المسلمة اليتيمة التي تربت بين أحضان عائلة يهودية، و بين ثنايا مدينة قانا العتيقة في الجنوب اللبناني تدخل بلبلة غير متوقعة في حياة ندى التي نشأت على اليهودية بعيدا عن والدها المسلم. تتتابع اللقاءات و الأحداث المثيرة حولهما لتخرج كلا منهما من حياة الرتابة و تسير بها إلى موعد مع القدر. (في قلبي أنثى عبرية) رواية مستوحاة من أحداث حقيقية في قالب روائي مشوق",
+            "primaryContributorEdge": {
+              "__typename": "BookContributorEdge",
+              "node": {
+                "__ref": "Contributor:kca://author/amzn1.gr.author.v1.hTPeb7acyoQuJiDpWu9D7w"
+              },
+              "role": "Author"
+            },
+            "secondaryContributorEdges": [],
+            "imageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1387912700i/20316309.jpg",
+            "bookSeries": [],
+            "bookGenres": [
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Novels",
+                  "webUrl": "https://www.goodreads.com/genres/novels"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Fiction",
+                  "webUrl": "https://www.goodreads.com/genres/fiction"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Romance",
+                  "webUrl": "https://www.goodreads.com/genres/romance"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Fantasy",
+                  "webUrl": "https://www.goodreads.com/genres/fantasy"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Literature",
+                  "webUrl": "https://www.goodreads.com/genres/literature"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Religion",
+                  "webUrl": "https://www.goodreads.com/genres/religion"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Drama",
+                  "webUrl": "https://www.goodreads.com/genres/drama"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Romantic",
+                  "webUrl": "https://www.goodreads.com/genres/romantic"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Audiobook",
+                  "webUrl": "https://www.goodreads.com/genres/audiobook"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Historical Fiction",
+                  "webUrl": "https://www.goodreads.com/genres/historical-fiction"
+                }
+              }
+            ],
+            "details": {
+              "__typename": "BookDetails",
+              "asin": "9776376444",
+              "format": "Paperback",
+              "numPages": 386,
+              "publicationTime": 1357027200000,
+              "publisher": "كيان للنشر والتوزيع",
+              "isbn": "9776376444",
+              "isbn13": "9789776376441",
+              "language": { "__typename": "Language", "name": "Arabic" }
+            },
+            "work": {
+              "__ref": "Work:kca://work/amzn1.gr.work.v1.REgasu6D7BEpfmUXZytFDA"
+            },
+            "reviewEditUrl": "https://www.goodreads.com/review/edit/20316309",
+            "featureFlags": {
+              "__typename": "FeatureFlags",
+              "hideAds": false,
+              "noIndex": false,
+              "noReviews": false,
+              "noNewRatings": false,
+              "noNewTextReviews": false
+            },
+            "viewerShelving": null,
+            "links({})": {
+              "__typename": "BookLinks",
+              "primaryAffiliateLink": {
+                "__typename": "KindleLink",
+                "name": "Amazon",
+                "url": "https://www.amazon.com/gp/product/B076X694W5/ref=x_gr_bb_kindle?caller=Goodreads\u0026tag=x_gr_bb_kindle-20",
+                "ref": "x_gr_bb_kindle",
+                "ebookPrice": "4.0",
+                "kuEligible": false,
+                "primeEligible": false
+              },
+              "secondaryAffiliateLinks": [
+                {
+                  "__typename": "BookLink",
+                  "name": "Amazon",
+                  "url": "http://www.amazon.com/gp/product/9776376444/ref=x_gr_bb_amazon?ie=UTF8\u0026tag=x_gr_bb_amazon-20\u0026linkCode=as2\u0026camp=1789\u0026creative=9325\u0026creativeASIN=9776376444\u0026SubscriptionId=1MGPYB6YW3HWK55XCGG2",
+                  "ref": "x_gr_bb_amazon"
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Audible",
+                  "url": "https://www.amazon.com/s?k=%D9%81%D9%8A+%D9%82%D9%84%D8%A8%D9%8A+%D8%A3%D9%86%D8%AB%D9%89+%D8%B9%D8%A8%D8%B1%D9%8A%D8%A9\u0026i=audible\u0026ref=x_gr_w_bb_audible-20\u0026tag=x_gr_w_bb_audible-20",
+                  "ref": "x_gr_bb_amazon"
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Barnes \u0026 Noble",
+                  "url": "https://www.barnesandnoble.com/w/?ean=9789776376441",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "AbeBooks",
+                  "url": "http://affiliates.abebooks.com/c/64613/77416/2029?u=http%3A%2F%2Fwww.abebooks.com%2Fservlet%2FSearchResults%3Fisbn%3D9776376444",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Kobo",
+                  "url": "https://click.linksynergy.com/fs-bin/click?id=GwEz7vxblVU\u0026subid=\u0026offerid=361251.1\u0026type=10\u0026tmpid=9309\u0026u1=x_gr_w_bb\u0026RD_PARM1=https%3A%2F%2Fwww.kobo.com%2Fus%2Fen%2Fsearch%3FQuery%3D%D9%81%D9%8A+%D9%82%D9%84%D8%A8%D9%8A+%D8%A3%D9%86%D8%AB%D9%89+%D8%B9%D8%A8%D8%B1%D9%8A%D8%A9",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Apple Books",
+                  "url": "https://geo.itunes.apple.com/us/book/isbn9789776376441?at=11lvdC\u0026mt=11\u0026ls=1",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Google Play",
+                  "url": "https://play.google.com/store/search?q=9789776376441\u0026c=books\u0026PCamrefID=bookpage\u0026PAffiliateID=10lHMS",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Alibris",
+                  "url": "http://click.linksynergy.com/fs-bin/click?id=GwEz7vxblVU\u0026subid=\u0026offerid=189673.1\u0026type=10\u0026tmpid=939\u0026\u0026u1=x_gr_w_bb\u0026RD_PARM1=http%3A%2F%2Fwww.alibris.com%2Fbooksearch%3Fkeyword%3D9776376444",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Indigo",
+                  "url": "https://www.chapters.indigo.ca/en-ca/home/search/?keywords=9789776376441",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Better World Books",
+                  "url": "http://www.tkqlhce.com/ob117vpyvpxCFFFKMHLCEDHLGHKECEFMIGDFFHJDDD?url=http%3A%2F%2Fwww.betterworldbooks.com%2F%D9%81%D9%8A+%D9%82%D9%84%D8%A8%D9%8A+%D8%A3%D9%86%D8%AB%D9%89+%D8%B9%D8%A8%D8%B1%D9%8A%D8%A9-H0.aspx%3FSearchTerm%3D9776376444",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "IndieBound",
+                  "url": "https://www.indiebound.org/book/9789776376441",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Thriftbooks",
+                  "url": "https://prf.hn/click/camref:1101ljNE7/pubref:9776376444/destination:https://www.thriftbooks.com/browse/?b.search=9776376444",
+                  "ref": null
+                }
+              ],
+              "libraryLinks": [
+                {
+                  "__typename": "BookLink",
+                  "name": "Libraries",
+                  "url": "http://www.worldcat.org/isbn/9776376444?loc=",
+                  "ref": null
+                }
+              ],
+              "overflowPageUrl": "https://www.goodreads.com/book/20316309/get_a_copy",
+              "seriesLink": null
+            }
+          },
+          "Work:kca://work/amzn1.gr.work.v1.REgasu6D7BEpfmUXZytFDA": {
+            "id": "kca://work/amzn1.gr.work.v1.REgasu6D7BEpfmUXZytFDA",
+            "__typename": "Work",
+            "legacyId": 21468729,
+            "bestBook": {
+              "__ref": "Book:kca://book/amzn1.gr.book.v1.6mMxMpR6aqIO_-pccdjnPQ"
+            },
+            "choiceAwards": [],
+            "details": {
+              "__typename": "WorkDetails",
+              "webUrl": "https://www.goodreads.com/work/21468729",
+              "shelvesUrl": "https://www.goodreads.com/work/shelves/21468729",
+              "publicationTime": 1341990000000,
+              "originalTitle": "في قلبي أنثى عبرية",
+              "awardsWon": [],
+              "places": [
+                {
+                  "__typename": "Places",
+                  "name": "Jerba",
+                  "countryName": "Tunisia",
+                  "webUrl": "https://www.goodreads.com/places/485401-jerba",
+                  "year": null
+                },
+                {
+                  "__typename": "Places",
+                  "name": "Qana",
+                  "countryName": "Lebanon",
+                  "webUrl": "https://www.goodreads.com/places/485402-qana",
+                  "year": null
+                }
+              ],
+              "characters": []
+            },
+            "stats": {
+              "__typename": "BookOrWorkStats",
+              "averageRating": 3.97,
+              "ratingsCount": 58361,
+              "ratingsCountDist": [2947, 4308, 9431, 16480, 25195],
+              "textReviewsCount": 7047,
+              "textReviewsLanguageCounts": [
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 6304,
+                  "isoLanguageCode": "ar"
+                },
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 310,
+                  "isoLanguageCode": "en"
+                },
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 12,
+                  "isoLanguageCode": "fr"
+                },
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 20,
+                  "isoLanguageCode": "fa"
+                },
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 1,
+                  "isoLanguageCode": "ilo"
+                }
+              ]
+            },
+            "quotes({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceQuotesConnection",
+              "webUrl": "https://www.goodreads.com/work/quotes/21468729",
+              "totalCount": 30
+            },
+            "questions({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceQuestionsConnection",
+              "totalCount": 40,
+              "webUrl": "https://www.goodreads.com/book/20316309/questions"
+            },
+            "topics({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceTopicsConnection",
+              "webUrl": "https://www.goodreads.com/topic/list_book/20316309",
+              "totalCount": 11
+            },
+            "viewerShelvings": null,
+            "viewerShelvingsUrl": "/review/user_works/21468729",
+            "featuredKNH": {
+              "__typename": "FeaturedKNHCollectionConnection",
+              "totalCount": 0,
+              "edges": []
+            },
+            "giveaways": null,
+            "editions": {
+              "__typename": "BooksConnection",
+              "webUrl": "https://www.goodreads.com/work/editions/21468729"
+            }
+          },
+          "User:7032083": {
+            "id": 7032083,
+            "__typename": "User",
+            "legacyId": 7032083,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1538668240i/7032083._UY200_CR49,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 297,
+            "viewerRelationshipStatus": null,
+            "name": "Mohamed El-Attar",
+            "webUrl": "https://www.goodreads.com/user/show/7032083-mohamed-el-attar",
+            "contributor": null,
+            "followersCount": 522
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WITUupqcf3ecvzft-Sk6xA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.WITUupqcf3ecvzft-Sk6xA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:7032083" },
+            "recommendFor": null,
+            "updatedAt": 1563298940353,
+            "createdAt": 1396374057000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1432834660000,
+            "text": "\u003cb\u003e.\u003cbr /\u003e\u003cbr /\u003eثم اسلمت الكاتبة، ثم اسلم الناشر، ثم اسلم العامل على المطبعة، ثم اسلم عم طلعت اللي اشتريت منه الكتاب، ثم اسلم الواد الهادي لما خد الرواية قراها، ثم اسلمت الثقافة، واسلم الأدب، واسلم الأدباء .. ثم اسلموا القراء جميعا .. وانتحر العبد لله .. تكبيييييييير\u003cbr /\u003e\u003cbr /\u003e.\u003cb\u003e\u003c/b\u003e\u003c/b\u003e",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/7032083?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "novels",
+                    "webUrl": "https://www.goodreads.com/review/list/7032083?shelf=novels"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "borrowed",
+                    "webUrl": "https://www.goodreads.com/review/list/7032083?shelf=borrowed"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/898104148"
+            },
+            "likeCount": 1026,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:23339369": {
+            "id": 23339369,
+            "__typename": "User",
+            "legacyId": 23339369,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1400440791i/23339369._UX200_CR0,50,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 136,
+            "viewerRelationshipStatus": null,
+            "name": "✴عائشہ✴",
+            "webUrl": "https://www.goodreads.com/user/show/23339369",
+            "contributor": null,
+            "followersCount": 517
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WS1qFZnl92Ba6mEFKXAwZQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.WS1qFZnl92Ba6mEFKXAwZQ",
+            "__typename": "Review",
+            "creator": { "__ref": "User:23339369" },
+            "recommendFor": null,
+            "updatedAt": 1729949064983,
+            "createdAt": 1400710851000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1438271141000,
+            "text": "\u003cb\u003e\u003cbr /\u003eأخبرنا ذات مرة دكتورنا بالجامعه الفرق بين الغبي والذكي والعبقري \u003cbr /\u003eف\"الغبي\" هو من يقع في الخطأ نفسه كل مرة \u003cbr /\u003eاما \"الذكي\" فهو من ﻻ يكرر الوقوع في الخطأ ويتعلم من اخطاؤه السابقة\u003cbr /\u003eو اما \"العبقري\" فهو من يتعلم من اخطاء الاخرين وتجاربهم حتي ﻻ يكررها مرة اخري \u003cbr /\u003eﻻ اعلم لماذا ذكرت ذلك .. لكن ما اعلمه انى تعلمت الكثير من ابطال الرواية وسأكون الشخص العبقري :D \u003cbr /\u003e\u003cbr /\u003e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u003cbr /\u003e\u003cbr /\u003eعلمت الان ماذا قصدت الكاتبة ب \"املي ان تلمس القصة شغاف قلب كل قارئ وتترك في نفسه أثرا مثل الذي تركته في نفسي\" \u003cbr /\u003eحقا لم تترك اي رواية اثرا بليغا في نفسي كما فعلت هذة الرواية \u003cbr /\u003eاستغرقت في التفكير العميق بعد الانتهاء من قرائتي لها او بمعني اصح التهامي لها لقد انهيتها بالضبط فيما يقارب الثمان ساعات وذلك لشغفي بمعرفه كيف ستنتهي تلك الرواية الرائعة لقد انتهيت منها يوم الخميس تقريبا وظللت عااجزة لمدة يومين عن كتابة ريفيو فالكلمات والتعبيرات كانت تهرب مني كلما هممت بالكتابة\u003cbr /\u003e .دار في خاطري الكثير من الافكار بعد الانتهاء منها \u003cbr /\u003eوكان من ضمنها \" فكرت في ان كثير من المسلمين اسلامهم جاء عن طريق الوراثة وليس الاقتناع التاام كما حدث مع ابطال الرواية لذلك نري كثيرا من الناس افعالهم واخلاقهم ﻻ تمت الي الاسلام بصله وذلك لانهم مسلمون فقط في شهادة الميلاد وليس بقلبهم وروحهم..ارواحهم لم تتعلق بالله والرسول والقرآن والصلاة كما حدث مع ابطالنا\"\u003cbr /\u003e\u003cbr /\u003eتسائلت \"لماذا ﻻ اشعر بتلك اللذة الجميلة وتلك الراحة ا��تي شعرت بها ندي مع بداية اسلامها \".. ايعقل ان اكون انا ايضا مسلمة بالوراثة فقط! حقا لقد تركت تلك الرواية اثرا عميقاً في نفسي .\u003cbr /\u003e\u003cbr /\u003eلقد ادركت \"انني اجهل الكثير عن الاسلام وعن النبي وحياته\" .لقد ادركت \"اننى اقرأ القرآن بدون تدبر لمعانية ولا حتى اكلف نفسي عناء البحث عن تفسير \".\u003cbr /\u003e\u003cbr /\u003e حقا شعرت بالخجل من نفسي كيف اعتبر نفسي ممن يقال عنهم \"متدينات\" او \"ملتزمات\" وانا بهذا الجهل . ادركت ان \"كثيرا من الاسئله في الدين لو وجهت إليَّ لعجزت عن الاجابة ..\u003cbr /\u003e\u003cbr /\u003e لقد ادركت الكثير من الاشياء بفضل الله اولا ثم بفضل تلك الرواية ..ولن اتوقف عند مرحله الادراك فقط .. بل سأسعي جاهدة لان اسد تلك الثغرات التي اكتشفتها وأحمد الله اني لم اكتشفها بعد فوات الاوان ..\u003cbr /\u003e\u003cbr /\u003e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u003cbr /\u003e\u003cbr /\u003eلنتجة الي الرواية تلك التي سكنت في اعماق قلبي وعشقتها عشقا غريبا.. هناك كثيرا من المواقف اعدت قرائتها عشرات المرات لشدة اعجابي بتفاصيليها .. اسلوب السرد رائع وغير ممل بالمرة \u003cbr /\u003eالرواية مختلفه كثيراً عن كل ما قرأت سابقاً \u003cbr /\u003e\u003cbr /\u003eالغلاف والاسم اكثر ما جذباني الي تلك الرواية وخصوصا الاسم .. ف الكاتبة لم تقل في قلبي انثي يهودية بل انثي عبرية وهي غير دارجة كثيرا إلا انى احببت الاسم جدا.\u003cbr /\u003e\u003cbr /\u003e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u003cbr /\u003e\u003cbr /\u003eاحمد : يمتلك تقريبا كل ما تتمناه اي فتاه في فارس الاحلام كما يقولون . حزنت كثيرا عندما فقد وفرحت اكثر عندما وجد وضاعت الفرحة عندما عاد فاقدا للذاكرة ولكنها اكتملت بإستعادته اليها في النهاية .. من فقدان احمد نستفيد انه دائما \" لعله خير \" :) \u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eندي :احببتها كثيرا وعشقت شخصيتها و غمرتني فرحة عامرة عندما اسلمت .. سعدت كثيرا ان الله جعلها سببا لاسلام سارا وجايكوب و سونيا وتانيا اللتي لم اتخيلها مطلقا تعتنق الاسلام\u003cbr /\u003eتأثرت كثيرا بموقف اسلام كلا من تلك الشخصيات بل كانت دموعي تنساب مع كل موقف لا ادري لماذا!\u003cbr /\u003e\u003cbr /\u003eريما :تلك الصغيرة الصامدة الصابرة غير الجازعه رغم كل ما مرت به لم تتذمر ابدا .. بل كانت دائماً تحاول التأقلم مع الوضع سواء كان جيداً او سيئاً .. فرحت وحزنت لموتها .. حزنت لانها ستفارقني لاخر الرواية وفرحت لنيلها ما كانت تتمني \"الشهادة\".\u003cbr /\u003e\u003cbr /\u003e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u003cbr /\u003e\u003cbr /\u003eحقا انا سعيدة جداا لإقتنائي تلك التحفة التي اصبحت قريبه من قلبي بشكل غريب :) تلك التي وضعتها ضمن القليل من الروايات الاكثر ابداعا وتأثيرا في نفسي مما قرأت .. اشكرك كثرا يا دكتورة خوله علي تلك الرحله الرائعة بين تونس ولبنان والمعلومات التي عرفتها والثغرات التي كانت لروايتك فضلا في اكتشافي لها ... \u003cbr /\u003e\u003cbr /\u003eحزنت جدااا لانتهائي من الرواية . لكن اعتقد اني لو اعدت قرائتها مرة اخري لن امل ابدا وسأظل شغوفه بها للابد .. ان استعطت ان اعطيها اكثر من 5 نجوم لما بخلت عليها :) \u003cbr /\u003e~~~~\u003cbr /\u003eستعرفُ أنك قرأت كتاباً جيداً عندما تقلب الصفحة الأخيرة وتحس كأنك فقدت صديقاً ! \u003cbr /\u003e \u003cbr /\u003eتحياتي لكي :)\u003cbr /\u003e\u003cbr /\u003e\u003c/b\u003e",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/23339369?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "own-it",
+                    "webUrl": "https://www.goodreads.com/review/list/23339369?shelf=own-it"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات-عربي",
+                    "webUrl": "https://www.goodreads.com/review/list/23339369?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "romantic",
+                    "webUrl": "https://www.goodreads.com/review/list/23339369?shelf=romantic"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/944257649"
+            },
+            "likeCount": 566,
+            "viewerHasLiked": null,
+            "commentCount": 1
+          },
+          "User:11947685": {
+            "id": 11947685,
+            "__typename": "User",
+            "legacyId": 11947685,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1349547312i/11947685._UY200_CR33,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 5,
+            "viewerRelationshipStatus": null,
+            "name": "Hajer",
+            "webUrl": "https://www.goodreads.com/user/show/11947685-hajer",
+            "contributor": null,
+            "followersCount": 339
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.KrUNU3fQlGzmUtiqaEbZhQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.KrUNU3fQlGzmUtiqaEbZhQ",
+            "__typename": "Review",
+            "creator": { "__ref": "User:11947685" },
+            "recommendFor": null,
+            "updatedAt": 1724778529571,
+            "createdAt": 1348392410000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1360778234000,
+            "text": "لستَ إنسانا إن لم تتحرك الروح القابعة فيك .. لستِ إنسانة إن لم يتفطّر قلبكِ , إن لم تبتسمي ثمّ تنقبضي فجأة لتنفجري باليكاء ... ولن تميّزي أتبكين لأنها واقعية حدّ الخيال أم لأنّها إنسانيّة تلامس أعماق شاعريّتك . هي رواية الإنسان بامتياز .. ورواية الواقع-الرّكن,الذي نتحاشاه .\u003cbr /\u003e\u003cbr /\u003eراقيّةٌ حقَّا :) ",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/11947685?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "أدبي-ات-و-روايات",
+                    "webUrl": "https://www.goodreads.com/review/list/11947685?shelf=%D8%A3%D8%AF%D8%A8%D9%8A-%D8%A7%D8%AA-%D9%88-%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/420302988"
+            },
+            "likeCount": 535,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:16618303": {
+            "id": 16618303,
+            "__typename": "User",
+            "legacyId": 16618303,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1616251689i/16618303._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 627,
+            "viewerRelationshipStatus": null,
+            "name": "Mohamed Shady",
+            "webUrl": "https://www.goodreads.com/user/show/16618303-mohamed-shady",
+            "contributor": null,
+            "followersCount": 6876
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5cCGx91V20_HWCElHwP3Kg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.5cCGx91V20_HWCElHwP3Kg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:16618303" },
+            "recommendFor": null,
+            "updatedAt": 1727880294529,
+            "createdAt": 1389119932000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1433029100000,
+            "text": "\u003cb\u003eحسنًا ، لنبـدأ .. \u003cbr /\u003eفى قلبى أنثى عبريـة .. \u003cbr /\u003eيقول النقّاد أنه كلما زاد عدد كلمات العنوان ، كلما صار أضعف ، إلا فى بعض الاستثناءات .. كان هذا العنوان أحد الاستثناءات ..اسم مميز ، وغلاف جميل أعطيا الرواية تلك الجاذبية الشديدة التى تشعر بها حين تراها وتقرأ اسمها للمرة الأولى .. \u003cbr /\u003eبعد الوصول للنهاية ستدرك أنك خُدعت ، وأن اسم الرواية لا يُعبّر عن المضمون فى شئ ، وإنما العكس تمامًا .. \u003cbr /\u003eتتحدث الرواية عن ( ريم ) البنت المسلمة التى فقد والديها وتربّت وسط عائلة يهودية .. تحترم عقائدهم ويحترمون عقائدها .. \u003cbr /\u003eتسير الأيام فى بطء إلى أن تبدأ ( ريم ) فى التبدّل .. ترى أن هذه العائلة مصيرها النار وأن عليها أن ترشدهم إلى الطريق الصحيح .. \u003cbr /\u003eعلى الجانب الآخر ، وفى لبنان ، تصادف ( ندى ) اليهودية المتسامحة ( أحمد ) المسلم المجاهد فى صفوف المقاومة ، وتتكون بينهما علاقة حب قائمة على تساؤل واحد ..  أينا الأحق دينًا ؟ \u003cbr /\u003e \u003cbr /\u003e\u003cbr /\u003eإلى منتصف الرواية تسير الامور جيدةً .. حياد كامل من الكاتبة ، التى قالت فى البداية أن الرواية قائمة على قصة حقيقية ، وطرح للفكرة بموضوعية شديدة .. \u003cbr /\u003eفى النصف الثانى تضرب الكاتبة ب حيادها عرض الحائط وتعود إلى دينها الحقيقى ، وبالتالى تتحول الرواية ، تدريجيًا ، إلى هراء .. \u003cbr /\u003eتتحوّل ( ندى ) إلى الإسلام ، ومن ثم تبدأ بإقناع الجميع بدينها الجديد .. \u003cbr /\u003eتنجح ( ندى ) \" المسلمة الخارقة \" فى إقناع الجميع ، تقريبًا ، بالاسلام ، وهو م�� أثار بداخلى كمًا لا يطاق من الشعور بأن الكاتبة ( بتستهيفنا أوى ) .. \u003cbr /\u003eحججًا واهية وأدلة لا تقنع طفلًا .. كيف تقنع شخصًا بترك دينه ؟! \u003cbr /\u003eكان يجب أن ترى الكاتبة الرواية من منظـورٍ أعلى من هذا .. كان يجب أن تلتزم حيادها حتى النهاية .. \u003cbr /\u003eقبل أن يبدأ الجميع بسب أبى وأمى أقول أنه لو كانت الكاتبة مسيحية أو يهودية لانتقدتها كما انتقدت الكاتبة هنا ، فالمشكلة هنا لا تتمثل فى اقتناع الكاتبة بأن دينها هو الدين الأفضل ، ولكن ما ضايقنى هى طرق الاقناع والأدلة الضعيفة التى تعتقد الكاتبة أنها قد تقنع شخصًا بترك دينه .. ناهيك عن أن هؤلاء الاشخاص كانوا متدينين فعلًا ! \u003cbr /\u003e\u003cbr /\u003e \u003cbr /\u003e\u003cbr /\u003e( ندى ) هى البطلة الأولى للرواية ، واعتقد أنها ( الأنثى ) فى اسم الرواية .. وبالتالى كان الأصح أن يكون اسم الرواية ( فى قلبى أنثى اسلامية ) أو اى اسم آخر يدل على هذا المعنى ، على أساس ان البطلة كانت يهودية ثم أسلمت وظلت إلى نهاية الرواية على اسلامها ، ولكن الكاتبة اختارت هذا الاسم لجذب القارئ ليس إلا .. \u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eتأخذ الرواية فى الربع الأخيـر محنىً آخر .. يظهر (أحمد) مرة أخـرى بعد اختفاءٍ دام سنوات طويلة ، ولكنه هذه المرة فاقد الذاكرة .. هكذا ترى أن الرواية تتحول فى النهاية إلى أحد أعداد رجل المستحيل .. \u003cbr /\u003e\u003cbr /\u003eلغةً وأسلوبًا ف الرواية جيدة .. \u003cbr /\u003e\u003cbr /\u003eالفكرة نفسها جيدة ، ولكن كان من الممكن عرضها بطريقة أفضل ..\u003c/b\u003e",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/16618303?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/815727227"
+            },
+            "likeCount": 355,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:15903419": {
+            "id": 15903419,
+            "__typename": "User",
+            "legacyId": 15903419,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1421749018i/15903419._UX200_CR0,1,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 17,
+            "viewerRelationshipStatus": null,
+            "name": "Habiba Youssef",
+            "webUrl": "https://www.goodreads.com/user/show/15903419-habiba-youssef",
+            "contributor": null,
+            "followersCount": 33
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.LvpEg2EkagGgBx6_8Xdg2w": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.LvpEg2EkagGgBx6_8Xdg2w",
+            "__typename": "Review",
+            "creator": { "__ref": "User:15903419" },
+            "recommendFor": null,
+            "updatedAt": 1714923523958,
+            "createdAt": 1390561825000,
+            "spoilerStatus": true,
+            "lastRevisionAt": 1401131495000,
+            "text": "كنت محتارة بين نجمتين او نجمة ,قررت انهم يبقوا اتنين عشان اسم الكتاب حسسني ان فيه حاجة مهمةو عشان اول 100 او 150 صفحة\u003cbr /\u003e\u003cbr /\u003eاول ما بدات اقرا الكتاب افتكرت انه الموضوع هيبقي اختلاف الديانات في الاسرة الواحدة \u003cbr /\u003eاو مثلا عن معاناه الفتاة اليهودية في انها تعيش وسط مسلمين \u003cbr /\u003eاو ايا كان من المشاكل دي\u003cbr /\u003e\u003cbr /\u003eفوجئت ان الكتاب المفروض يبقي اسمه \"\"دعوة الي الاسلام\"\u003cbr /\u003e\u003cbr /\u003eانا مش فاهمة فعلا ايه الهدف ؟ايه وجهة النظر في اني احول كل الشخصيات الي الاسلام ؟!\u003cbr /\u003e\u003cbr /\u003eبغض النظر ان اصلا تحولهم كان بطريقة في منتهي السطحية\u003cbr /\u003e\u003cbr /\u003eناهيك عن المناقشات اللي كانت بتدور حول الاسلام .. مشاكل اتهرت 100 مرة\u003cbr /\u003e\u003cbr /\u003eو اجاباتها جت سطحية بطريقة غريبة زي مثلا :\u003cbr /\u003e1.الحجاب:عشان الست تحمي نفسها \u003cbr /\u003e2.جواز الرسول من السيدة عائشة و هي في سن السادسة : عشان البنات كانت بتكبر بدري انما مش عشان اصلا مش ده السن الحقيقي لزواج عائشة\u003cbr /\u003e\u003cbr /\u003eده غير بقي ان اي واحدة بتدخل الاسلام اهم حاجة بتعملها في حياتها انها تتحجب !\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eاما بقي احداث الرواية , كمية الكليشيهات رهيبةالبطلة اللي طول الوقت بتعيط و مالهاش شخصية اساسا و كل ما يبقي فيه شخصية مش لاقينلها صرفة تموت.. \u003cbr /\u003e\u003cbr /\u003eطبعا طبعا فقدان الذاكرة ده شئ اساسي في الروايات العربية .. ويفتح القران ترجعله الذاكرة تاني .. الله اكبر \u003cbr /\u003e\u003cbr /\u003eبجد الرواية دي كانت ممكن تبقي حاجة تانية خالص لو نظام \"و عاش المسلمون في سعادة \" ده مكانش حصل\u003cbr /\u003e\u003cbr /\u003eالدروس المستفادة بقي:\u003cbr /\u003eماتثقش في رواية واخدة تقي��م عالي ! \u003cbr /\u003e\u003cbr /\u003e",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/15903419?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/832969212"
+            },
+            "likeCount": 247,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:11260920": {
+            "id": 11260920,
+            "__typename": "User",
+            "legacyId": 11260920,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1612856102i/11260920._UY200_CR42,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 917,
+            "viewerRelationshipStatus": null,
+            "name": "Ahmed",
+            "webUrl": "https://www.goodreads.com/user/show/11260920-ahmed",
+            "contributor": null,
+            "followersCount": 7841
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.O-ghiyeD98kUoGpxo29_ew": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.O-ghiyeD98kUoGpxo29_ew",
+            "__typename": "Review",
+            "creator": { "__ref": "User:11260920" },
+            "recommendFor": null,
+            "updatedAt": 1720955969414,
+            "createdAt": 1397058786000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1445541115000,
+            "text": "\u003ca href=\"http://imgur.com/HyITkrh\" rel=\"nofollow noopener\"\u003e\n  \u003cimg src=\"https://images.gr-assets.com/hostedimages/1402106319ra/9894021.gif\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\n\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cb\u003e\u003cbr\u003e.لم أحب هذه الروايه .فقط لم أحبه, وجدت تحيز كامل من الكاتبه لدينها. فى حين انها لو كانت تجردت من المؤثرات المحيطه بها كان العمل خرج اروع بمراحل\u003cbr\u003eوجهات نظر مختلفه مع بعضها تعبر بها المؤلفه عن وجهة نظرها الشخصيه .\u003cbr\u003eالروايه تشبه رواية (مولانا لابراهيم عيسى) فى هذا الاتجاه . (الكاتب اتخذ منها منبر للتعبير عن وجهة نظره) فى مونولجات طويله لاشخاص العمل وللشرح و التحليل .\u003cbr\u003eمتفهم انبهار البعض بالعمل لانهم رأوا فيه انتصار الاسلام (متمثل فى شخصيات الروايه ) خاصة ان بعضهم كانوا من اليهود واهتدوا للاسلام. \u003cbr\u003eلكنى رأيت فى الروايه تقليديه متناهيه (اقرب الى فيلم هندى او دراما تركيه رخيصه) \u003c/b\u003e",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/11260920?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "عربى",
+                    "webUrl": "https://www.goodreads.com/review/list/11260920?shelf=%D8%B9%D8%B1%D8%A8%D9%89"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/905597363"
+            },
+            "likeCount": 241,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:5582550": {
+            "id": 5582550,
+            "__typename": "User",
+            "legacyId": 5582550,
+            "imageUrlSquare": "",
+            "isAuthor": false,
+            "textReviewsCount": 355,
+            "viewerRelationshipStatus": null,
+            "name": "eman",
+            "webUrl": "https://www.goodreads.com/user/show/5582550-eman",
+            "contributor": null,
+            "followersCount": 82
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.75s1HjF6CTr3pxeSQPxikg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.75s1HjF6CTr3pxeSQPxikg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:5582550" },
+            "recommendFor": null,
+            "updatedAt": 1729759968427,
+            "createdAt": 1346445577000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1410411202000,
+            "text": "في قلبي أنثى عنصرية\u003cbr /\u003e\u003cbr /\u003eذاك هو العنوان الأنسب لهذه الرواية المتحيزة بالدرجة االأولى،هنا كل ماهو مسلم جميل وواضح لا لبس فيه ولا غبار عليه،المجتمع المسلم هنا تجسيد صريح للإنسانية المطلقة أما ما دونه فيمثل العكس،على الرغم أنني وجدت أن كلا المجتمعين اليهودي والمسيحي للذين قدمتهم الكاتبة في روايتها هذه وجدتهما أكثر انفتاحا وتسامحا من نظيرهما المسلم _ولكن سبحان الله يامؤمن_احنا المسلمين كده فلة شمعة منورة برضه.\u003cbr /\u003e\u003cbr /\u003eفكرة جيدة خاصة أنها مبنية على قصة حقيقية لكن الأسلوب المباشر جدا للكاتبة والتحيز الشديد منها للإسلام أفسدا هذه الفكرة للأسف.",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/5582550?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/404544520"
+            },
+            "likeCount": 171,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:4516616": {
+            "id": 4516616,
+            "__typename": "User",
+            "legacyId": 4516616,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1376780354i/4516616._UY200_CR10,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 125,
+            "viewerRelationshipStatus": null,
+            "name": "Basma Maged",
+            "webUrl": "https://www.goodreads.com/user/show/4516616-basma-maged",
+            "contributor": null,
+            "followersCount": 52
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.IdY-uEnDIGqtta_rYctIog": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.IdY-uEnDIGqtta_rYctIog",
+            "__typename": "Review",
+            "creator": { "__ref": "User:4516616" },
+            "recommendFor": null,
+            "updatedAt": 1729759995648,
+            "createdAt": 1427360700000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1435985305000,
+            "text": "تحذيران*\u003cbr /\u003eأولا:- الريفيو فيه قلة زوق كتير\u003cbr /\u003eثانيا :- لا تقرأ الرواية ان كنت غير مسلم ، الرواية فيها سم \u003cbr /\u003eقاتل\u003cbr /\u003e\u003cbr /\u003eالفكرة كان ممكن تخلق رواية مختلقة \u003cbr /\u003eتناقش قضية مهمة كاختلاف الأديان \u003cbr /\u003eو فكرة تقبل الأخر مهما كانت معتقداته و ايمانياته\u003cbr /\u003eو لكن الكاتية تخلت عن هذه الفكرة \u003cbr /\u003eو تحولت الى دعوة الى الاسلام \u003cbr /\u003eفكل الشخصيات الطيبة لا بد تتحول الي الاسلام \u003cbr /\u003eبشكل مبتذل و ساذج \u003cbr /\u003eفي المجتمع المسلم الجميل الذت صورته الكاتبه \u003cbr /\u003eو كأنها لا تعيش معنا على هذا الكوكب\u003cbr /\u003eمما ينقل الرواية لمستوى جديد من الكليشيهات\u003cbr /\u003eتحيز الكاتبة لدينها كان مفتعل و صعب\u003cbr /\u003eو الدعوة للاسلام جاءت بشكل سطحي\u003cbr /\u003eو لو كان الموضوع بالسهولة دي لكان نصف أهل الأرض مسلمين \u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eالأسلوب:- في البداية كنت معجبة باسلوبها الذي\u003cbr /\u003eبدأ يضعف مع مرور الوقت في السرد و الوصف\u003cbr /\u003eو يصل الى حد الستفزاز و الافتعال في الحوار بين \u003cbr /\u003eالشخصيات\u003cbr /\u003eيعني ،\u003cbr /\u003e\"لقد انفجرت الاطارات لا حول ولا قوة الا بالله \"\u003cbr /\u003eدا رد فعل ناس تموت ؟؟\u003cbr /\u003e\" أخي في الله أحمد \"\u003cbr /\u003eليه ؟ ها ليه ؟ يعني انا مسلمة بقالي كتير عمري عمري\u003cbr /\u003eما كتبت لحد اقوله أخي في الله مش عارف اية \u003cbr /\u003e\u003cbr /\u003eالشخصيات :- جاءت سطحية بشكل يصعب التعامل معه\u003cbr /\u003eأو حتي تتخيل نفسك في موقف الشخصية \u003cbr /\u003eلم تتعمق في وصف أي شخية \u003cbr /\u003eحتى بطلة الرواية ندى \u003cbr /\u003eكانت سطحية بطريقة صعب التعايش معها\u003cbr /\u003e\u003cbr /\u003eالسسبنس :- في محاولة جيدة من الكاتبة انها تضفي على الرواية \u003cbr /\u003eجو من السسبنس و لكنها باءت بالفشل الزريع\u003cbr /\u003eفشخصية جون اللي ظهرت في اخر 100 صفحة بديهي أي عيل هيفهم انه \u003cbr /\u003eاحمد \u003cbr /\u003eو العريس اللي كان متقدم لندى و مسلم \u003cbr /\u003eو مخطرش على بال ندى انه أحمد \u003cbr /\u003eأي طفل بردو كان هيربط الاحداث ببعضها\u003cbr /\u003e\u003cbr /\u003eالاسم :- ملوش أي علاقة بواقع الرواية الأليم\u003cbr /\u003eولا يمت للأحداث بصله\u003cbr /\u003eيعني كان الأفصل انه يبقى في قلبي رجل مسلم \u003cbr /\u003eبس دا مش هيبيع و مفيش فيه عنصر جذب \u003cbr /\u003eفيبقى في قلبي انثى عبرية \u003cbr /\u003eعشان دا هيعمل ضجة أكتر\u003cbr /\u003eبصرف النظر عن المضمون\u003cbr /\u003eو يصور الاسم قصة حب سطحية اتبنت على\u003cbr /\u003eنظرة اعجاب \u003cbr /\u003eفيها الكتير من الكليشيهات و تسطيح المشاعر\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eالأحداث:- سرعة الأحداث نقطة تحسب للكاتبة \u003cbr /\u003eالرواية بتتفرر بسرعة \u003cbr /\u003eو لكنها لا تخلو من أحداث مملة لزوم الحشو\u003cbr /\u003eو ليس السياق الدرامي \u003cbr /\u003eالفلاش باك اللي ظهر في نص الرواية بدون ادنى مبرر\u003cbr /\u003eحرق الأحداث المتوقعة للرواية \u003cbr /\u003eو أضاف حاجة ملهاش أي لازمة للرواية مش عارفة اية هي !\u003cbr /\u003e\u003cbr /\u003eالرواية ممكن تتلخص في أقل من 100 صفحة حرفيا*\u003cbr /\u003e\u003cbr /\u003eالرواية فيها أحداث كتير ممكن أسف عليها للصبح بس أنا مش *\u003cbr /\u003eهعمل كدا\u003cbr /\u003e\u003cbr /\u003eالرواية تصور مجتمع اسلامي مش موجود في الوجود*\u003cbr /\u003e\u003cbr /\u003eالرواية من وجهة نظري هي عمل دعوي في اطار* \u003cbr /\u003eرومانسي لجذب الشباب المراهق\u003cbr /\u003e\u003cbr /\u003eالرواية واخدة راتنج 4.1 و ثلاثية غرناطة 4.3 *\u003cbr /\u003eو دا ظلم لأي عمل أدبي يحترم عقلية القارئ",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/4516616?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/1237462196"
+            },
+            "likeCount": 142,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.kkYu2l92LgoT0eDMrQHf4A": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.kkYu2l92LgoT0eDMrQHf4A",
+            "__typename": "Review",
+            "creator": { "__ref": "User:10973540" },
+            "recommendFor": null,
+            "updatedAt": 1724477601418,
+            "createdAt": 1343054657000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1404731846000,
+            "text": " \u003cbr /\u003eتحديث لنقاط بيع الطبعة الثانية:\u003cbr /\u003e\u003cbr /\u003eمكتبات الشروق \u003cbr /\u003eمكتبات ألف \u003cbr /\u003eمكتبات ديوان \u003cbr /\u003eفيرجن ميجا ستورز\u003cbr /\u003eمكتبات فكرة \u003cbr /\u003e\u003cbr /\u003eالقاهرةالكبرى : \u003cbr /\u003eمكتبة مدبولي، ميدان طلعت حرب، وسط البلد، القاهرة\u003cbr /\u003eمكتبة مداد : شارع التسعين - التجمع الخامس \u003cbr /\u003eمكتبة عمر بوك : 15 ش طلعت حرب وسط البلد، أعلى مطعم فلفلة \u003cbr /\u003eمكتبة تنمية : 19 شارع هدى شعراوى - وسط البلد \u003cbr /\u003eمكتبة ليلي :17 ش جواد حسنى، وسط البلد\u003cbr /\u003eمكتبة الرشاد : الحى السابع – بجوار مطعم البرج – مدينة نصر \u003cbr /\u003eمكتبة الأزهرى : 25 شارع التحرير – الدقى \u003cbr /\u003eEG Bookstores : ش مصطفى كامل متفرع من ش 9 – المعادي\u003cbr /\u003eمكتبة النهار: 29 شارع 9 - المعادى \u003cbr /\u003eبيت دون : شارع البستان السعيدى – وسط البلد \u003cbr /\u003eالمكتبة الوطنية – حلمية الزيتون \u003cbr /\u003eDesignopia zone : العباسية \u003cbr /\u003e\u003cbr /\u003eالمحافظات :\u003cbr /\u003eمكتبة ومضة – أسيوط\u003cbr /\u003eمكتبة روايات الشباب - 76 شارع مسلم بن الوليد – ترام صفر- الاسكندرية \u003cbr /\u003eمكتبة بوكس اند بينز – 7 ش جزيرة الورد المشاية السفلية – المنصورة\u003cbr /\u003eمكتبة حروف- 14 شارع عثمان بن عفان .. خلف رويال جيم ... فيلل الجامعة الزقازيق \u003cbr /\u003eمكتبة أولاد نسيم – ش محمد محمود امام حديقة فريال – بورسعيد\u003cbr /\u003eمكتبة القومية طنطا : برج هداية – ميدان البطراويشى - طنطا\u003cbr /\u003eكريم بوك ستور – ش عبد السلام الشاذلي خلف مطعم كنتاكي وسط البلد – دمنهور\u003cbr /\u003eمكتبة مجاز – دمياط, الأعصر, كورنيش النيل, ش السعيد فرج بجوار مديرية الأمن\u003cbr /\u003eمكتبة كلامنا مانو - 6أ عمارات الاوقاف متفرع من شارعى عبد السلام عارف وعبد الهادى راضى بجوار نادى كفر الشيخ\u003cbr /\u003eمكتبة صحافة طنطا : محطة القطار – امام الدرجة الأولى - طنطا\u003cbr /\u003eالمكتبة القومية – برج هداية ميدان البطراويشي – طنطا\u003cbr /\u003eمكتبة أوت أوف بوكس - 1 شارع الامام مسلم من شارع سعيد بجوارشارع عمربن عبدالعزيز\u003cbr /\u003eبجوارسوبر ماركت سحارة - طنط��\u003cbr /\u003eمكتبة كتابيكو – الممشى السياحي, تاني محل من المعدية – بورسعيد\u003cbr /\u003e\u003cbr /\u003eالدول العربية :\u003cbr /\u003eمكتبات زين المعاني – الإمارات العربية المتحدة\u003cbr /\u003e\u003cbr /\u003e---------------------------------\u003cbr /\u003e\u003cbr /\u003eصفحة بيع الرواية على موقع النيل و الفرات\u003cbr /\u003e\u003cbr /\u003e\u003ca target=\"_blank\" rel=\"noopener nofollow\" href=\"http://www.neelwafurat.com/itempage.aspx?id=egb196422-5209567\u0026amp;search=books\"\u003ehttp://www.neelwafurat.com/itempage.a...\u003c/a\u003e\u003cbr /\u003e\u003cbr /\u003eالآن الرواية متوفرة على أمازون, يمكنكم طلب الرواية أينما كنتم حول العالم\u003cbr /\u003e\u003cbr /\u003e\u003ca target=\"_blank\" rel=\"noopener nofollow\" href=\"http://www.amazon.com/gp/product/993805210X\"\u003ehttp://www.amazon.com/gp/product/9938...\u003c/a\u003e",
+            "rating": 0,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/10973540?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "i-own",
+                    "webUrl": "https://www.goodreads.com/review/list/10973540?shelf=i-own"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/374997549"
+            },
+            "likeCount": 114,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:23224678": {
+            "id": 23224678,
+            "__typename": "User",
+            "legacyId": 23224678,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1630059651i/23224678._UX200_CR0,5,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 818,
+            "viewerRelationshipStatus": null,
+            "name": "Raya راية",
+            "webUrl": "https://www.goodreads.com/user/show/23224678-raya",
+            "contributor": null,
+            "followersCount": 1545
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.oj3Rqd_9-G9dXlUKd0x4Hg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.oj3Rqd_9-G9dXlUKd0x4Hg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:23224678" },
+            "recommendFor": null,
+            "updatedAt": 1718958885695,
+            "createdAt": 1421828723000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1478801595403,
+            "text": "\u003cb\u003e\u003cbr\u003e\"فإنني احمل ذاكرتي على كفي..تلك اللعنة ظلت ترافقني، لعلني لم أُرزق نعمة النسيان مثل كل البشر\"\u003cbr\u003e\u003c/b\u003e\u003cbr\u003e\u003cbr\u003e\u003ca href=\"http://i.imgur.com/jcpWTR4\" title=\"\" rel=\"nofollow noopener\"\u003e\n  \u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1463825439i/19163018._SX540_.png\" alt=\"\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\n\u003c/a\u003e\u003cbr\u003e\u003cbr\u003eوأنا الأخرى لعلني لم أُرزق نعمة النسيان، ولم أستطع نسيان هذه الرواية أو تجاهلها. كانت تطالعني في كل موقع للكتب، ولا أبالغ حين أقول في كل مكان!\u003cbr\u003e\u003cbr\u003eحسناً حسناً، لنأتي للرواية..\u003cbr\u003eموضوع الرواية جميل وغريب وربما جديد عليّ أيضاً.. تعايش الأديان، الإسلام واليهودية خصوصاً، العلاقات الخاصة بين هذه الطوائف والمجتمعات.. وتغيير الدين!\u003cbr\u003eشعرت بأن هناك الكثير من المبالغات في الرواية وربما قليل من السذاجة أيضاً.\u003cbr\u003e\u003cbr\u003eأحداث الرواية تبدأ جيدة إلى حد ما، ولا تلبث أن تنقلب وتتحول فجأة إلى مسلسل تلفزيوني طويل باهت الصورة، بحيث يكون أقرب إلى اللون الأصفر كما في مسلسلات الثمانينات، مسلسل متلاحق الأحداث التي تسلب المشاهد تركيزه في الحدث!\u003cbr\u003e\u003cbr\u003eأما عن شخصيات الرواية، ففي البداية ظننت أن الشخصيات التي ظهرت ستكون هي محور الأحداث، لكن تبيّن لاحقاً بأنها شخصيات ثانوية ومُمهِّدة للشخصيات الرئيسية التي تتضمّخ بمسحات خيالية ثقيلة نوعاً ما.\u003cbr\u003e\u003cbr\u003eلغة الرواية بسيطة جداً، فلا وجود للحشو الزائد والتصوير المتملّق أو المفردات والعبارات الشعرية المبتذلة..\u003cbr\u003eلا أنكر بأنها نجحت باستدرار دموعي عند بعض الأحداث..\u003cbr\u003eواعتقد بأنها ملائمة جداً للأشخاص الحديثين على القراءة لسهولتها وبساطتها..\u003cbr\u003eوتصلح جداً لمسلسل تلفزيوني كما ذكرت..\u003cbr\u003e",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/23224678?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/1175468154"
+            },
+            "likeCount": 107,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.kOdzKi4Rv-7_VbUTHJOWnw": {
+            "id": "kca://author/amzn1.gr.author.v1.kOdzKi4Rv-7_VbUTHJOWnw",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 7
+            }
+          },
+          "User:9696310": {
+            "id": 9696310,
+            "__typename": "User",
+            "legacyId": 9696310,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1568117626i/9696310._UY200_CR0,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 588,
+            "viewerRelationshipStatus": null,
+            "name": "ياسمين ثابت",
+            "webUrl": "https://www.goodreads.com/user/show/9696310",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.kOdzKi4Rv-7_VbUTHJOWnw"
+            },
+            "followersCount": 3240
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Ijr6RDwfy6Y7xTSdPBPPHw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.Ijr6RDwfy6Y7xTSdPBPPHw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:9696310" },
+            "recommendFor": null,
+            "updatedAt": 1725048618789,
+            "createdAt": 1405562157000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1406211173000,
+            "text": "\u003cb\u003e\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eفي قلبي انثى عبرية\u003cbr /\u003e\u003cbr /\u003eعنوان جذاب وذكي جدا\u003cbr /\u003eوغلاف اكثر من رائع\u003cbr /\u003e\u003cbr /\u003eوكاتبة محترمة مثل خولة حمدي اتابعها منذ زمن على الجورديدز واكن لها كل احترام\u003cbr /\u003eكنت في شوق كبير لقراءة هذه الرواية\u003cbr /\u003e\u003cbr /\u003eربما لكل هذه العوامل الكثيرة المتداخلة كان صعب علي جدا تقييم هذه الرواية\u003cbr /\u003e\u003cbr /\u003eففيها الكثير مما اعجبني وفيها الكثير مما لم يعجبني\u003cbr /\u003e\u003cbr /\u003eمن البداية كنت اتمنى في حياتي كلها أن اقرا دعوة للاسلام في اطار رواية\u003cbr /\u003eاو اقرا دخول شخص في الاسلام ووصف مثل هذه الحالة لانها موضوع جدا مشوق ومؤثر بالنسبة لي\u003cbr /\u003e\u003cbr /\u003eفقرأت هذه الرواية لانها تتحدث بالأساس عن هذا الموضوع\u003cbr /\u003e\u003cbr /\u003eما اعجبني في الرواية هو أنها رواية بهدف....فكثيرون الآن يكتبون للبيع للشهرة, قلما من يكتب وأدبه فيه هدف سامي \u003cbr /\u003eقلما من يكتب ولديه حقا ما يقوله\u003cbr /\u003e\u003cbr /\u003eوخولة كسرت هذه القاعدة في روايتها التي تجد نفسك في كل حدث فيها مرتاح البال تسمو بنفسك تتعلم اشياء ربما لم تكن تعرفها في دينك.....انا نفسي تعلمت منها الكثير\u003cbr /\u003e\u003cbr /\u003eالشخصيات محترمة, كذلك الاحداث والمشاهد لا يوجد فيها حرف واحد خارج ولا جملة قد تؤذي احدا او تسبب الاحراج لاحد\u003cbr /\u003e\u003cbr /\u003eمحتوى فوق المحترم وهدف فوق الرائع فتشعر ان الكاتب يحترمك وهو يكتب لك وهذا شئ يهمني جدا في تقييم العمل\u003cbr /\u003e\u003cbr /\u003eهل ساترك اولادي يقرأون العمل؟ قطعا وسأكون فخورة جدا به.\u003cbr /\u003eوكم اتمنى لو تمتلئ الساحة الأدبية بمثل هذه الاعمال المحترمة الراقية...\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eمالم يعجبني في هذه الرواية أن كثير جدا من الأحداث جاءت لا معقولة, غير مبررة, صدف ��كاد تكون مستحيلة الحدوث, مما اضعف العمل الادبي وجعله يبدو كمسلسل درامي له مواضيع ومواقف معينة مكررة ستجدها في كل مسلسل مثل فقدان الذاكرة ورجوع اجزاء منها واشياء من هذا القبيل تجعلك تقول لنفسك الكاتبة لديها الموهبة فلماذا تضيع فكرتها في بناء ضعيف مكرر؟\u003cbr /\u003e\u003cbr /\u003eاحداث سياسية وتاريخية خلفية جيدة للرواية كانت تحتاج ان تتناول بعمق اكثر وتفاصيل اكثر\u003cbr /\u003e\u003cbr /\u003eالاحداث ايضا كثيرة جدا مقارنة بحجم العمل ولكن في نفس الوقت بعض المواقف كتبت بسرعة لدرجة أني شعرت أنها لم تأخذ حقها (اتكروتت بمعنى اصح) وكثير من المواقف تناولها كان سطحي وكذلك شخصيات العمل.\u003cbr /\u003e\u003cbr /\u003eلو ان هذه الرواية قد نزلت في اجزاء متسلسلة لكان افضل بحيث كل جزء يأخذ حقه ,حتى لكي يتم ترتيب القفزات الزمنية في الرواية (والتي تسببت لي في حيرة ولخبطة)\u003cbr /\u003e\u003cbr /\u003eفها أنا الأن اقف بين يدي رواية هدفها جيد ومحتواها لم يرقى لمستوى الفكرة\u003cbr /\u003eلذلك اني حائرة جدا\u003cbr /\u003e\u003cbr /\u003eهل استمتعت بالعمل؟ استمتعت ولم استمتع في نفس الوقت\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eكل في الاحوال انا احيي الكاتبة الجميلة خولة على هذه الرواية وعلى شخصها المحترم الذي ازدت له حبا بين ثنايا الرواية\u003cbr /\u003e\u003cbr /\u003eوبالقطع ساتابع كل اعمالها القادمة ان شاء الله\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003e\u003c/b\u003e",
+            "rating": 0,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/9696310?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/998516257"
+            },
+            "likeCount": 105,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:1972008": {
+            "id": 1972008,
+            "__typename": "User",
+            "legacyId": 1972008,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1233263516i/1972008._UY200_CR9,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 591,
+            "viewerRelationshipStatus": null,
+            "name": "محمد على عطية",
+            "webUrl": "https://www.goodreads.com/user/show/1972008",
+            "contributor": null,
+            "followersCount": 431
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.badzCwvzURh9sAgnpoaOYA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.badzCwvzURh9sAgnpoaOYA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:1972008" },
+            "recommendFor": null,
+            "updatedAt": 1708280147537,
+            "createdAt": 1391636302000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1391957054000,
+            "text": "أنهيت قراءة الرواية بالأمس...لكني لم أملك إلا أن أكتب عنها إلا الآن, فكلما هممت بالكتابة هربت مني الكلمات و لم أجد تعابير تناسب الحالة الشعورية التي تركتني فيها هذه الرواية :)\u003cbr /\u003eربما كانت لدي بعض الملاحظات على بناء بعض الشخصيات التي رأيت أنها تميل للمثالية و الحدية, و كذلك كثرة الدموع في الرواية :) لكن رشاقة الأسلوب و روح الكتابة في عملٍ أعتقد أنه الأول لأختنا كاتبة الرواية يجبر هذا, و ينبيء بأعمال أفضل في المستقبل\u003cbr /\u003eو لو لم يكن للرواية إلا أثر السلام النفسي الذي تركتني فيه أثناء قراءتها و منذ أنهيتها لكفى...و يكفيني أنها قد لفتت انتباهي للمعنى الحقيقي لقول الله تعالى (اعْلَمُوا أَنَّ اللَّهَ يُحْيِي الْأَرْضَ بَعْدَ مَوْتِهَا قَدْ بَيَّنَّا لَكُمُ الْآيَاتِ لَعَلَّكُمْ تَعْقِلُونَ) و الذي أحسست لدى قراءته في سياق القصة أنني أقرأه لأول مرة\u003cbr /\u003e",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/1972008?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات-عربية",
+                    "webUrl": "https://www.goodreads.com/review/list/1972008?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/845834781"
+            },
+            "likeCount": 89,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:27480539": {
+            "id": 27480539,
+            "__typename": "User",
+            "legacyId": 27480539,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1657091698i/27480539._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 448,
+            "viewerRelationshipStatus": null,
+            "name": "Shaikha Alkhaldi",
+            "webUrl": "https://www.goodreads.com/user/show/27480539-shaikha-alkhaldi",
+            "contributor": null,
+            "followersCount": 179
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.qpuCpcY0-pLJtykRvB8ZRg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.qpuCpcY0-pLJtykRvB8ZRg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:27480539" },
+            "recommendFor": null,
+            "updatedAt": 1717623353165,
+            "createdAt": 1528356001513,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1602273421345,
+            "text": "فيلم هندي بامتياز.\u003cbr /\u003eعمل دعوي.. دعوة لإعتناق الدين الإسلامي.\u003cbr /\u003eنعم.. إنهم يسلمون، المعجزة تحصل، اليهود يدخلون الإسلام.\u003cbr /\u003eالجميع دون استثناء أسلموا.. بابا جاكوب أسلم، أولاده أسلموا، ماما سونيا أسلمت، فريج صويلح أسلم.. حارة اليهود كلها أسلمت.. ماشاءالله\u003cbr /\u003eاستخفاف واستهزاء بعقل القارىء، كيف تكون الرواية مستوحاة من قصة حقيقية كما ذكرت الكاتبة، والأحداث ليست واقعية ولا حتى منطقية؟؟\u003cbr /\u003e.\u003cbr /\u003e•تتحدث الرواية عن \"ندى\" الفتاة اليهودية التي ولدت لأب مسلم وأم يهودية، ظهر في حياتها الشاب المسلم \"أحمد\" الذي يحارب اليهود والصهاينة في جنوب لبنان، يعشقها وتعشقه ويتقدم لخطبتها ويغير مجرى حياتها، وتتأثر بعقيدته وتتعلم تعاليم دينه.\u003cbr /\u003eأحمد المفقود في الحرب، يفقد ذاكرته وهو يفر من السجن مع المعتقلين، ثم يعود بعد أربع سنوات يحمل صليباً حول عنقه، معتنقاً المسيحية، يقوم صديقه \"حسان\" بخطبة \"ندى\" فترفض على أمل عودة أحمد، ثم توافق لأنه مسلم وأحمد أصبح مسيحي.\u003cbr /\u003eوفجأة يسقط أحمد على الأرض فاقداً للوعي، وعمل والديه على إنعاشه حتى استعاد إدراكه وذاكرته.. يا للهول.\u003cbr /\u003e.\u003cbr /\u003e•في المسار الآخر للرواية هناك فتاة يتيمة مسلمة، تربت بين أحضان أسرة يهودية، تقودها الأقدار للقاء الفتاة اليهودية وتصبحان صديقتان، وتتأثر بطلة الرواية \"ندى\" باليتيمة \"ريما\" إلى أن تشهر إسلامها وترتدي حجابها، ثم تُغير مجرى حياة يهود لبنان وتونس والأمة اليهودية كلها وترشدهم إلى الإسلام.. يا للعجب.\u003cbr /\u003e.\u003cbr /\u003e•ضربة أخرى من ضربات التسويق الإعلامي والدعاية الزائفة، والعناوين الساحرة والأغلفة المبهرة، ناهيك عن أخطاء دينية وتاريخية وقعت فيها الكاتبة دون أن تكلف نفسها عناء البحث والتقصي، كزواج الرسول صلّ الله عليه وسلم بالسيدة عائشة رضي الله عنها بعمر ست سنوات، وهي معلومة خاطئة ومغلوطة عند كثير من المسلمين.\u003cbr /\u003e•رواية طويلة، إماطة وإطالة فارغة، وحورات مكررة، بلسان المتحدث ثم بلسان متحدث آخر.\u003cbr /\u003eنعم.. الإسلام هو الدين الحق ولكن ليس كما صورته الكاتبة على حساب تضليل الديانات الأخرى، ولا وجه أصلاً للمقارنة بين ديننا الحنيف والديانات الأخرى.\u003cbr /\u003e•لا أنكر أن الأسلوب اللغوي للكاتبة التونسية خولة حمدي كان عاطفي وشاعري والسرد شيق وجميل جعلني أكمل الرواية للنهاية.",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/27480539?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2413412248"
+            },
+            "likeCount": 82,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.sSnK9ks3dZf2ILfh1K34rA": {
+            "id": "kca://author/amzn1.gr.author.v1.sSnK9ks3dZf2ILfh1K34rA",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 13
+            }
+          },
+          "User:32589419": {
+            "id": 32589419,
+            "__typename": "User",
+            "legacyId": 32589419,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1551128433i/32589419._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 60,
+            "viewerRelationshipStatus": null,
+            "name": "حنان  محمود لاشين",
+            "webUrl": "https://www.goodreads.com/user/show/32589419",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.sSnK9ks3dZf2ILfh1K34rA"
+            },
+            "followersCount": 7520
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TjZJ3CN0VCFKC_jGV0C-XA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.TjZJ3CN0VCFKC_jGV0C-XA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:32589419" },
+            "recommendFor": null,
+            "updatedAt": 1727986792376,
+            "createdAt": 1418542295000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1487616416469,
+            "text": "في قلبي أنثى عبرية\u003cbr /\u003eرواية قيّمة وجميلة لأختي الحبيبة د.خولة\u003cbr /\u003eأو العضوة \"مرام الحياة\" التي شرفت بمعيتها في منتديات أ.عمرو خالد قديما منذ أكثر من عشر سنوات وها نحن نلتقي على الفايسبوك مرة أخرى\u003cbr /\u003eد.خولة أستاذة جامعية في تقنية المعلومات بجامعة الملك سعود بالرياض مواليد1984\u003cbr /\u003eوهي كاتبة تونسية ، إنسانة خلوقة ومحترمة قبل أن تكون كاتبة بارعة وأستاذة جامعية\u003cbr /\u003eالرواية بالنسبة إليّ من أروع ما قرأت\u003cbr /\u003eفي زمن صار العثور على رواية عربية متقنة -لا تخدش الحياء و لا تسبب إحمرارا وجنتيك وأنت تقرأ -أمرا صعبا.\u003cbr /\u003eتحكي الدكتور خولة عن قصة فتاة يهودية تونسية\u003cbr /\u003eستسير بطلتنا على طريق الإسلام خطوة خطوة\u003cbr /\u003eستواجه لحظات عصيبة وحدها\u003cbr /\u003eستسحل وتضرب من أحب الناس إليها\u003cbr /\u003eوتثبت!...فهل أنت ثابت على إسلامك أيها المسلم؟\u003cbr /\u003eسترى أنك مقصر جدا كمسلم سلوكا وتطبيقا لأنك لم تدرك أنك نقطة ضعف وسهم يوجه نحو قلب الإسلام عندما تخطيء\u003cbr /\u003eكما أنك ستكون مصدر عزة وفخر إن كنت إنسانا رائعا ومثقفا وذكيا ك \"فلان\" الشاب المجاهد من المقاومة فأنا لا أريد حرق الرواية\u003cbr /\u003eد. خولة تجيد السرد بطريقة تجعلك في وسط الحدث و تتخيل كيف تتحرك البطلة وكيف تنظر وكيف تتكلم..وترى ما تراه وتشعر بما تشعر به\u003cbr /\u003eستسافر،وستكون في الطائرة،وستجلس وسط العائلة،وستركض هربا من القصف مع الأبطال\u003cbr /\u003eتركت الرواية أثرا بليغا في نفسي ...\u003cbr /\u003eصدرت الرواية عام2012\u003cbr /\u003eوالآن الطبعة السادسة في الأسواق\u003cbr /\u003eمبارك يا د.خولة...ومن نجاح لآخر وفي إنتظار روايتك القادمة إن شاء الله",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/32589419?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات",
+                    "webUrl": "https://www.goodreads.com/review/list/32589419?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/1131284402"
+            },
+            "likeCount": 80,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:11383902": {
+            "id": 11383902,
+            "__typename": "User",
+            "legacyId": 11383902,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1614067142i/11383902._UX200_CR0,23,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 284,
+            "viewerRelationshipStatus": null,
+            "name": "Sura ✿",
+            "webUrl": "https://www.goodreads.com/user/show/11383902-sura",
+            "contributor": null,
+            "followersCount": 459
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Kxz_uW2oiGtmsG0XxgbYFg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.Kxz_uW2oiGtmsG0XxgbYFg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:11383902" },
+            "recommendFor": null,
+            "updatedAt": 1721725290890,
+            "createdAt": 1424151518000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1530280186995,
+            "text": "هي حكاية فتاة مسلمه يتيمه,ريما ذات ال15 عاماً تتركها امها وصية لرجل يهودي يهتم بها لكن ظروفه تضطره لارسالها من تونس الى لبنان \u003cbr /\u003eلتستقر في منزل ندى , الفتاة اليهودية المخطوبة ل أحمد المسلم المذي ينتمي الى فصائل المقاومه ضد العدو الصهيوني . \u003cbr /\u003eفي اي عصر كتبت الروايه لدرجة ان فتاة يهودية لا تعرف شكل صلاه المسلمين ؟\u003cbr /\u003eعجبا فمنذ اكثر من 1400 يعيش المسلمين مع اليهود والمسيح \u003cbr /\u003eوالرواية تتحدث عن فترة التسعينات من القرن العشرين\u003cbr /\u003eوهاهي ندى تصدم عندما ترى احمد يصلي .. انتي هبله ياندى ! ؟\u003cbr /\u003eوهناك شيء اخر , يظن بعض المسلمين ان غيرهم يعيش في حزن وكآبة لانهم يعتنقون ادياناً غير الاسلام ,وفي الواقع الفلسفي ان الذي يعبد اي اله كان حتى وان كان بقره, فهو يشعر بالطمأنينة النفسية بان هناك من ينصره يحبه يسمعه وهناك حياة اخرى سوف يعوض فيها عن الظلم والنقص الذي عاناه في هذه الحياة\u003cbr /\u003eنعم , قد يعاني الذي يساوره الشك بشأن دينه ,او الملحد من هذه الكآبه , و الشعور بالعبث و اللاجدوى ,و ربما قد يجدد الطمأنينه حين يعتنق ديانة ما لان شكه في هذه الحاله سوف يزول . انا لا اقلل من قيمة الاسلام ولا انكر ان للايمان طمأنينة , لكن يجب النظر للامور بعقلانيه \u003cbr /\u003eوغيرها من الامور التي اعتبرتها ساذجة جدا .. واستمريت في اعطاءها الفرص حتى انهيتها \u003cbr /\u003eفوجدت محاولات بائسة من الكاتبة لترك انطباعا عن تقبل معتقدات الاخر, محاولات تنتهي بالفشل\u003cbr /\u003eوادوات الكاتبة ابسط من ان تشفع لركاكة الرواية . \u003cbr /\u003eلكن الفكرة عموما جميلة , مع ازالة الفانتازيا والمبالغات والتجرد من التحيز ممكن ان تصبح افضل بكثير . \u003cbr /\u003eوكما يقول ناظم الغزالي: اويلي يابا معلم على الصدعات كَلبي \u003cbr /\u003eليست المره الاولى التي تخيب فيه ظني التقييمات العاليه للروايات العربيه \u003cbr /\u003eاحتاج لجرعه من ابراهيم نصرالله لاتجاوز هذه التجربة",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/11383902?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/1203040228"
+            },
+            "likeCount": 76,
+            "viewerHasLiked": null,
+            "commentCount": 1
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.x5qxSnAw_VrGSGC0Lym8yg": {
+            "id": "kca://author/amzn1.gr.author.v1.x5qxSnAw_VrGSGC0Lym8yg",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 1
+            }
+          },
+          "User:7749310": {
+            "id": 7749310,
+            "__typename": "User",
+            "legacyId": 7749310,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1442618970i/7749310._UX200_CR0,41,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 209,
+            "viewerRelationshipStatus": null,
+            "name": "إيمان الشريف",
+            "webUrl": "https://www.goodreads.com/user/show/7749310",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.x5qxSnAw_VrGSGC0Lym8yg"
+            },
+            "followersCount": 155
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.lpu4a6a6IVztZtVbeZrPXQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.lpu4a6a6IVztZtVbeZrPXQ",
+            "__typename": "Review",
+            "creator": { "__ref": "User:7749310" },
+            "recommendFor": null,
+            "updatedAt": 1725141583516,
+            "createdAt": 1343043361000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1343044216000,
+            "text": "بدون مبالغة أجمل رواية قرأتها في حياتي..تجمع بين الإثارة والتشويق وبنفس الوقت الهدف السامي دون الابتعاد عن الأخلاق..أنصح الجميع بقراءتها واقتنائها",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/7749310?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/374921623"
+            },
+            "likeCount": 66,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:27651821": {
+            "id": 27651821,
+            "__typename": "User",
+            "legacyId": 27651821,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1536834047i/27651821._UY200_CR25,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 108,
+            "viewerRelationshipStatus": null,
+            "name": "عبدالله اليعقوبي",
+            "webUrl": "https://www.goodreads.com/user/show/27651821",
+            "contributor": null,
+            "followersCount": 1
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.gxcZg_f4-MsOfIW7Jj4W5Q": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.gxcZg_f4-MsOfIW7Jj4W5Q",
+            "__typename": "Review",
+            "creator": { "__ref": "User:27651821" },
+            "recommendFor": null,
+            "updatedAt": 1708280247618,
+            "createdAt": 1430993083000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1473532490000,
+            "text": "ماذا أقول وماذا سأقول بعد كلّ ما قيل... \u003cbr\u003eرائعة ..روعة ..مذهلة .. أبكتني ..شدّتني .. زعزعتني..\u003cbr\u003e\u003cbr\u003e\u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1444918094i/16573860._SX540_.jpg\" width=\"400\" height=\"300\" alt=\"description\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e---------------------------\u003cbr\u003eحقيقة لا أدري أي ملتقط أدبي هذا وذوق جمالي سيسمح بأن يعطي هاته الرواية خمس نجمات.\u003cbr\u003eأنهيتها ولم أبك ولم يتغيّر فيّ شيء ولم أضف إلى ذوقي الأدبي شيئا يُستحقُّ أن يذكر ... بل الأفلام الهندية الجديدة فيها ما يستحقُّ أن يذكر على ما في هذه الرواية من أحداث.\u003cbr\u003e-----------------------------\u003cbr\u003e \u003cbr\u003eنقطة إسلام يهودية أو مسيحية أو إسلام رئيس الولايات المتحدة أو إسلام أحد المشاهير لا يجب أن نعطيه أكثر من قيمته، وهذا رأيي في كلّ من أذهله إسلام يهودية.\u003cbr\u003e\u003cbr\u003e\u003cbr\u003eالذي يجب أن يُعلم أيّ شخص يسلم فقد أنقذ نفسه\u003cbr\u003e .من الضلال وشرع في طريق الرشاد \u003cbr\u003eوالإسلام شامخ عزيز بفضل الله، ولو كفر كلّ من في الأرض فلن يضرّ ذلكم الله شيئا.\u003cbr\u003e\u003cbr\u003e-----------------------------\u003cbr\u003e\u003cbr\u003eبشكل أوضح، كنت سأعطي الرواية خمس نجمات لرواية تغوص في أعماق الصراع بين ��ليهود والمسلمين ... تحكي نفسية الفتاة اليهودية بعلمية واحترافية لا بمشاعر وعناوين سطحية.",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/27651821?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "رواية",
+                    "webUrl": "https://www.goodreads.com/review/list/27651821?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A9"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "نسخة-إلكترونية",
+                    "webUrl": "https://www.goodreads.com/review/list/27651821?shelf=%D9%86%D8%B3%D8%AE%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/1273974133"
+            },
+            "likeCount": 66,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.g8Sr1nkY4-jkQ7kE8k2X8Q": {
+            "id": "kca://author/amzn1.gr.author.v1.g8Sr1nkY4-jkQ7kE8k2X8Q",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 1
+            }
+          },
+          "User:17698097": {
+            "id": 17698097,
+            "__typename": "User",
+            "legacyId": 17698097,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1429337876i/17698097._UY200_CR25,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 863,
+            "viewerRelationshipStatus": null,
+            "name": "نرمين الشامي",
+            "webUrl": "https://www.goodreads.com/user/show/17698097",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.g8Sr1nkY4-jkQ7kE8k2X8Q"
+            },
+            "followersCount": 1096
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.XMSAw_jhjr0dNKrVYTntww": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.XMSAw_jhjr0dNKrVYTntww",
+            "__typename": "Review",
+            "creator": { "__ref": "User:17698097" },
+            "recommendFor": null,
+            "updatedAt": 1728934713817,
+            "createdAt": 1422814126000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1605366050414,
+            "text": "لا تستطيع تصنيف الرواية كرواية رومانسية؛ فمحورها الأساسي ديني مع جانب رومانسي أجتماعي سياسي، وقد حاولت الكاتبة فيها عمل مقارنة بين الأديان السماوية، ليس من الجانب العقائدي، لكن من الجانب البشري، وتأثير كل دين علي متبعيه \u003cbr /\u003e\u003cbr /\u003eالمميزات\u003cbr /\u003eأولًا: الفكرة جديدة ومثيرة جدًا.\u003cbr /\u003eثانيًا: لأول مرة نجد تناول صادق لشخصية اليهودي بعيدًا عن الصورة النمطية التي تظهرهم ككائنات شيطانية؛ حيث تعرضهم الرواية في صورتهم الانسانية بصالحهم وطالحهم، وأتفق تمامًا مع الكاتبة عندما قالت \"إن اليهود مثل كل البشر ليسوا شياطين فى نهاية الامر، بل أشخاص عاديون لديهم قضاياهم التي تشغلهم، فالمشكلة ليست في وجودهم في حد ذاته، إنما في القضايا التي يدافع عنها قسم كبير منهم، والطريقة المتبعة في ذلك؛ فليس هناك عرق شرير بالفطرة \".\u003cbr /\u003e\u003cbr /\u003eثالثًا تحتوي الرواية على كثير من الأحداث والمفاجئات، ويتسم إسلوب كتابتها بالسهولة والسلاسة. \u003cbr /\u003e\u003cbr /\u003eوبالنسبة لي فهذه الرواية تنقسم الى جزئين: الجزء الأول وهو كامل لغويًا، ومن ناحية الأسلوب والأحداث والتأثير والحبكة، وقد أبكاني كثيرًا، وتأثرت به بشدة، وهو يستحق 5 نجوم عن جدارة، ثم يأتي الجزء الثاني الذي لم يكن على نفس المستوي مع الأسف؛ فقد شابه العديد من العيوب فمثلًا:-\u003cbr /\u003e\u003cbr /\u003e- تغلب الجانب الإصلاحي الدعوي عند الكاتبة على الجانب الأدبي؛ فبدأت الأحداث تميل الى المبالغة شيئًا فشيئًا؛ فأنا قد تقبلت وتفهمت وتوقعت إسلام ندى لكن بصراحة لم استسغ إسلام كل يهوديّ الرواية بهذا الشكل، ووجدته شيئًا خياليًا غير حقيقي، وقد يكون قصد الكاتبة من ذلك إظهار دور الاصلاح والدعوة الى الله، وتشجيع الناس عليها، لكن هذا قد تحقق في نجاح أحمد مع ندي؛ فلم يلزم أن يتم مع كل شخصيات الرواية، كما لا اعتقد أن كل اليهود يرون دينهم ناقصًا كما اظهرت الرواية. وبشكل عام فتجارب تغيير الدين تجارب شخصية فردية لا تتكرر لكل الناس؛ فعندما يسلم شخص بعد سيره على خطوات معينة، فهذا لا يعني أن كل من يسير على هذه الخطوات سيسلم؛ فكل إنسان وله مدخل مختلف، وقد لا يكون له مدخل من الأصل؛ فالهداية تبدأ من عند الله الذي يشرح القلب، ويهدي البصيرة. \u003cbr /\u003e\u003cbr /\u003e- موضوع فقدان الذاكرة جاء نمطيًا ساذجًا كما نراه فى الأفلام؛ فكيف يمثل مجرد معرفة أحمد بحب حسان لندى صدمة عصبية أو نفسية تستدعي فقدانه للذاكرة؟ ولو افترضنا أن صدمة الرأس هي المسئولة عن فقدان الذاكرة؛ فلم استعاد أحمد ذاكرته انتقائيًًا؟ ولماذا نسى حبيبته تمامًا بعد استعادته الذاكرة؟ لا يوجد مبرر لذلك في الرواية سوى لأنه علم بحب صديقه لها، وحقيقةً لا أرى هذا حدثًا صاعقًا إلى هذا الحد. والأهم من ذلك هو طريقة استرجاع أحمد للذاكرة عن طريق قراءته للفاتحة!! لم يقنعني هذا، ولم أجده منطقيًا على الاطلاق.\u003cbr /\u003e\u003cbr /\u003eوأخيرًا هذه الرواية كُتِبَت من وجهة نظر مسلمة إلي متلقي مسلم، ولا اعتقد أن غير المسلمين سيتقبلون أفكارها. والحقيقة إنني عندما بدأت قراءة هذه الرواية وبعد حماسي وبكائي في بدايتها لم اتصور أن تكون هذه هي مراجعتي عنها، بل تصورت إنني سأكتب مراجعة من المدح النقي، ولكن هذا النقد لا يمنع أبدًا أن الرواية رائعة اجمالًا، وأن الدكتورة خولة موهوبة بالفعل، وإن كنت اتمني فقط أن تعيد النظر فى منطقية بعض أحداث الرواية .",
+            "rating": 3,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/17698097?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات",
+                    "webUrl": "https://www.goodreads.com/review/list/17698097?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/1187340075"
+            },
+            "likeCount": 65,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:9075542": {
+            "id": 9075542,
+            "__typename": "User",
+            "legacyId": 9075542,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1728755062i/9075542._UX200_CR0,77,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 1531,
+            "viewerRelationshipStatus": null,
+            "name": "Sara ",
+            "webUrl": "https://www.goodreads.com/user/show/9075542-sara",
+            "contributor": null,
+            "followersCount": 244
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.keWVOUyyQpRMzEwk55_YZw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.keWVOUyyQpRMzEwk55_YZw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:9075542" },
+            "recommendFor": null,
+            "updatedAt": 1721725400725,
+            "createdAt": 1401842121000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1449080145000,
+            "text": "كانت المفروض تبقي \u003cbr /\u003eأسمها الدعوة إلي الإسلام \u003cbr /\u003eالرواية مفككة جداً و ضعيفة .. تقريباُ مفيهش حبكة \u003cbr /\u003eالناس كلها دخلت الأسلام و المسحيين ماتوا \u003cbr /\u003eلكن أن بني آدم يغير دينه دي حاجة كبيرة أوي لكن\u003cbr /\u003e الكاتبة تعاملت مع ده بسطحية أوي أوي \u003cbr /\u003eاجابات في الدين سطحية ناهيك عن الردود الغريبة في الدين \u003cbr /\u003eالحجاب عشان الست تحمي نفسها \u003cbr /\u003eحركات الصلاة خشوع \u003cbr /\u003eأي واحدة تسلم تتحجب ع طول و تلبس طويل و بكده تبقي ملسمة وش \u003cbr /\u003eاي حد ملهوش لازمه يموت \u003cbr /\u003eو واحد يفقد الذاكرة و يرجع بالقرآن .. و صحبه يتجوز خطبته \u003cbr /\u003eكلاشنكات عربي كتير أوي \u003cbr /\u003eأول حاجة في مقارنة الآديان أن مقدسات الدين عند كل واحد مبتقرقش عن التاني \u003cbr /\u003eيعنى رهبة دخول الجامع عند المسلم مالهاش وجود عند المسيحي أو اليهودي عادي ! \u003cbr /\u003eرهبة دخول المسيحي للكنيسة مالهاش وجود عند المسلم و اليهودي و هكذا\u003cbr /\u003eتقوم رواية تغير آديان بسطحية كده ! \u003cbr /\u003eالدروس المستفدة :\u003cbr /\u003eمكتبش بالسطحية دي في موضوع عميق و مهم كده\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003e",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/9075542?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/957017279"
+            },
+            "likeCount": 62,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:23833335": {
+            "id": 23833335,
+            "__typename": "User",
+            "legacyId": 23833335,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1562064842i/23833335._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 618,
+            "viewerRelationshipStatus": null,
+            "name": "Amira Mahmoud",
+            "webUrl": "https://www.goodreads.com/user/show/23833335-amira-mahmoud",
+            "contributor": null,
+            "followersCount": 8715
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.k4qWPZ8pcEIB_ZLsUtyj9A": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.k4qWPZ8pcEIB_ZLsUtyj9A",
+            "__typename": "Review",
+            "creator": { "__ref": "User:23833335" },
+            "recommendFor": null,
+            "updatedAt": 1716377196988,
+            "createdAt": 1391430063000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1455310716000,
+            "text": "بعد كل اللى أتكتب ف جميع الريفيوهات عن روعة وجمال الرواية معنديش حاجة أضيفها \u003cbr /\u003eهي فعلاً رواية رائعة وشيقة \u003cbr /\u003eعجبني أوى أن الكاتبة فرقت بين البطل والبطلة قبل إسلامها، عشان تنفذ هي رحلة البحث بنفسها وإسلامها يكون ناتج عن الفهم والأقتناع من غير مؤثرات أو عوامل خارجية \u003cbr /\u003eهو فتحلها الباب وعليها أنها تكمل \u003cbr /\u003eلكن أنتقدت ف الرواية حاجتين \u003cbr /\u003eالأولي هي وفاة جميع الشخصيات اللى بتحمل الديانة المسيحية، مش عارفة حسيته تصرف غريب لو الكاتبة حابة يكون حديثها عن اليهودية والأسلام فقط كان ممكن الشخصيات المسيحية تعيش من غير ما نتطرق ليهم \u003cbr /\u003eخصوصاً أن وفاتهم مكنتش ضرورية ولا محور الأحداث \u003cbr /\u003eثانياً إسلام كُل الشخصيات اليهودية ف الرواية بما فيهم سونيا وتانيا وهُما أكتر الشخصيات كبر وعناد وبطريقة غير مقنعة، مرضت سونيا فطلبت أن تقرأ لها ندي القرآن وفجأة قررت الأسلام، وتانيا لا نعرف كيف أسلمت ولا كيف أقنعها زوجها \u003cbr /\u003eحتي رحلة إسلام ندي كانت محتاجة دلائل أكتر من كدا وكان فيه أوجه أعجاز كتيرة كان ممكن تستعين بيها الكاتبة \u003cbr /\u003eفكرة الرواية رائعة، كان ممكن بس يُضاف ليها حُجج ودلالات أكتر \u003cbr /\u003eغُلاف أكثر من رائع، تحية لـ عبد الرحمن الصواف \u003cbr /\u003eواسم الرواية روعة وجذاب",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/23833335?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "نسخ-ورقية-واستعارة-مكتبية",
+                    "webUrl": "https://www.goodreads.com/review/list/23833335?shelf=%D9%86%D8%B3%D8%AE-%D9%88%D8%B1%D9%82%D9%8A%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%B1%D8%A9-%D9%85%D9%83%D8%AA%D8%A8%D9%8A%D8%A9"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/843108126"
+            },
+            "likeCount": 59,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:141170081": {
+            "id": 141170081,
+            "__typename": "User",
+            "legacyId": 141170081,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1678815803i/141170081._UX200_CR0,22,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 449,
+            "viewerRelationshipStatus": null,
+            "name": "Ramzy Alhg",
+            "webUrl": "https://www.goodreads.com/user/show/141170081-ramzy-alhg",
+            "contributor": null,
+            "followersCount": 219
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.tPwwBK2IDUDUXVxhobr3tA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.tPwwBK2IDUDUXVxhobr3tA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:141170081" },
+            "recommendFor": null,
+            "updatedAt": 1725141595386,
+            "createdAt": 1665120555883,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1696230837349,
+            "text": "تختلف الأديان ويبقى عشق الله واحداً.\u003cbr /\u003e\u003cbr /\u003eرغم شكي في واقعية هذه الرواية \u003cbr /\u003eوبعد أربع سنوات من إقتنائي لها، وتأجيل قرائتها ، أتمنى من أعماقي أن تكون أحداثها حقيقة فعلاً.",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/141170081?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/4267245506"
+            },
+            "likeCount": 56,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:4258149": {
+            "id": 4258149,
+            "__typename": "User",
+            "legacyId": 4258149,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1433280654i/4258149.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 219,
+            "viewerRelationshipStatus": null,
+            "name": "لقاء السعدي",
+            "webUrl": "https://www.goodreads.com/user/show/4258149",
+            "contributor": null,
+            "followersCount": 69
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.40_MiLunk5G0QJjHaYBGjw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.40_MiLunk5G0QJjHaYBGjw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:4258149" },
+            "recommendFor": null,
+            "updatedAt": 1704533838397,
+            "createdAt": 1429650361000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1430078293000,
+            "text": "في قلبي أنثى عبرية\u003cbr /\u003eعندنا دراما غير أي دراما :D\u003cbr /\u003eأرشح الرواية -بقوة- لتتحول إلى مسلسل تركي غالبًا سيتجاوز المائة وخمسون حلقة!\u003cbr /\u003e\u003cbr /\u003eالهدف من الرواية الدعوة للدين الإسلامي\u003cbr /\u003eهدف نبيل، ولا اعتراض عليه.\u003cbr /\u003eلكن أن تكون هذه الدعوة بتلك المباشرة والتحيز والمبالغات،\u003cbr /\u003eفهنا كل الاعتراض.\u003cbr /\u003e\u003cbr /\u003eأنت أمام رواية كل أبطالها المسلمين ملائكة تمشي على الأرض\u003cbr /\u003eكل أبطالها اليهود أسلموا\u003cbr /\u003eوكل أبطالها المسيحين ماتوا \u003cbr /\u003e\u003cbr /\u003eتوقعت من الرواية الكثير\u003cbr /\u003eولم أحصل على شيء\u003cbr /\u003e",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/4258149?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات",
+                    "webUrl": "https://www.goodreads.com/review/list/4258149?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/1260943271"
+            },
+            "likeCount": 57,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:14737697": {
+            "id": 14737697,
+            "__typename": "User",
+            "legacyId": 14737697,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1462128715i/14737697._UX200_CR0,38,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 61,
+            "viewerRelationshipStatus": null,
+            "name": "Alaa Abd-ElNasser",
+            "webUrl": "https://www.goodreads.com/user/show/14737697-alaa-abd-elnasser",
+            "contributor": null,
+            "followersCount": 73
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Q_pVYNaPbgohhfqYRJDORg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.Q_pVYNaPbgohhfqYRJDORg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:14737697" },
+            "recommendFor": null,
+            "updatedAt": 1705788784176,
+            "createdAt": 1397408870000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1411228942000,
+            "text": "لغة الرواية على قدر كبير من اليسر و السهولة\u003cbr /\u003eمش الرواية اللي بعد قرائتها هتستفيد بحصيلة لغوية كبيرة\u003cbr /\u003e-----\u003cbr /\u003eاعتقادي الأول من العنوان\u003cbr /\u003eإنه هقرأ عن تداخل الأديان في المجتمع بشكل عميق\u003cbr /\u003eهعرف أكتر عن اليهودية كديانة ممارساتها و طقوسها\u003cbr /\u003eو هعرف أكتر عن مجتمعاتهم و طوائفهم\u003cbr /\u003eو جزء عن الحرب الإسرائيلية على الجنوب اللبناني\u003cbr /\u003eو مقاومة البشر و إزاي عاشوا الفترة دي و تاريخها\u003cbr /\u003eده متحقق بشكل سطحي\u003cbr /\u003e-----\u003cbr /\u003eالنص التاني من الرواية كنت فقدت اهتمامي بشكل كبير \u003cbr /\u003eالموضوع تحول لإن كل شخصية بتتحول للإسلام\u003cbr /\u003eو اللي مش بيتحول للإسلام بيموت \u003cbr /\u003eو تحول لرد السهام عن الشبهات السطحية\u003cbr /\u003eالشبهات المتكررة اللي كل المسلمين عارفينها بمبرراتها\u003cbr /\u003eمن و هم أطفال\u003cbr /\u003eثقافة رد السهام أصلا بتقنعني انه في ضعف ما محتاجين نعالجه\u003cbr /\u003eفي حين انه لو بس طبقنا روح الإسلام و تعاليمه\u003cbr /\u003eو كنا وجهه بالعمل\u003cbr /\u003eو كنا مسلمين فعلا و قولا \u003cbr /\u003eمش هنبقى محتاجين نعمل كل ده\u003cbr /\u003e-----\u003cbr /\u003eالسهولة اللي شخصيات كتيرة تحولت للإسلام بيها!!!\u003cbr /\u003eالدين مسألة كبيرة \u003cbr /\u003eبتاخد من الإنسان بحث و تدقيق و اقتناع و روح تُفتح للإيمان\u003cbr /\u003eو الواحد مش بيؤمن علشان بيقتنع\u003cbr /\u003eإن الإرهابيين دول بيشوهوا وجه الإسلام و خلاص\u003cbr /\u003eأو انه يلاقي رد على الشبهات الصغرى \u003cbr /\u003eبيؤمن علشان بيلاقي إجابة عن تساؤلاته\u003cbr /\u003eأنا مين و بعمل ايه ف الدنيا و ايه هو الغرض من وجودي\u003cbr /\u003eليه لازم أفعل الخير و ليه لازم ابتعد عن الشرور \u003cbr /\u003eيفهم فلسفة المجتمع اللي تعاليم الدين بتبنيه\u003cbr /\u003eيقدر يستوعب ان الكون كله بيعمل في تناغم و إننا جزء من التناغم ده\u003cbr /\u003eأو خكذا يهيأ لي يعني \u003cbr /\u003e-----\u003cbr /\u003eالرواية موجهه لفئة بعينها هي المسلمين\u003cbr /\u003eبتغذي نقاط معادة و مكررة\u003cbr /\u003eما فرضتش عليهم أي تحدي جديد لا فكريا و لا عمليا\u003cbr /\u003eو لا وجهتهم لحاجة جديدة يبنوا بيها المجتمعات \u003cbr /\u003eو ما اعتقدش إنها فتحت باب جديد للتفكير\u003cbr /\u003eأو حتى كان فيها إثراء تاريخي \u003cbr /\u003e",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/14737697?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/909114297"
+            },
+            "likeCount": 52,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:20015365": {
+            "id": 20015365,
+            "__typename": "User",
+            "legacyId": 20015365,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1654276008i/20015365._UY200_CR77,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 313,
+            "viewerRelationshipStatus": null,
+            "name": "May",
+            "webUrl": "https://www.goodreads.com/user/show/20015365-may",
+            "contributor": null,
+            "followersCount": 22
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5mxe5H1NEW8inLVc3lLI3A": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.5mxe5H1NEW8inLVc3lLI3A",
+            "__typename": "Review",
+            "creator": { "__ref": "User:20015365" },
+            "recommendFor": null,
+            "updatedAt": 1699780513892,
+            "createdAt": 1405945212000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1605178362677,
+            "text": "I can't believe I used to like and recommend this stupid book.\u003cbr /\u003e\u003cbr /\u003eAn extremely unrealistic story exploiting religious fervor in the gullible (my past self being one of those); flat, one dimensional characters who are either good (usually Muslim or about to become one), or evil (i.e. everyone else); and a pedestrian, far-fetched synopsis that has no merit other than making the reader feel good about their religion. In short, it's cheap entertainment frequently published to generate profit for little to no value. I would never attempt to peruse again, unless I'm generously paid.",
+            "rating": 1,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/20015365?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "arabic",
+                    "webUrl": "https://www.goodreads.com/review/list/20015365?shelf=arabic"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/1002423259"
+            },
+            "likeCount": 52,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.7lb383lqRtbPZIQunJNV6w": {
+            "id": "kca://author/amzn1.gr.author.v1.7lb383lqRtbPZIQunJNV6w",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 5
+            }
+          },
+          "User:2901380": {
+            "id": 2901380,
+            "__typename": "User",
+            "legacyId": 2901380,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1717389634i/2901380._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 121,
+            "viewerRelationshipStatus": null,
+            "name": "Hussein مهران",
+            "webUrl": "https://www.goodreads.com/user/show/2901380-hussein",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.7lb383lqRtbPZIQunJNV6w"
+            },
+            "followersCount": 190
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.s2TkHqwILj-8y9VSeqf2VA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.s2TkHqwILj-8y9VSeqf2VA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:2901380" },
+            "recommendFor": null,
+            "updatedAt": 1692814617282,
+            "createdAt": 1513183054070,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1551708632680,
+            "text": "\u003cb\u003eالحقيقة الكاتبة تستحق جايزة على المجهود الرهيب اللي بذلته عشان تحول فكرة رواية مبشرة وواعدة لخليط بشع من محاضرات عمرو خالد السمجة والأفلام الهندية الرخيصة\u003cbr /\u003eطبعا أنا غير مقتنع أبدا ان دي قصة حقيقية، ممكن تكون بعض خيوط ال��صة حقيقية لكن على أرض الواقع مفيش الكلام ده، مفيش حياة طبيعية (ولا رواية حتى) كل الشخصيات المسلمة فيها ملايكة بجناحات وكل اليهود حتى الأشرار والمتطرفين بيسلموا ويتحولوا فجأة لم��ايكة بجناحات برضه، لسبب غير مفهوم كل الشخصيات المسيحية كانوا ملايكة برضه وبعدين كلهم ماتوا\u003cbr /\u003eالكاتبة حولت الفكرة اللي كانت مبشرة برواية لطيفة لمحاضرات ساذجة على طريقة عمرو خالد مليانة مغالطات عجيبة وأفكار شديدة السذاجة زي:\u003cbr /\u003eازاي النبي يتجوز عائشة وهي طفلة عندها ٦ سنين؟ لا ماهو ده كان عادي عندهم ومش هو بس اللي عمل كده وأصل البنات في المناطق الحارة بينضجوا بسرعة وبعدين هو خطبها بس وهي ٦ سنين لكن دخل بيها لما كبرت وبقت ٩ سنين\u003cbr /\u003eتاريخ المسيحية مليان مذابح لكن تاريخ الإسلام مكانش كده خالص\u003cbr /\u003eأصل الراجل لازم يغض بصره وربنا هيعوضه بمراته، طب ولو مراته مش حلوة؟ لا ماهو لما يغض بصره مش هيشوف بنات حلوين فمش هيعرف انها مش حلوة\u003cbr /\u003eأصل اليهود مايعرفوش حاجة عن ديننا ومايعرفوش دينهم كويس عشان رجال الدين بيخبوا عليهم واحنا اللي عارفين دينهم أحسن منهم وبمجرد ما نقعد نناقشهم هيقتنعوا ويسلموا علطول\u003cbr /\u003e\u003cbr /\u003eباختصار يعني دي رواية تجارية بحتة، قصة ساذجة جدا وزي أي فيلم سبعيناتي جميل البطل اللي فقد الذاكرة لما اتخبط في راسه بترجع له الذاكرة لما يتخبط في راسه برضه! ونهاية سعيدة وكل اليهود بقوا مسلمين وعاشوا في تبات ونبات، رواية هتنجح جدا لإن مجتمعاتنا بتحب النوع ده من الأدب المريح لضمير \u003cb\u003eالقارئ، مع إن الهدف من الإبداع بشكل عام هو العكس تماما\u003c/b\u003e\u003c/b\u003e",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/2901380?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "2017",
+                    "webUrl": "https://www.goodreads.com/review/list/2901380?shelf=2017"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2192555031"
+            },
+            "likeCount": 44,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:7156870": {
+            "id": 7156870,
+            "__typename": "User",
+            "legacyId": 7156870,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1543996197i/7156870._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 209,
+            "viewerRelationshipStatus": null,
+            "name": "Rana Abid",
+            "webUrl": "https://www.goodreads.com/user/show/7156870-rana-abid",
+            "contributor": null,
+            "followersCount": 500
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.9Y8c1aFVq1v6KgzkfZAUjA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.9Y8c1aFVq1v6KgzkfZAUjA",
+            "__typename": "Review",
+            "creator": { "__ref": "User:7156870" },
+            "recommendFor": null,
+            "updatedAt": 1727644702339,
+            "createdAt": 1397569919000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1398631974000,
+            "text": "مؤلمة ومفرحة... حقيقية وخيالية ... نص ناجح جدا لمسلسل تلفزيوني ..\u003cbr /\u003e",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/7156870?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/910778540"
+            },
+            "likeCount": 42,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:7733145": {
+            "id": 7733145,
+            "__typename": "User",
+            "legacyId": 7733145,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1723543695i/7733145._UY200_CR50,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 645,
+            "viewerRelationshipStatus": null,
+            "name": "Mohamed Metwally",
+            "webUrl": "https://www.goodreads.com/user/show/7733145-mohamed-metwally",
+            "contributor": null,
+            "followersCount": 90
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.5H_12Tjv9dEGoNFVLgWnNg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.5H_12Tjv9dEGoNFVLgWnNg",
+            "__typename": "Review",
+            "creator": { "__ref": "User:7733145" },
+            "recommendFor": null,
+            "updatedAt": 1720968998156,
+            "createdAt": 1652538681057,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1720739494594,
+            "text": "أعجبتني... رواية رومانسية في قالب ديني يناقش ببساطة بعض الأسئلة المتداولة عن الاسلام من المنظور الحارجي لغير المسلمين في اطار رحلة البطلة لليقين, الرواية طويلة ولكن بدون اطالة مبالغ فيها أو حشو بلا داعي, استمتعت بتركيبات الأحداث والشخصيات بعقلياتهم ومشاعرهم. مع ان قصة الحب نفسها ليست جديدة كفكرة ولكن مجمل الرواية وموضوعها لا يجعلها تنتقص من جمالها..\u003cbr /\u003e\u003cbr /\u003eMiM",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/7733145?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "kindle",
+                    "webUrl": "https://www.goodreads.com/review/list/7733145?shelf=kindle"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/4714610921"
+            },
+            "likeCount": 41,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:22563455": {
+            "id": 22563455,
+            "__typename": "User",
+            "legacyId": 22563455,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1410588212i/22563455.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 15,
+            "viewerRelationshipStatus": null,
+            "name": "Hadeel Kabbani",
+            "webUrl": "https://www.goodreads.com/user/show/22563455-hadeel-kabbani",
+            "contributor": null,
+            "followersCount": 22
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.4mRfLTP4kBbQPBchnMtCRw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.4mRfLTP4kBbQPBchnMtCRw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:22563455" },
+            "recommendFor": null,
+            "updatedAt": 1692815104892,
+            "createdAt": 1411315713000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1432979625000,
+            "text": "الكاتبة متحيزة للاسلام بشكل واضح ...\u003cbr /\u003eجعلت كل المسيحين في الرواية يموتون سوياً في ليلة درامية واحدة و حتمت مصيرهم إلى نار جهنم ...\u003cbr /\u003eو كل اليهود يعتنقون الاسلام بأسلوب عاطفي يفتقر للمحاكمة العقلية ...\u003cbr /\u003eو كل المسلمين ملائكة لا يشوب اسلامهم الجهل و الخرافات .. و بذلك اختصرتنا نحن المسلمين لعشرة بالمئة من المسلمين الحقيقين الذين نواجههم كل يوم !!\u003cbr /\u003e\u003cbr /\u003eاعتناق دين جديد ليس بالأمر الهين و لا بالقرار السهل كما صورته خولة ..\u003cbr /\u003eتركت ألف سؤال معلقاً بدون اجابة ... ناهيك عن أن أجوبتها عن بعض الأسئلة التي تجرأت و طرحتها لم تكن شافية و كافية و وافية ... كالحجاب و زواج عائشة !!\u003cbr /\u003e\u003cbr /\u003eتحدثت عن وجود الحجج و الاعجازات العلمية التي تحاكي العقل و التي تفرد بها الاسلام دون غيره من الأديان .. و لكنني لم أجد إليها سبيلاً..\u003cbr /\u003eو كأنها عناوين لكتب فارغة ... يا ليتها لو تعمقت و طرحت قصة اسلام شخصية واحد فقط من شخصيات الرواية فتصف عواطفه و ما يجول في أفكاره و محاكاماته العقلية بألف صفحة أفضل من سبعمئة صفحة تحكي قصة اسلام هؤلاء الأشخاص اثنان منهما أطفال تحركهما العواطف ..\u003cbr /\u003eكل ما وصغته هي عبارة عن مشاعر و أحاسيس و روحانيات يستطيع بلوغها المسيحي و اليهودي في دور عبادتهم..\u003cbr /\u003e\u003cbr /\u003eلم تقدم الاسلام من وجهة نظر غير مسلم ... و لم تقنع الغير مسلم بالاسلام مطلقاً.\u003cbr /\u003e\u003cbr /\u003eمن الخطأ الفادح التحدث عن موضوع كبير كهذا ( اعتناق دين جديد ) بهذا الكم من العاطفة و السطحية\u003cbr /\u003eالذي أعجبني بالرواية أنها أمسكت رأس الخيط و وصفت حال ندى و جاكوب عند بحثهما عن الحقيقة، عند اللحظة الإبراهيمية للسؤال ... و لكن الخيط فلت منها عندها خدرت العقل و جعلت الروحانيات تسيطر عليهما ...\u003cbr /\u003eيا ليتها لو تعمقت أكثر بالكتب التي اطلعا عليها، و بالأسئلة التي جالت في خاطرهما، و بالحجج العقلية التي تحدثت عنها كثيراً و لم تذكر أياً منها.\u003cbr /\u003e\u003cbr /\u003eو بسبب حشو هذا الكم من الدراما و العواطف فلا بد لخولة أن تلجأ لموضوع فقدان الذاكرة لدى أحمد ، تلك الفكرة المستهلكة التي تذكرني بأفلام الأبيض و الأسود. و باللحظة التي يتذكر فيها الحبيب محبوبته. و بصراحة هذا آخر ما كنت أتوقع قراءته في رواية كهذه في القرن الحادي و العشرين.\u003cbr /\u003e\u003cbr /\u003eخولة عزيزتي ..\u003cbr /\u003eاعذريني ... أسلوبك الأدبي أكثر من رائع، تشبيهاتك البليغة سحرتني في كثير من المواقع، و لكنني منذ أن ب��أت مشوار إقرأ و أنا أبحث عن ذاك الكاتب الذي يجمع الأدب بالعلم، الروح بالعقل، و لم أجد في روايتك ضالتي..\u003cbr /\u003e\u003cbr /\u003eشكراً لك و لجهودك ... أتمنى لك التوفيق في المرات القادمة",
+            "rating": 2,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/22563455?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/1060642597"
+            },
+            "likeCount": 37,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:21822643": {
+            "id": 21822643,
+            "__typename": "User",
+            "legacyId": 21822643,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1445220218i/21822643._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 3,
+            "viewerRelationshipStatus": null,
+            "name": "محمود بن محمد العشري",
+            "webUrl": "https://www.goodreads.com/user/show/21822643",
+            "contributor": null,
+            "followersCount": 4
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.tCfwdnmGWqIjBPvHlATHvw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.tCfwdnmGWqIjBPvHlATHvw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:21822643" },
+            "recommendFor": null,
+            "updatedAt": 1693308758370,
+            "createdAt": 1420281578000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1420281578000,
+            "text": "| في قلبي أنثى عبرية |\u003cbr /\u003e\u003cbr /\u003eهذه الرواية تختلف...\u003cbr /\u003e\u003cbr /\u003eأدب يستحق أن يعيش، تجمعت فيها عناصر لا تجتمع بسهولة في رواية واحدة. \u003cbr /\u003e\u003cbr /\u003eالرواية خفيفة. أسلوبها رغم قوته وبلاغته إلا إنه لا يخلو من سهولة غريبة أثناء القراءة، السهل الممتنع بحق.\u003cbr /\u003e\u003cbr /\u003eعاطفة قوية... قوية جدًا. أبكتني كثيرًا كثيرًا، أكثر رواية بكيت فيها لغرابة أحداثها وصعوبة تحملها على شخصياتها. نتساءل: بأي قلبٍ كُتِبَت؟!\u003cbr /\u003e\u003cbr /\u003eالحبكة فيها لم أرَ مثلها قط، ولِمَ لا وقد حبكها الدهر بجبروته، فالرواية مستوحاة من قصة حقيقية، وخطوطها العريضة تنتمي إلى الواقع، والكاتبة لم تدخر جهدًا لإثراءها وتنميتها.\u003cbr /\u003e\u003cbr /\u003eالإهداء فيها يمس شغاف القلوب حين تقرأه لأول مرة، ثلاثة سطور شعرية... اقرأها بعد ختام الرواية لتفهم مقصد الكاتبة منها.\u003cbr /\u003e\u003cbr /\u003eالرواية نظيفة. نظيفة من أي ابتذال، لا تسهب في السرد. كما إنها _رغم كثرة أحداثها_ لا تجد فيها حدثًا دخيلًا، أو لنقل: لا تشعر بهذا...\u003cbr /\u003e\u003cbr /\u003eإيمانيّات رائعة. إن قرأتها بقلبك فستهديك طرقًا شتى لاسترجاع روحك المسلوبة في الدنيا. تجعلك تعيش كأنك ولدت من جديد، بقلب يحب الله بصدق، ويؤمن به عن قناعة... لا مجرد \"فطرة\" أو \"وراثة\"!\u003cbr /\u003e\u003cbr /\u003eوهي من الروايات القليلة التي من شأنها إفادتك. تناقش ببراعة مسألة الأديان وترد بقوة على شبهات كثيرة تعلقت بالإسلام.\u003cbr /\u003e\u003cbr /\u003eرواية لا يمكن تخطيها دون الوقوف وتأمل حسنها. ليست حكاية كُتِبت وطُبِعت ثم مصيرها الدفن في الزمن، بل تستحق أن تكون أدبًا يعيش ونفتخر به، بصدق: هذه الرواية تختلف...",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/21822643?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/1153112425"
+            },
+            "likeCount": 35,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:10981937": {
+            "id": 10981937,
+            "__typename": "User",
+            "legacyId": 10981937,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1541712073i/10981937._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 511,
+            "viewerRelationshipStatus": null,
+            "name": "إسراء فكري",
+            "webUrl": "https://www.goodreads.com/user/show/10981937",
+            "contributor": null,
+            "followersCount": 363
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.wSy3LjJJyyTPZQeKdXhrNw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.wSy3LjJJyyTPZQeKdXhrNw",
+            "__typename": "Review",
+            "creator": { "__ref": "User:10981937" },
+            "recommendFor": null,
+            "updatedAt": 1725141615240,
+            "createdAt": 1393770923000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1429905433000,
+            "text": "بعد ما خلصتها أفتكرت الآيــة دى : \" لولا أن ربطـــنا على قلبها لتكون من المؤمنين \" \u0026lt;3 :) \u003cbr /\u003eالرواية ممتعة بشكل غير عادي .. واضح فيها جداً الجهد المبذول علشان تخرج بـ الشكل الرائع ده .. حاجة كويسة و نادرة جداً إنك تقرأ روايـة فتأثر فـ حياتك بشكل كبير كده .\u003cbr /\u003eمش عارفة أكتب ريفيو زى كل مرة :/ بس ..\u003cbr /\u003eأنا كـ إسراء إنبهرت علي فكرة :o !",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/10981937?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/869432171"
+            },
+            "likeCount": 34,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          }
+        },
+        "authContextParams": {
+          "signedIn": false,
+          "customerId": null,
+          "legacyCustomerId": null,
+          "role": "user"
+        },
+        "userAgentContextParams": { "isWebView": null },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0"
+      },
+      "__N_SSP": true
+    },
+    "page": "/book/show/[book_id]",
+    "query": { "book_id": "20316309" },
+    "buildId": "2C5mFqFn0vgNBKkrIosTf",
+    "runtimeConfig": { "env": "Production" },
+    "isFallback": false,
+    "gssp": true,
+    "customServer": true,
+    "locales": [
+      "en",
+      "ab",
+      "aa",
+      "af",
+      "ak",
+      "sq",
+      "am",
+      "ar",
+      "an",
+      "hy",
+      "as",
+      "av",
+      "ae",
+      "ay",
+      "az",
+      "bm",
+      "ba",
+      "eu",
+      "be",
+      "bn",
+      "bh",
+      "bi",
+      "bs",
+      "br",
+      "bg",
+      "my",
+      "ca",
+      "ch",
+      "ce",
+      "ceb",
+      "ny",
+      "zh",
+      "zh-TW",
+      "cv",
+      "kw",
+      "co",
+      "cr",
+      "hr",
+      "cs",
+      "da",
+      "dv",
+      "nl",
+      "eo",
+      "et",
+      "ee",
+      "fo",
+      "fj",
+      "fi",
+      "fr",
+      "ff",
+      "gl",
+      "ka",
+      "de",
+      "el",
+      "gn",
+      "gu",
+      "ht",
+      "ha",
+      "he",
+      "hz",
+      "hi",
+      "ho",
+      "hu",
+      "ia",
+      "id",
+      "ie",
+      "ilo",
+      "ga",
+      "ig",
+      "ik",
+      "io",
+      "is",
+      "it",
+      "iu",
+      "ja",
+      "jv",
+      "kl",
+      "kn",
+      "kr",
+      "ks",
+      "kk",
+      "km",
+      "ki",
+      "rw",
+      "ky",
+      "kv",
+      "kg",
+      "ko",
+      "ku",
+      "kj",
+      "la",
+      "lb",
+      "lg",
+      "li",
+      "ln",
+      "lo",
+      "lt",
+      "lu",
+      "lv",
+      "gv",
+      "mk",
+      "mg",
+      "ms",
+      "ml",
+      "mt",
+      "mi",
+      "mr",
+      "mh",
+      "mn",
+      "na",
+      "nv",
+      "nb",
+      "nd",
+      "ne",
+      "new",
+      "ng",
+      "nn",
+      "no",
+      "ii",
+      "nr",
+      "oc",
+      "oj",
+      "cu",
+      "om",
+      "or",
+      "os",
+      "pa",
+      "pi",
+      "fa",
+      "pl",
+      "ps",
+      "pt",
+      "qu",
+      "rm",
+      "rn",
+      "ro",
+      "ru",
+      "sa",
+      "sc",
+      "sd",
+      "se",
+      "sm",
+      "sg",
+      "sr",
+      "gd",
+      "sn",
+      "si",
+      "sk",
+      "sl",
+      "so",
+      "st",
+      "es",
+      "su",
+      "sw",
+      "ss",
+      "sv",
+      "ta",
+      "te",
+      "tg",
+      "th",
+      "ti",
+      "bo",
+      "tk",
+      "tl",
+      "tn",
+      "to",
+      "tr",
+      "ts",
+      "tt",
+      "tw",
+      "ty",
+      "ug",
+      "uk",
+      "ur",
+      "uz",
+      "ve",
+      "vi",
+      "vo",
+      "wa",
+      "cy",
+      "wo",
+      "fy",
+      "xh",
+      "yi",
+      "yo",
+      "za"
+    ]
   }
 ]

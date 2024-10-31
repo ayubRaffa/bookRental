@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { connect, mongoDbClient, connectReturnType } from "./server";
-import { BooksFastLookUpSchema, contributorFastLookUpSchema } from '../../utils/Schema'
+import { connect, mongoDbClient, connectReturnType } from "./connexions";
+import { type BooksFastLookUp, type contributorFastLookUp } from '../../utils/types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
@@ -14,13 +14,12 @@ const collation = {
   maxVariable: 'punct',
 }
 
-type BooksFastLookUp = z.infer<typeof BooksFastLookUpSchema>
-type contributorFastLookUp = z.infer<typeof contributorFastLookUpSchema>
+
 
 export default {
   connectToGamesDB: async () => {
     try {
-      coll = connect(await mongoDbClient())
+      coll = await connect(mongoDbClient)
       coll.Books().createIndex(
         { 'details.titleComplete': 'text', "details.isbn": 'text' },
         { name: 'text.name_alternative_names' },

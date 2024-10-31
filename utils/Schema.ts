@@ -5,7 +5,7 @@ import { z } from "zod";
 export const bookSeriesSchema = z.object({
   series_id: z.string(),
   position: z.string()
-});
+}).nullable();
 
 const quotesSchema = z.object({
   webUrl: z.string(),
@@ -42,7 +42,7 @@ export const ContributorSchema = z.object({
 });
 
 export const bookCopiesSchema = z.object({
-  _id: z.any(),
+  _id: z.instanceof(ObjectId),
   book_id: z.string(),
   copy_number: z.number(),
   condition: z.union([z.literal("new"), z.literal("like new"), z.literal("good"), z.literal("worn")]),
@@ -53,38 +53,45 @@ export const bookCopiesSchema = z.object({
   location: z.string()
 });
 
-const workSchema = z.object({
+export const workSchema = z.object({
   originalTitle: z.string(),
   publicationTime: z.number(),
   awardsWon: z.array(awardsWonSchema),
   statsRating: statsRatingSchema
 });
 
+const bookDetailsSchema = z.object({
+  LegacyId: z.string(),
+  title: z.string(),
+  titleComplete: z.string(),
+  numPages: z.number(),
+  format: z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]),
+  bookSeries: bookSeriesSchema.nullable(),
+  work: workSchema,
+  isbn: z.string().nullable(),
+  isbn13: z.string().nullable(),
+  genres: z.array(z.string()),
+  primaryGenres: z.enum(["non-fiction", "fiction", "classic", "young-adults", "drama", "children's-literatures", "comics"]).array(),
+  description: z.string(),
+  publicationTime: z.number(),
+  imageUrl: z.string(),
+  inLanguage: z.string(),
+  publisher: z.string(),
+  quotesUrl: z.string(),
+  primaryContributor_id: z.string(),
+  secondaryContributors_ids: z.array(z.string()),
+  reviewsCount: z.number(),
+})
 
 export const bookSchema = z.object({
   _id: z.instanceof(ObjectId),
-  details: z.object({
-    LegacyId: z.string(),
-    title: z.string(),
-    titleComplete: z.string(),
-    numPages: z.number(),
-    format: z.union([z.literal("Paperback"), z.literal("Kindle Edition"), z.literal("Mass Market Paperback"), z.literal("hardcover"), z.literal("hardcover"), z.literal("large print")]),
-    bookSeries: bookSeriesSchema.nullable(),
-    work: workSchema,
-    isbn: z.string().nullable(),
-    isbn13: z.string().nullable(),
-    genres: z.array(z.string()),
-    description: z.string(),
-    publicationTime: z.number(),
-    imageUrl: z.string(),
-    inLanguage: z.string(),
-    publisher: z.string(),
-    quotesUrl: z.string(),
-    primaryContributor_id: z.string(),
-    secondaryContributors_ids: z.array(z.string())
-  }),
+  addedDate: z.string().datetime(),
+  details: bookDetailsSchema,
   copies_Id: z.array(z.string())
 });
+
+
+
 
 // ! retrieved from db
 

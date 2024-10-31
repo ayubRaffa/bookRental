@@ -1,5 +1,13 @@
 {
-  "cSpell.words": ["bunx", "goodreads", "hono", "Hono", "isbn", "upserted"],
+  "cSpell.words": [
+    "bunx",
+    "goodreads",
+    "hono",
+    "Hono",
+    "isbn",
+    "tanstack",
+    "upserted"
+  ],
 
   "files.exclude": {
     "keybindings.json": true,
@@ -13,12 +21,13 @@
     "**/node_modules": true,
     "**/.*ignore": true,
     "index.html": true,
-    "**/package.json": true,
+    // "**/package.json": true,
     "**/package-lock.json": true,
     "**/docker*": true,
-    // "**/*.config.js": true,
+    "**/*config*": true,
     "**/.eslintrc.json": true,
     // ".env": true,
     // "tsconfig.json": true
+    "**/bun*": true
   }
 }

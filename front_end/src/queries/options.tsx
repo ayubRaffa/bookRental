@@ -17,10 +17,6 @@ async function fetchBooks<T>(clientResponse: () => Promise<ClientResponse<T, num
 
 export const BooksRes = async () => await client.api.books.$get("/")
 
-
-
-// const fetchBooks = () => axios.get("/api/books").then(e => e.data)
-
 export const BooksQueryOptions = queryOptions({
   queryKey: ['Books'],
   queryFn: () => fetchBooks(BooksRes),
