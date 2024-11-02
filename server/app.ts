@@ -8,6 +8,7 @@ import type { JwtVariables } from 'hono/jwt'
 import {
   HTTPException
 } from 'hono/http-exception'
+import db from "./mongo/db"
 
 const app = new Hono<Context>()
 
@@ -23,8 +24,9 @@ const Cors = cors({
 app.use("*", Cors, logger())
 
 
-app.get('/api', (c) => {
-  return c.json('Hello Hono !')
+app.use(async (c, next) => {
+  await db.connectToGamesDB()
+  return next()
 })
 
 const apiRoutes = app.basePath("/api").route("/books", books)
@@ -56,7 +58,7 @@ app.get('/auth/page', (c, next) => {
 //     // Get the custom response
 //     return err.getResponse()
 //   }
-//   e.
+//   return e.json({ message: "no found" }, 404)
 // })
 
 export type ApiRoutes = typeof apiRoutes

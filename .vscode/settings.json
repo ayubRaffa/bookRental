@@ -24,10 +24,10 @@
     // "**/package.json": true,
     "**/package-lock.json": true,
     "**/docker*": true,
-    "**/*config*": true,
-    "**/.eslintrc.json": true,
+    // "**/tsconfig*": true,
+    // "**/*eslint*": true,
+    // "**/postcss*": true,
     // ".env": true,
-    // "tsconfig.json": true
     "**/bun*": true
   }
 }

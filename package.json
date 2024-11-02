@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@hono/zod-validator": "^0.4.1",
+    "@tanstack/router-zod-adapter": "^1.78.0",
     "axios": "^1.7.7",
     "hono": "^4.6.7",
     "mongodb": "^6.9.0",

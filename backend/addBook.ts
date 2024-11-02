@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
-import { later, readLine } from "../utils/backend";
+import { later, readLine } from "../server/utils/backend";
 import {
   type BookType,
   type ContributorType,
@@ -9,9 +9,9 @@ import {
   type BookCopiesType,
   type WorkType,
   type bookSeriesType
-} from "../utils/types";
+} from "../server/utils/types";
 import { object, type z } from "zod";
-import { bookSchema, ContributorSchema, seriesSchema } from "../utils/Schema";
+import { bookSchema, ContributorSchema, seriesSchema } from "../server/utils/Schema";
 
 export const c = await connect(mongoDbClient)
 const BookColl = c.Books()
@@ -225,6 +225,9 @@ async function BookData(webUrl: string) {
       return pg
     }
 
+    if ((/Arabic|French/).test(language.name)) {
+      throw "book not Arabic not French"
+    }
 
     const bookData: BookType = {
       _id: newBook_id,

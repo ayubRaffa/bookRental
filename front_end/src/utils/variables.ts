@@ -12,38 +12,6 @@ export const APP_INFO = {
   version: '8.7',
 } as const
 
-export const PATHS = {
-  search: {
-    i: 'search',
-    query: 'query',
-    favorites: 'favorites',
-    similors: 'similors',
-    filters: 'filters',
-    params: { search: 'q', sort: 's' },
-  },
-  user: {
-    i: 'user',
-    signUp: 'sign_up',
-    signIn: 'sign_in',
-    emailVerify: 'email_verification',
-    passwordReset: 'password_reset',
-  },
-  deals: {
-    i: 'deals',
-    gameDeals: 'game',
-    TopDeals: 'top_deals',
-  },
-  gameDetails: 'game_details',
-  urls: 'links',
-  gameRequests: 'request_game',
-  articles: {
-    i: 'articles',
-    privacyPolicy: 'privacy_policy',
-    termsConditions: 'terms_and_conditions',
-    contactUs: 'contact_us',
-    aboutUs: 'about_us',
-  },
-} as const
 
 export const CACHES = {
   default: 1000 * 60 * 60 * 12, // 12 h

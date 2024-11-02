@@ -3,6 +3,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { CACHES } from './utils/variables'
+// import { ServerError } from '../../server/utils/types'
 import { PersistedClient, persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
@@ -10,13 +11,14 @@ import { compress, decompress } from 'lz-string'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnReconnect: false,
-      refetchOnWindowFocus: false,
-      refetchOnMount: false,
+      refetchOnReconnect: true,
+      refetchOnWindowFocus: true,
+      refetchOnMount: true,
       staleTime: Infinity,
       gcTime: CACHES.default,
       retry: (failedCount, err: any) => {
-        const statusCode = err?.response?.status
+        console.log("🚀 ~ err:", err)
+        const statusCode = err?.status as number
         if (statusCode) {
           if (statusCode >= 500) return !(failedCount === 4)
           if (statusCode >= 400) return false
@@ -33,7 +35,7 @@ const StoragePersister = createAsyncStoragePersister({
   serialize: (data) => compress(JSON.stringify(data)),
   deserialize: (data) => JSON.parse(decompress(data)) as PersistedClient,
 })
-persistQueryClient({ queryClient, persister: StoragePersister, maxAge: Infinity })
+persistQueryClient({ queryClient, persister: StoragePersister })
 
 
 // Set up a Router instance
@@ -42,13 +44,18 @@ const router = createRouter({
   context: {
     queryClient,
   },
+  // defaultOnCatch(error, errorInfo) {
+  //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
+  //   console.error("🚀 ~ defaultOnCatch ~ error:", error)
+
+  // },
   defaultPreload: 'intent',
   // Since we're using React Query, we don't want loader calls to ever be stale
   // This will ensure that the loader is always called when the route is preloaded or visited
   defaultPreloadStaleTime: 0,
 })
 
-// Register things for typesafety
+// Register things for type safety
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router

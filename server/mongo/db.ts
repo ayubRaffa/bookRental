@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
-import { type BooksFastLookUp, type contributorFastLookUp } from '../../utils/types'
+import { type BooksFastLookUp, type contributorFastLookUp, type BookFullDetails, type searchObject, type ArticleBooks, type titleSearchQuery } from '../utils/types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 
-let coll: connectReturnType;
+let c: connectReturnType;
 
 const collation = {
   locale: 'en',
@@ -14,20 +14,57 @@ const collation = {
   maxVariable: 'punct',
 }
 
+const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
+const projects = {
+  isCopyAvailable,
+  article: {
+    isCopyAvailable,
+    numTimeRented: 1,
+    addedDate: 1,
+    details: {
+      title: 1,
+      numPages: 1,
+      format: 1,
+      subGenres: 1,
+      primaryGenres: 1,
+      publicationTime: 1,
+      imageUrl: 1,
+      inLanguage: 1,
+      reviewsCount: 1,
+      work: {
+        statsRatingSchema: {
+          averageRating: 1
+        }
+      }
+    }
+  },
+  fastSearch: {
+    isCopyAvailable,
+    details: {
+      title: 1,
+      imageUrl: 1,
+      work: {
+        statsRatingSchema: {
+          averageRating: 1
+        }
+      }
+    }
+  }
+}
 
 
 export default {
   connectToGamesDB: async () => {
     try {
-      coll = await connect(mongoDbClient)
-      coll.Books().createIndex(
+      c = await connect(mongoDbClient)
+      c.Books.createIndex(
         { 'details.titleComplete': 'text', "details.isbn": 'text' },
         { name: 'text.name_alternative_names' },
       )
-      coll.Contributors().createIndex({
+      c.Contributors.createIndex({
         "name": 'text'
       })
-      coll.Series().createIndex({
+      c.Series.createIndex({
         'title': "text"
       })
 
@@ -37,32 +74,107 @@ export default {
       new HTTPException(500, { message: error?.message || "unable to connect to database" })
     }
   },
-  booksCount: async () => coll.Books().estimatedDocumentCount(),
+  booksCount: async () => c.Books.estimatedDocumentCount(),
   getAllGenres: async () => {
-    // coll.Books().find({ "details": { "publicationTime"} })
-    const result = await coll.Books().distinct('details.genres',/*  { 'details.genres': { $ne: null } }, */ { collation })
+    // c.Books().find({ "details": { "publicationTime"} })
+    const result = await c.Books.distinct('details.genres',/*  { 'details.genres': { $ne: null } }, */ { collation })
     if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
     return result.sort()
   },
   getAllFormats: async () => {
-    const result = await coll.Books().distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
+    const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
     if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
     return result.sort()
   },
-  getGameFullData: async (id: string) => {
-    const result = await coll.Books().find(
+  filterBooks: async (query: searchObject, limit = 10) => {
+    console.log("🚀 ~ filterBooks: ~ query:", query)
+    let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1 } = query
+    const skip = (limit + 1) * (PageNum - 1)
+
+    const sortByPipeline =
+      sortBy === "most-reviewed" ? { "details.reviewsCount": -1 } :
+        (sortBy === "rating" ? { "details.rating": -1 } :
+          (sortBy === "most-read" ? { "numTimeRented": -1 } : { "addedDate": 1 }))
+
+    const results = await c.Books.find({
+      ...(format && {
+        details: { format: { $all: format } }
+      }),
+      ...(copyCondition && {
+        details: { copyCondition: { $all: copyCondition } }
+      }),
+      ...(inLang && {
+        details: { inLang: { $all: inLang } }
+      }),
+      ...(primaryGenres && {
+        details: { primaryGenres: { $all: primaryGenres } }
+      }),
+      ...(subGenres && {
+        details: { subGenres: { $all: subGenres } }
+      })
+    }).project<ArticleBooks>(
+      projects.article
+      /* //! */// @ts-ignore
+    ).sort(sortByPipeline)
+      .skip(skip)
+      .limit(limit + 1)
+      .toArray()
+
+
+    // console.log('res', results)
+
+    if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
+
+    const remains = !!(results.length > limit)
+    if (remains) { results.length = limit; }
+    return { results, remains }
+
+
+  },
+  searchGameTitle: async (query: titleSearchQuery, limit = 10) => {
+    const { PageNum, slim, string } = query
+    const skip = (limit + 1) * (PageNum - 1)
+    const project = slim ? projects.fastSearch : projects.article
+
+    // const results = await c.Books.find({ details: { titleComplete } })
+    const results = await c.Books.aggregate<ArticleBooks>([
+      { $match: { $text: { $search: string } } },
+      {
+        $project: {
+          ...projects.article,
+          score: { $meta: 'textScore' },
+        },
+      },
+      { $sort: { score: { $meta: 'textScore' } } },
+      { $skip: skip },
+      { $limit: 10 },
+      { $project: { score: 0 } },
+    ]).toArray()
+
+    if (results.length === 0) throw new HTTPException(404)
+
+    const remains = !!(results.length > limit)
+    if (remains) { results.length = limit; }
+    return { results, remains }
+  },
+  getGameDetails: async (id: string) => {
+    const result = await c.Books.find(
       { _id: new ObjectId(id) },
-    ).project({ "details": 1, "copyAvailable": { "copies_Id": { $exists: true, $not: { $size: 0 } } } }).toArray()
+    ).project<BookFullDetails>({
+      details: 1, addedDate: 1, isCopyAvailable: projects.isCopyAvailable
+    }).toArray()
+    if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
+
     // if (result.length === 0) throw createHttpError(404, t('game.gameNotAdded', 'the game is not added yet or it is no longer available') || '')
     return result[0]
   },
   BooksFastLookUp: async (text: string, limit = 10) => {
-    const result = await coll.Books().aggregate<BooksFastLookUp>(
+    const result = await c.Books.aggregate<BooksFastLookUp>(
       [
         { $match: { $text: { $search: text } } },
         {
           $project: {
-            details: { title: 1, publicationTime: 1, imageUrl: 1 },
+            ...projects.fastSearch,
             score: { $meta: 'textScore' },
           },
         },
@@ -79,7 +191,7 @@ export default {
     return result
   },
   contributorFastLookUp: async (text: string, limit = 10) => {
-    const result = await coll.Contributors().aggregate<contributorFastLookUp>(
+    const result = await c.Contributors.aggregate<contributorFastLookUp>(
       [
         { $match: { $text: { $search: text } } },
         {

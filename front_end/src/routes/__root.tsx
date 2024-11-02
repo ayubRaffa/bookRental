@@ -3,14 +3,18 @@ import {
   Outlet,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
-// import { TanStackRouterDevtools } from '@tanstack/router-devtools'
+import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import type { QueryClient } from '@tanstack/react-query'
+import { QueryClient } from '@tanstack/react-query'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
 }>()({
   component: RootComponent,
+  onError(err) {
+    console.log("🚀 ~ onError ~ err:", err.message)
+
+  },
   notFoundComponent: () => {
     return (
       <div>
@@ -50,19 +54,12 @@ function RootComponent() {
         >
           Layout
         </Link>{' '} */}
-        <Link
-          to="/this-route-does-not-exist"
-          activeProps={{
-            className: 'font-bold',
-          }}
-        >
-          This Route Does Not Exist
-        </Link>
+
       </div>
       <hr />
       <Outlet />
-      {/* <ReactQueryDevtools buttonPosition="top-right" />
-      <TanStackRouterDevtools position="bottom-right" /> */}
+      {/* <ReactQueryDevtools /> */}
+      <TanStackRouterDevtools position="bottom-right" />
     </>
   )
 }
