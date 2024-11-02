@@ -6,6 +6,7 @@ import {
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClient } from '@tanstack/react-query'
+import { LuLoader } from "react-icons/lu";
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -14,6 +15,15 @@ export const Route = createRootRouteWithContext<{
   onError(err) {
     console.log("🚀 ~ onError ~ err:", err.message)
 
+  },
+  pendingComponent() {
+    return (
+      <>
+        <div>
+          <LuLoader />
+        </div>
+      </>
+    )
   },
   notFoundComponent: () => {
     return (

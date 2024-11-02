@@ -32,8 +32,8 @@ const queryClient = new QueryClient({
 const StoragePersister = createAsyncStoragePersister({
   storage: window.sessionStorage,
   retry: removeOldestQuery,
-  serialize: (data) => compress(JSON.stringify(data)),
-  deserialize: (data) => JSON.parse(decompress(data)) as PersistedClient,
+  // serialize: (data) => compress(JSON.stringify(data)),
+  // deserialize: (data) => JSON.parse(decompress(data)) as PersistedClient,
 })
 persistQueryClient({ queryClient, persister: StoragePersister })
 

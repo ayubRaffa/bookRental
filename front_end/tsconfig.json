@@ -3,7 +3,7 @@
   // "extends": ["../tsconfig.json"],
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" },
-    { "path": "../tsconfig.json" }
+    { "path": "./tsconfig.node.json" }
+    // { "path": "../tsconfig.json" }
   ]
 }

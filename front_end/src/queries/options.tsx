@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
-import { client } from '../lib/client'
+import { client } from '../lib/client.js'
 import { ClientResponse } from 'hono/client';
-import { type searchObject, type titleSearchQuery } from '../../../server/utils/types'
+import { type searchObject, type titleSearchQuery } from '../../../server/utils/types.js'
 
 async function fetchBooks<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
 

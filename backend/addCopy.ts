@@ -5,15 +5,15 @@ import type { bookCopiesSchema, bookSchema } from "../server/utils/Schema";
 import type { z } from "zod";
 
 const c = await connect(mongoDbClient)
-const BookColl = c.Books()
-const copyColl = c.BookCopies()
+const BookColl = c.Books
+const copyColl = c.BookCopies
 
 type copy = z.infer<typeof bookCopiesSchema>
 type book = z.infer<typeof bookSchema>
 
 const title = await readLine("copy title : ")
 
-const BookRes = await BookColl.find<book>({ "details.title": title }, {}).limit(5).toArray()
+const BookRes = await BookColl.find<book & { _id: ObjectId }>({ "details.title": title }, {}).limit(5).toArray()
 
 if (BookRes.length === 0) {
   throw "book not exist"
@@ -31,11 +31,11 @@ const CopiesRes = await copyColl.find<copy>({ book_id }, {}).toArray()
 console.log("🚀 ~ CopiesRes:", CopiesRes)
 
 
-const copy: copy = {
+const copy: copy & { _id: ObjectId } = {
   _id: new ObjectId(),
   book_id: book_id,
   copy_number: CopiesRes.length + 1,
-  condition: "like new",
+  condition: "like-new",
   last_rented_on: null,
   maintenance_notes: "",
   value_level: 1,

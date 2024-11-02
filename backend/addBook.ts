@@ -14,9 +14,9 @@ import { object, type z } from "zod";
 import { bookSchema, ContributorSchema, seriesSchema } from "../server/utils/Schema";
 
 export const c = await connect(mongoDbClient)
-const BookColl = c.Books()
-const SeriesColl = c.Series()
-const ContributorColl = c.Contributors()
+const BookColl = c.Books
+const SeriesColl = c.Series
+const ContributorColl = c.Contributors
 
 // const games = await BookColl.find({ 'igdb.id': null, 'rawg.rating': { $gt: 0 } }).sort({ "rawg.rating": 1, "uploadDate": 1 }).skip(0).limit(20).toArray()
 
@@ -141,7 +141,7 @@ async function BookData(webUrl: string) {
     // ! contributor 1
     const { name, profileImageUrl, webUrl } = apolloState[__ref]
 
-    const primaryContributor: ContributorType = {
+    const primaryContributor: ContributorType & { _id: ObjectId } = {
       _id: new ObjectId(),
       name,
       profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
@@ -229,7 +229,7 @@ async function BookData(webUrl: string) {
       throw "book not Arabic not French"
     }
 
-    const bookData: BookType = {
+    const bookData: BookType & { _id: ObjectId } = {
       _id: newBook_id,
       details: {
         LegacyId,
@@ -237,7 +237,7 @@ async function BookData(webUrl: string) {
         titleComplete,
         description,
         primaryGenres: await primaryGenres(),
-        genres: bookGenres,
+        subGenres: bookGenres,
         imageUrl,
         format: format.toLowerCase(),
         numPages,
@@ -254,7 +254,8 @@ async function BookData(webUrl: string) {
         secondaryContributors_ids
       },
       addedDate: new Date().toISOString(),
-      copies_Id: []
+      copies_Id: [],
+      numTimeRented: 0
     }
 
     bookSchema.parse(bookData)
