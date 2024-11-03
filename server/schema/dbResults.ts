@@ -1,0 +1,58 @@
+// ! retrieved from db
+
+import { z } from "zod"
+import { bookDetailsSchema, bookSchema, ContributorSchema } from "./data"
+import { fallback } from "@tanstack/router-zod-adapter"
+
+
+
+export const BooksFastLookUpSchema = z.object({
+  // _id: z.instanceof(ObjectId),
+  details: z.object({
+    title: bookSchema.shape.details.shape.title,
+    publicationTime: bookSchema.shape.details.shape.publicationTime,
+    imageUrl: bookSchema.shape.details.shape.imageUrl,
+  })
+})
+
+export const BookFullDetailsSchema = z.object({
+  // _id: z.instanceof(ObjectId),
+  details: bookDetailsSchema,
+  addedDate: bookSchema.shape.addedDate,
+  isCopyAvailable: z.boolean(),
+  primaryContributor: z.object({
+    name: ContributorSchema.shape.name,
+    profileImageUrl: ContributorSchema.shape.profileImageUrl,
+    role: ContributorSchema.shape.role
+  })
+})
+
+export const contributorFastLookUpSchema = z.object({
+  // _id: z.instanceof(ObjectId),
+  name: ContributorSchema.shape.name,
+  role: ContributorSchema.shape.role,
+  profileImageUrl: ContributorSchema.shape.profileImageUrl,
+})
+
+export const ArticleBooksSchema = z.object({
+  isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
+  addedDate: bookSchema.shape.addedDate,
+  details: z.object({
+    title: bookDetailsSchema.shape.title,
+    numPages: bookDetailsSchema.shape.numPages,
+    format: bookDetailsSchema.shape.format,
+    subGenres: bookDetailsSchema.shape.subGenres,
+    primaryGenres: bookDetailsSchema.shape.primaryGenres,
+    publicationTime: bookDetailsSchema.shape.publicationTime,
+    imageUrl: bookDetailsSchema.shape.imageUrl,
+    inLanguage: bookDetailsSchema.shape.inLanguage,
+    reviewsCount: bookDetailsSchema.shape.reviewsCount,
+    work: z.object({ statsRatingSchema: z.object({ averageRating: z.number() }) })
+  })
+})
+
+export const titleSearchQuerySchema = z.object({
+  string: fallback(z.string().min(3), ""),
+  slim: fallback(z.boolean(), false).default(false),
+  PageNum: fallback(z.number(), 1).default(1)
+})

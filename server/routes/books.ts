@@ -1,7 +1,7 @@
 
 import { zValidator } from '@hono/zod-validator'
 import { z } from "zod";
-import { bookSchema, searchObjectSchema, titleSearchQuery, titleSearchQuerySchema } from "../utils/Schema";
+import { bookSchema, searchObjectSchema, titleSearchQuery, titleSearchQuerySchema } from "../schema/data";
 import { Hono } from 'hono';
 import {
   HTTPException

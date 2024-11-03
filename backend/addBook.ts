@@ -11,7 +11,7 @@ import {
   type bookSeriesType
 } from "../server/utils/types";
 import { object, type z } from "zod";
-import { bookSchema, ContributorSchema, seriesSchema } from "../server/utils/Schema";
+import { bookSchema, ContributorSchema, seriesSchema } from "../server/schema/data";
 
 export const c = await connect(mongoDbClient)
 const BookColl = c.Books

@@ -158,11 +158,35 @@ export default {
     return { results, remains }
   },
   getGameDetails: async (id: string) => {
-    const result = await c.Books.find(
-      { _id: new ObjectId(id) },
-    ).project<BookFullDetails>({
-      details: 1, addedDate: 1, isCopyAvailable: projects.isCopyAvailable
-    }).toArray()
+    //  await c.Books.find(
+    //   { _id: new ObjectId(id) },
+    // ).project<>({
+    //   details: 1, addedDate: 1, isCopyAvailable: projects.isCopyAvailable
+    // }).toArray()
+
+   const result = await c.Books.aggregate<BookFullDetails>([
+      {
+        $match: { _id: new ObjectId(id) }
+      }, {
+        $project: { details: 1, addedDate: 1, isCopyAvailable: projects.isCopyAvailable }
+      }, {
+        $lookup: {
+          from: c.Contributors.collectionName,
+          // localField: "details.primaryContributor_id",
+          // foreignField: "_id",
+          let: { searchId: { $toObjectId: "$details.primaryContributor_id" } },
+          pipeline: [
+            //searching [searchId] value equals your field [_id]
+            { $match: { $expr: { $eq: ["$_id", "$$searchId"] } } },
+            //projecting only fields you reaaly need, otherwise you will store all - huge data loads
+            { $project: { _id: 1, name: 1, profileImageUrl: 1, role: 1 } },
+          ],
+          as: "primaryContributor",
+        },
+      },
+    ]).toArray()
+
+
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
 
     // if (result.length === 0) throw createHttpError(404, t('game.gameNotAdded', 'the game is not added yet or it is no longer available') || '')

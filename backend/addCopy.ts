@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { connect, mongoDbClient } from "../server/mongo/connexions";
 import { readLine } from "../server/utils/backend";
-import type { bookCopiesSchema, bookSchema } from "../server/utils/Schema";
+import type { bookCopiesSchema, bookSchema } from "../server/schema/data";
 import type { z } from "zod";
 
 const c = await connect(mongoDbClient)

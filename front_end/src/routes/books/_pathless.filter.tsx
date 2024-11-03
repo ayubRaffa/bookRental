@@ -1,6 +1,6 @@
 import { createFileRoute, useParams, useSearch } from '@tanstack/react-router'
 import { type searchObject } from '../../../../server/utils/types'
-import { searchObjectSchema } from '../../../../server/utils/Schema'
+import { searchObjectSchema } from '../../../../server/schema/data'
 // console.count("first")
 // console.log("🚀 ~ searchObjectSchema:", searchObjectSchema)
 //
