@@ -10,6 +10,9 @@ import {
   type WorkType,
   type bookSeriesType
 } from "../server/utils/types";
+
+import readlineSync from "readline-sync"
+
 import { object, type z } from "zod";
 import { bookSchema, ContributorSchema, seriesSchema } from "../server/schema/data";
 
@@ -78,8 +81,8 @@ async function BookData(webUrl: string) {
       publicationTime: pt,
     } = apolloState[workId].details
     let quotesUrl = apolloState[workId]["quotes({\"pagination\":{\"limit\":1}})"]
-    let primaryContributor_id: string;
-    let secondaryContributors_ids: string[] = []
+    let primaryContributor_id: ObjectId;
+    let secondaryContributors_ids: ObjectId[] = []
     if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com", ""); else quotesUrl = null
 
     const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
@@ -103,7 +106,10 @@ async function BookData(webUrl: string) {
           url: apolloState[e.series.__ref].webUrl,
           title: apolloState[e.series.__ref].title
         })))
-        seriesIndex = (await readLine("there is more than one series! seriesIndex : "))
+
+        seriesIndex = readlineSync.question("slug: ")
+
+        // seriesIndex = prompt("klsdjf: ")
         console.log("🚀 ~ seriesIndex:", seriesIndex)
 
       }
@@ -113,7 +119,7 @@ async function BookData(webUrl: string) {
 
       const series: SeriesType = {
         title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
-        books_ids: [newBook_id.toString()],
+        books_ids: [newBook_id],
         webUrl: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
       }
 
@@ -125,7 +131,7 @@ async function BookData(webUrl: string) {
         series_id = res._id.toString()
         await SeriesColl.updateOne(
           { _id: new ObjectId(res?._id) },
-          { $addToSet: { books_ids: newBook_id.toString() } },
+          { $addToSet: { books_ids: newBook_id } },
         )
       } else {
         const { insertedId } = await SeriesColl.insertOne(series)
@@ -141,25 +147,25 @@ async function BookData(webUrl: string) {
     // ! contributor 1
     const { name, profileImageUrl, webUrl } = apolloState[__ref]
 
-    const primaryContributor: ContributorType & { _id: ObjectId } = {
+    const primaryContributor: ContributorType = {
       _id: new ObjectId(),
       name,
       profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
       webUrl: webUrl.replace("https://www.goodreads.com", ""),
       role,
-      booksWritten_id: [newBook_id.toString()]
+      // booksWritten_id: [newBook_id.toString()]
     }
 
     ContributorSchema.parse(primaryContributor)
 
     const ContributorRes = await ContributorColl.findOne({ name, role })
     if (ContributorRes?._id) {
-      primaryContributor_id = ContributorRes._id.toString()
-      await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id.toString() } })
+      primaryContributor_id = ContributorRes._id
+      // await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id } })
 
     } else {
       const { insertedId } = await ContributorColl.insertOne(primaryContributor)
-      primaryContributor_id = insertedId.toString()
+      primaryContributor_id = insertedId
     }
 
 
@@ -170,33 +176,33 @@ async function BookData(webUrl: string) {
         const { node: { __ref }, role } = e
         console.log("🚀 ~ apolloState[__ref]:", apolloState[__ref])
         const { name, profileImageUrl, webUrl } = apolloState[__ref]
-        return {
+        const returns: ContributorType = {
           _id: new ObjectId(),
           name,
-          profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
+          profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
           webUrl: webUrl.replace("https://www.goodreads.com", ""),
           role,
-          booksWritten_id: [newBook_id.toString()]
-
+          // booksWrittsdfenqz_id: [newBook_id.toString()]
         }
+        return returns
       })
 
       for await (const c of secondaryContributors) {
         ContributorSchema.parse(c)
 
-        const CRes = await ContributorColl.findOne({ name: c.name })
+        const CRes = await ContributorColl.findOne({ name: c.name, role })
         if (CRes?._id) {
-          secondaryContributors_ids.push(CRes._id.toString())
-          await ContributorColl.updateOne({ _id: new ObjectId(CRes?._id) },
-            {
-              $addToSet: {
-                booksWritten_id: newBook_id.toString()
-              }
-            })
+          secondaryContributors_ids.push(CRes._id)
+          // await ContributorColl.updateOne({ _id: new ObjectId(CRes?._id) },
+          //   {
+          //     $addToSet: {
+          //       booksWritten_id: newBook_id.toString()
+          //     }
+          //   })
 
         } else {
           const { insertedId } = await ContributorColl.insertOne(c)
-          secondaryContributors_ids.push(insertedId.toString())
+          secondaryContributors_ids.push(insertedId)
         }
 
       }
@@ -229,7 +235,7 @@ async function BookData(webUrl: string) {
       throw "book not Arabic not French"
     }
 
-    const bookData: BookType & { _id: ObjectId } = {
+    const bookData: BookType = {
       _id: newBook_id,
       details: {
         LegacyId,
@@ -281,7 +287,6 @@ await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")
 // }
 
 // process.exit()
-
 // await axios.get(apolloState[series[0].__ref].webUrl).then(ee => {
 //   let dataS = (ee.data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
 

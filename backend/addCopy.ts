@@ -13,7 +13,7 @@ type book = z.infer<typeof bookSchema>
 
 const title = await readLine("copy title : ")
 
-const BookRes = await BookColl.find<book & { _id: ObjectId }>({ "details.title": title }, {}).limit(5).toArray()
+const BookRes = await BookColl.find<book>({ "details.title": title }, {}).limit(5).toArray()
 
 if (BookRes.length === 0) {
   throw "book not exist"
@@ -25,7 +25,7 @@ console.log('res', BookRes.map((e, i) => {
 
 
 const i = await readLine("book index : ")
-const book_id = BookRes[i]._id.toString()
+const book_id = BookRes[i]._id
 
 const CopiesRes = await copyColl.find<copy>({ book_id }, {}).toArray()
 console.log("🚀 ~ CopiesRes:", CopiesRes)
@@ -38,7 +38,7 @@ const copy: copy & { _id: ObjectId } = {
   condition: "like-new",
   last_rented_on: null,
   maintenance_notes: "",
-  value_level: 1,
+  book_Value_level: 1,
   status: "available",
   location: "home:location1",
 }

@@ -3,6 +3,14 @@ import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { zodSearchValidator, fallback } from '@tanstack/router-zod-adapter'
 
+const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
+const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
+const primaryGenres = z.enum(["non-fiction", "fiction", "classic", "young-adults", "drama", "children's-literatures", "comics"])
+const bookFormat = z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")])
+const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
+const sortBy = z.enum(["rating", "most-reviewed", "most-read", "recently-added"])
+const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
+
 export const bookSeriesSchema = z.object({
   series_id: z.string(),
   position: z.string()
@@ -11,7 +19,7 @@ export const bookSeriesSchema = z.object({
 const quotesSchema = z.object({
   webUrl: z.string(),
   totalCount: z.number()
-});
+}).nullable();
 
 const awardsWonSchema = z.object({
   category: z.string(),
@@ -30,27 +38,27 @@ const statsRatingSchema = z.object({
 export const seriesSchema = z.object({
   webUrl: z.string(),
   title: z.string(),
-  books_ids: z.array(z.string())
+  books_ids: z.instanceof(ObjectId).array()
 });
 
 export const ContributorSchema = z.object({
-  // _id: z.instanceof(ObjectId),
+  _id: z.instanceof(ObjectId),
   name: z.string(),
   profileImageUrl: z.union([z.string(), z.undefined()]),
   webUrl: z.string(),
-  role: z.union([z.literal("Translator"), z.literal("Author")]),
-  booksWritten_id: z.array(z.string())
+  role: z.union([z.literal("Translator"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
+  // booksWritten_id: z.array(z.string())
 });
 
 export const bookCopiesSchema = z.object({
-  // _id: z.instanceof(ObjectId),
-  book_id: z.string(),
+  _id: z.instanceof(ObjectId),
+  book_id: z.instanceof(ObjectId),
   copy_number: z.number(),
-  condition: z.enum(["new", "like-new", "ok", "worn"]),
+  condition: copyCondition,
   status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
   last_rented_on: z.string().nullable(),
   maintenance_notes: z.string(),
-  value_level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  book_Value_level,
   location: z.string()
 });
 
@@ -61,31 +69,34 @@ export const workSchema = z.object({
   statsRating: statsRatingSchema
 });
 
+
+
+
 export const bookDetailsSchema = z.object({
   LegacyId: z.string(),
   title: z.string(),
   titleComplete: z.string(),
   numPages: z.number(),
-  format: z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]),
+  format: bookFormat,
   bookSeries: bookSeriesSchema.nullable(),
   isbn: z.string().nullable(),
   isbn13: z.string().nullable(),
   subGenres: z.array(z.string()),
-  primaryGenres: z.enum(["non-fiction", "fiction", "classic", "young-adults", "drama", "children's-literatures", "comics"]).array(),
+  primaryGenres: primaryGenres.array(),
   description: z.string(),
   publicationTime: z.number(),
   imageUrl: z.string(),
-  inLanguage: z.enum(["French", "Arabic"]),
+  inLanguage: inLanguage,
   publisher: z.string(),
   quotesUrl: z.string(),
-  primaryContributor_id: z.string(),
-  secondaryContributors_ids: z.array(z.string()),
+  primaryContributor_id: z.instanceof(ObjectId),
+  secondaryContributors_ids: z.instanceof(ObjectId).array(),
   reviewsCount: z.number(),
   work: workSchema,
 })
 
 export const bookSchema = z.object({
-  // _id: z.instanceof(ObjectId),
+  _id: z.instanceof(ObjectId),
   addedDate: z.string().datetime(),
   details: bookDetailsSchema,
   copies_Id: z.array(z.string()),
@@ -102,19 +113,17 @@ export const bookSchema = z.object({
 
 
 // ! filters and sort
-const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
 
 export const searchObjectSchema = z.object({
   PageNum: fallback(z.number().min(1), 1).optional(),
-  inLang: fallback(bookDetailsSchema.shape.inLanguage.array(), []).optional(),
-  format: fallback(bookDetailsSchema.shape.format.array(), []).optional(),
-  subGenres: fallback(bookDetailsSchema.shape.subGenres, []).optional(),
-  primaryGenres: fallback(bookDetailsSchema.shape.primaryGenres, []).optional(),
-  value_level: fallback(bookCopiesSchema.shape.value_level, 1).optional(),
-  copyCondition: fallback(bookCopiesSchema.shape.condition.array(), []).optional(),
+  inLang: fallback(inLanguage.array(), []).optional(),
+  format: fallback(bookFormat.array(), []).optional(),
+  subGenres: fallback(z.array(z.string()), []).optional(),
+  primaryGenres: fallback(primaryGenres.array(), []).optional(),
+  value_level: fallback(book_Value_level, 1).optional(),
+  copyCondition: fallback(copyCondition.array(), []).optional(),
   isCopyAvailable: fallback(z.boolean(), false).optional(),
-  // recommandations: recommandationsSchema,
-  sortBy: fallback(z.enum(["rating", "most-reviewed", "most-read", "recently-added"]), "recently-added").optional()
+  sortBy: fallback(sortBy, "recently-added").optional()
 })
 
 

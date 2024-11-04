@@ -9,31 +9,22 @@ use("bookRentalDb")
 db.getCollection("Books").aggregate([
   {
     $match: {
-      _id: new ObjectId("671ad85be9968670db3e1e2f"),
+      _id: new ObjectId("672941ee2a2566b595c9c9a3"),
     },
   },
   {
     $lookup: {
       from: "Contributor",
-      // localField: "details.primaryContributor_id",
-      // foreignField: "_id",
-      let: {
-        ContributorId: { $toObjectId: "$details.primaryContributor_id" },
-        secondaryId: { $toObjectId: "$details.primaryContributor_id" },
-      },
-      pipeline: [
-        //searching [searchId] value equals your field [_id]
-        {
-          $match: {
-            $and: [
-              { $expr: { $in: ["$_id", "$$ContributorId"] } },
-              { $expr: { $eq: ["$_id", "$$searchId"] } },
-            ],
-          },
-        },
-        { $project: { _id: 1, name: 1, profileImageUrl: 1, role: 1 } },
-        // //projecting only fields you reaaly need, otherwise you will store all - huge data loads
-      ],
+      localField: "details.primaryContributor_id",
+      foreignField: "_id",
+      as: "authrssdfsdsdf",
+    },
+  },
+  {
+    $lookup: {
+      from: "Contributor",
+      localField: "details.secondaryContributors_ids",
+      foreignField: "_id",
       as: "authr",
     },
   },

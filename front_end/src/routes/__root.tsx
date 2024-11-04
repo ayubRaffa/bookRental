@@ -1,4 +1,5 @@
 import {
+  ErrorComponent,
   Link,
   Outlet,
   createRootRouteWithContext,
@@ -15,6 +16,11 @@ export const Route = createRootRouteWithContext<{
   onError(err) {
     console.log("🚀 ~ onError ~ err:", err.message)
 
+  },
+  errorComponent: ({ error }) => {
+    return (
+      <ErrorComponent error={error} />
+    )
   },
   pendingComponent() {
     return (

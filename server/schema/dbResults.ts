@@ -17,10 +17,15 @@ export const BooksFastLookUpSchema = z.object({
 
 export const BookFullDetailsSchema = z.object({
   // _id: z.instanceof(ObjectId),
-  details: bookDetailsSchema,
+  details: bookDetailsSchema.omit({ primaryContributor_id: true, secondaryContributors_ids: true }),
   addedDate: bookSchema.shape.addedDate,
   isCopyAvailable: z.boolean(),
   primaryContributor: z.object({
+    name: ContributorSchema.shape.name,
+    profileImageUrl: ContributorSchema.shape.profileImageUrl,
+    role: ContributorSchema.shape.role
+  }),
+  secondaryContributors: z.object({
     name: ContributorSchema.shape.name,
     profileImageUrl: ContributorSchema.shape.profileImageUrl,
     role: ContributorSchema.shape.role
