@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { titleBooksSearchOptions } from '../../queries/options'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
-import { titleSearchQuerySchema } from '../../../../server/schema/data'
+import { titleSearchQuerySchema } from '../../../../schema/dbResults'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 
 export const Route = createFileRoute('/books/_pathless/search')({
@@ -17,10 +17,10 @@ export const Route = createFileRoute('/books/_pathless/search')({
     )
 
   },
+  validateSearch: zodSearchValidator(titleSearchQuerySchema),
   loaderDeps(opts) {
     return opts
   },
-  validateSearch: zodSearchValidator(titleSearchQuerySchema),
   loader({ context: { queryClient }, deps: { search }, params, location, preload, route }) {
     // console.log("🚀 ~ loader ~ deps:", search)
     return queryClient.ensureInfiniteQueryData(titleBooksSearchOptions(search))

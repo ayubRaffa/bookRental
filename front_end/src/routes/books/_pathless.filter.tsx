@@ -1,18 +1,12 @@
-import { createFileRoute, useParams, useSearch } from '@tanstack/react-router'
-import { type searchObject } from '../../../../server/utils/types'
-import { searchObjectSchema } from '../../../../server/schema/data'
+import { createFileRoute } from '@tanstack/react-router'
+// import { type searchObject } from '../../../../utils/types'
+import { searchObjectSchema } from '../../../../schema/book'
 // console.count("first")
-// console.log("🚀 ~ searchObjectSchema:", searchObjectSchema)
 //
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { FilteredBooksOptions } from '../../queries/options'
-import { useSuspenseInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query'
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 
-// const Options = FilteredBooksOptions({
-//   sortBy: "rating",
-//   copyCondition: [], format: [], inLang: [], isCopyAvailable: false, primaryGenres: [], subGenres: [], value_level: 1
-
-// } as searchObject)
 
 export const Route = createFileRoute('/books/_pathless/filter')({
   component: () => {

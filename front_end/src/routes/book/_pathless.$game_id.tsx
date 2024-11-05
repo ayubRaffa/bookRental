@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { BookDetailsOptions } from '../../queries/options'
 import { useSuspenseQuery } from '@tanstack/react-query'
@@ -7,6 +8,9 @@ export const Route = createFileRoute('/book/_pathless/$game_id')({
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.game_id))
   },
+  onError(err) {
+    console.log('🚀 ~ onError ~ err:', err)
+  },
   pendingComponent: () => {
     return (
       <div>loading</div>
@@ -14,9 +18,6 @@ export const Route = createFileRoute('/book/_pathless/$game_id')({
   },
   pendingMinMs: 500,
   pendingMs: 500,
-  onError(err) {
-    console.log('🚀 ~ onError ~ err:', err)
-  },
   errorComponent({ error, reset }) {
     console.log("🚀 ~ errorComponent ~ error:", error)
     const router = useRouter()

@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
-import { type BooksFastLookUp, type contributorFastLookUp, type BookFullDetails, type searchObject, type ArticleBooks, type titleSearchQuery } from '../utils/types'
+import { type BooksFastLookUp, type contributorFastLookUp, type BookFullDetails, type searchObject, type ArticleBooks, type titleSearchQuery } from '../../utils/types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
+import { BookFullDetailsSchema } from "../../schema/dbResults";
 
 let c: connectReturnType;
 
@@ -121,6 +122,8 @@ export default {
       .toArray()
 
 
+
+
     // console.log('res', results)
 
     if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
@@ -199,11 +202,10 @@ export default {
       }
     ]).toArray()
 
-
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
-    console.log("🚀 ~ getGameDetails: ~ result:", result)
 
-    // if (result.length === 0) throw createHttpError(404, t('game.gameNotAdded', 'the game is not added yet or it is no longer available') || '')
+    BookFullDetailsSchema.parse(result)
+
     return result[0]
   },
   BooksFastLookUp: async (text: string, limit = 10) => {

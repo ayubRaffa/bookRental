@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { bookCopiesSchema, bookSchema, bookSeriesSchema, ContributorSchema, searchObjectSchema, seriesSchema, workSchema } from "../schema/data"
+import { bookCopiesSchema, bookSchema, bookSeriesSchema, ContributorSchema, searchObjectSchema, seriesSchema, workSchema } from "../schema/book"
 import { ArticleBooksSchema, BookFullDetailsSchema, BooksFastLookUpSchema, contributorFastLookUpSchema, titleSearchQuerySchema } from "../schema/dbResults"
 
 export type BookType = z.infer<typeof bookSchema>

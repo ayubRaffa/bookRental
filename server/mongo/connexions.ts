@@ -1,5 +1,5 @@
 import { MongoClient, type Db } from 'mongodb'
-import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../schema/data'
+import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../../schema/book'
 import { z } from 'zod'
 import { BookType, ContributorType, SeriesType, BookCopiesType } from '../utils/types'
 const mongo = async () => await MongoClient.connect('mongodb+srv://raffa4991:WgZMIy5U4Q6qwG3m@bookrenting.ip70j.mongodb.net/?retryWrites=true&w=majority&appName=bookRenting')

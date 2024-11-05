@@ -8,7 +8,8 @@
     "client": "cd front_end && bun run dev",
     "build": "cd frontend && bun build",
     "addBook": "cd backend && bun addBook.ts",
-    "addCopy": "cd backend && bun addCopy.ts"
+    "addCopy": "cd backend && bun addCopy.ts",
+    "authr": "cd backend && bun authr.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",

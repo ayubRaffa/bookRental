@@ -1,7 +1,7 @@
 // ! retrieved from db
 
 import { z } from "zod"
-import { bookDetailsSchema, bookSchema, ContributorSchema } from "./data"
+import { bookDetailsSchema, bookSchema, ContributorSchema } from "./book"
 import { fallback } from "@tanstack/router-zod-adapter"
 
 

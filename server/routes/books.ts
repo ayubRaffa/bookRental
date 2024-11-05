@@ -1,12 +1,13 @@
 
 import { zValidator } from '@hono/zod-validator'
 import { z } from "zod";
-import { bookSchema, searchObjectSchema, titleSearchQuery, titleSearchQuerySchema } from "../schema/data";
 import { Hono } from 'hono';
 import {
   HTTPException
 } from 'hono/http-exception'
 import db from '../mongo/db';
+import { searchObjectSchema } from '../../schema/book';
+import { titleSearchQuerySchema } from '../../schema/dbResults';
 
 // const bookPostSchema = bookSchema.omit({ _id: true })
 // const errorResponse = new Response('Unauthorized', {

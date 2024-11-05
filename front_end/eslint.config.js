@@ -4,6 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks"
 import reactRefresh from "eslint-plugin-react-refresh"
 import tseslint from "typescript-eslint"
 import pluginRouter from "@tanstack/eslint-plugin-router"
+import pluginQuery from "@tanstack/eslint-plugin-query"
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -17,10 +18,14 @@ export default tseslint.config(
     plugins: {
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
+      "@tanstack/router": pluginRouter,
+      "@tanstack/query": pluginQuery,
     },
     rules: {
-      ...pluginRouter.configs["flat/recommended"],
+      // ...pluginRouter.configs["flat/recommended"],
       ...reactHooks.configs.recommended.rules,
+      "react-hooks/rules-of-hooks": "off",
+      "@tanstack/router/create-route-property-order": "warn",
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
