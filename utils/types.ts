@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { bookCopiesSchema, bookSchema, bookSeriesSchema, ContributorSchema, searchObjectSchema, seriesSchema, workSchema } from "../schema/book"
+import { bookCopiesSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, searchObjectSchema, seriesSchema, workSchema } from "../schema/book"
 import { ArticleBooksSchema, BookFullDetailsSchema, BooksFastLookUpSchema, contributorFastLookUpSchema, titleSearchQuerySchema } from "../schema/dbResults"
 
 export type BookType = z.infer<typeof bookSchema>
@@ -8,6 +8,8 @@ export type SeriesType = z.infer<typeof seriesSchema>
 export type BookCopiesType = z.infer<typeof bookCopiesSchema>
 export type WorkType = z.infer<typeof workSchema>
 export type bookSeriesType = z.infer<typeof bookSeriesSchema>
+export type bookReviewsType = z.infer<typeof bookReviewsSchema>
+export type bookQuoteType = z.infer<typeof bookQuoteSchema>
 
 // ! db queries
 export type BooksFastLookUp = z.infer<typeof BooksFastLookUpSchema>

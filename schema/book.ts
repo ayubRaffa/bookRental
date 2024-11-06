@@ -61,6 +61,7 @@ export const bookCopiesSchema = z.object({
   book_id: z.instanceof(ObjectId),
   copy_number: z.number(),
   condition: copyCondition,
+  imgs: z.string().array().nullable(),
   status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
   last_rented_on: z.string().nullable(),
   maintenance_notes: z.string(),
@@ -109,6 +110,15 @@ export const bookSchema = z.object({
   numTimeRented: z.number().default(0)
 });
 
+
+
+
+export const bookReviewsSchema = z.object({
+  text: z.string(),
+  rating: z.number(),
+  likeCount: z.number(),
+})
+export const bookQuoteSchema = z.string()
 
 
 
