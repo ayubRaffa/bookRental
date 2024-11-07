@@ -222,6 +222,7 @@ async function BookData(webUrl: string) {
       if ((/drama/i).test(g)) pg.push("drama")
       if ((/young/i).test(g)) pg.push("young-adults")
       if ((/comics|manga/i).test(g)) pg.push("comics")
+      if ((/crime/i).test(g)) pg.push("crime")
       if (!pg.length) {
         console.error('primaryGenres not found')
 
@@ -248,7 +249,7 @@ async function BookData(webUrl: string) {
         description,
         primaryGenres: await primaryGenres(),
         subGenres: bookGenres,
-        imageUrl,
+        imageUrl: imageUrl?.replace("https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books", ""),
         format: format?.toLowerCase() || null,
         numPages,
         publicationTime,

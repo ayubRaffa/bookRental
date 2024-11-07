@@ -2,14 +2,8 @@
 import { ObjectId } from "mongodb";
 import { object, z } from "zod";
 import { zodSearchValidator, fallback } from '@tanstack/router-zod-adapter'
+import { book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres } from "./queries";
 
-const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
-const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
-const primaryGenres = z.enum(["non-fiction", "fiction", "classic", "young-adults", "drama", "children's-literatures", "comics"])
-const bookFormat = z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]).nullable()
-const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
-const sortBy = z.enum(["rating", "most-reviewed", "most-read", "recently-added"])
-const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
 
 export const bookSeriesSchema = z.object({
   series_id: z.instanceof(ObjectId),
@@ -128,19 +122,6 @@ export const bookQuoteSchema = z.string()
 
 
 
-// ! filters and sort
-
-export const searchObjectSchema = z.object({
-  PageNum: fallback(z.number().min(1), 1).optional(),
-  inLang: fallback(inLanguage.array(), []).optional(),
-  format: fallback(bookFormat.array(), []).optional(),
-  subGenres: fallback(z.array(z.string()), []).optional(),
-  primaryGenres: fallback(primaryGenres.array(), []).optional(),
-  value_level: fallback(book_Value_level, 1).optional(),
-  copyCondition: fallback(copyCondition.array(), []).optional(),
-  isCopyAvailable: fallback(z.boolean(), false).optional(),
-  sortBy: fallback(sortBy, "recently-added").optional()
-})
 
 
 

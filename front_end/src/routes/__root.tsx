@@ -3,6 +3,7 @@ import {
   Link,
   Outlet,
   createRootRouteWithContext,
+  useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -42,6 +43,14 @@ export const Route = createRootRouteWithContext<{
 })
 
 function RootComponent() {
+
+  useRouterState({
+    select(state) {
+      console.log("🚀 ~ useRouterState ~ state:", state)
+
+    },
+  })
+
   return (
     <>
       <div className="p-2 flex gap-2 text-lg">
@@ -54,22 +63,23 @@ function RootComponent() {
         >
           Home
         </Link>{' '}
-        {/* <Link
-          to="/posts"
+        <Link
+          to="/books/filter"
           activeProps={{
             className: 'font-bold',
           }}
         >
-          Posts
-        </Link>{' '} */}
-        {/* <Link
-          to="/layout-a"
+          filter
+        </Link>{' '}
+        <Link
+          to="/books/search"
           activeProps={{
             className: 'font-bold',
           }}
+          search={{ string: "sdfsqdfsqdfsqdsfq", PageNum: 1 }}
         >
-          Layout
-        </Link>{' '} */}
+          search
+        </Link>{' '}
 
       </div>
       <hr />

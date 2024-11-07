@@ -32,7 +32,7 @@ export const BookFullDetailsSchema = z.object({
   })
 })
 
-export const contributorFastLookUpSchema = z.object({
+export const contributorFastSearchSchema = z.object({
   // _id: z.instanceof(ObjectId),
   name: ContributorSchema.shape.name,
   role: ContributorSchema.shape.role,
@@ -52,12 +52,17 @@ export const ArticleBooksSchema = z.object({
     imageUrl: bookDetailsSchema.shape.imageUrl,
     inLanguage: bookDetailsSchema.shape.inLanguage,
     reviewsCount: bookDetailsSchema.shape.reviewsCount,
+    work: z.object({ statsRatingSchema: z.object({ averageRating: z.number(), ratingsCount: z.number() }) })
+  })
+})
+
+
+export const BookFastSearchSchema = z.object({
+  isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
+  details: z.object({
+    title: bookDetailsSchema.shape.title,
+    imageUrl: bookDetailsSchema.shape.imageUrl,
     work: z.object({ statsRatingSchema: z.object({ averageRating: z.number() }) })
   })
 })
 
-export const titleSearchQuerySchema = z.object({
-  string: fallback(z.string().min(3), ""),
-  slim: fallback(z.boolean(), false).default(false),
-  PageNum: fallback(z.number(), 1).default(1)
-})

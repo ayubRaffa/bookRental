@@ -3,7 +3,7 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { BookDetailsOptions } from '../../queries/options'
 import { useSuspenseQuery } from '@tanstack/react-query'
 
-export const Route = createFileRoute('/book/_pathless/$game_id')({
+export const Route = createFileRoute('/book/$game_id')({
   component: Game,
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.game_id))
@@ -12,15 +12,13 @@ export const Route = createFileRoute('/book/_pathless/$game_id')({
     console.log('🚀 ~ onError ~ err:', err)
   },
   pendingComponent: () => {
-    return (
-      <div>loading</div>
-    )
+    return <div>loading</div>
   },
   pendingMinMs: 500,
   pendingMs: 500,
   errorComponent({ error, reset }) {
-    console.log("🚀 ~ errorComponent ~ error:", error)
-    const router = useRouter()
+    console.log('🚀 ~ errorComponent ~ error:', error)
+    // const router = useRouter()
     return (
       <div>
         errorComponent({error.message})

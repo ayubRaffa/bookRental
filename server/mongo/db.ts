@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
-import { type BooksFastLookUp, type contributorFastLookUp, type BookFullDetails, type searchObject, type ArticleBooks, type titleSearchQuery } from '../../utils/types'
+import { type contributorFastSearch, type BookFullDetails, type BookFastSearch, type searchObject, type ArticleBooks, type titleSearchQuery, type ContributorType } from '../../utils/types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
@@ -18,7 +18,7 @@ const collation = {
 const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
 const projects = {
   isCopyAvailable,
-  article: {
+  BookArticle: {
     isCopyAvailable,
     numTimeRented: 1,
     addedDate: 1,
@@ -34,12 +34,25 @@ const projects = {
       reviewsCount: 1,
       work: {
         statsRatingSchema: {
-          averageRating: 1
+          averageRating: 1,
+          ratingsCount: 1
         }
       }
     }
   },
-  fastSearch: {
+  contributorArticle: {
+    name: 1,
+    profileImageUrl: 1,
+    legacyId: 1,
+    webUrl: 1,
+    role: 1
+  },
+  contributorFastSearch: {
+    name: 1,
+    profileImageUrl: 1,
+    role: 1
+  },
+  BookFastSearch: {
     isCopyAvailable,
     details: {
       title: 1,
@@ -75,13 +88,13 @@ export default {
       new HTTPException(500, { message: error?.message || "unable to connect to database" })
     }
   },
-  booksCount: async () => c.Books.estimatedDocumentCount(),
-  getAllGenres: async () => {
-    // c.Books().find({ "details": { "publicationTime"} })
-    const result = await c.Books.distinct('details.genres',/*  { 'details.genres': { $ne: null } }, */ { collation })
-    if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
-    return result.sort()
-  },
+  // booksCount: async () => c.Books.estimatedDocumentCount(),
+  // getAllGenres: async () => {
+  //   // c.Books().find({ "details": { "publicationTime"} })
+  //   const result = await c.Books.distinct('details.genres',/*  { 'details.genres': { $ne: null } }, */ { collation })
+  //   if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
+  //   return result.sort()
+  // },
   getAllFormats: async () => {
     const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
     if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
@@ -114,16 +127,12 @@ export default {
         details: { subGenres: { $all: subGenres } }
       })
     }).project<ArticleBooks>(
-      projects.article
+      projects.BookArticle
       /* //! */// @ts-ignore
     ).sort(sortByPipeline)
       .skip(skip)
       .limit(limit + 1)
       .toArray()
-
-
-
-
     // console.log('res', results)
 
     if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
@@ -134,31 +143,102 @@ export default {
 
 
   },
-  searchGameTitle: async (query: titleSearchQuery, limit = 10) => {
-    const { PageNum, slim, string } = query
+  searchGameTitle: (query: titleSearchQuery, limit = 10) => {
+    const { PageNum, string } = query
     const skip = (limit + 1) * (PageNum - 1)
-    const project = slim ? projects.fastSearch : projects.article
+    return {
+      async article() {
+        const results = await c.Books.aggregate<ArticleBooks>([
+          { $match: { $text: { $search: string } } },
+          {
+            $project: {
+              ...projects.BookArticle,
+              score: { $meta: 'textScore' },
+            },
+          },
+          { $sort: { score: { $meta: 'textScore' } } },
+          { $skip: skip },
+          { $limit: 10 },
+          { $project: { score: 0 } },
+        ],
+          { collation },
+        ).toArray()
+        if (results.length === 0) throw new HTTPException(404)
 
-    // const results = await c.Books.find({ details: { titleComplete } })
-    const results = await c.Books.aggregate<ArticleBooks>([
-      { $match: { $text: { $search: string } } },
-      {
-        $project: {
-          ...projects.article,
-          score: { $meta: 'textScore' },
-        },
+        const remains = !!(results.length > limit)
+        if (remains) { results.length = limit; }
+        return { results, remains }
       },
-      { $sort: { score: { $meta: 'textScore' } } },
-      { $skip: skip },
-      { $limit: 10 },
-      { $project: { score: 0 } },
-    ]).toArray()
+      async fast() {
+        const results = await c.Books.aggregate<BookFastSearch>([
+          { $match: { $text: { $search: string } } },
+          {
+            $project: {
+              ...projects.BookFastSearch,
+              score: { $meta: 'textScore' },
+            },
+          },
+          { $sort: { score: { $meta: 'textScore' } } },
+          { $limit: 10 },
+          { $project: { score: 0 } },
+        ],
+          { collation },
+        ).toArray()
+        if (results.length === 0) throw new HTTPException(404)
+        return results
 
-    if (results.length === 0) throw new HTTPException(404)
+      },
+    }
+  },
+  searchContributors: (query: titleSearchQuery, limit = 10) => {
+    const { PageNum, string } = query
+    const skip = (limit + 1) * (PageNum - 1)
 
-    const remains = !!(results.length > limit)
-    if (remains) { results.length = limit; }
-    return { results, remains }
+    return {
+      async article() {
+        const results = await c.Contributors.aggregate<ContributorType>([
+          { $match: { $text: { $search: string } } },
+          {
+            $project: {
+              ...projects.contributorArticle,
+              score: { $meta: 'textScore' },
+            },
+          },
+          { $sort: { score: { $meta: 'textScore' } } },
+          { $skip: skip },
+          { $limit: 10 },
+          { $project: { score: 0 } },
+        ],
+          { collation }
+        ).toArray()
+        if (results.length === 0) throw new HTTPException(404)
+
+        const remains = !!(results.length > limit)
+        if (remains) { results.length = limit; }
+        return { results, remains }
+      },
+      async fast() {
+        const result = await c.Contributors.aggregate<contributorFastSearch>(
+          [
+            { $match: { $text: { $search: string } } },
+            {
+              $project: {
+                ...projects.contributorFastSearch,
+                score: { $meta: 'textScore' },
+              },
+            },
+            // { $match: { score: { $gt: 0.5 } } },
+            { $sort: { score: { $meta: 'textScore' } } },
+            { $limit: limit },
+            { $project: { score: 0 } },
+          ],
+          { collation },
+        ).toArray()
+        if (result.length === 0) throw new HTTPException(404)
+        return result
+      }
+    }
+
   },
   getGameDetails: async (id: string) => {
     //  await c.Books.find(
@@ -207,49 +287,5 @@ export default {
     BookFullDetailsSchema.parse(result)
 
     return result[0]
-  },
-  BooksFastLookUp: async (text: string, limit = 10) => {
-    const result = await c.Books.aggregate<BooksFastLookUp>(
-      [
-        { $match: { $text: { $search: text } } },
-        {
-          $project: {
-            ...projects.fastSearch,
-            score: { $meta: 'textScore' },
-          },
-        },
-        // { $match: { score: { $gt: 0.5 } } },
-        { $sort: { score: { $meta: 'textScore' } } },
-        { $limit: limit },
-        { $project: { score: 0 } },
-      ],
-      {
-        collation
-      },
-    ).toArray()
-    if (result.length === 0) throw new HTTPException(404)
-    return result
-  },
-  contributorFastLookUp: async (text: string, limit = 10) => {
-    const result = await c.Contributors.aggregate<contributorFastLookUp>(
-      [
-        { $match: { $text: { $search: text } } },
-        {
-          $project: {
-            details: { name: 1, role: 1, profileImageUrl: 1 },
-            score: { $meta: 'textScore' },
-          },
-        },
-        // { $match: { score: { $gt: 0.5 } } },
-        { $sort: { score: { $meta: 'textScore' } } },
-        { $limit: limit },
-        { $project: { score: 0 } },
-      ],
-      {
-        collation
-      },
-    ).toArray()
-    if (result.length === 0) throw new HTTPException(404)
-    return result
   },
 }

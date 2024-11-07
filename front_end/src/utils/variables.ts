@@ -1,16 +1,16 @@
-export const APP_INFO = {
-  name: 'Gaming X Dragon',
-  domain: 'gamingxdragon',
-  protocol: 'https://',
-  extension: '.com',
-  email: 'raffa4991@gmail.com',
-  designer: {
-    name: 'raffa',
-    email: 'raffa4991games@gmail.com',
-  },
-  slogan: 'Gaming For All',
-  version: '8.7',
-} as const
+// export const APP_INFO = {
+//   name: 'Gaming X Dragon',
+//   domain: 'gamingxdragon',
+//   protocol: 'https://',
+//   extension: '.com',
+//   email: 'raffa4991@gmail.com',
+//   designer: {
+//     name: 'raffa',
+//     email: 'raffa4991games@gmail.com',
+//   },
+//   slogan: 'Gaming For All',
+//   version: '8.7',
+// } as const
 
 
 export const CACHES = {
@@ -21,30 +21,26 @@ export const CACHES = {
   staleTime: 1000 * 60 * 60 * 6, // 6 h
 } as const
 
-export const LANGUAGES = [
-  {
-    code: 'en',
-    name: 'English',
-    country_code: 'en_US',
-    orientation: 'ltr',
-  },
-  {
-    code: 'fr',
-    name: 'Français',
-    orientation: 'ltr',
-    country_code: 'fr_FR',
-  },
-  {
-    code: 'ar',
-    name: 'العربية',
-    orientation: 'rtl',
-    country_code: 'ar_AE',
-  },
-] as const
+// export const LANGUAGES = [
+//   {
+//     code: 'en',
+//     name: 'English',
+//     country_code: 'en_US',
+//     orientation: 'ltr',
+//   },
+//   {
+//     code: 'fr',
+//     name: 'Français',
+//     orientation: 'ltr',
+//     country_code: 'fr_FR',
+//   },
+//   {
+//     code: 'ar',
+//     name: 'العربية',
+//     orientation: 'rtl',
+//     country_code: 'ar_AE',
+//   },
+// ] as const
 
-export const TOKEN_EXPIRATION_TIME = '30'
+// export const TOKEN_EXPIRATION_TIME = '30'
 
-// type r = (typeof PATHS)[keyof typeof PATHS]
-
-
-// export { appEmail, appName, appDomain, extension, appOwnerName, protocol, appDesignerEmail, appDesignerName }

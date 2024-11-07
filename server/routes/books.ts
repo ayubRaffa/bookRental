@@ -6,8 +6,7 @@ import {
   HTTPException
 } from 'hono/http-exception'
 import db from '../mongo/db';
-import { searchObjectSchema } from '../../schema/book';
-import { titleSearchQuerySchema } from '../../schema/dbResults';
+import { searchObjectSchema, titleSearchQuerySchema } from '../../schema/queries';
 
 // const bookPostSchema = bookSchema.omit({ _id: true })
 // const errorResponse = new Response('Unauthorized', {
@@ -31,20 +30,29 @@ export const books = new Hono()
       nextPage: remains ? ((query.PageNum || 1) + 1) : false
     })
   })
-  .get("/search", zValidator("query", titleSearchQuerySchema), async (c) => {
+  .get("/BookSearch", zValidator("query", titleSearchQuerySchema), async (c) => {
     const query = c.req.valid("query")
-    const { results, remains } = await db.searchGameTitle(query)
-    return c.json({
-      results,
-      nextPage: remains ? ((query.PageNum || 1) + 1) : false
-    })
+
+    if (query.slim) {
+      const results = await db.searchGameTitle(query).fast()
+      console.log("🚀 ~ .get ~ results:", results)
+      return c.json(results)
+
+    } else {
+      const { results, remains } = await db.searchGameTitle(query).article()
+      console.log("🚀 ~ .get ~ results:", results)
+      return c.json({
+        results,
+        nextPage: remains ? ((query.PageNum || 1) + 1) : false
+      })
+    }
 
   })
   .get("/info/:id{^[0-9a-fA-F]{24}$}", async (c) => {
     const id = c.req.param('id')
     // if (!isValidMongoDbId(id)) throw new HTTPException(400, { message: "id is not valid" })
-    const res = await db.getGameDetails(id)
-    return c.json(res)
+    const results = await db.getGameDetails(id)
+    return c.json(results)
   })
 
 

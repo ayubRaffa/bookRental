@@ -4,18 +4,23 @@ import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { CACHES } from './utils/variables'
 // import { ServerError } from '../../server/utils/types'
-import { PersistedClient, persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
-import { compress, decompress } from 'lz-string'
+// import { compress, decompress } from 'lz-string'
+
+
+
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnReconnect: true,
       refetchOnWindowFocus: true,
       refetchOnMount: true,
-      staleTime: Infinity,
+      staleTime: 1000,
       gcTime: CACHES.default,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       retry: (failedCount, err: any) => {
         console.log("🚀 ~ err:", err)
         const statusCode = err?.status as number

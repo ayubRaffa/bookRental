@@ -2,9 +2,7 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
 import { type searchObject, type titleSearchQuery } from '../../../utils/types.js'
-import { client, fetchBooks } from '@/lib/client.js';
-
-
+import { client, fetchBooks } from './client.js'
 
 
 
