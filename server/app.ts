@@ -8,7 +8,7 @@ import type { JwtVariables } from 'hono/jwt'
 import {
   HTTPException
 } from 'hono/http-exception'
-import db from "./mongo/db"
+import db from "./mongo/db.mongodb"
 
 const app = new Hono<Context>()
 

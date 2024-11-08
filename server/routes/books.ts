@@ -5,8 +5,9 @@ import { Hono } from 'hono';
 import {
   HTTPException
 } from 'hono/http-exception'
-import db from '../mongo/db';
-import { searchObjectSchema, titleSearchQuerySchema } from '../../schema/queries';
+import db from '../mongo/db.mongodb';
+import { searchObjectSchema, SearchQuerySchema } from '../../schema/queries';
+import { fallback } from '@tanstack/router-zod-adapter';
 
 // const bookPostSchema = bookSchema.omit({ _id: true })
 // const errorResponse = new Response('Unauthorized', {
@@ -20,6 +21,9 @@ import { searchObjectSchema, titleSearchQuerySchema } from '../../schema/queries
 const isValidMongoDbId = (id: string) => !!(/^[0-9a-fA-F]{24}$/).test(id)
 
 export const books = new Hono()
+
+
+
   .get("/filters", zValidator("query", searchObjectSchema), async (c) => {
     const query = c.req.valid("query")
     const { results, remains } = await db.filterBooks(query)
@@ -30,24 +34,32 @@ export const books = new Hono()
       nextPage: remains ? ((query.PageNum || 1) + 1) : false
     })
   })
-  .get("/BookSearch", zValidator("query", titleSearchQuerySchema), async (c) => {
+
+
+
+  .get("/BookSearch", zValidator("query", SearchQuerySchema), async (c) => {
     const query = c.req.valid("query")
-
-    if (query.slim) {
-      const results = await db.searchGameTitle(query).fast()
-      console.log("🚀 ~ .get ~ results:", results)
-      return c.json(results)
-
-    } else {
-      const { results, remains } = await db.searchGameTitle(query).article()
-      console.log("🚀 ~ .get ~ results:", results)
-      return c.json({
-        results,
-        nextPage: remains ? ((query.PageNum || 1) + 1) : false
-      })
-    }
+    const { results, remains } = await db.search(query)
+    console.log("🚀 ~ .get ~ results:", results)
+    return c.json({
+      results,
+      nextPage: remains ? ((query.PageNum || 1) + 1) : false
+    })
 
   })
+
+
+
+  .get("/FastBookSearch", zValidator("query", z.string().min(3)), async (c) => {
+    const string = c.req.valid("query")
+
+    const results = await db.fastSearch(string)
+    console.log("🚀 ~ .get ~ results:", results)
+    return c.json(results)
+  })
+
+
+
   .get("/info/:id{^[0-9a-fA-F]{24}$}", async (c) => {
     const id = c.req.param('id')
     // if (!isValidMongoDbId(id)) throw new HTTPException(400, { message: "id is not valid" })

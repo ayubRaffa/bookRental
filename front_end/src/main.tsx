@@ -8,6 +8,7 @@ import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } fro
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
 // import { compress, decompress } from 'lz-string'
+import "./index.css"
 
 
 

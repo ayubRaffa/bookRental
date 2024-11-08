@@ -9,6 +9,9 @@ import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClient } from '@tanstack/react-query'
 import { LuLoader } from "react-icons/lu";
+import { FaBars, FaBeer } from 'react-icons/fa';
+import { AiOutlineBars } from "react-icons/ai";
+import { Aside } from '@/ui/Aside';
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -44,42 +47,13 @@ export const Route = createRootRouteWithContext<{
 
 function RootComponent() {
 
-  useRouterState({
-    select(state) {
-      console.log("🚀 ~ useRouterState ~ state:", state)
-
-    },
-  })
 
   return (
     <>
-      <div className="p-2 flex gap-2 text-lg">
-        <Link
-          to="/"
-          activeProps={{
-            className: 'font-bold',
-          }}
-          activeOptions={{ exact: true }}
-        >
-          Home
-        </Link>{' '}
-        <Link
-          to="/books/filter"
-          activeProps={{
-            className: 'font-bold',
-          }}
-        >
-          filter
-        </Link>{' '}
-        <Link
-          to="/books/search"
-          activeProps={{
-            className: 'font-bold',
-          }}
-          search={{ string: "sdfsqdfsqdfsqdsfq", PageNum: 1 }}
-        >
-          search
-        </Link>{' '}
+      <div className="p-3 flex gap-4 text-lg bg-accent items-center ">
+        {/* <FaBars className='size-7' /> */}
+        <Aside />
+
 
       </div>
       <hr />

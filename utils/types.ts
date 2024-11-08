@@ -1,7 +1,7 @@
 import { z } from "zod"
 import { bookCopiesSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "../schema/book"
-import { ArticleBooksSchema, BookFastSearchSchema, BookFullDetailsSchema, BooksFastLookUpSchema, contributorFastSearchSchema } from "../schema/dbResults"
-import { searchObjectSchema, titleSearchQuerySchema } from "../schema/queries"
+import { ArticleBooksSchema, ArticleContributorSchema, ArticleSearchSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, BooksFastLookUpSchema, contributorFastSearchSchema, FastSearchSchema } from "../schema/dbResults"
+import { searchObjectSchema, SearchQuerySchema } from "../schema/queries"
 
 export type BookType = z.infer<typeof bookSchema>
 export type ContributorType = z.infer<typeof ContributorSchema>
@@ -17,9 +17,18 @@ export type BooksFastLookUp = z.infer<typeof BooksFastLookUpSchema>
 export type contributorFastSearch = z.infer<typeof contributorFastSearchSchema>
 export type searchObject = z.infer<typeof searchObjectSchema>
 export type BookFullDetails = z.infer<typeof BookFullDetailsSchema>
-export type ArticleBooks = z.infer<typeof ArticleBooksSchema>
-export type titleSearchQuery = z.infer<typeof titleSearchQuerySchema>
+export type searchQuery = z.infer<typeof SearchQuerySchema>
 export type BookFastSearch = z.infer<typeof BookFastSearchSchema>
+export type ArticleBooks = z.infer<typeof ArticleBooksSchema>
+export type ArticleContributor = z.infer<typeof ArticleContributorSchema>
+export type ArticleSeries = z.infer<typeof ArticleSeriesSchema>
+export type FastSearch = z.infer<typeof FastSearchSchema>
+
+
+
+export type ArticleSearch = z.infer<typeof ArticleSearchSchema>
+
+
 
 
 // ! error type

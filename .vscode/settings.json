@@ -20,7 +20,7 @@
     // "**/Thumbs.db": true,
     "**/node_modules": true,
     "**/.*ignore": true,
-    "index.html": true,
+    "**/index.html": true,
     // "**/package.json": true,
     "**/package-lock.json": true,
     "**/docker*": true,

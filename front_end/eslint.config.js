@@ -25,6 +25,7 @@ export default tseslint.config(
       // ...pluginRouter.configs["flat/recommended"],
       ...reactHooks.configs.recommended.rules,
       "react-hooks/rules-of-hooks": "off",
+      "@typescript-eslint/no-unused-vars": "warn",
       "@tanstack/router/create-route-property-order": "warn",
       "react-refresh/only-export-components": [
         "warn",

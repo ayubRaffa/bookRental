@@ -3,11 +3,14 @@ import { z } from "zod"
 
 export const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
 export const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
-export const primaryGenres = z.enum(["Crime", "non-Fiction", "Fiction", "Classic", "Young-adults", "Drama", "Children's-literatures", "Comics"])
+export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young-adults", "Drama", "Children's-literatures", "Crime & Mystery"])
 export const bookFormat = z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]).nullable()
 export const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
 export const sortBy = z.enum(["rating", "most-reviewed", "most-read", "recently-added"])
 export const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
+
+
+// export const searchType = z.enum(["Books", "Contributor", "Series"])
 
 
 // ! filters and sort
@@ -24,8 +27,7 @@ export const searchObjectSchema = z.object({
   sortBy: fallback(sortBy, "recently-added").optional()
 })
 
-export const titleSearchQuerySchema = z.object({
+export const SearchQuerySchema = z.object({
   string: fallback(z.string().min(3), ""),
-  slim: fallback(z.boolean(), false).default(false),
   PageNum: fallback(z.number(), 1).default(1)
 })
