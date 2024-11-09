@@ -97,9 +97,9 @@ export const seriesFastSearchSchema = z.object({
 
 
 export const ArticleSearchSchema = z.union([
-  ArticleBooksSchema.optional(),
-  ArticleContributorSchema.optional(),
-  ArticleSeriesSchema.optional()
+  ArticleBooksSchema,
+  ArticleContributorSchema,
+  ArticleSeriesSchema
 ]);
 
 

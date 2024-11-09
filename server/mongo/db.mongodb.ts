@@ -110,21 +110,22 @@ export default {
         (sortBy === "rating" ? { "details.rating": -1 } :
           (sortBy === "most-read" ? { "numTimeRented": -1 } : { "addedDate": 1 }))
 
+
     const results = await c.Books.find({
       ...(format && {
-        details: { format: { $all: format } }
+        "details.format": { $all: format }
       }),
       ...(copyCondition && {
-        details: { copyCondition: { $all: copyCondition } }
+        "details.copyCondition": { $all: copyCondition }
       }),
       ...(inLang && {
-        details: { inLang: { $all: inLang } }
+        "details.inLanguage": { $all: inLang }
       }),
       ...(primaryGenres && {
-        details: { primaryGenres: { $all: primaryGenres } }
+        "details.primaryGenres": { $all: primaryGenres }
       }),
       ...(subGenres && {
-        details: { subGenres: { $all: subGenres } }
+        "details.subGenres": { $all: subGenres }
       })
     }).project<ArticleBooks>(
       projects.BookArticle
@@ -357,6 +358,7 @@ export default {
   },
   fastSearch: async (string: string) => {
 
+    /* //! */// @ts-expect-error undefined in nt assignable t document
     const results = await c.Books.aggregate<FastSearch>([
       { $match: { $text: { $search: string } } },
       { $addFields: { searchType: c.Books.collectionName } },

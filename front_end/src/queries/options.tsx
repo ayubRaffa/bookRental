@@ -16,9 +16,11 @@ export const BookDetailsOptions = (id: string) => queryOptions({
 export const SearchOptions = (query: searchQuery) =>
   infiniteQueryOptions({
     queryKey: ['search', query],
-    queryFn: () => fetchBooks(async () => await client.api.books["BookSearch"].$get({
-      /* //! */// @ts-expect-error query parsed
-      query
+    queryFn: ({ pageParam = 1 }) => fetchBooks(async () => await client.api.books["BookSearch"].$get({
+      query: {
+        ...query,
+        PageNum: pageParam.toString()
+      }
     })),
     enabled: !!query.string,
     getNextPageParam: ({ nextPage }) => nextPage,
@@ -39,9 +41,8 @@ export const FastSearchOptions = (string: string) =>
 export const FilteredBooksOptions = (query: searchObject) =>
   infiniteQueryOptions({
     queryKey: ['filtered__Books', query],
-    queryFn: () => fetchBooks(async () => await client.api.books["filters"].$get({
-      /* //! */// @ts-expect-error query parsed
-      query
+    queryFn: ({ pageParam = 1 }) => fetchBooks(async () => await client.api.books["filters"].$post({
+      json: { ...query, PageNum: pageParam }
     })),
     getNextPageParam: ({ nextPage }) => nextPage,
     initialPageParam: 1

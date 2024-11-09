@@ -24,14 +24,17 @@ export const books = new Hono()
 
 
 
-  .get("/filters", zValidator("query", searchObjectSchema), async (c) => {
-    const query = c.req.valid("query")
+  .post("/filters", zValidator("json", searchObjectSchema), async (c) => {
+    const query = c.req.valid("json")
+    console.log("query.PageNum", query.PageNum)
+    console.log("🚀 ~ .get ~ query:", query)
     const { results, remains } = await db.filterBooks(query)
-    console.log("🚀 ~ .get ~ results:", results)
+    // console.log("🚀 ~ .get ~ results:", results)
+    console.log("🚀 ~ .post ~ remains:", remains)
 
     return c.json({
       results,
-      nextPage: remains ? ((query.PageNum || 1) + 1) : false
+      nextPage: remains ? ((query.PageNum || 1) + 1) : undefined
     })
   })
 
@@ -39,11 +42,12 @@ export const books = new Hono()
 
   .get("/BookSearch", zValidator("query", SearchQuerySchema), async (c) => {
     const query = c.req.valid("query")
+    console.log("🚀 ~ .get ~ query:", query)
     const { results, remains } = await db.search(query)
     console.log("🚀 ~ .get ~ results:", results)
     return c.json({
       results,
-      nextPage: remains ? ((query.PageNum || 1) + 1) : false
+      nextPage: remains ? ((query.PageNum || 1) + 1) : undefined
     })
 
   })

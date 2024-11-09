@@ -56,6 +56,23 @@
     --chart-5: 340 75% 55%;
   }
 }
+::-webkit-scrollbar {
+  @apply w-3  bg-transparent;
+}
+::-webkit-scrollbar-corner {
+  @apply hidden bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-accent rounded-full;
+}
+.no-scrollBar {
+  @apply [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:bg-transparent;
+}
+* {
+  transition: 0.3s ease-out;
+  transition-property: bottom;
+}
+
 @layer base {
   * {
     @apply border-border;
