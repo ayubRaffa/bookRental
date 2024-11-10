@@ -24,12 +24,12 @@ export const BookFullDetailsSchema = z.object({
     name: ContributorSchema.shape.name,
     profileImageUrl: ContributorSchema.shape.profileImageUrl,
     role: ContributorSchema.shape.role
-  }),
+  }).array(),
   secondaryContributors: z.object({
     name: ContributorSchema.shape.name,
     profileImageUrl: ContributorSchema.shape.profileImageUrl,
     role: ContributorSchema.shape.role
-  })
+  }).array()
 })
 
 export const contributorFastSearchSchema = z.object({
@@ -41,6 +41,7 @@ export const contributorFastSearchSchema = z.object({
 })
 
 export const ArticleBooksSchema = z.object({
+  _id: z.string(),
   searchType: z.literal("book"),
   isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
   addedDate: bookSchema.shape.addedDate,
@@ -54,7 +55,7 @@ export const ArticleBooksSchema = z.object({
     imageUrl: bookDetailsSchema.shape.imageUrl,
     inLanguage: bookDetailsSchema.shape.inLanguage,
     reviewsCount: bookDetailsSchema.shape.reviewsCount,
-    work: z.object({ statsRatingSchema: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() })
+    work: z.object({ statsRating: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() })
   })
 })
 

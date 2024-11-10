@@ -8,7 +8,7 @@ import { client, fetchBooks } from './client.js'
 
 export const BookDetailsOptions = (id: string) => queryOptions({
   queryKey: ['Book', id],
-  queryFn: () => fetchBooks(async () => await client.api.books.info[':id{^[0-9a-fA-F]{24}$}'].$get({
+  queryFn: () => fetchBooks(async () => await client.api.books.info[':id'].$get({
     param: { id }
   })),
 })

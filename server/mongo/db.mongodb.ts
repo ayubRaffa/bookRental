@@ -33,7 +33,7 @@ const projects = {
       inLanguage: 1,
       reviewsCount: 1,
       work: {
-        statsRatingSchema: {
+        statsRating: {
           averageRating: 1,
           ratingsCount: 1
         }
@@ -285,7 +285,7 @@ export default {
 
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
 
-    BookFullDetailsSchema.parse(result)
+    BookFullDetailsSchema.array().parse(result)
 
     return result[0]
   },

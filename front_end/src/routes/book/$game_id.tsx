@@ -2,6 +2,7 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { BookDetailsOptions } from '../../queries/options'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { PostErrorComponent } from '@/error'
 
 export const Route = createFileRoute('/book/$game_id')({
   component: Game,
@@ -20,24 +21,21 @@ export const Route = createFileRoute('/book/$game_id')({
     console.log('🚀 ~ errorComponent ~ error:', error)
     // const router = useRouter()
     return (
-      <div>
-        errorComponent({error.message})
-        <button
-          onClick={() => {
-            reset()
-            // router.invalidate()
-          }}
-        >
-          reset
-        </button>
-      </div>
+      <PostErrorComponent error={error} reset={reset} />
     )
   },
 })
 
 function Game() {
   const game_id = Route.useParams().game_id
-  const res = useSuspenseQuery(BookDetailsOptions(game_id))
-  console.log('🚀 ~ Game ~ data:', res)
-  return <h1>{res.data.details.titleComplete}</h1>
+  const { data } = useSuspenseQuery(BookDetailsOptions(game_id))
+  return (
+    <div className='flex flex-col items-center py-6 gap-3'>
+      <div className="">
+        <img src={data.details.imageUrl} alt="" className='w-full rounded-2xl' />
+      </div>
+      <h2 className='font-bold text-xl' >{data.details.titleComplete}</h2>
+      <span>{data.primaryContributor[0].name} </span>
+    </div>
+  )
 }

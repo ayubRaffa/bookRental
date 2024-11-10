@@ -64,8 +64,9 @@ export const books = new Hono()
 
 
 
-  .get("/info/:id{^[0-9a-fA-F]{24}$}", async (c) => {
+  .get("/info/:id", async (c) => {
     const id = c.req.param('id')
+    console.log("🚀 ~ .get ~ id:", id)
     // if (!isValidMongoDbId(id)) throw new HTTPException(400, { message: "id is not valid" })
     const results = await db.getGameDetails(id)
     return c.json(results)

@@ -36,7 +36,7 @@ function Component() {
           <Fragment key={`GamesData?.pages_${group.nextPage}`}>
             <div>
               <small>books</small>
-              <div>
+              <div className='articlesContainer'>
                 {group?.results.map((article) => (
                   <Fragment
                     key={`GamesData?.pages_article_${article.details.title}`}

@@ -18,7 +18,7 @@ export function Aside({ active, setActive }: {
       >
 
         <div
-          className="relative border-2 bg-accent bg-gradient-to-b from-secondary  md:px-0 px-8 z-20 flex flex-col justify-start items-stretch h-full max-h-screen "
+          className="relative bg-gradient-to-b to-background from-accent  md:px-0 px-8 z-20 flex flex-col justify-start items-stretch h-full max-h-screen "
         >
           <div className="absolute  right-0 m-[.6rem] sm:m-[1.2rem] ">
             <div className="w-16 sm:w-20 md:w-28  aspect-[5/2]">

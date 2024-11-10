@@ -1,21 +1,26 @@
+/* @import url("https://unpkg.com/typeface-gabriela@1.1.13/index.css");
+@import url("https://unpkg.com/typeface-comfortaa@1.1.13/index.css");
+@import url("https://unpkg.com/typeface-nova-slim@1.1.13/index.css"); */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 0, 0%, 98%;
+    --foreground: 0, 0%, 10%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
+    --primary: 210, 60%, 95%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
+    --secondary: 120, 100%, 75%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
+    --accent: 30, 40%, 84%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -42,7 +47,7 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --accent: 30, 100%, 10%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -56,6 +61,7 @@
     --chart-5: 340 75% 55%;
   }
 }
+
 ::-webkit-scrollbar {
   @apply w-3  bg-transparent;
 }
@@ -68,10 +74,19 @@
 .no-scrollBar {
   @apply [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:bg-transparent;
 }
+.articlesContainer {
+  /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
+  @apply grid gap-4 grid-cols-2 items-end;
+}
 * {
+  /* --font-head2: gabriela;
+  --font-spans: Nova Slim; */
   transition: 0.3s ease-out;
   transition-property: bottom;
 }
+/* span {
+  font-family: var(--font-spans);
+} */
 
 @layer base {
   * {
