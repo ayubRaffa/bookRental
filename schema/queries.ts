@@ -16,15 +16,15 @@ export const recommandationsSchema = z.enum(["popular-now", "recently-added", "f
 // ! filters and sort
 
 export const searchObjectSchema = z.object({
-  PageNum: fallback(z.number().min(1), 1).optional(),
-  inLang: fallback(inLanguage.array(), []).optional(),
-  format: fallback(bookFormat.array(), []).optional(),
-  subGenres: fallback(z.array(z.string()), []).optional(),
-  primaryGenres: fallback(primaryGenres, []).optional(),
-  value_level: fallback(book_Value_level, 1).optional(),
-  copyCondition: fallback(copyCondition.array(), []).optional(),
-  isCopyAvailable: fallback(z.boolean(), false).optional(),
-  sortBy: fallback(sortBy, "recently-added").optional()
+  PageNum: fallback(z.number().min(1).optional(), 1),
+  inLang: fallback(inLanguage.array().optional(), []),
+  format: fallback(bookFormat.array().optional(), []),
+  subGenres: fallback(z.array(z.string()).optional(), []),
+  primaryGenres: fallback(primaryGenres.optional(), []),
+  value_level: fallback(book_Value_level.optional(), 1),
+  copyCondition: fallback(copyCondition.array().optional(), []),
+  isCopyAvailable: fallback(z.boolean().optional(), false),
+  sortBy: fallback(sortBy.optional(), "recently-added")
 })
 
 export const SearchQuerySchema = z.object({

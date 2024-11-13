@@ -2,7 +2,7 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
 import { type searchObject, type searchQuery } from '../../../utils/types.js'
-import { client, fetchBooks } from './client.js'
+import { client, fetchBooks } from './hcClient.js'
 
 
 
@@ -55,4 +55,10 @@ export const FilteredBooksOptions = (query: searchObject) =>
   })
 
 
+export const GenresOptions = () =>
+  queryOptions({
+    queryKey: ['genres'],
+    queryFn: () => fetchBooks(async () => await client.api.books.subGenres.$get()),
+    // enabled: !!string,
+  })
 

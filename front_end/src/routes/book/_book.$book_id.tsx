@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
-import { BookDetailsOptions } from '../../queries/options'
+import { BookDetailsOptions } from '../../lib/queriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { PostErrorComponent } from '@/error'
+import { PostErrorComponent } from '@/ui/Error'
 import DOMPurify from 'dompurify'
 
 export const Route = createFileRoute('/book/_book/$book_id')({

@@ -240,7 +240,7 @@ async function BookData(webUrl: string) {
 
 
     console.log("🚀 ~ bookGenres: 1", bookGenres)
-    bookGenres = bookGenres.filter((e: string) => !e.includes(primaryGenres))
+    bookGenres = bookGenres.filter((e: any) =>  !primaryGenres.find(ee=> (/non.+fiction|fiction|children|classic|drama|crime/i).test(ee) ) )
     console.log("🚀 ~ bookGenres: 2", bookGenres)
 
 
@@ -250,7 +250,7 @@ async function BookData(webUrl: string) {
       language.name = readlineSync.question("lang : ")
     }
 
-    const bookData: BookType = {
+    const bookData: Book = {
       _id: newBook_id,
       details: {
         LegacyId,

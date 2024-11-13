@@ -2,15 +2,12 @@ import {
   createFileRoute,
   Link,
   Outlet,
-  useLoaderData,
-  useLocation,
   useRouteContext,
   useRouter,
-  useRouterState,
 } from '@tanstack/react-router'
 import { primaryGenres as G } from '../../../../schema/queries'
 import { z } from 'zod'
-import { Context } from '../__root'
+
 
 const primaryGenres: z.infer<typeof G> = [
   "Children's-literatures",
@@ -61,20 +58,16 @@ export const Route = createFileRoute('/books/_Books')({
               }}
             >
               <strong
-                className={`${user?.preferences.primaryGenres.includes(e) ? 'border-destructive border-b-2' : '  border-border'} text-accent-foreground  border-b rounded-md  shadow-sm p-3`}
+                className={`${user?.preferences.primaryGenres.includes(e)
+                  ? 'border-destructive border-b-2'
+                  : 'border-border'}
+                    text-accent-foreground  border-b rounded-md  shadow-sm p-3`}
               >
                 {e}
               </strong>
             </button>
           ))}
         </div>
-
-        <div>
-          <Link to="/books/filter" search={{ copyCondition: ['like-new'] }}>
-            filter
-          </Link>
-        </div>
-
         <Outlet />
       </div>
     )

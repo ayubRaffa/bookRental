@@ -77,7 +77,9 @@ const projects = {
 export default {
   connectToGamesDB: async () => {
     try {
+      if (c) return;
       c = await connect(mongoDbClient)
+      console.count("connected")
       c.Books.createIndex(
         { 'details.titleComplete': 'text', "details.isbn": 'text' },
         { name: 'text.name_alternative_names' },
@@ -100,7 +102,7 @@ export default {
     // c.Books().find({ "details": { "publicationTime"} })
     const result = await c.Books.distinct('details.subGenres',/*  { 'details.genres': { $ne: null } }, */)
     if (!result || result.length === 0) throw new HTTPException(500)
-    return result.sort()
+    return result.sort() as string[]
   },
   getAllFormats: async () => {
     const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
@@ -119,19 +121,19 @@ export default {
 
 
     const results = await c.Books.find({
-      ...(format && {
+      ...(format?.length && {
         "details.format": { $all: format }
       }),
-      ...(copyCondition && {
+      ...(copyCondition?.length && {
         "details.copyCondition": { $all: copyCondition }
       }),
-      ...(inLang && {
+      ...(inLang?.length && {
         "details.inLanguage": { $all: inLang }
       }),
-      ...(primaryGenres && {
+      ...(primaryGenres?.length && {
         "details.primaryGenres": { $all: primaryGenres }
       }),
-      ...(subGenres && {
+      ...(subGenres?.length && {
         "details.subGenres": { $all: subGenres }
       })
     }).project<ArticleBooks>(

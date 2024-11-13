@@ -3,22 +3,18 @@ import {
   Link,
   Outlet,
   createRootRouteWithContext,
-  useRouteContext,
-  useRouter,
   useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClient } from '@tanstack/react-query'
 import { LuLoader } from "react-icons/lu";
-import { FaBars, FaBeer, FaBook, FaTimes } from 'react-icons/fa';
-import { AiOutlineBars } from "react-icons/ai";
 import { Aside } from '@/ui/Aside';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from '@/ui/Navbar';
-import { bookDetails } from '../../../utils/types'
-import { user, useUser } from '@/utils/utils';
-// useUser
+import { useUser } from '@/lib/user';
+
+
 export interface Context {
   queryClient: QueryClient,
   userState: ReturnType<typeof useUser> | [undefined, undefined]
@@ -67,10 +63,10 @@ function RootComponent() {
   }, [status])
 
   return (
-    <div className='App arabic'>
+    <div className='max-w-[100vw] overscroll-none'>
       <Navbar active={active} setActive={setActive} />
 
-      <div className="relative min-h-screen max-w-5xl mx-auto p-4 md:6 lg:10">
+      <div className="relative min-h-screen max-w-5xl mx-auto p-4 md:p-6 lg:p-10">
         <Aside active={active} setActive={setActive} />
         <div className="">
           <Outlet />

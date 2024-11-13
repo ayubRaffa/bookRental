@@ -1,17 +1,13 @@
-import { RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
+import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { CACHES } from './utils/variables'
-// import { ServerError } from '../../server/utils/types'
 import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
-// import { compress, decompress } from 'lz-string'
 import "./index.css"
-// import { user, useUser } from './utils/utils'
-import { useEffect, useState } from 'react'
-import { user, useUser } from './utils/utils'
+import { useUser } from './lib/user'
 
 
 
@@ -54,12 +50,16 @@ const router = createRouter({
     queryClient,
     userState: [undefined, undefined],
   },
+  defaultPendingComponent: () => (
+    <div>loading</div>
+  ),
   // defaultOnCatch(error, errorInfo) {
   //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
   //   console.error("🚀 ~ defaultOnCatch ~ error:", error)
 
   // },
-  defaultPreload: 'intent',
+  // defaultPreloadDelay: Infinity,
+  defaultPreload: false,
   // Since we're using React Query, we don't want loader calls to ever be stale
   // This will ensure that the loader is always called when the route is preloaded or visited
   defaultPreloadStaleTime: 0,
