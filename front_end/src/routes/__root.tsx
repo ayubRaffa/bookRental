@@ -3,6 +3,7 @@ import {
   Link,
   Outlet,
   createRootRouteWithContext,
+  useRouteContext,
   useRouter,
   useRouterState,
 } from '@tanstack/react-router'
@@ -14,10 +15,16 @@ import { FaBars, FaBeer, FaBook, FaTimes } from 'react-icons/fa';
 import { AiOutlineBars } from "react-icons/ai";
 import { Aside } from '@/ui/Aside';
 import { useCallback, useEffect, useState } from 'react';
+import Navbar from '@/ui/Navbar';
+import { bookDetails } from '../../../utils/types'
+import { user, useUser } from '@/utils/utils';
+// useUser
+export interface Context {
+  queryClient: QueryClient,
+  userState: ReturnType<typeof useUser> | [undefined, undefined]
+}
 
-export const Route = createRootRouteWithContext<{
-  queryClient: QueryClient
-}>()({
+export const Route = createRootRouteWithContext<Context>()({
   component: RootComponent,
   onError(err) {
     console.log("🚀 ~ onError ~ err:", err.message)
@@ -51,53 +58,27 @@ function RootComponent() {
 
   const { status } = useRouterState()
   const [active, setActive] = useState(false)
+  // const { user } = useRouteContext({ from: "/" })
+
+  // console.log('user', user)
 
   useEffect(() => {
     setActive(false)
   }, [status])
 
-
-
-
-  /*  const listener = useCallback(() => {
-     if (window.matchMedia('(max-width: 767px)').matches) { setBottom('100%') } else { setBottom('0px') }
-   }, [])
-   useEffect(() => {
-     window.addEventListener('resize', listener)
-     return () => {
-       window.removeEventListener('resize', listener)
-     }
-   }, [listener]) */
-
-
   return (
-    <>
-      <nav className="p-3 flex gap-4 text-lg bg-accent items-center min-h-full max-w-full">
+    <div className='App arabic'>
+      <Navbar active={active} setActive={setActive} />
 
-        <button
-          type="button"
-          onClick={() => {
-            setActive(e => !e)
-          }}
-          className=""
-        >
-          {active
-            ? <FaTimes className="text-3xl" />
-            : <FaBars className=" text-3xl text-black" />}
-        </button>
-        <input type="text" placeholder='jdsfk skdfjkds' />
-        <FaBook />
-
-
-      </nav>
-      <hr />
-      <div className="relative min-h-screen">
+      <div className="relative min-h-screen max-w-5xl mx-auto p-4 md:6 lg:10">
         <Aside active={active} setActive={setActive} />
+        <div className="">
+          <Outlet />
+        </div>
 
-        <Outlet />
       </div>
       {/* <ReactQueryDevtools /> */}
       <TanStackRouterDevtools position="bottom-right" />
-    </>
+    </div>
   )
 }

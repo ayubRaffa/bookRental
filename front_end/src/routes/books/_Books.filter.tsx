@@ -8,15 +8,25 @@ import { Fragment } from 'react'
 import { searchObjectSchema } from '../../../../schema/queries'
 import { BookArticle } from '@/ui/BookArticle'
 
-export const Route = createFileRoute('/books/_pathless/filter')({
+export const Route = createFileRoute('/books/_Books/filter')({
   component: Component,
   validateSearch: zodSearchValidator(searchObjectSchema),
   loaderDeps({ search }) {
     return { search }
   },
-  loader({ context: { queryClient }, deps: { search } }) {
-    console.log('🚀 ~ loader ~ deps:', search)
-    return queryClient.ensureInfiniteQueryData(FilteredBooksOptions(search))
+  loader({
+    context: {
+      queryClient,
+      userState: { '0': user },
+    },
+    deps: { search },
+  }) {
+    return queryClient.ensureInfiniteQueryData(
+      FilteredBooksOptions({
+        ...search,
+        primaryGenres: user?.preferences.primaryGenres,
+      }),
+    )
   },
   errorComponent: ({ error, reset }) => {
     return <PostErrorComponent error={error} reset={reset} />
@@ -36,7 +46,7 @@ function Component() {
           <Fragment key={`GamesData?.pages_${group.nextPage}`}>
             <div>
               <small>books</small>
-              <div className='articlesContainer'>
+              <div className="articlesContainer">
                 {group?.results.map((article) => (
                   <Fragment
                     key={`GamesData?.pages_article_${article.details.title}`}

@@ -1,10 +1,30 @@
-/* @import url("https://unpkg.com/typeface-gabriela@1.1.13/index.css");
+@import url("https://unpkg.com/typeface-gabriela@1.1.13/index.css");
 @import url("https://unpkg.com/typeface-comfortaa@1.1.13/index.css");
-@import url("https://unpkg.com/typeface-nova-slim@1.1.13/index.css"); */
+@import url("https://unpkg.com/typeface-nova-slim@1.1.13/index.css");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: BreatheFireIv;
+  /* src: url("./assets/fonts/MetalVengeanceItalic.woff2") format('woff2'); */
+  src: url("./assets/fonts/BreatheFireIv.ttf") format("woff");
+}
+@font-face {
+  font-family: Fondamento;
+  src: url("./assets/fonts/Fondamento-Regular.ttf") format("woff2");
+}
+
+/* //*arabic fonts */
+@font-face {
+  font-family: ar_head2;
+  src: url("./assets/fonts/Sheba Regular.ttf") format("woff2");
+}
+@font-face {
+  font-family: ar_spans;
+  src: url("./assets/fonts/All-Genders-Regular-v4.woff2") format("woff2");
+}
 
 @layer base {
   :root {
@@ -16,12 +36,12 @@
     --popover-foreground: 240 10% 3.9%;
     --primary: 210, 60%, 95%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 120, 100%, 75%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 30, 4%, 10%;
+    --secondary-foreground: 30, 2%, 16%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
     --accent: 30, 40%, 84%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent-foreground: 14, 33%, 53%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
@@ -33,6 +53,23 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+
+    /*  * fonts */
+    --font-p: Comfortaa;
+    --font-head1: BreatheFireIv;
+    --font-space-head2: 0em;
+    --font-head2: gabriela;
+    --font-spans: Fondamento;
+  }
+  .arabic {
+    --font-head2: ar_head2;
+    --font-spans: ar_spans;
+    --font-space-head2: 0.04em;
+  }
+  .arabic span,
+  .arabic strong,
+  .arabic small {
+    letter-spacing: 0.02em;
   }
   .dark {
     --background: 240 10% 3.9%;
@@ -60,6 +97,84 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
   }
+  p {
+    line-height: 1.5rem;
+    word-spacing: 0.15rem;
+    font-family: var(--font-p);
+    font-size: clamp(0.9em, calc(0.9em + 0.2vw), 1.2em);
+    font-weight: 400;
+  }
+  h1 {
+    font-size: clamp(1.5em, calc(1.5em + 3vw), 3.5em);
+    font-family: var(--font-head1);
+    text-transform: capitalize;
+    line-height: clamp(1em, calc(1em + 6vh), 1.3em);
+  }
+  h2 {
+    font-family: var(--font-head2);
+    font-size: clamp(1.3em, calc(1.3em + 2vw), 2.5em);
+    text-transform: capitalize;
+    font-weight: lighter;
+    letter-spacing: 1px;
+  }
+  h3 {
+    font-family: var(--font-head2);
+    font-size: clamp(1.1em, calc(1.1em + 1vw), 2em);
+    line-height: 2.4rem;
+    text-transform: capitalize;
+    letter-spacing: var(--font-space-head2);
+    font-weight: 600;
+  }
+  h4 {
+    font-size: clamp(1em, calc(1em + 0.5vw), 1.6em);
+    font-family: var(--font-head2);
+    letter-spacing: var(--font-space-head2);
+    font-weight: 600;
+  }
+  h5 {
+    font-size: clamp(1em, calc(1em + 0.2vw), 1.5em);
+    font-family: var(--font-head2);
+    letter-spacing: var(--font-space-head2);
+    font-weight: 600;
+  }
+  strong {
+    letter-spacing: 0.05em;
+    font-family: var(--font-spans);
+    font-weight: 800;
+  }
+  b {
+    font-family: var(--font-head2);
+    letter-spacing: var(--font-space-head2);
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+  em,
+  q {
+    font-family: var(--font-spans);
+    font-size: 10px;
+  }
+  span {
+    font-family: var(--font-spans);
+    font-size: 0.85rem;
+    line-height: 0.9rem;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+  }
+  ul {
+    list-style: none;
+  }
+  li {
+    font-family: var(--font-p);
+    font-weight: 500;
+    /* letter-spacing: 0.0em; */
+  }
+  em {
+    font-style: italic;
+  }
+  small {
+    font-family: var(--font-spans);
+    @apply text-sm opacity-70 font-light;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -76,7 +191,7 @@
 }
 .articlesContainer {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-  @apply grid gap-4 grid-cols-2 items-end;
+  @apply grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 items-end;
 }
 * {
   /* --font-head2: gabriela;

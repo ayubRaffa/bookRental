@@ -73,3 +73,10 @@ export const books = new Hono()
   })
 
 
+  .get("/subGenres", async (c) => {
+    const results = await db.getAllSubGenres()
+    return c.json(results)
+  })
+
+
+

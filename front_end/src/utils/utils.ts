@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import { bookDetails } from '../../../utils/types'
+
+
 // import { RefObject } from 'react'
 // import { differenceInYears, intervalToDuration, parse } from 'date-fns'
 // import { TFunction } from 'i18next'
@@ -90,3 +94,72 @@
 // }
 
 // export const osSpaceNeeded = () => 75
+
+export const useUser = () => useState(user)
+
+export const user: user = {
+  auth: {
+    status: 'loggedOut',
+    userInfo: undefined,
+    login(userInfo: userInfo) {
+      user.auth.userInfo = userInfo
+      user.auth.status = 'loggedIn'
+      return Object.create(user)
+    },
+    logout() {
+      user.auth.userInfo = undefined
+      user.auth.status = 'loggedOut'
+      return undefined
+    },
+  },
+  preferences: {
+    primaryGenres: ["Crime & Mystery"]
+  },
+  updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => {
+    if (user.preferences[t].includes(p)) {
+      user.preferences[t] = user.preferences[t].filter((it) => it !== p)
+    } else {
+      user.preferences[t].push(p)
+    }
+    return Object.create(user)
+
+  }
+}
+
+// export const useUser = user
+
+
+export interface user {
+  auth: {
+    status: 'loggedIn' | 'loggedOut'
+    userInfo: userInfo | undefined,
+    login: (userInfo: userInfo) => user,
+    logout: () => undefined,
+  }
+  preferences: {
+    primaryGenres: bookDetails["primaryGenres"]
+  },
+  updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => user
+  // updatePreferences: (preferences: Preferences) => {
+  // }
+}
+
+interface Preferences {
+  p: "primaryGenres",
+  t: user["preferences"]["primaryGenres"]
+}
+
+
+export interface userInfo {
+  userName: string
+  email: string
+  token: string
+  password: string
+  ageDate: string
+  userLang?: string
+  FavPrimaryGenres?: string[],
+  limits?: {
+    ordersLeft: number
+    maxOrders: number
+  }
+}

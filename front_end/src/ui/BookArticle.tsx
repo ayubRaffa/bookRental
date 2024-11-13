@@ -3,7 +3,7 @@ import { ArticleBooks } from '../../../utils/types'
 
 
 export function BookArticle({ book }: { book: ArticleBooks, },) {
-  console.log("🚀 ~ BookArticle ~ book:", book)
+  // console.log("🚀 ~ BookArticle ~ book:", book)
   return (
     <>
       <article
@@ -11,8 +11,8 @@ export function BookArticle({ book }: { book: ArticleBooks, },) {
       >
         <Link
           className='flex flex-col items-center gap-2'
-          to='/book/$game_id' params={{
-            game_id: book._id
+          to='/book/$book_id' params={{
+            book_id: book._id
           }}
         >
           <div className="relative z-0 aspect-square w-40 py-6 pl-5 pr-4  ">
@@ -26,7 +26,7 @@ export function BookArticle({ book }: { book: ArticleBooks, },) {
             />
           </div>
           <div className="text-center">
-            <h2 className='font-bold'>{book.details.title} </h2>
+            <h4 className='font-bold'>{book.details.title} </h4>
             <span>{book.details.work.statsRating?.averageRating} </span>
           </div>
         </Link>

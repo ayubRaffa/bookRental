@@ -14,11 +14,11 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as IndexImport } from './routes/index'
-import { Route as BooksPathlessImport } from './routes/books/_pathless'
-import { Route as BookPathlessImport } from './routes/book/_pathless'
-import { Route as BookGameidImport } from './routes/book/$game_id'
-import { Route as BooksPathlessSearchImport } from './routes/books/_pathless.search'
-import { Route as BooksPathlessFilterImport } from './routes/books/_pathless.filter'
+import { Route as BooksBooksImport } from './routes/books/_Books'
+import { Route as BookBookImport } from './routes/book/_book'
+import { Route as BooksBooksSearchImport } from './routes/books/_Books.search'
+import { Route as BooksBooksFilterImport } from './routes/books/_Books.filter'
+import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
 
 // Create Virtual Routes
 
@@ -45,32 +45,32 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const BooksPathlessRoute = BooksPathlessImport.update({
-  id: '/_pathless',
+const BooksBooksRoute = BooksBooksImport.update({
+  id: '/_Books',
   getParentRoute: () => BooksRoute,
 } as any)
 
-const BookPathlessRoute = BookPathlessImport.update({
-  id: '/_pathless',
+const BookBookRoute = BookBookImport.update({
+  id: '/_book',
   getParentRoute: () => BookRoute,
 } as any)
 
-const BookGameidRoute = BookGameidImport.update({
-  id: '/book/$game_id',
-  path: '/book/$game_id',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const BooksPathlessSearchRoute = BooksPathlessSearchImport.update({
+const BooksBooksSearchRoute = BooksBooksSearchImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => BooksPathlessRoute,
+  getParentRoute: () => BooksBooksRoute,
 } as any)
 
-const BooksPathlessFilterRoute = BooksPathlessFilterImport.update({
+const BooksBooksFilterRoute = BooksBooksFilterImport.update({
   id: '/filter',
   path: '/filter',
-  getParentRoute: () => BooksPathlessRoute,
+  getParentRoute: () => BooksBooksRoute,
+} as any)
+
+const BookBookBookidRoute = BookBookBookidImport.update({
+  id: '/$book_id',
+  path: '/$book_id',
+  getParentRoute: () => BookBookRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
@@ -84,13 +84,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    '/book/$game_id': {
-      id: '/book/$game_id'
-      path: '/book/$game_id'
-      fullPath: '/book/$game_id'
-      preLoaderRoute: typeof BookGameidImport
-      parentRoute: typeof rootRoute
-    }
     '/book': {
       id: '/book'
       path: '/book'
@@ -98,11 +91,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookImport
       parentRoute: typeof rootRoute
     }
-    '/book/_pathless': {
-      id: '/book/_pathless'
+    '/book/_book': {
+      id: '/book/_book'
       path: '/book'
       fullPath: '/book'
-      preLoaderRoute: typeof BookPathlessImport
+      preLoaderRoute: typeof BookBookImport
       parentRoute: typeof BookRoute
     }
     '/books': {
@@ -112,136 +105,153 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksImport
       parentRoute: typeof rootRoute
     }
-    '/books/_pathless': {
-      id: '/books/_pathless'
+    '/books/_Books': {
+      id: '/books/_Books'
       path: '/books'
       fullPath: '/books'
-      preLoaderRoute: typeof BooksPathlessImport
+      preLoaderRoute: typeof BooksBooksImport
       parentRoute: typeof BooksRoute
     }
-    '/books/_pathless/filter': {
-      id: '/books/_pathless/filter'
+    '/book/_book/$book_id': {
+      id: '/book/_book/$book_id'
+      path: '/$book_id'
+      fullPath: '/book/$book_id'
+      preLoaderRoute: typeof BookBookBookidImport
+      parentRoute: typeof BookBookImport
+    }
+    '/books/_Books/filter': {
+      id: '/books/_Books/filter'
       path: '/filter'
       fullPath: '/books/filter'
-      preLoaderRoute: typeof BooksPathlessFilterImport
-      parentRoute: typeof BooksPathlessImport
+      preLoaderRoute: typeof BooksBooksFilterImport
+      parentRoute: typeof BooksBooksImport
     }
-    '/books/_pathless/search': {
-      id: '/books/_pathless/search'
+    '/books/_Books/search': {
+      id: '/books/_Books/search'
       path: '/search'
       fullPath: '/books/search'
-      preLoaderRoute: typeof BooksPathlessSearchImport
-      parentRoute: typeof BooksPathlessImport
+      preLoaderRoute: typeof BooksBooksSearchImport
+      parentRoute: typeof BooksBooksImport
     }
   }
 }
 
 // Create and export the route tree
 
+interface BookBookRouteChildren {
+  BookBookBookidRoute: typeof BookBookBookidRoute
+}
+
+const BookBookRouteChildren: BookBookRouteChildren = {
+  BookBookBookidRoute: BookBookBookidRoute,
+}
+
+const BookBookRouteWithChildren = BookBookRoute._addFileChildren(
+  BookBookRouteChildren,
+)
+
 interface BookRouteChildren {
-  BookPathlessRoute: typeof BookPathlessRoute
+  BookBookRoute: typeof BookBookRouteWithChildren
 }
 
 const BookRouteChildren: BookRouteChildren = {
-  BookPathlessRoute: BookPathlessRoute,
+  BookBookRoute: BookBookRouteWithChildren,
 }
 
 const BookRouteWithChildren = BookRoute._addFileChildren(BookRouteChildren)
 
-interface BooksPathlessRouteChildren {
-  BooksPathlessFilterRoute: typeof BooksPathlessFilterRoute
-  BooksPathlessSearchRoute: typeof BooksPathlessSearchRoute
+interface BooksBooksRouteChildren {
+  BooksBooksFilterRoute: typeof BooksBooksFilterRoute
+  BooksBooksSearchRoute: typeof BooksBooksSearchRoute
 }
 
-const BooksPathlessRouteChildren: BooksPathlessRouteChildren = {
-  BooksPathlessFilterRoute: BooksPathlessFilterRoute,
-  BooksPathlessSearchRoute: BooksPathlessSearchRoute,
+const BooksBooksRouteChildren: BooksBooksRouteChildren = {
+  BooksBooksFilterRoute: BooksBooksFilterRoute,
+  BooksBooksSearchRoute: BooksBooksSearchRoute,
 }
 
-const BooksPathlessRouteWithChildren = BooksPathlessRoute._addFileChildren(
-  BooksPathlessRouteChildren,
+const BooksBooksRouteWithChildren = BooksBooksRoute._addFileChildren(
+  BooksBooksRouteChildren,
 )
 
 interface BooksRouteChildren {
-  BooksPathlessRoute: typeof BooksPathlessRouteWithChildren
+  BooksBooksRoute: typeof BooksBooksRouteWithChildren
 }
 
 const BooksRouteChildren: BooksRouteChildren = {
-  BooksPathlessRoute: BooksPathlessRouteWithChildren,
+  BooksBooksRoute: BooksBooksRouteWithChildren,
 }
 
 const BooksRouteWithChildren = BooksRoute._addFileChildren(BooksRouteChildren)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/book/$game_id': typeof BookGameidRoute
-  '/book': typeof BookPathlessRoute
-  '/books': typeof BooksPathlessRouteWithChildren
-  '/books/filter': typeof BooksPathlessFilterRoute
-  '/books/search': typeof BooksPathlessSearchRoute
+  '/book': typeof BookBookRouteWithChildren
+  '/books': typeof BooksBooksRouteWithChildren
+  '/book/$book_id': typeof BookBookBookidRoute
+  '/books/filter': typeof BooksBooksFilterRoute
+  '/books/search': typeof BooksBooksSearchRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/book/$game_id': typeof BookGameidRoute
-  '/book': typeof BookPathlessRoute
-  '/books': typeof BooksPathlessRouteWithChildren
-  '/books/filter': typeof BooksPathlessFilterRoute
-  '/books/search': typeof BooksPathlessSearchRoute
+  '/book': typeof BookBookRouteWithChildren
+  '/books': typeof BooksBooksRouteWithChildren
+  '/book/$book_id': typeof BookBookBookidRoute
+  '/books/filter': typeof BooksBooksFilterRoute
+  '/books/search': typeof BooksBooksSearchRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/book/$game_id': typeof BookGameidRoute
   '/book': typeof BookRouteWithChildren
-  '/book/_pathless': typeof BookPathlessRoute
+  '/book/_book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
-  '/books/_pathless': typeof BooksPathlessRouteWithChildren
-  '/books/_pathless/filter': typeof BooksPathlessFilterRoute
-  '/books/_pathless/search': typeof BooksPathlessSearchRoute
+  '/books/_Books': typeof BooksBooksRouteWithChildren
+  '/book/_book/$book_id': typeof BookBookBookidRoute
+  '/books/_Books/filter': typeof BooksBooksFilterRoute
+  '/books/_Books/search': typeof BooksBooksSearchRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/book/$game_id'
     | '/book'
     | '/books'
+    | '/book/$book_id'
     | '/books/filter'
     | '/books/search'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/book/$game_id'
     | '/book'
     | '/books'
+    | '/book/$book_id'
     | '/books/filter'
     | '/books/search'
   id:
     | '__root__'
     | '/'
-    | '/book/$game_id'
     | '/book'
-    | '/book/_pathless'
+    | '/book/_book'
     | '/books'
-    | '/books/_pathless'
-    | '/books/_pathless/filter'
-    | '/books/_pathless/search'
+    | '/books/_Books'
+    | '/book/_book/$book_id'
+    | '/books/_Books/filter'
+    | '/books/_Books/search'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BookGameidRoute: typeof BookGameidRoute
   BookRoute: typeof BookRouteWithChildren
   BooksRoute: typeof BooksRouteWithChildren
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BookGameidRoute: BookGameidRoute,
   BookRoute: BookRouteWithChildren,
   BooksRoute: BooksRouteWithChildren,
 }
@@ -259,7 +269,6 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/book/$game_id",
         "/book",
         "/books"
       ]
@@ -267,40 +276,44 @@ export const routeTree = rootRoute
     "/": {
       "filePath": "index.tsx"
     },
-    "/book/$game_id": {
-      "filePath": "book/$game_id.tsx"
-    },
     "/book": {
       "filePath": "book",
       "children": [
-        "/book/_pathless"
+        "/book/_book"
       ]
     },
-    "/book/_pathless": {
-      "filePath": "book/_pathless.tsx",
-      "parent": "/book"
+    "/book/_book": {
+      "filePath": "book/_book.tsx",
+      "parent": "/book",
+      "children": [
+        "/book/_book/$book_id"
+      ]
     },
     "/books": {
       "filePath": "books",
       "children": [
-        "/books/_pathless"
+        "/books/_Books"
       ]
     },
-    "/books/_pathless": {
-      "filePath": "books/_pathless.tsx",
+    "/books/_Books": {
+      "filePath": "books/_Books.tsx",
       "parent": "/books",
       "children": [
-        "/books/_pathless/filter",
-        "/books/_pathless/search"
+        "/books/_Books/filter",
+        "/books/_Books/search"
       ]
     },
-    "/books/_pathless/filter": {
-      "filePath": "books/_pathless.filter.tsx",
-      "parent": "/books/_pathless"
+    "/book/_book/$book_id": {
+      "filePath": "book/_book.$book_id.tsx",
+      "parent": "/book/_book"
     },
-    "/books/_pathless/search": {
-      "filePath": "books/_pathless.search.tsx",
-      "parent": "/books/_pathless"
+    "/books/_Books/filter": {
+      "filePath": "books/_Books.filter.tsx",
+      "parent": "/books/_Books"
+    },
+    "/books/_Books/search": {
+      "filePath": "books/_Books.search.tsx",
+      "parent": "/books/_Books"
     }
   }
 }

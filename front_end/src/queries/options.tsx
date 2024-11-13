@@ -12,6 +12,12 @@ export const BookDetailsOptions = (id: string) => queryOptions({
     param: { id }
   })),
 })
+// export const FilterOptions = (id: string) => queryOptions({
+//   queryKey: ['Book', id],
+//   queryFn: () => fetchBooks(async () => await client.api.books.info[':id'].$get({
+//     param: { id }
+//   })),
+// })
 
 export const SearchOptions = (query: searchQuery) =>
   infiniteQueryOptions({

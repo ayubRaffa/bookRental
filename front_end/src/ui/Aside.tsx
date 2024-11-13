@@ -2,32 +2,39 @@ import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { LuArrowUp, LuArrowUpRightSquare, LuArrowUpZA } from "react-icons/lu";
-
+import { TfiAngleDoubleUp } from "react-icons/tfi";
+import { TfiClose } from "react-icons/tfi";
 export function Aside({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) {
 
-
-
-
   return (
     <>
       <aside
-        style={{ bottom: active ? "10rem" : "100%" }}
-        className="absolute right-0 left-0 top-0 no-scrollBar  rounded-b-lg overflow-hidden z-[100]"
+        style={{ bottom: active ? "0%" : "100%" }}
+        className=" fixed right-0 left-0 top-0 no-scrollBar  rounded-b-lg overflow-hidden z-[100]"
       >
 
         <div
-          className="relative bg-gradient-to-b to-background from-accent  md:px-0 px-8 z-20 flex flex-col justify-start items-stretch h-full max-h-screen "
+          className="relative border border-red-400 from-accent bg-background md:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch h-full max-h-screen "
         >
-          <div className="absolute  right-0 m-[.6rem] sm:m-[1.2rem] ">
-            <div className="w-16 sm:w-20 md:w-28  aspect-[5/2]">
-              {/* <img src={"Logo"} alt={`${"APP_INFO.name"} logo`} className="w-full h-full " /> */}
-              azer
+          <div className="flex justify-between py-4">
+            <button
+              onClick={() => {
+                setActive(e => !e)
+              }}
+              className="flex gap-3 items-center">
+              <TfiClose className="size-6" />
+              <span>close</span>
+            </button>
+            {/* //* logo */}
+            <div className="">
+              logo
             </div>
-            {/* <Logo width="100%" className=" fill-text text-xl" /> */}
           </div>
-          {/* //* pagination */}
+
+          <div className="border-b-2" />
+
           <div className="flex flex-col  gap-5 "
           >
 
@@ -64,10 +71,9 @@ export function Aside({ active, setActive }: {
             onClick={() => {
               setActive(e => !e)
             }}
-            className="absolute bottom-0 flex justify-center inset-x-0"
+            className="absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-5 bg-accent from-secondary"
           >
-            <LuArrowUp className="size-6" />
-
+            <TfiAngleDoubleUp className="size-7" />
           </button>
 
         </div>

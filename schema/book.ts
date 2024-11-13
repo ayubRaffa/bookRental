@@ -43,10 +43,10 @@ export const seriesSchema = z.object({
 export const ContributorSchema = z.object({
   _id: z.instanceof(ObjectId),
   name: z.string(),
-  profileImageUrl: z.union([z.string(), z.undefined()]),
+  profileImageUrl: z.string().nullable().optional(),
   legacyId: z.string().optional(),
   webUrl: z.string().optional(),
-  role: z.union([z.literal("Translator"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
+  role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
   // booksWritten_id: z.array(z.string())
 });
 
@@ -83,7 +83,7 @@ export const bookDetailsSchema = z.object({
   isbn: z.string().nullable(),
   isbn13: z.string().nullable(),
   subGenres: z.array(z.string()),
-  primaryGenres: primaryGenres.array(),
+  primaryGenres: primaryGenres,
   description: z.string(),
   publicationTime: z.number().nullable(),
   imageUrl: z.string(),

@@ -9,7 +9,7 @@ import { BookArticle } from '@/ui/BookArticle'
 import { ContributorArticle } from '@/ui/ContributorArticle'
 import { SeriesArticle } from '@/ui/SeriesArticle'
 
-export const Route = createFileRoute('/books/_pathless/search')({
+export const Route = createFileRoute('/books/_Books/search')({
   component: () => {
     const search = Route.useSearch()
     const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =

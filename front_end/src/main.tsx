@@ -1,4 +1,4 @@
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
@@ -9,6 +9,9 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 /* // * initiate react query and localStorage Persistor */
 // import { compress, decompress } from 'lz-string'
 import "./index.css"
+// import { user, useUser } from './utils/utils'
+import { useEffect, useState } from 'react'
+import { user, useUser } from './utils/utils'
 
 
 
@@ -16,9 +19,9 @@ import "./index.css"
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnReconnect: true,
-      refetchOnWindowFocus: true,
-      refetchOnMount: true,
+      refetchOnReconnect: false,
+      refetchOnWindowFocus: false,
+      refetchOnMount: false,
       staleTime: 1000,
       gcTime: CACHES.default,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,6 +52,7 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
+    userState: [undefined, undefined],
   },
   // defaultOnCatch(error, errorInfo) {
   //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
@@ -77,7 +81,18 @@ if (!rootElement.innerHTML) {
       persister: StoragePersister,
       maxAge: CACHES.notChanging,
     }}>
-      <RouterProvider router={router} />
+      <App />
     </PersistQueryClientProvider>,
+  )
+}
+
+
+function App() {
+  const u = useUser();
+
+
+  return (
+    <RouterProvider router={router} context={{ userState: u, queryClient }} />
+
   )
 }

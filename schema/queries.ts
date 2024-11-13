@@ -3,7 +3,7 @@ import { z } from "zod"
 
 export const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
 export const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
-export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young-adults", "Drama", "Children's-literatures", "Crime & Mystery"])
+export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young-adults", "Drama", "Children's-literatures", "Crime & Mystery"]).array()
 export const bookFormat = z.union([z.literal("paperback"), z.literal("kindle edition"), z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]).nullable()
 export const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
 export const sortBy = z.enum(["rating", "most-reviewed", "most-read", "recently-added"])
@@ -20,7 +20,7 @@ export const searchObjectSchema = z.object({
   inLang: fallback(inLanguage.array(), []).optional(),
   format: fallback(bookFormat.array(), []).optional(),
   subGenres: fallback(z.array(z.string()), []).optional(),
-  primaryGenres: fallback(primaryGenres.array(), []).optional(),
+  primaryGenres: fallback(primaryGenres, []).optional(),
   value_level: fallback(book_Value_level, 1).optional(),
   copyCondition: fallback(copyCondition.array(), []).optional(),
   isCopyAvailable: fallback(z.boolean(), false).optional(),

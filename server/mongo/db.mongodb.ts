@@ -1,6 +1,13 @@
 import { z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
-import { type contributorFastSearch, type searchQuery, type BookFullDetails, type ArticleSearch, type FastSearch, type ArticleContributor, type BookFastSearch, type searchObject, type ArticleBooks, type ContributorType } from '../../utils/types'
+import {
+  type searchQuery,
+  type BookFullDetails,
+  type ArticleSearch,
+  type FastSearch,
+  type searchObject,
+  type ArticleBooks
+} from '../../utils/types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
@@ -89,17 +96,17 @@ export default {
     }
   },
   // booksCount: async () => c.Books.estimatedDocumentCount(),
-  // getAllGenres: async () => {
-  //   // c.Books().find({ "details": { "publicationTime"} })
-  //   const result = await c.Books.distinct('details.genres',/*  { 'details.genres': { $ne: null } }, */ { collation })
-  //   if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
-  //   return result.sort()
-  // },
-  // getAllFormats: async () => {
-  //   const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
-  //   if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
-  //   return result.sort()
-  // },
+  getAllSubGenres: async () => {
+    // c.Books().find({ "details": { "publicationTime"} })
+    const result = await c.Books.distinct('details.subGenres',/*  { 'details.genres': { $ne: null } }, */)
+    if (!result || result.length === 0) throw new HTTPException(500)
+    return result.sort()
+  },
+  getAllFormats: async () => {
+    const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
+    if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
+    return result.sort()
+  },
   filterBooks: async (query: searchObject, limit = 10) => {
     console.log("🚀 ~ filterBooks: ~ query:", query)
     let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1 } = query
