@@ -24,13 +24,12 @@ const Navbar = ({ active, setActive }: {
             </button>
             Logo
           </div>
-          <div className="md:hidden">
+          <div className="hidden md:block">
             <Searchbox />
           </div>
-
           <CiUser />
         </div>
-        <div className="hidden md:block">
+        <div className="md:hidden">
           <Searchbox />
         </div>
 

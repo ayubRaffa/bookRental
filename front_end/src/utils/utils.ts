@@ -4,24 +4,25 @@
 // import { differenceInYears, intervalToDuration, parse } from 'date-fns'
 // import { TFunction } from 'i18next'
 
-// export function colorFn(value: number | string, options?:{ a ?: number, invert?:boolean, t?:number }) {
-//   const { a = 1, invert = false, t = 1 } = options || {}
-//   let s = value
-//   if (typeof s === 'string') s = parseInt(s, 10)
+export function colorFn(value: number | undefined, options?: { a?: number, invert?: boolean, t?: number }) {
+  if (!value) return undefined
+  const { a = 1, invert = false, t = 1 } = options || {}
+  let s = value * 20
+  // if (typeof s === 'string') s = parseInt(s, 10)
 
-//   s = s > 100 ? 100 : (s < 0 ? 0 : s)
+  s = s > 100 ? 100 : (s < 0 ? 0 : s)
 
-//   s /= t || 1
+  s /= t || 1
 
-//   let g = Math.floor((255 * (s - 20)) / 100)
-//   let r = Math.floor((255 * (100 - s)) / 100) * (1 + 0.5)
-//   const b = 0
-//   if (invert) {
-//     g = 255 - g
-//     r = 255 - r
-//   }
-//   return `RGBA(${r},${g},${b},${a})`
-// }
+  let g = Math.floor((255 * (s - 20)) / 100)
+  let r = Math.floor((255 * (100 - s)) / 100) * (1 + 0.5)
+  const b = 0
+  if (invert) {
+    g = 255 - g
+    r = 255 - r
+  }
+  return `RGBA(${r},${g},${b},${a})`
+}
 
 // export function Score({ r, m, d = ' ' }:{ r?:number | null, m?:number | null, d?:string }) {
 //   let score = 0

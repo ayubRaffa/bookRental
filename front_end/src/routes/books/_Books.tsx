@@ -1,3 +1,4 @@
+import { PrimaryGenresData } from '@/lib/filters'
 import {
   createFileRoute,
   Link,
@@ -5,19 +6,10 @@ import {
   useRouteContext,
   useRouter,
 } from '@tanstack/react-router'
-import { primaryGenres as G } from '../../../../schema/queries'
-import { z } from 'zod'
 
 
-const primaryGenres: z.infer<typeof G> = [
-  "Children's-literatures",
-  'Classic',
-  'Crime & Mystery',
-  'Drama',
-  'Fiction',
-  'Non-Fiction',
-  'Young-adults',
-]
+
+
 
 export const Route = createFileRoute('/books/_Books')({
   component: () => {
@@ -31,9 +23,9 @@ export const Route = createFileRoute('/books/_Books')({
     })
 
     return (
-      <div className="flex flex-col gap-6 items-center">
-        <h1>search & filter</h1>
-        <p className="text-center">
+      <div className="flex flex-col gap-8 items-center">
+        <h1 className=''>search & filter</h1>
+        <p className="text-center ">
           Welcome to your portal for discovering new worlds!
           <br />
           Use our book-Finder to filter by genre, author, series and more, and
@@ -43,27 +35,27 @@ export const Route = createFileRoute('/books/_Books')({
           something entirely new, start your journey ere and find the stores
           that resonate with you
         </p>
-        <div className="flex gap-3 items-center flex-wrap">
-          {primaryGenres.map((e) => (
+        <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {PrimaryGenresData.map((e) => (
             <button
               className=""
               key={`primaryGenres_${e}`}
               onClick={() => {
                 if (DispatchPreference)
                   DispatchPreference((Old) => {
-                    const newUser = Old.updatePreferences('primaryGenres', e)
+                    const newUser = Old.updatePreferences('primaryGenres', e.id)
                     return Object.create(newUser)
                   })
                 router.invalidate()
               }}
             >
               <strong
-                className={`${user?.preferences.primaryGenres.includes(e)
+                className={`${user?.preferences.primaryGenres.includes(e.id)
                   ? 'border-destructive border-b-2'
                   : 'border-border'}
                     text-accent-foreground  border-b rounded-md  shadow-sm p-3`}
               >
-                {e}
+                {e.name}
               </strong>
             </button>
           ))}

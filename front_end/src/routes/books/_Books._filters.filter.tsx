@@ -38,20 +38,20 @@ function Component() {
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
     useSuspenseInfiniteQuery(FilteredBooksOptions(search))
   return (
-    <div className="">
+    <div className="relative py-4 border rounded-xl border-border border-opacity-50  my-3">
+      <div className="absolute left-4 bottom-full translate-y-1/2 bg-background rounded px-3">
+        <small>books</small>
+      </div>
       {data.pages.map((group) => (
         <Fragment key={`GamesData?.pages_${group.nextPage}`}>
-          <div>
-            <small>books</small>
-            <div className="articlesContainer">
-              {group?.results.map((article) => (
-                <Fragment
-                  key={`GamesData?.pages_article_${article.details.title}`}
-                >
-                  <BookArticle book={article} />
-                </Fragment>
-              ))}
-            </div>
+          <div className="articlesContainer">
+            {group?.results.map((article) => (
+              <Fragment
+                key={`GamesData?.pages_article_${article.details.title}`}
+              >
+                <BookArticle book={article} />
+              </Fragment>
+            ))}
           </div>
         </Fragment>
       ))}
