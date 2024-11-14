@@ -1,3 +1,4 @@
+import { Rang } from '@/ui/Ranger'
 import { createFileRoute } from '@tanstack/react-router'
 // import { BooksQueryOptions } from '../queries/options'
 // import { useQuery } from '@tanstack/react-query'
@@ -15,6 +16,7 @@ function Home() {
   return (
     <div className="p-2">
       <h3>Welcome Home!</h3>
+      <Rang />
     </div>
   )
 }

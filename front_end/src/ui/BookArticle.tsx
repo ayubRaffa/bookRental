@@ -3,6 +3,7 @@ import { ArticleBooks } from '../../../utils/types'
 import { CiStar } from 'react-icons/ci';
 import { FaStar } from 'react-icons/fa';
 import { colorFn } from '@/utils/utils';
+import { baseUrls } from '@/utils/variables';
 
 
 export function BookArticle({ book }: { book: ArticleBooks, },) {
@@ -22,7 +23,7 @@ export function BookArticle({ book }: { book: ArticleBooks, },) {
           <div className="h-full  w-40 ">
             <img
               className="rounded-r-xl  w-full h-full"
-              src={book.details.imageUrl}
+              src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
               alt={book.details.title}
               loading="lazy"
               sizes="(max-width:680px) 90vw, 33vw"

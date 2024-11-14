@@ -9,9 +9,7 @@ export const Route = createFileRoute('/book/_book')({
           <FaArrowLeft />
           <span>back</span>
         </Link>
-        <div className="">
-          <Outlet />
-        </div>
+        <Outlet />
       </div>
     )
   },

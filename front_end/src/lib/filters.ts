@@ -2,15 +2,15 @@ import { primaryGenres as G, sortBy as S } from '../../../schema/queries'
 import { z } from 'zod'
 
 type primaryGenresSchema = z.infer<typeof G>
-const primaryGenres: primaryGenresSchema = [
-  "Children's-literatures",
-  'Classic',
-  'Crime & Mystery',
-  'Drama',
-  'Fiction',
-  'Non-Fiction',
-  'Young-readers',
-]
+// const primaryGenres: primaryGenresSchema = [
+//   "Children's-literatures",
+//   'Classic',
+//   'Crime & Mystery',
+//   'Drama',
+//   'Fiction',
+//   'Non-Fiction',
+//   'Young-readers',
+// ]
 const sortBySchema = S.array()
 export const sorting: z.infer<typeof sortBySchema> = [
   "most-read",

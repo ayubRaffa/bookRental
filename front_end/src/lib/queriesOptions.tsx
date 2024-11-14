@@ -48,7 +48,11 @@ export const FilteredBooksOptions = (query: searchObject) =>
   infiniteQueryOptions({
     queryKey: ['filtered__Books', query],
     queryFn: ({ pageParam = 1 }) => fetchBooks(async () => await client.api.books["filters"].$post({
-      json: { ...query, PageNum: pageParam }
+      json: {
+        ...query,
+        PageNum: pageParam
+
+      }
     })),
     getNextPageParam: ({ nextPage }) => nextPage,
     initialPageParam: 1

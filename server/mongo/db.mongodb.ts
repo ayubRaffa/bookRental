@@ -111,13 +111,25 @@ export default {
   },
   filterBooks: async (query: searchObject, limit = 10) => {
     console.log("🚀 ~ filterBooks: ~ query:", query)
-    let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1 } = query
+    let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
     const skip = (limit + 1) * (PageNum - 1)
 
     const sortByPipeline =
-      sortBy === "most-reviewed" ? { "details.reviewsCount": -1 } :
-        (sortBy === "rating" ? { "details.rating": -1 } :
-          (sortBy === "most-read" ? { "numTimeRented": -1 } : { "addedDate": 1 }))
+      sortBy === "most reviewed"
+        ? { "details.reviewsCount": -1 }
+        : sortBy === "rating"
+          ? { "details.work.statsRating.averageRating": -1 }
+          : sortBy === "most read"
+            ? { "numTimeRented": -1 }
+            : sortBy === "book pages"
+              ? { "details.numPages": -1 }
+              : { "addedDate": 1 }
+
+    const numberOfPages = numPages && (numPages <= 100
+      ? { $lte: numPages }
+      : numPages === 500
+        ? { $gte: 100, $lt: 500 }
+        : { $gte: 1000 })
 
 
     const results = await c.Books.find({
@@ -135,6 +147,9 @@ export default {
       }),
       ...(subGenres?.length && {
         "details.subGenres": { $all: subGenres }
+      }),
+      ...(numberOfPages && {
+        "details.numPages": numberOfPages
       })
     }).project<ArticleBooks>(
       projects.BookArticle
