@@ -54,8 +54,10 @@ export const books = new Hono()
 
 
 
-  .get("/FastBookSearch", zValidator("query", z.string().min(3)), async (c) => {
-    const string = c.req.valid("query")
+  .get("/FastBookSearch", zValidator("query", z.object({ string: z.string().min(3) })), async (c) => {
+    console.count("fast")
+    const { string } = c.req.valid("query")
+    console.log("🚀 ~ .get ~ string:", string)
 
     const results = await db.fastSearch(string)
     console.log("🚀 ~ .get ~ results:", results)

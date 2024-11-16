@@ -38,8 +38,11 @@ export const Route = createFileRoute('/books/_Books')({
         <section className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {PrimaryGenresData.map((e) => (
             <button
-              className=""
-              key={`primaryGenres_${e}`}
+              className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
+                ? 'border-destructive border-b-2'
+                : 'border-border'}
+                      border-b rounded-md  shadow-sm p-3`}
+              key={`primaryGenres_${e.id}`}
               onClick={() => {
                 if (DispatchPreference)
                   DispatchPreference((Old) => {
@@ -49,14 +52,11 @@ export const Route = createFileRoute('/books/_Books')({
                 router.invalidate()
               }}
             >
-              <strong
-                className={`${user?.preferences.primaryGenres.includes(e.id)
-                  ? 'border-destructive border-b-2'
-                  : 'border-border'}
-                    text-accent-foreground  border-b rounded-md  shadow-sm p-3`}
-              >
+
+              <strong className='text-accent-foreground'>
                 {e.name}
               </strong>
+              <small className='opacity-25 font-thin whitespace-pre-wrap'>{e.id}</small>
             </button>
           ))}
         </section>

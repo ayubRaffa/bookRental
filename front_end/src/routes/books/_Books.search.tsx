@@ -8,6 +8,8 @@ import { Fragment } from 'react'
 import { BookArticle } from '@/ui/BookArticle'
 import { ContributorArticle } from '@/ui/ContributorArticle'
 import { SeriesArticle } from '@/ui/SeriesArticle'
+import { FaBookOpen } from 'react-icons/fa'
+import { BookSection, ContributorSection, SeriesSection } from '@/ui/Section'
 
 export const Route = createFileRoute('/books/_Books/search')({
   component: () => {
@@ -15,39 +17,27 @@ export const Route = createFileRoute('/books/_Books/search')({
     const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
       useSuspenseInfiniteQuery(SearchOptions(search))
 
-    // const [Books,Contributor,series] = data.
-    // console.log('🚀 ~ Route ~ data:', data)
 
     return (
-      <div>
+      <div >
         {data.pages.map((group) => (
           <Fragment key={`GamesData?.pages_${group.nextPage}`}>
-            <div>
-              <small>books</small>
-              <div>
-                {group?.results
-                  ?.filter((g) => g.searchType === 'book')
-                  .map((article) => <BookArticle book={article} />)}
-              </div>
-            </div>
-            <div>
-              <small>Contributor</small>
-              <div>
-                {group?.results
-                  ?.filter((g) => g.searchType === 'contributor')
-                  .map((article) => (
-                    <ContributorArticle contributor={article} />
-                  ))}
-              </div>
-            </div>
-            <div>
-              <small>series</small>
-              <div>
-                {group?.results
-                  ?.filter((g) => g.searchType === 'series')
-                  .map((article) => <SeriesArticle series={article} />)}
-              </div>
-            </div>
+            {group?.results
+              .map((article) => (
+                article.searchType === "book" ? (
+                  <BookSection>
+                    <BookArticle key={`${article._id.toString()}`} book={article} />
+                  </BookSection>
+                ) : article.searchType === "contributor" ? (
+                  <ContributorSection>
+                    <ContributorArticle key={`${article._id.toString()}`} contributor={article} />
+                  </ContributorSection>
+                ) : article.searchType === "series" && (
+                  <SeriesSection>
+                    <SeriesArticle key={`${article._id.toString()}`} series={article} />
+                  </SeriesSection>
+                )
+              ))}
           </Fragment>
         ))}
         {hasNextPage && (

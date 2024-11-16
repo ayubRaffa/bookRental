@@ -64,11 +64,6 @@ const projects = {
     details: {
       title: 1,
       imageUrl: 1,
-      work: {
-        statsRatingSchema: {
-          averageRating: 1
-        }
-      }
     }
   }
 }
@@ -382,10 +377,9 @@ export default {
   },
   fastSearch: async (string: string) => {
 
-    /* //! */// @ts-expect-error undefined in nt assignable t document
     const results = await c.Books.aggregate<FastSearch>([
       { $match: { $text: { $search: string } } },
-      { $addFields: { searchType: c.Books.collectionName } },
+      { $addFields: { searchType: "book" } },
       {
         $project: {
           ...projects.BookFastSearch,
@@ -398,7 +392,7 @@ export default {
           coll: "Contributor",
           pipeline: [
             { $match: { $text: { $search: string } } },
-            { $addFields: { searchType: c.Contributors.collectionName } },
+            { $addFields: { searchType: "contributors" } },
             {
               $project: {
                 ...projects.contributorFastSearch,
@@ -417,7 +411,7 @@ export default {
             { $match: { $text: { $search: string } } },
             {
               $addFields: {
-                searchType: c.Series.collectionName,
+                searchType: "series",
               },
             },
             {
@@ -436,7 +430,7 @@ export default {
       { $project: { score: 0 } },
     ]).toArray()
 
-    FastSearchSchema.parse(results)
+    FastSearchSchema.array().parse(results)
 
 
 

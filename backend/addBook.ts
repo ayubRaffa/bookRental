@@ -84,7 +84,7 @@ async function BookData(webUrl: string) {
 
     const work: Work = {
       originalTitle,
-      publicationTime: pt,
+      publicationTime: pt ? new Date(pt).toISOString() : null,
       awardsWon,
       statsRating: { averageRating, ratingsCount, ratingsCountDist }
     }
@@ -220,7 +220,7 @@ async function BookData(webUrl: string) {
       if ((/children/i).test(g)) pg.push("Children's-literatures")
       if ((/classic/i).test(g)) pg.push("Classic")
       if ((/drama/i).test(g)) pg.push("Drama")
-      if ((/young/i).test(g)) pg.push("Young-adults")
+      if ((/young/i).test(g)) pg.push("Young-readers")
       // if ((/comics|manga/i).test(g)) pg.push("Comics")
       if ((/crime/i).test(g)) pg.push("Crime & Mystery")
       if (!pg.length) {
@@ -240,7 +240,7 @@ async function BookData(webUrl: string) {
 
 
     console.log("🚀 ~ bookGenres: 1", bookGenres)
-    bookGenres = bookGenres.filter((e: any) =>  !primaryGenres.find(ee=> (/non.+fiction|fiction|children|classic|drama|crime/i).test(ee) ) )
+    bookGenres = bookGenres.filter((e: any) => !primaryGenres.find(ee => (/non.+fiction|fiction|children|classic|drama|crime/i).test(ee)))
     console.log("🚀 ~ bookGenres: 2", bookGenres)
 
 
@@ -262,7 +262,7 @@ async function BookData(webUrl: string) {
         imageUrl: imageUrl?.replace("https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books", ""),
         format: format?.toLowerCase() || null,
         numPages,
-        publicationTime,
+        publicationTime: publicationTime ? new Date(publicationTime).toISOString() : null,
         publisher,
         isbn,
         isbn13,

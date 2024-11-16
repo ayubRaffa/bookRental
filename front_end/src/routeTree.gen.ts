@@ -14,19 +14,31 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as IndexImport } from './routes/index'
+import { Route as SeriesSeriesImport } from './routes/series/_Series'
 import { Route as BooksBooksImport } from './routes/books/_Books'
 import { Route as BookBookImport } from './routes/book/_book'
+import { Route as ContributorContImport } from './routes/Contributor/_Cont'
+import { Route as SeriesSeriesSeriesidImport } from './routes/series/_Series.$series_id'
 import { Route as BooksBooksSearchImport } from './routes/books/_Books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_Books._filters'
 import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
+import { Route as ContributorContContidImport } from './routes/Contributor/_Cont.$Cont_id'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_Books._filters.filter'
 
 // Create Virtual Routes
 
+const SeriesImport = createFileRoute('/series')()
 const BooksImport = createFileRoute('/books')()
 const BookImport = createFileRoute('/book')()
+const ContributorImport = createFileRoute('/Contributor')()
 
 // Create/Update Routes
+
+const SeriesRoute = SeriesImport.update({
+  id: '/series',
+  path: '/series',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const BooksRoute = BooksImport.update({
   id: '/books',
@@ -40,10 +52,21 @@ const BookRoute = BookImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const ContributorRoute = ContributorImport.update({
+  id: '/Contributor',
+  path: '/Contributor',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRoute,
+} as any)
+
+const SeriesSeriesRoute = SeriesSeriesImport.update({
+  id: '/_Series',
+  getParentRoute: () => SeriesRoute,
 } as any)
 
 const BooksBooksRoute = BooksBooksImport.update({
@@ -54,6 +77,17 @@ const BooksBooksRoute = BooksBooksImport.update({
 const BookBookRoute = BookBookImport.update({
   id: '/_book',
   getParentRoute: () => BookRoute,
+} as any)
+
+const ContributorContRoute = ContributorContImport.update({
+  id: '/_Cont',
+  getParentRoute: () => ContributorRoute,
+} as any)
+
+const SeriesSeriesSeriesidRoute = SeriesSeriesSeriesidImport.update({
+  id: '/$series_id',
+  path: '/$series_id',
+  getParentRoute: () => SeriesSeriesRoute,
 } as any)
 
 const BooksBooksSearchRoute = BooksBooksSearchImport.update({
@@ -73,6 +107,12 @@ const BookBookBookidRoute = BookBookBookidImport.update({
   getParentRoute: () => BookBookRoute,
 } as any)
 
+const ContributorContContidRoute = ContributorContContidImport.update({
+  id: '/$Cont_id',
+  path: '/$Cont_id',
+  getParentRoute: () => ContributorContRoute,
+} as any)
+
 const BooksBooksFiltersFilterRoute = BooksBooksFiltersFilterImport.update({
   id: '/filter',
   path: '/filter',
@@ -89,6 +129,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
+    }
+    '/Contributor': {
+      id: '/Contributor'
+      path: '/Contributor'
+      fullPath: '/Contributor'
+      preLoaderRoute: typeof ContributorImport
+      parentRoute: typeof rootRoute
+    }
+    '/Contributor/_Cont': {
+      id: '/Contributor/_Cont'
+      path: '/Contributor'
+      fullPath: '/Contributor'
+      preLoaderRoute: typeof ContributorContImport
+      parentRoute: typeof ContributorRoute
     }
     '/book': {
       id: '/book'
@@ -118,6 +172,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksBooksImport
       parentRoute: typeof BooksRoute
     }
+    '/series': {
+      id: '/series'
+      path: '/series'
+      fullPath: '/series'
+      preLoaderRoute: typeof SeriesImport
+      parentRoute: typeof rootRoute
+    }
+    '/series/_Series': {
+      id: '/series/_Series'
+      path: '/series'
+      fullPath: '/series'
+      preLoaderRoute: typeof SeriesSeriesImport
+      parentRoute: typeof SeriesRoute
+    }
+    '/Contributor/_Cont/$Cont_id': {
+      id: '/Contributor/_Cont/$Cont_id'
+      path: '/$Cont_id'
+      fullPath: '/Contributor/$Cont_id'
+      preLoaderRoute: typeof ContributorContContidImport
+      parentRoute: typeof ContributorContImport
+    }
     '/book/_book/$book_id': {
       id: '/book/_book/$book_id'
       path: '/$book_id'
@@ -139,6 +214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksBooksSearchImport
       parentRoute: typeof BooksBooksImport
     }
+    '/series/_Series/$series_id': {
+      id: '/series/_Series/$series_id'
+      path: '/$series_id'
+      fullPath: '/series/$series_id'
+      preLoaderRoute: typeof SeriesSeriesSeriesidImport
+      parentRoute: typeof SeriesSeriesImport
+    }
     '/books/_Books/_filters/filter': {
       id: '/books/_Books/_filters/filter'
       path: '/filter'
@@ -150,6 +232,30 @@ declare module '@tanstack/react-router' {
 }
 
 // Create and export the route tree
+
+interface ContributorContRouteChildren {
+  ContributorContContidRoute: typeof ContributorContContidRoute
+}
+
+const ContributorContRouteChildren: ContributorContRouteChildren = {
+  ContributorContContidRoute: ContributorContContidRoute,
+}
+
+const ContributorContRouteWithChildren = ContributorContRoute._addFileChildren(
+  ContributorContRouteChildren,
+)
+
+interface ContributorRouteChildren {
+  ContributorContRoute: typeof ContributorContRouteWithChildren
+}
+
+const ContributorRouteChildren: ContributorRouteChildren = {
+  ContributorContRoute: ContributorContRouteWithChildren,
+}
+
+const ContributorRouteWithChildren = ContributorRoute._addFileChildren(
+  ContributorRouteChildren,
+)
 
 interface BookBookRouteChildren {
   BookBookBookidRoute: typeof BookBookBookidRoute
@@ -208,34 +314,71 @@ const BooksRouteChildren: BooksRouteChildren = {
 
 const BooksRouteWithChildren = BooksRoute._addFileChildren(BooksRouteChildren)
 
+interface SeriesSeriesRouteChildren {
+  SeriesSeriesSeriesidRoute: typeof SeriesSeriesSeriesidRoute
+}
+
+const SeriesSeriesRouteChildren: SeriesSeriesRouteChildren = {
+  SeriesSeriesSeriesidRoute: SeriesSeriesSeriesidRoute,
+}
+
+const SeriesSeriesRouteWithChildren = SeriesSeriesRoute._addFileChildren(
+  SeriesSeriesRouteChildren,
+)
+
+interface SeriesRouteChildren {
+  SeriesSeriesRoute: typeof SeriesSeriesRouteWithChildren
+}
+
+const SeriesRouteChildren: SeriesRouteChildren = {
+  SeriesSeriesRoute: SeriesSeriesRouteWithChildren,
+}
+
+const SeriesRouteWithChildren =
+  SeriesRoute._addFileChildren(SeriesRouteChildren)
+
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Contributor': typeof ContributorContRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
+  '/series': typeof SeriesSeriesRouteWithChildren
+  '/Contributor/$Cont_id': typeof ContributorContContidRoute
   '/book/$book_id': typeof BookBookBookidRoute
   '/books/search': typeof BooksBooksSearchRoute
+  '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Contributor': typeof ContributorContRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
+  '/series': typeof SeriesSeriesRouteWithChildren
+  '/Contributor/$Cont_id': typeof ContributorContContidRoute
   '/book/$book_id': typeof BookBookBookidRoute
   '/books/search': typeof BooksBooksSearchRoute
+  '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
+  '/Contributor': typeof ContributorRouteWithChildren
+  '/Contributor/_Cont': typeof ContributorContRouteWithChildren
   '/book': typeof BookRouteWithChildren
   '/book/_book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
   '/books/_Books': typeof BooksBooksRouteWithChildren
+  '/series': typeof SeriesRouteWithChildren
+  '/series/_Series': typeof SeriesSeriesRouteWithChildren
+  '/Contributor/_Cont/$Cont_id': typeof ContributorContContidRoute
   '/book/_book/$book_id': typeof BookBookBookidRoute
   '/books/_Books/_filters': typeof BooksBooksFiltersRouteWithChildren
   '/books/_Books/search': typeof BooksBooksSearchRoute
+  '/series/_Series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/_Books/_filters/filter': typeof BooksBooksFiltersFilterRoute
 }
 
@@ -243,43 +386,61 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Contributor'
     | '/book'
     | '/books'
+    | '/series'
+    | '/Contributor/$Cont_id'
     | '/book/$book_id'
     | '/books/search'
+    | '/series/$series_id'
     | '/books/filter'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Contributor'
     | '/book'
     | '/books'
+    | '/series'
+    | '/Contributor/$Cont_id'
     | '/book/$book_id'
     | '/books/search'
+    | '/series/$series_id'
     | '/books/filter'
   id:
     | '__root__'
     | '/'
+    | '/Contributor'
+    | '/Contributor/_Cont'
     | '/book'
     | '/book/_book'
     | '/books'
     | '/books/_Books'
+    | '/series'
+    | '/series/_Series'
+    | '/Contributor/_Cont/$Cont_id'
     | '/book/_book/$book_id'
     | '/books/_Books/_filters'
     | '/books/_Books/search'
+    | '/series/_Series/$series_id'
     | '/books/_Books/_filters/filter'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContributorRoute: typeof ContributorRouteWithChildren
   BookRoute: typeof BookRouteWithChildren
   BooksRoute: typeof BooksRouteWithChildren
+  SeriesRoute: typeof SeriesRouteWithChildren
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContributorRoute: ContributorRouteWithChildren,
   BookRoute: BookRouteWithChildren,
   BooksRoute: BooksRouteWithChildren,
+  SeriesRoute: SeriesRouteWithChildren,
 }
 
 export const routeTree = rootRoute
@@ -295,12 +456,27 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/Contributor",
         "/book",
-        "/books"
+        "/books",
+        "/series"
       ]
     },
     "/": {
       "filePath": "index.tsx"
+    },
+    "/Contributor": {
+      "filePath": "Contributor",
+      "children": [
+        "/Contributor/_Cont"
+      ]
+    },
+    "/Contributor/_Cont": {
+      "filePath": "Contributor/_Cont.tsx",
+      "parent": "/Contributor",
+      "children": [
+        "/Contributor/_Cont/$Cont_id"
+      ]
     },
     "/book": {
       "filePath": "book",
@@ -329,6 +505,23 @@ export const routeTree = rootRoute
         "/books/_Books/search"
       ]
     },
+    "/series": {
+      "filePath": "series",
+      "children": [
+        "/series/_Series"
+      ]
+    },
+    "/series/_Series": {
+      "filePath": "series/_Series.tsx",
+      "parent": "/series",
+      "children": [
+        "/series/_Series/$series_id"
+      ]
+    },
+    "/Contributor/_Cont/$Cont_id": {
+      "filePath": "Contributor/_Cont.$Cont_id.tsx",
+      "parent": "/Contributor/_Cont"
+    },
     "/book/_book/$book_id": {
       "filePath": "book/_book.$book_id.tsx",
       "parent": "/book/_book"
@@ -343,6 +536,10 @@ export const routeTree = rootRoute
     "/books/_Books/search": {
       "filePath": "books/_Books.search.tsx",
       "parent": "/books/_Books"
+    },
+    "/series/_Series/$series_id": {
+      "filePath": "series/_Series.$series_id.tsx",
+      "parent": "/series/_Series"
     },
     "/books/_Books/_filters/filter": {
       "filePath": "books/_Books._filters.filter.tsx",

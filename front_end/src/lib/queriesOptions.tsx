@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
 import { type searchObject, type searchQuery } from '../../../utils/types.js'
 import { client, fetchBooks } from './hcClient.js'
@@ -37,9 +37,11 @@ export const FastSearchOptions = (string: string) =>
   queryOptions({
     queryKey: ['fast_search', string],
     queryFn: () => fetchBooks(async () => await client.api.books["FastBookSearch"].$get({
-      query: string
+      query: { string }
     })),
     enabled: !!string,
+    placeholderData: keepPreviousData
+    // throwOnError: false,
   })
 
 

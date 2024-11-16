@@ -6,12 +6,12 @@ import { book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres 
 
 
 export const bookSeriesSchema = z.object({
-  series_id: z.instanceof(ObjectId),
+  series_id: z.any(),
   position: z.string()
 }).nullable();
 
 const quotesSchema = z.object({
-  webUrl: z.string(),
+  webUrl: z.string().optional(),
   totalCount: z.number()
 }).nullable();
 
@@ -30,6 +30,7 @@ const statsRatingSchema = z.object({
 });
 
 export const seriesSchema = z.object({
+  _id: z.any(),
   webUrl: z.string(),
   title: z.string(),
   works: z.object({
@@ -41,7 +42,7 @@ export const seriesSchema = z.object({
 });
 
 export const ContributorSchema = z.object({
-  _id: z.instanceof(ObjectId),
+  _id: z.any(),
   name: z.string(),
   profileImageUrl: z.string().nullable().optional(),
   legacyId: z.string().optional(),
@@ -51,8 +52,8 @@ export const ContributorSchema = z.object({
 });
 
 export const bookCopiesSchema = z.object({
-  _id: z.instanceof(ObjectId),
-  book_id: z.instanceof(ObjectId),
+  _id: z.any(),
+  book_id: z.any(),
   copy_number: z.number(),
   condition: copyCondition,
   imgs: z.string().array().nullable(),
@@ -65,7 +66,7 @@ export const bookCopiesSchema = z.object({
 
 export const workSchema = z.object({
   originalTitle: z.string(),
-  publicationTime: z.number().nullable(),
+  publicationTime: z.string().nullable(),
   awardsWon: z.array(awardsWonSchema),
   statsRating: statsRatingSchema
 });
@@ -85,22 +86,22 @@ export const bookDetailsSchema = z.object({
   subGenres: z.array(z.string()),
   primaryGenres: primaryGenres,
   description: z.string(),
-  publicationTime: z.number().nullable(),
+  publicationTime: z.string().nullable(),
   imageUrl: z.string(),
   inLanguage: inLanguage,
   publisher: z.string(),
   quotesUrl: z.string().nullable(),
-  primaryContributor_id: z.instanceof(ObjectId),
-  secondaryContributors_ids: z.instanceof(ObjectId).array(),
+  primaryContributor_id: z.any(),
+  secondaryContributors_ids: z.any().array(),
   reviewsCount: z.number(),
   work: workSchema,
 })
 
 export const bookSchema = z.object({
-  _id: z.instanceof(ObjectId),
+  _id: z.any(),
   addedDate: z.string().datetime(),
   details: bookDetailsSchema,
-  copies_Id: z.array(z.string()),
+  copies_Id: z.array(z.any()),
   numTimeRented: z.number().default(0)
 });
 

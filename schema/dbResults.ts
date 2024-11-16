@@ -7,7 +7,8 @@ import { fallback } from "@tanstack/router-zod-adapter"
 
 
 export const BooksFastLookUpSchema = z.object({
-  // _id: z.instanceof(ObjectId),
+  _id: z.any(),
+  searchType: z.literal("book"),
   details: z.object({
     title: bookSchema.shape.details.shape.title,
     publicationTime: bookSchema.shape.details.shape.publicationTime,
@@ -16,7 +17,7 @@ export const BooksFastLookUpSchema = z.object({
 })
 
 export const BookFullDetailsSchema = z.object({
-  // _id: z.instanceof(ObjectId),
+  _id: z.any(),
   details: bookDetailsSchema.omit({ primaryContributor_id: true, secondaryContributors_ids: true }),
   addedDate: bookSchema.shape.addedDate,
   isCopyAvailable: z.boolean(),
@@ -33,7 +34,7 @@ export const BookFullDetailsSchema = z.object({
 })
 
 export const contributorFastSearchSchema = z.object({
-  // _id: z.instanceof(ObjectId),
+  _id: z.any(),
   searchType: z.literal("contributor"),
   name: ContributorSchema.shape.name,
   role: ContributorSchema.shape.role,
@@ -41,7 +42,7 @@ export const contributorFastSearchSchema = z.object({
 })
 
 export const ArticleBooksSchema = z.object({
-  _id: z.string(),
+  _id: z.any(),
   searchType: z.literal("book"),
   isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
   addedDate: bookSchema.shape.addedDate,
@@ -66,7 +67,6 @@ export const BookFastSearchSchema = z.object({
   details: z.object({
     title: bookDetailsSchema.shape.title,
     imageUrl: bookDetailsSchema.shape.imageUrl,
-    work: z.object({ statsRatingSchema: z.object({ averageRating: z.number() }) })
   })
 })
 
@@ -75,6 +75,7 @@ export const BookFastSearchSchema = z.object({
 //   z.object({ searchType: z.literal("contributor") })
 // )
 export const ArticleContributorSchema = z.object({
+  _id: z.any(),
   name: ContributorSchema.shape.name,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
   role: ContributorSchema.shape.role,
@@ -90,6 +91,7 @@ export const ArticleSeriesSchema = z.intersection(
 )
 
 export const seriesFastSearchSchema = z.object({
+  _id: z.any(),
   title: z.string(),
   worksCount: z.number(),
   searchType: z.literal("series"),
@@ -105,7 +107,7 @@ export const ArticleSearchSchema = z.union([
 
 
 export const FastSearchSchema = z.union([
-  BookFastSearchSchema.optional(),
-  contributorFastSearchSchema.optional(),
-  seriesFastSearchSchema.optional(),
+  BookFastSearchSchema,
+  contributorFastSearchSchema,
+  seriesFastSearchSchema,
 ]);

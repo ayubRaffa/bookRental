@@ -9,6 +9,8 @@ import { searchObject } from '../../../../utils/types'
 import { sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
+import { SortAndFilterSection } from '@/ui/Section'
+
 
 export const Route = createFileRoute('/books/_Books/_filters')({
   component: Component,
@@ -36,15 +38,9 @@ function Component() {
 
   return (
     <>
-      <div className="relative border-b border-border w-3/4">
-        <button className='flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-1/2 translate-x-1/2 bg-background px-4 py-2'>
-          <FiSliders className='opacity-50' />
-          <small>sort and Filter</small>
-        </button>
-      </div>
-      <section className='flex flex-col justify-between gap-14 bg-primary'>
+      <SortAndFilterSection>
         <div className="flex flex-col gap-6 px-2">
-          <div className='flex justify-between items-center gap-4'>
+          <div className='flex justify-between items-start gap-4'>
             <div className='flex items-center gap-2'>
               <FiFilter />
               <strong>filter :</strong>
@@ -66,7 +62,7 @@ function Component() {
 
           <div className="flex flex-col gap-4 px-4  ">
             {(["inLang", "genres", "copyCondition", "PageNum"]).map((e, i) => (
-              <Fragment key={`Filter_names`}>
+              <Fragment key={`Filter_names_${e}`}>
                 <div className="flex gap-1 items-center px-2">
                   <span>{e}</span>
                   <TfiAngleDown className='size-3 opa' />
@@ -90,7 +86,7 @@ function Component() {
             <Checkbox
               active={!!isCopyAvailable}
               onChange={() => {
-                navigate({ to: "/books/filter", search: { isCopyAvailable: !isCopyAvailable } })
+                navigate({ to: "/books/filter", search: (s) => ({ ...s, isCopyAvailable: !isCopyAvailable }) })
               }}>
               <span>only available books</span>
             </Checkbox>
@@ -121,7 +117,7 @@ function Component() {
             </div>
           </div>
         </div>
-      </section>
+      </SortAndFilterSection>
 
       <Outlet />
     </>
@@ -213,7 +209,7 @@ function CCSelecting({ copyCondition }: { copyCondition: searchObject["copyCondi
 function PageNumSelecting({ numPages }: { numPages: searchObject["numPages"] | undefined }) {
   const data = [
     [25, "less than 25 pages"],
-    [100, "up to 100p"],
+    [100, "up to 100 page"],
     [500, "between 100 and 500"],
     [1000, "1000 page or more"]
   ] as const

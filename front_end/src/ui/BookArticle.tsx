@@ -38,7 +38,7 @@ export function BookArticle({ book }: { book: ArticleBooks, },) {
                 </span>
               </div>
               <div className="flex flex-col">
-                <h5 className='font-bold'>{book.details.title} </h5>
+                <h5 className='font-bold text-secondary-foreground'>{book.details.title} </h5>
                 {book.details.numPages && <small>{book.details.numPages} (pages)</small>}
               </div>
 
