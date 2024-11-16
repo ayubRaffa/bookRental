@@ -8,20 +8,22 @@ import type { JwtVariables } from 'hono/jwt'
 import {
   HTTPException
 } from 'hono/http-exception'
-import db from "./mongo/db.mongodb"
+import db from "./mongo/db"
+import { contributor } from "./routes/contributor"
+import { series } from "./routes/series"
 
 const app = new Hono<Context>()
 
-const Cors = cors({
-  origin: 'http://example.com',
-  allowHeaders: ['X-Custom-Header', 'Upgrade-Insecure-Requests'],
-  allowMethods: ['POST', 'GET', 'OPTIONS'],
-  exposeHeaders: ['Content-Length', 'X-Kuma-Revision'],
-  maxAge: 600,
-  credentials: true,
-})
+// const Cors = cors({
+//   origin: 'http://example.com',
+//   allowHeaders: ['X-Custom-Header', 'Upgrade-Insecure-Requests'],
+//   allowMethods: ['POST', 'GET', 'OPTIONS'],
+//   exposeHeaders: ['Content-Length', 'X-Kuma-Revision'],
+//   maxAge: 600,
+//   credentials: true,
+// })
 
-app.use("*", Cors, logger())
+app.use("*", logger())
 
 
 app.use(async (c, next) => {
@@ -29,7 +31,10 @@ app.use(async (c, next) => {
   return next()
 })
 
-const apiRoutes = app.basePath("/api").route("/books", books)
+const apiRoutes = app.basePath("/api")
+  .route("/books", books)
+  .route("/contributor", contributor)
+  .route("/series", series)
 
 app.use('/auth/*', async (c, next) => {
   try {

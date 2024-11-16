@@ -1,63 +1,94 @@
 import axios from "axios";
-import { bookReviewsType, bookQuoteType } from "../utils/types"
+import { bookReviews, bookQuote } from "../utils/types"
 
-async function getViews(url: string) {
-  try {
-    let { data } = await axios.get(url)
-    data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
 
-    data = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
-    const apolloState = data.props.pageProps.apolloState
+export default {
+  async ScrapeViews(legacyId: string) {
+    try {
+      let { data } = await axios.get(`https://www.goodreads.com/book/show/${legacyId}`)
+      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
 
-    let keys = Object.keys(apolloState)
+      data = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
+      const apolloState = data.props.pageProps.apolloState
 
-    keys = keys.filter(e => {
-      return (/^Review:kca:/).test(e)
-    })
-    // console.log("🚀 ~ keys:", keys)
+      let keys = Object.keys(apolloState)
 
-    let r: bookReviewsType[] = []
-    keys.forEach(k => {
-      r.push({
-        likeCount: apolloState[k].likeCount,
-        rating: apolloState[k].rating,
-        text: apolloState[k].text
+      keys = keys.filter(e => {
+        return (/^Review:kca:/).test(e)
       })
-    })
+      // console.log("🚀 ~ keys:", keys)
 
-    console.log(r)
+      let r: bookReviews[] = []
+      keys.forEach(k => {
+        r.push({
+          likeCount: apolloState[k].likeCount,
+          rating: apolloState[k].rating,
+          text: apolloState[k].text
+        })
+      })
 
-  } catch (error) {
-    console.log("🚀 ~ getViews ~ error:", error)
+      console.log(r)
+      return r
 
+    } catch (error) {
+      console.log("🚀 ~ getViews ~ error:", error)
+      return []
+
+    }
+  },
+  async ScrapeQuotes(workLegacyId: string) {
+    try {
+      let { data } = await axios.get(`https://www.goodreads.com/work/quotes/${workLegacyId}`)
+      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
+      const r: bookQuote[] = []
+
+      let q = data.match(/quoteText.*?<\/div/g).map((e: { match: (arg0: RegExp) => string[]; }) => {
+        let text = e.match(/>.*?&#8213;/)[0].slice(1, -1).trim()
+        r.push(text)
+      })
+      // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
+
+      console.log('r', r)
+      return r
+
+
+    } catch (error) {
+      console.log("🚀 ~ getQuotes ~ error:", error)
+      return []
+
+    }
+  },
+  async ScrapeContributorData(workLegacyId: string) {
+    try {
+      let { data } = await axios.get(`https://www.goodreads.com/author/show/${workLegacyId}`)
+      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
+      // const r: bookQuote[] = []
+
+      // let q = data.match(/quoteText.*?<\/div/g).map((e: { match: (arg0: RegExp) => string[]; }) => {
+      //   let text = e.match(/>.*?&#8213;/)[0].slice(1, -1).trim()
+      //   r.push(text)
+      // })
+      // // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
+
+      // console.log('r', r)
+      // return r
+
+
+    } catch (error) {
+      console.log("🚀 ~ getQuotes ~ error:", error)
+      return []
+
+    }
   }
 }
+
+
 
 // getViews("https://www.goodreads.com/book/show/8077831")
 
 
 
-export async function getQuotes(workId: string) {
-  try {
-    let { data } = await axios.get(`https://www.goodreads.com/work/quotes/${workId}`)
-    data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
-    const r: bookQuoteType[] = []
 
-    let q = data.match(/quoteText.*?<\/div/g).map((e: { match: (arg0: RegExp) => string[]; }) => {
-      let text = e.match(/>.*?&#8213;/)[0].slice(1, -1).trim()
-      r.push(text)
-    })
-    // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
-
-    console.log('r', r)
-    return r
-
-
-  } catch (error) {
-    console.log("🚀 ~ getQuotes ~ error:", error)
-
-  }
-}
 
 
 // getQuotes("84457524")

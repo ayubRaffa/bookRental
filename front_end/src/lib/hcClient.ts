@@ -5,7 +5,7 @@ import { type ApiRoutes } from '../../../server/app'
 export const client = hc<ApiRoutes>("/")
 
 
-export async function fetchBooks<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
+export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
 
   const res = await clientResponse()
   if (!res.ok) {

@@ -2,29 +2,31 @@ import { z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
 import {
   type searchQuery,
-  type BookFullDetails,
-  type ArticleSearch,
-  type FastSearch,
-  type searchObject,
-  type ArticleBooks
-} from '../../utils/types'
+  type bookFullDetails,
+  type articleSearchResults,
+  type fastSearchResults,
+  type searchParamsObject,
+  type bookArticle,
+  type contributorFullDetails,
+  seriesFullDetails
+} from '../../types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { BookFullDetailsSchema, ArticleSearchSchema, FastSearchSchema } from "../../schema/dbResults";
+import { ContributorSchema, seriesFullDetailSchema } from "../../schema/book";
 
 let c: connectReturnType;
 
-const collation = {
-  locale: 'en',
-  strength: 2,
-  alternate: 'shifted',
-  maxVariable: 'punct',
-}
+// const collation = {
+//   locale: 'en',
+//   strength: 2,
+//   alternate: 'shifted',
+//   maxVariable: 'punct',
+// }
 
 const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
 const projects = {
-  isCopyAvailable,
   BookArticle: {
     isCopyAvailable,
     numTimeRented: 1,
@@ -47,25 +49,6 @@ const projects = {
       }
     }
   },
-  contributorArticle: {
-    name: 1,
-    profileImageUrl: 1,
-    legacyId: 1,
-    webUrl: 1,
-    role: 1
-  },
-  contributorFastSearch: {
-    name: 1,
-    profileImageUrl: 1,
-    role: 1
-  },
-  BookFastSearch: {
-    isCopyAvailable,
-    details: {
-      title: 1,
-      imageUrl: 1,
-    }
-  }
 }
 
 
@@ -92,19 +75,17 @@ export default {
       new HTTPException(500, { message: error?.message || "unable to connect to database" })
     }
   },
-  // booksCount: async () => c.Books.estimatedDocumentCount(),
   getAllSubGenres: async () => {
-    // c.Books().find({ "details": { "publicationTime"} })
     const result = await c.Books.distinct('details.subGenres',/*  { 'details.genres': { $ne: null } }, */)
     if (!result || result.length === 0) throw new HTTPException(500)
     return result.sort() as string[]
   },
   getAllFormats: async () => {
-    const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, */ { collation })
+    const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, *//*  { collation } */)
     if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
     return result.sort()
   },
-  filterBooks: async (query: searchObject, limit = 10) => {
+  filterBooks: async (query: searchParamsObject, limit = 10) => {
     console.log("🚀 ~ filterBooks: ~ query:", query)
     let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
     const skip = (limit + 1) * (PageNum - 1)
@@ -146,7 +127,7 @@ export default {
       ...(numberOfPages && {
         "details.numPages": numberOfPages
       })
-    }).project<ArticleBooks>(
+    }).project<bookArticle>(
       projects.BookArticle
       /* //! */// @ts-ignore
     ).sort(sortByPipeline)
@@ -163,123 +144,20 @@ export default {
 
 
   },
-  // searchGameTitle: (query: titleSearchQuery, limit = 10) => {
-  //   const { PageNum, string } = query
-  //   const skip = (limit + 1) * (PageNum - 1)
-  //   return {
-  //     async article() {
-  //       const results = await c.Books.aggregate<ArticleBooks>([
-  //         { $match: { $text: { $search: string } } },
-  //         {
-  //           $project: {
-  //             ...projects.BookArticle,
-  //             score: { $meta: 'textScore' },
-  //           },
-  //         },
-  //         { $sort: { score: { $meta: 'textScore' } } },
-  //         { $skip: skip },
-  //         { $limit: 10 },
-  //         { $project: { score: 0 } },
-  //       ],
-  //         { collation },
-  //       ).toArray()
-  //       if (results.length === 0) throw new HTTPException(404)
-
-  //       const remains = !!(results.length > limit)
-  //       if (remains) { results.length = limit; }
-  //       return { results, remains }
-  //     },
-  //     async fast() {
-  //       const results = await c.Books.aggregate<BookFastSearch>([
-  //         { $match: { $text: { $search: string } } },
-  //         {
-  //           $project: {
-  //             ...projects.BookFastSearch,
-  //             score: { $meta: 'textScore' },
-  //           },
-  //         },
-  //         { $sort: { score: { $meta: 'textScore' } } },
-  //         { $limit: 10 },
-  //         { $project: { score: 0 } },
-  //       ],
-  //         { collation },
-  //       ).toArray()
-  //       if (results.length === 0) throw new HTTPException(404)
-  //       return results
-
-  //     },
-  //   }
-  // },
-  // searchContributors: (query: titleSearchQuery, limit = 10) => {
-  //   const { PageNum, string } = query
-  //   const skip = (limit + 1) * (PageNum - 1)
-
-  //   return {
-  //     async article() {
-  //       const results = await c.Contributors.aggregate<ContributorType>([
-  //         { $match: { $text: { $search: string } } },
-  //         {
-  //           $project: {
-  //             ...projects.contributorArticle,
-  //             score: { $meta: 'textScore' },
-  //           },
-  //         },
-  //         { $sort: { score: { $meta: 'textScore' } } },
-  //         { $skip: skip },
-  //         { $limit: 10 },
-  //         { $project: { score: 0 } },
-  //       ],
-  //         { collation }
-  //       ).toArray()
-  //       if (results.length === 0) throw new HTTPException(404)
-
-  //       const remains = !!(results.length > limit)
-  //       if (remains) { results.length = limit; }
-  //       return { results, remains }
-  //     },
-  //     async fast() {
-  //       const result = await c.Contributors.aggregate<contributorFastSearch>(
-  //         [
-  //           { $match: { $text: { $search: string } } },
-  //           {
-  //             $project: {
-  //               ...projects.contributorFastSearch,
-  //               score: { $meta: 'textScore' },
-  //             },
-  //           },
-  //           // { $match: { score: { $gt: 0.5 } } },
-  //           { $sort: { score: { $meta: 'textScore' } } },
-  //           { $limit: limit },
-  //           { $project: { score: 0 } },
-  //         ],
-  //         { collation },
-  //       ).toArray()
-  //       if (result.length === 0) throw new HTTPException(404)
-  //       return result
-  //     }
-  //   }
-
-  // },
   getGameDetails: async (id: string) => {
-    //  await c.Books.find(
-    //   { _id: new ObjectId(id) },
-    // ).project<>({
-    //   details: 1, addedDate: 1, isCopyAvailable: projects.isCopyAvailable
-    // }).toArray()
-
-    const result = await c.Books.aggregate<BookFullDetails>([
+    const result = await c.Books.aggregate<bookFullDetails>([
       {
         $match: { _id: new ObjectId(id) }
       }, {
         $project: {
           details: 1,
           addedDate: 1,
-          isCopyAvailable: projects.isCopyAvailable,
+          isCopyAvailable,
         }
       },
       {
         $lookup: {
-          from: "Contributor",
+          from: c.Contributors.collectionName,
           localField: "details.secondaryContributors_ids",
           foreignField: "_id",
           as: "secondaryContributors",
@@ -287,7 +165,7 @@ export default {
       },
       {
         $lookup: {
-          from: "Contributor",
+          from: c.Contributors.collectionName,
           localField: "details.primaryContributor_id",
           foreignField: "_id",
           as: "primaryContributor",
@@ -304,16 +182,114 @@ export default {
 
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
 
+    console.log("parsing BookFullDetailsSchema.array().parse(result)")
     BookFullDetailsSchema.array().parse(result)
 
     return result[0]
   },
+  getContributorDetails: async (id: string) => {
+    const results = await c.Contributors.aggregate<contributorFullDetails>([
+      {
+        $match: {
+          "_id": new ObjectId(id)
+        }
+      },
+      {
+        $lookup: {
+          from: c.Books.collectionName,
+          localField: "_id",
+          foreignField: "details.primaryContributor_id",
+          as: "booksContributed",
+          pipeline: [
+            {
+              $project: {
+                details: {
+                  title: 1,
+                  imageUrl: 1,
+                  inLanguage: 1,
+                  publicationTime: 1,
+                },
+              },
+            },
+          ],
+        },
+      },
+      {
+        $lookup: {
+          from: c.Books.collectionName,
+          localField: "_id",
+          foreignField: "details.secondaryContributors_ids",
+          as: "booksContributed",
+          pipeline: [
+            {
+              $project: {
+                details: {
+                  _id: 1,
+                  title: 1,
+                  imageUrl: 1,
+                  inLanguage: 1,
+                  publicationTime: 1,
+                },
+              },
+            },
+          ],
+        },
+      },
+    ]).toArray()
+
+    if (!results.length) throw new HTTPException(404)
+
+    console.log("parsing ContributorSchema.array().parse(results)")
+    ContributorSchema.array().parse(results)
+
+    return results[0]
+  },
+  getSeriesDetails: async (id: string) => {
+    const results = await c.Contributors.aggregate<seriesFullDetails>([
+      {
+        $match: {
+          "_id": new ObjectId(id)
+        }
+      },
+      {
+        $lookup: {
+          from: c.Books.collectionName,
+          localField: "_id",
+          foreignField: "details.bookSeries.series_id",
+          as: "books",
+          pipeline: [
+            {
+              $project: {
+                details: {
+                  title: 1,
+                  imageUrl: 1,
+                  inLanguage: 1,
+                  publicationTime: 1,
+                },
+              },
+            },
+          ],
+        },
+      },
+    ]).toArray()
+    // const results = await c.Contributors.find<contributorResults>({
+    //   "_id": new ObjectId(id)
+    // }).toArray()
+
+    if (!results.length) throw new HTTPException(404)
+
+    console.log("parsing seriesFullDetailSchema.array().parse(results)")
+    seriesFullDetailSchema.array().parse(results)
+
+    return results[0]
+  },
+
   search: async (query: searchQuery, limit = 10) => {
     const { PageNum, string } = query
     const skip = (limit + 1) * (PageNum - 1)
 
 
-    const results = await c.Books.aggregate<ArticleSearch>([
+    const results = await c.Books.aggregate<articleSearchResults>([
       { $match: { $text: { $search: string } } },
       { $addFields: { searchType: "book" } },
       {
@@ -331,7 +307,11 @@ export default {
             { $addFields: { searchType: "contributor" } },
             {
               $project: {
-                ...projects.contributorArticle,
+                name: 1,
+                profileImageUrl: 1,
+                legacyId: 1,
+                webUrl: 1,
+                role: 1,
                 searchType: 1,
                 score: { $meta: "textScore" },
 
@@ -377,12 +357,16 @@ export default {
   },
   fastSearch: async (string: string) => {
 
-    const results = await c.Books.aggregate<FastSearch>([
+    const results = await c.Books.aggregate<fastSearchResults>([
       { $match: { $text: { $search: string } } },
       { $addFields: { searchType: "book" } },
       {
         $project: {
-          ...projects.BookFastSearch,
+          isCopyAvailable,
+          details: {
+            title: 1,
+            imageUrl: 1,
+          },
           score: { $meta: "textScore" },
           searchType: 1,
         },
@@ -395,7 +379,9 @@ export default {
             { $addFields: { searchType: "contributors" } },
             {
               $project: {
-                ...projects.contributorFastSearch,
+                name: 1,
+                profileImageUrl: 1,
+                role: 1,
                 searchType: 1,
                 score: { $meta: "textScore" },
 
@@ -439,4 +425,5 @@ export default {
     return results
 
   },
+
 }

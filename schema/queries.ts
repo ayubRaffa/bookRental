@@ -18,7 +18,7 @@ export const recommandationsSchema = z.enum(["popular-now", "recently-added", "f
 
 // ! filters and sort
 
-export const searchObjectSchema = z.object({
+export const searchParamsObjectSchema = z.object({
   PageNum: fallback(z.number().min(1).optional(), 1),
   inLang: fallback(inLanguage.array().optional(), []),
   format: fallback(bookFormat.array().optional(), []),

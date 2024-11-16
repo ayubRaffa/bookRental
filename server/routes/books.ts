@@ -5,8 +5,8 @@ import { Hono } from 'hono';
 import {
   HTTPException
 } from 'hono/http-exception'
-import db from '../mongo/db.mongodb';
-import { searchObjectSchema, SearchQuerySchema } from '../../schema/queries';
+import db from '../mongo/db';
+import { searchParamsObjectSchema, SearchQuerySchema } from '../../schema/queries';
 import { fallback } from '@tanstack/router-zod-adapter';
 
 // const bookPostSchema = bookSchema.omit({ _id: true })
@@ -24,7 +24,7 @@ export const books = new Hono()
 
 
 
-  .post("/filters", zValidator("json", searchObjectSchema), async (c) => {
+  .post("/filters", zValidator("json", searchParamsObjectSchema), async (c) => {
     const query = c.req.valid("json")
     console.log("query.PageNum", query.PageNum)
     console.log("🚀 ~ .get ~ query:", query)
@@ -66,8 +66,8 @@ export const books = new Hono()
 
 
 
-  .get("/info/:id", async (c) => {
-    const id = c.req.param('id')
+  .get("/info/:id", zValidator("param", z.string().min(23).max(25)), async (c) => {
+    const id = c.req.valid("param")
     console.log("🚀 ~ .get ~ id:", id)
     // if (!isValidMongoDbId(id)) throw new HTTPException(400, { message: "id is not valid" })
     const results = await db.getGameDetails(id)
@@ -80,5 +80,6 @@ export const books = new Hono()
     return c.json(results)
   })
 
+ 
 
 

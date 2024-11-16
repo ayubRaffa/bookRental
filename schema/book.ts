@@ -10,10 +10,11 @@ export const bookSeriesSchema = z.object({
   position: z.string()
 }).nullable();
 
-const quotesSchema = z.object({
-  webUrl: z.string().optional(),
-  totalCount: z.number()
-}).nullable();
+const statsRatingSchema = z.object({
+  averageRating: z.number(),
+  ratingsCount: z.number(),
+  ratingsCountDist: z.array(z.number())
+});
 
 const awardsWonSchema = z.object({
   category: z.string(),
@@ -22,55 +23,12 @@ const awardsWonSchema = z.object({
   awardedAt: z.number()
 });
 
-
-const statsRatingSchema = z.object({
-  averageRating: z.number(),
-  ratingsCount: z.number(),
-  ratingsCountDist: z.array(z.number())
-});
-
-export const seriesSchema = z.object({
-  _id: z.any(),
-  webUrl: z.string(),
-  title: z.string(),
-  works: z.object({
-    legacyId: z.string(),
-    img: z.string(),
-    name: z.string()
-  }).array()
-  // books_ids: z.instanceof(ObjectId).array()
-});
-
-export const ContributorSchema = z.object({
-  _id: z.any(),
-  name: z.string(),
-  profileImageUrl: z.string().nullable().optional(),
-  legacyId: z.string().optional(),
-  webUrl: z.string().optional(),
-  role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
-  // booksWritten_id: z.array(z.string())
-});
-
-export const bookCopiesSchema = z.object({
-  _id: z.any(),
-  book_id: z.any(),
-  copy_number: z.number(),
-  condition: copyCondition,
-  imgs: z.string().array().nullable(),
-  status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
-  last_rented_on: z.string().nullable(),
-  maintenance_notes: z.string(),
-  book_Value_level,
-  location: z.string()
-});
-
 export const workSchema = z.object({
   originalTitle: z.string(),
   publicationTime: z.string().nullable(),
   awardsWon: z.array(awardsWonSchema),
   statsRating: statsRatingSchema
 });
-
 
 
 
@@ -96,6 +54,73 @@ export const bookDetailsSchema = z.object({
   reviewsCount: z.number(),
   work: workSchema,
 })
+const quotesSchema = z.object({
+  webUrl: z.string().optional(),
+  totalCount: z.number()
+}).nullable();
+
+
+
+
+const bookLookup = z.object({
+  _id: z.any(),
+  details: z.object({
+    title: bookDetailsSchema.shape.title,
+    imageUrl: bookDetailsSchema.shape.imageUrl,
+    inLanguage: bookDetailsSchema.shape.inLanguage,
+    publicationTime: bookDetailsSchema.shape.primaryContributor_id,
+  }),
+})
+
+export const seriesSchema = z.object({
+  _id: z.any(),
+  webUrl: z.string(),
+  title: z.string(),
+  works: z.object({
+    legacyId: z.string(),
+    img: z.string(),
+    name: z.string()
+  }).array()
+});
+export const seriesFullDetailSchema = seriesSchema.extend({
+  books: bookLookup.array()
+});
+
+export const ContributorSchema = z.object({
+  _id: z.any(),
+  name: z.string(),
+  profileImageUrl: z.string().nullable().optional(),
+  legacyId: z.string().optional(),
+  webUrl: z.string().optional(),
+  role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
+  // booksWritten_id: z.array(z.string())
+});
+
+
+
+export const ContributorFullDetailsSchema = ContributorSchema.extend({
+  booksContributed: bookLookup.array(),
+  booksWritten: bookLookup.array()
+});
+
+export const CopiesSchema = z.object({
+  _id: z.any(),
+  book_id: z.any(),
+  copy_number: z.number(),
+  condition: copyCondition,
+  imgs: z.string().array().nullable(),
+  status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
+  last_rented_on: z.string().nullable(),
+  maintenance_notes: z.string(),
+  book_Value_level,
+  location: z.string()
+});
+
+
+
+
+
+
 
 export const bookSchema = z.object({
   _id: z.any(),
@@ -115,26 +140,3 @@ export const bookReviewsSchema = z.object({
 })
 export const bookQuoteSchema = z.string()
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// inferred types:
-export type BookCopies = z.infer<typeof bookCopiesSchema>;
-
-export type Book = z.infer<typeof bookSchema>;

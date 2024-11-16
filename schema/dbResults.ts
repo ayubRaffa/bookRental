@@ -6,15 +6,15 @@ import { fallback } from "@tanstack/router-zod-adapter"
 
 
 
-export const BooksFastLookUpSchema = z.object({
-  _id: z.any(),
-  searchType: z.literal("book"),
-  details: z.object({
-    title: bookSchema.shape.details.shape.title,
-    publicationTime: bookSchema.shape.details.shape.publicationTime,
-    imageUrl: bookSchema.shape.details.shape.imageUrl,
-  })
-})
+// export const BooksFastLookUpSchema = z.object({
+//   _id: z.any(),
+//   searchType: z.literal("book"),
+//   details: z.object({
+//     title: bookSchema.shape.details.shape.title,
+//     publicationTime: bookSchema.shape.details.shape.publicationTime,
+//     imageUrl: bookSchema.shape.details.shape.imageUrl,
+//   })
+// })
 
 export const BookFullDetailsSchema = z.object({
   _id: z.any(),
@@ -62,6 +62,7 @@ export const ArticleBooksSchema = z.object({
 
 
 export const BookFastSearchSchema = z.object({
+  _id: z.any(),
   searchType: z.literal("book"),
   isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
   details: z.object({
@@ -77,6 +78,14 @@ export const BookFastSearchSchema = z.object({
 export const ArticleContributorSchema = z.object({
   _id: z.any(),
   name: ContributorSchema.shape.name,
+  profileImageUrl: ContributorSchema.shape.profileImageUrl,
+  role: ContributorSchema.shape.role,
+  webUrl: ContributorSchema.shape.webUrl.optional(),
+  legacyId: ContributorSchema.shape.legacyId,
+  searchType: z.literal("contributor")
+})
+export const contributorScrapedDataSchema = z.object({
+  name: z.string().optional(),
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
   role: ContributorSchema.shape.role,
   webUrl: ContributorSchema.shape.webUrl.optional(),
