@@ -107,16 +107,17 @@ export default {
         ? { $gte: 100, $lt: 500 }
         : { $gte: 1000 })
 
+    //todo copy condition filter
 
     const results = await c.Books.find({
       ...(format?.length && {
         "details.format": { $all: format }
       }),
-      ...(copyCondition?.length && {
-        "details.copyCondition": { $all: copyCondition }
-      }),
+      // ...(copyCondition?.length && {
+      //   "details.copyCondition": { $in: copyCondition }
+      // }),
       ...(inLang?.length && {
-        "details.inLanguage": { $all: inLang }
+        "details.inLanguage": { $in: inLang }
       }),
       ...(primaryGenres?.length && {
         "details.primaryGenres": { $all: primaryGenres }
@@ -182,8 +183,8 @@ export default {
 
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
 
-    console.log("parsing BookFullDetailsSchema.array().parse(result)")
-    BookFullDetailsSchema.array().parse(result)
+    // console.log("parsing BookFullDetailsSchema.array().parse(result)")
+    // BookFullDetailsSchema.array().parse(result)
 
     return result[0]
   },

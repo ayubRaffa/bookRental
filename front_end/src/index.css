@@ -9,7 +9,7 @@
 @font-face {
   font-family: BreatheFireIv;
   /* src: url("./assets/fonts/MetalVengeanceItalic.woff2") format('woff2'); */
-  src: url("./assets/fonts/BreatheFireIv.ttf") format("woff");
+  src: url("./assets/fonts/AARAHMA-Regular.ttf") format("woff");
 }
 @font-face {
   font-family: Fondamento;
@@ -28,23 +28,23 @@
 
 @layer base {
   :root {
-    --background: 0, 0%, 98%;
-    --foreground: 0, 0%, 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 210, 12%, 95%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 30, 4%, 10%;
-    --secondary-foreground: 30, 2%, 16%;
+    --background: hsl(132, 6%, 84%);
+    --foreground: hsl(202, 20%, 16%);
+    /* --card: 0 0% 100%; */
+    /* --card-foreground: 240 10% 3.9%; */
+    /* --popover: 0 0% 100%; */
+    /* --popover-foreground: 240 10% 3.9%; */
+    --primary: hsl(135, 8%, 80%);
+    /* --primary-foreground: 0 0% 98%; */
+    --secondary: hsl(213, 18%, 22%);
+    /* --secondary-foreground: 30, 2%, 16%; */
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 30, 40%, 84%;
-    --accent-foreground: 14, 33%, 53%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
+    /* --muted-foreground: 240 3.8% 46.1%; */
+    --accent: hsl(197, 70%, 23%);
+    --accent-foreground: hsl(192, 12%, 51%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(351, 89%, 48%);
+    --border: hsla(198, 69%, 23%, 0.337);
     --input: 240 5.9% 90%;
     --ring: 240 10% 3.9%;
     --chart-1: 12 76% 61%;
@@ -72,8 +72,8 @@
     letter-spacing: 0.02em;
   }
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: hsl(240 10% 3.9%);
+    --foreground: hsl(0 0% 98%);
     --card: 240 10% 3.9%;
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
@@ -84,7 +84,7 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 30, 100%, 10%;
+    --accent: hsl(30, 100%, 10%);
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -175,7 +175,8 @@
     font-family: var(--font-spans);
     @apply text-sm opacity-70 font-light;
   }
-  input {
+  input,
+  select {
     appearance: none;
     border: none;
     outline: none;
@@ -197,7 +198,7 @@
 }
 .articlesContainer {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-  @apply grid gap-8 md:gap-14 grid-cols-1  sm:grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch;
+  @apply grid gap-8 md:gap-14 grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch;
 }
 * {
   /* --font-head2: gabriela;
@@ -205,13 +206,17 @@
   transition: 0.3s ease-out;
   transition-property: bottom;
 }
-/* span {
-  font-family: var(--font-spans);
-} */
+
+.activeFilter {
+  @apply bg-accent-foreground text-primary rounded-lg;
+}
+.activeFilter2 {
+  @apply bg-accent-foreground text-primary rounded-lg;
+}
 
 @layer base {
   * {
-    @apply border-border;
+    /* @apply border-border; */
   }
   body {
     @apply bg-background text-foreground;

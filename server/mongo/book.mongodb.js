@@ -7,7 +7,5 @@ use("bookRentalDb")
 
 // Search for documents in the current collection.
 db.getCollection("Books").find({
-  "details.primaryGenres": {
-    $all: ["Crime & Mystery"],
-  },
+  "details.inLanguage": { $in: ["English", "Arabic"] },
 })

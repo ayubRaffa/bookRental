@@ -8,8 +8,9 @@ import { Fragment } from 'react'
 import { BookArticle } from '@/ui/BookArticle'
 import { ContributorArticle } from '@/ui/ContributorArticle'
 import { SeriesArticle } from '@/ui/SeriesArticle'
-import { FaBookOpen } from 'react-icons/fa'
-import { BookSection, ContributorSection, SeriesSection } from '@/ui/Section'
+import { FaBookOpen, FaUserCircle } from 'react-icons/fa'
+import { Section } from '@/ui/Section'
+import { LuGroup } from 'react-icons/lu'
 
 export const Route = createFileRoute('/books/_Books/search')({
   component: () => {
@@ -25,17 +26,23 @@ export const Route = createFileRoute('/books/_Books/search')({
             {group?.results
               .map((article) => (
                 article.searchType === "book" ? (
-                  <BookSection>
+                  <Section title='books' icon={
+                    <FaBookOpen className='opacity-50' />
+                  }>
                     <BookArticle key={`${article._id.toString()}`} book={article} />
-                  </BookSection>
+                  </Section>
                 ) : article.searchType === "contributor" ? (
-                  <ContributorSection>
+                  <Section title='authors & contributors' icon={
+                    <FaUserCircle className='opacity-50' />
+                  }>
                     <ContributorArticle key={`${article._id.toString()}`} contributor={article} />
-                  </ContributorSection>
+                  </Section>
                 ) : article.searchType === "series" && (
-                  <SeriesSection>
+                  <Section title='works & series' icon={
+                    <LuGroup className='opacity-50' />
+                  }>
                     <SeriesArticle key={`${article._id.toString()}`} series={article} />
-                  </SeriesSection>
+                  </Section>
                 )
               ))}
           </Fragment>
@@ -49,9 +56,9 @@ export const Route = createFileRoute('/books/_Books/search')({
             }}
           >
             {isFetchingNextPage ? (
-              <div>loading next page</div>
+              <div>loading...</div>
             ) : (
-              <div>loading first page</div>
+              <div>load next page</div>
             )}
           </button>
         )}

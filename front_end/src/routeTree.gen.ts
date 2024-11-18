@@ -16,12 +16,12 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as IndexImport } from './routes/index'
 import { Route as SeriesSeriesImport } from './routes/series/_Series'
 import { Route as BooksBooksImport } from './routes/books/_Books'
-import { Route as BookBookImport } from './routes/book/_book'
+import { Route as BookBookImport } from './routes/book/_Book'
 import { Route as ContributorContImport } from './routes/Contributor/_Cont'
 import { Route as SeriesSeriesSeriesidImport } from './routes/series/_Series.$series_id'
 import { Route as BooksBooksSearchImport } from './routes/books/_Books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_Books._filters'
-import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
+import { Route as BookBookBookidImport } from './routes/book/_Book.$book_id'
 import { Route as ContributorContContidImport } from './routes/Contributor/_Cont.$Cont_id'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_Books._filters.filter'
 
@@ -75,7 +75,7 @@ const BooksBooksRoute = BooksBooksImport.update({
 } as any)
 
 const BookBookRoute = BookBookImport.update({
-  id: '/_book',
+  id: '/_Book',
   getParentRoute: () => BookRoute,
 } as any)
 
@@ -151,8 +151,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookImport
       parentRoute: typeof rootRoute
     }
-    '/book/_book': {
-      id: '/book/_book'
+    '/book/_Book': {
+      id: '/book/_Book'
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof BookBookImport
@@ -193,8 +193,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContributorContContidImport
       parentRoute: typeof ContributorContImport
     }
-    '/book/_book/$book_id': {
-      id: '/book/_book/$book_id'
+    '/book/_Book/$book_id': {
+      id: '/book/_Book/$book_id'
       path: '/$book_id'
       fullPath: '/book/$book_id'
       preLoaderRoute: typeof BookBookBookidImport
@@ -369,13 +369,13 @@ export interface FileRoutesById {
   '/Contributor': typeof ContributorRouteWithChildren
   '/Contributor/_Cont': typeof ContributorContRouteWithChildren
   '/book': typeof BookRouteWithChildren
-  '/book/_book': typeof BookBookRouteWithChildren
+  '/book/_Book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
   '/books/_Books': typeof BooksBooksRouteWithChildren
   '/series': typeof SeriesRouteWithChildren
   '/series/_Series': typeof SeriesSeriesRouteWithChildren
   '/Contributor/_Cont/$Cont_id': typeof ContributorContContidRoute
-  '/book/_book/$book_id': typeof BookBookBookidRoute
+  '/book/_Book/$book_id': typeof BookBookBookidRoute
   '/books/_Books/_filters': typeof BooksBooksFiltersRouteWithChildren
   '/books/_Books/search': typeof BooksBooksSearchRoute
   '/series/_Series/$series_id': typeof SeriesSeriesSeriesidRoute
@@ -413,13 +413,13 @@ export interface FileRouteTypes {
     | '/Contributor'
     | '/Contributor/_Cont'
     | '/book'
-    | '/book/_book'
+    | '/book/_Book'
     | '/books'
     | '/books/_Books'
     | '/series'
     | '/series/_Series'
     | '/Contributor/_Cont/$Cont_id'
-    | '/book/_book/$book_id'
+    | '/book/_Book/$book_id'
     | '/books/_Books/_filters'
     | '/books/_Books/search'
     | '/series/_Series/$series_id'
@@ -481,14 +481,14 @@ export const routeTree = rootRoute
     "/book": {
       "filePath": "book",
       "children": [
-        "/book/_book"
+        "/book/_Book"
       ]
     },
-    "/book/_book": {
-      "filePath": "book/_book.tsx",
+    "/book/_Book": {
+      "filePath": "book/_Book.tsx",
       "parent": "/book",
       "children": [
-        "/book/_book/$book_id"
+        "/book/_Book/$book_id"
       ]
     },
     "/books": {
@@ -522,9 +522,9 @@ export const routeTree = rootRoute
       "filePath": "Contributor/_Cont.$Cont_id.tsx",
       "parent": "/Contributor/_Cont"
     },
-    "/book/_book/$book_id": {
-      "filePath": "book/_book.$book_id.tsx",
-      "parent": "/book/_book"
+    "/book/_Book/$book_id": {
+      "filePath": "book/_Book.$book_id.tsx",
+      "parent": "/book/_Book"
     },
     "/books/_Books/_filters": {
       "filePath": "books/_Books._filters.tsx",

@@ -1,7 +1,9 @@
-import { ContributorDetailsOptions } from '@/lib/queriesOptions'
-import { baseUrls } from '@/utils/variables'
+// import { ContributorDetailsOptions } from '@/lib/queriesOptions'
+// import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
+import { ContributorDetailsOptions } from '../../lib/queriesOptions'
+import { baseUrls } from '../../utils/variables'
 
 export const Route = createFileRoute('/Contributor/_Cont/$Cont_id')({
   component: Component,

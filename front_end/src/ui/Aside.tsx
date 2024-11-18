@@ -1,7 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { LuArrowUp, LuArrowUpRightSquare, LuArrowUpZA } from "react-icons/lu";
 import { TfiAngleDoubleUp } from "react-icons/tfi";
 import { TfiClose } from "react-icons/tfi";
 export function Aside({ active, setActive }: {
@@ -16,7 +13,7 @@ export function Aside({ active, setActive }: {
       >
 
         <div
-          className="relative border border-red-400 from-accent bg-background md:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch h-full max-h-screen "
+          className="relative border from-accent bg-background md:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch h-full max-h-screen "
         >
           <div className="flex justify-between py-4">
             <button
@@ -73,7 +70,7 @@ export function Aside({ active, setActive }: {
             }}
             className="absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-5 bg-accent from-secondary"
           >
-            <TfiAngleDoubleUp className="size-7" />
+            <TfiAngleDoubleUp className="size-7 fill-background" />
           </button>
 
         </div>

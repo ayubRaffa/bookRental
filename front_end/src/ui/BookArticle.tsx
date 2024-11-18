@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router';
-import { ArticleBooks } from '../../../utils/types'
+import { bookArticle } from '../../../types'
 import { CiStar } from 'react-icons/ci';
 import { FaStar } from 'react-icons/fa';
-import { colorFn } from '@/utils/utils';
+// import { colorFn } from '@/utils/utils';
 import { baseUrls } from '@/utils/variables';
+import { formatDistance } from 'date-fns';
 
 
-export function BookArticle({ book }: { book: ArticleBooks, },) {
+export function BookArticle({ book }: { book: bookArticle, }) {
   // console.log("🚀 ~ BookArticle ~ book:", book)
   return (
     <>
@@ -14,43 +15,68 @@ export function BookArticle({ book }: { book: ArticleBooks, },) {
         className=""
       >
         <Link
-          className='flex items-start justify-start gap-2 relative h-full'
+          className='flex flex-col bg-gradient-to-t from-background to-primary rounded-lg sm:flex-row justify-start gap-2 relative h-full'
           to='/book/$book_id' params={{
             book_id: book._id
           }}
         >
           {/* <div className="absolute  bottom-0 inset-x-0 top-1/2 rounded-2xl -z-10 bg-accent" /> */}
-          <div className="h-full  w-40 ">
-            <img
-              className="rounded-r-xl  w-full h-full"
-              src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
-              alt={book.details.title}
-              loading="lazy"
-              sizes="(max-width:680px) 90vw, 33vw"
-            />
+          <div className='flex flex-col'>
+            <div className='flex items-center justify-between'>
+              <small>{book.details.title}</small>
+              <small className='text-accent'>
+                {!book.isCopyAvailable && "available"}
+              </small>
+            </div>
+            <div className="h-60  w-40 ">
+              <img
+                className="rounded-lg  w-full h-full"
+                src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
+                alt={book.details.title}
+                loading="lazy"
+                sizes="(max-width:680px) 90vw, 33vw"
+              />
+            </div>
           </div>
-          <div className="flex flex-col gap-3 justify-between self-stretch">
+          <div className=" flex flex-col gap-4 justify-between self-stretch">
             <div className='flex flex-col gap-3'>
-              <div className="flex gap-3 items-center">
+              <div className="flex gap-2 items-center">
                 <FaStar className='fill-accent-foreground' />
-                <span style={{ color: colorFn(book.details.work.statsRating?.averageRating) }}>
+                <span
+                // style={{ color: colorFn(book.details.work.statsRating?.averageRating) }}
+                >
                   {book.details.work.statsRating?.averageRating}
                 </span>
+                {/* (<small>{book.details.work.statsRating?.ratingsCount}</small>) */}
               </div>
-              <div className="flex flex-col">
-                <h5 className='font-bold text-secondary-foreground'>{book.details.title} </h5>
-                {book.details.numPages && <small>{book.details.numPages} (pages)</small>}
+              <div>
+                <div className="flex flex-col">
+                  {/* <h5 className='font-bold text-secondary-foreground'>{book.details.title} </h5> */}
+                  {book.details.numPages && <small>{book.details.numPages} (pages)</small>}
+                </div>
+                {book.addedDate
+                  ? (
+                    <div className="">
+                      <small>added in :</small>
+                      <span>
+                        {formatDistance(
+                          new Date(book.addedDate),
+                          new Date(),
+                          // { addSuffix: false, locale: language === 'ar' ? ar : (language === 'fr' ? fr : undefined) },
+                        )}
+                      </span>
+                    </div>
+                  )
+                  : ''}
               </div>
 
             </div>
-            <small className='text-accent-foreground'>
-              {!book.isCopyAvailable && "available"}
-            </small>
+
           </div>
         </Link>
 
 
-      </article>
+      </article >
     </>
 
   );

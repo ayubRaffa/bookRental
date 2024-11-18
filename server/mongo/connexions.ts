@@ -1,7 +1,7 @@
 import { MongoClient, type Db } from 'mongodb'
 // import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../../schema/book'
 import { z } from 'zod'
-import { BookType, ContributorType, SeriesType, BookCopiesType } from '../../utils/types'
+import { book, contributor, series, copies } from '../../types'
 
 const mongo = async () => await MongoClient.connect('mongodb+srv://raffa4991:WgZMIy5U4Q6qwG3m@bookrenting.ip70j.mongodb.net/?retryWrites=true&w=majority&appName=bookRenting')
 
@@ -15,10 +15,10 @@ export type connectReturnType = Awaited<ReturnType<typeof connect>>;
 export async function connect(client: () => Promise<Db>) {
   const c = await client()
   return {
-    Books: c.collection<BookType>("Books"),
-    Contributors: c.collection<ContributorType>("Contributor"),
-    Series: c.collection<SeriesType>("Series"),
-    BookCopies: c.collection<BookCopiesType>("BookCopies"),
+    Books: c.collection<book>("Books"),
+    Contributors: c.collection<contributor>("Contributor"),
+    Series: c.collection<series>("Series"),
+    BookCopies: c.collection<copies>("BookCopies"),
     Users: c.collection("Users"),
     SubscriptionPlans: c.collection("SubscriptionPlans"),
     Rentals: c.collection("Rentals"),

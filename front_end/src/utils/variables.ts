@@ -21,26 +21,26 @@ export const CACHES = {
   staleTime: 1000 * 60 * 60 * 6, // 6 h
 } as const
 
-// export const LANGUAGES = [
-//   {
-//     code: 'en',
-//     name: 'English',
-//     country_code: 'en_US',
-//     orientation: 'ltr',
-//   },
-//   {
-//     code: 'fr',
-//     name: 'Français',
-//     orientation: 'ltr',
-//     country_code: 'fr_FR',
-//   },
-//   {
-//     code: 'ar',
-//     name: 'العربية',
-//     orientation: 'rtl',
-//     country_code: 'ar_AE',
-//   },
-// ] as const
+export const LANGUAGES = [
+  {
+    code: 'en',
+    name: 'English',
+    country_code: 'en_US',
+    orientation: 'ltr',
+  },
+  {
+    code: 'fr',
+    name: 'Français',
+    orientation: 'ltr',
+    country_code: 'fr_FR',
+  },
+  {
+    code: 'ar',
+    name: 'العربية',
+    orientation: 'rtl',
+    country_code: 'ar_AE',
+  },
+] as const
 
 // export const TOKEN_EXPIRATION_TIME = '30'
 
@@ -52,4 +52,4 @@ export const baseUrls = {
   profileImageUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com",
   imageUrl: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books",
   webUrl: "https://www.goodreads.com"
-}
+} as const

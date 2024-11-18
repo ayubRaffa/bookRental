@@ -6,8 +6,8 @@ import { client, fetch } from './hcClient.js'
 
 export const BookDetailsOptions = (id: string) => queryOptions({
   queryKey: ['Book', id],
-  queryFn: () => fetch(async () => await client.api.books.info[':id'].$get({
-    param: id
+  queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
+    param: { _id: id }
   })),
 })
 export const ContributorDetailsOptions = (id: string) => queryOptions({

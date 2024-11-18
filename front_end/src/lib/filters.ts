@@ -13,10 +13,10 @@ type primaryGenresSchema = z.infer<typeof G>
 // ]
 const sortBySchema = S.array()
 export const sorting: z.infer<typeof sortBySchema> = [
-  "most-read",
-  "most-reviewed",
+  "most read",
+  "most reviewed",
   "rating",
-  "recently-added"
+  "recently added"
 
 ]
 

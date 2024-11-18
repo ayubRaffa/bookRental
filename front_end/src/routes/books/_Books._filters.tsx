@@ -5,11 +5,11 @@ import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-r
 import { Outlet } from '@tanstack/react-router'
 import { TfiAngleDown } from 'react-icons/tfi'
 import Checkbox from '@/components/CheckBox'
-import { searchObject } from '../../../../utils/types'
+import { searchParamsObject } from '../../../../types'
 import { sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
-import { SortAndFilterSection } from '@/ui/Section'
+import { Section } from '@/ui/Section'
 
 
 export const Route = createFileRoute('/books/_Books/_filters')({
@@ -38,7 +38,9 @@ function Component() {
 
   return (
     <>
-      <SortAndFilterSection>
+      <Section title='sort and Filter' icon={
+        <FiSliders className='opacity-50' />
+      } sectionStyle='[&>button]:bg-primary flex flex-col justify-between gap-14 bg-primary mt-3'>
         <div className="flex flex-col gap-6 px-2">
           <div className='flex justify-between items-start gap-4'>
             <div className='flex items-center gap-2'>
@@ -93,7 +95,7 @@ function Component() {
             <div className="flex flex-col gap-1 mt-6">
               <small className='px-4'>sort by</small>
               <select
-                className="px-3 py-2 text-sm"
+                className="px-3 py-2 text-sm bg-accent-foreground text-primary rounded-lg"
                 value={sortBy}
                 onChange={(e) => {
                   navigate({
@@ -117,7 +119,7 @@ function Component() {
             </div>
           </div>
         </div>
-      </SortAndFilterSection>
+      </Section>
 
       <Outlet />
     </>
@@ -134,7 +136,7 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
         data.map(g => (
           <Link
             key={`sub_genres_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${subGenres?.includes(g) ? 'border-destructive border-b-2' : 'border border-border'}`}
+            className={` rounded-lg py-0.5 px-2 ${subGenres?.includes(g) ? 'activeFilter' : 'border  border-border'}`}
             search={(s) => {
               return {
                 ...s,
@@ -152,8 +154,8 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
     </div>
   )
 }
-function InLangSelecting({ inLang }: { inLang: searchObject["inLang"] | undefined }) {
-  const data: searchObject["inLang"] = ["Arabic", "English", "French"] as const
+function InLangSelecting({ inLang }: { inLang: searchParamsObject["inLang"] | undefined }) {
+  const data: searchParamsObject["inLang"] = ["Arabic", "English", "French"] as const
 
   return (
     <div className='flex flex-wrap gap-2 px-4'>
@@ -161,7 +163,7 @@ function InLangSelecting({ inLang }: { inLang: searchObject["inLang"] | undefine
         data.map(g => (
           <Link
             key={`inLang_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${inLang?.includes(g) ? 'border-destructive border-b-2' : 'border border-border'}`}
+            className={` rounded-lg py-0.5 px-2 ${inLang?.includes(g) ? 'activeFilter' : 'border border-border'}`}
             search={(s) => {
               return {
                 ...s,
@@ -179,8 +181,8 @@ function InLangSelecting({ inLang }: { inLang: searchObject["inLang"] | undefine
     </div>
   )
 }
-function CCSelecting({ copyCondition }: { copyCondition: searchObject["copyCondition"] | undefined }) {
-  const data: searchObject["copyCondition"] = ["like-new", "new", "ok", "worn"] as const
+function CCSelecting({ copyCondition }: { copyCondition: searchParamsObject["copyCondition"] | undefined }) {
+  const data: searchParamsObject["copyCondition"] = ["like-new", "new", "ok", "worn"] as const
 
   return (
     <div className='flex flex-wrap gap-2 px-4'>
@@ -188,7 +190,7 @@ function CCSelecting({ copyCondition }: { copyCondition: searchObject["copyCondi
         data.map(g => (
           <Link
             key={`CCSelecting_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${copyCondition?.includes(g) ? 'border-destructive border-b-2' : 'border border-border'}`}
+            className={` rounded-lg py-0.5 px-2 ${copyCondition?.includes(g) ? 'activeFilter' : 'border border-border'}`}
             search={(s) => {
               return {
                 ...s,
@@ -206,7 +208,7 @@ function CCSelecting({ copyCondition }: { copyCondition: searchObject["copyCondi
     </div>
   )
 }
-function PageNumSelecting({ numPages }: { numPages: searchObject["numPages"] | undefined }) {
+function PageNumSelecting({ numPages }: { numPages: searchParamsObject["numPages"] | undefined }) {
   const data = [
     [25, "less than 25 pages"],
     [100, "up to 100 page"],
@@ -220,7 +222,7 @@ function PageNumSelecting({ numPages }: { numPages: searchObject["numPages"] | u
         data.map(g => (
           <Link
             key={`numPages_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${numPages === g[0] ? 'border-destructive border-b-2' : 'border border-border'}`}
+            className={` rounded-lg py-0.5 px-2 ${numPages === g[0] ? 'activeFilter' : 'border border-border'}`}
             search={(s) => {
               return {
                 ...s,

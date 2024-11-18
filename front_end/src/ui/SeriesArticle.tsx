@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
-import { ArticleSeries } from '../../../utils/types'
+import { seriesArticle } from '../../../types'
 
-export function SeriesArticle({ series }: { series: ArticleSeries, }) {
+export function SeriesArticle({ series }: { series: seriesArticle, }) {
   return (
     <>
       <article

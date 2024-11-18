@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bookDetails } from '../../../utils/types'
+import { bookDetails } from '../../../types'
 
 
 export const useUser = () => useState(user)
@@ -23,11 +23,12 @@ const user: user = {
     primaryGenres: []
   },
   updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => {
-    if (user.preferences[t].includes(p)) {
-      user.preferences[t] = user.preferences[t].filter((it) => it !== p)
-    } else {
-      user.preferences[t].push(p)
-    }
+    // if (user.preferences[t].includes(p)) {
+    //   user.preferences[t] = user.preferences[t].filter((it) => it !== p)
+    // } else {
+    //   user.preferences[t].push(p)
+    // }
+    user.preferences.primaryGenres = [p]
     return Object.create(user)
 
   }

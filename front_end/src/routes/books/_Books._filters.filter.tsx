@@ -4,17 +4,15 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { Fragment } from 'react'
-import { searchObjectSchema } from '../../../../schema/queries'
+import { searchParamsObjectSchema } from '../../../../schema/queries'
 import { PostErrorComponent } from '@/ui/Error'
-import { FiArrowRight, FiBookOpen, FiSliders } from 'react-icons/fi'
-import { FaArrowLeft, FaArrowRight, FaBookOpen, FaPager } from 'react-icons/fa'
-import { LuArrowRight, LuArrowRightCircle, LuArrowRightFromLine, LuArrowRightSquare, LuArrowRightToLine, LuBookOpen } from 'react-icons/lu'
 import { TfiArrowRight } from 'react-icons/tfi'
-import { BookSection } from '@/ui/Section'
+import { BookSection, Section } from '@/ui/Section'
+import { FaBookOpen } from 'react-icons/fa'
 
 export const Route = createFileRoute('/books/_Books/_filters/filter')({
   component: Component,
-  validateSearch: zodSearchValidator(searchObjectSchema),
+  validateSearch: zodSearchValidator(searchParamsObjectSchema),
   loaderDeps({ search }) {
     return { search }
   },
@@ -49,8 +47,10 @@ function Component() {
   } =
     useSuspenseInfiniteQuery(FilteredBooksOptions(search))
   return (
-    <BookSection>
-    <>
+    <Section title='books' icon={
+      <FaBookOpen className='opacity-50' />
+    }>
+      <>
         <div >
           {data.pages.map((group) => (
             <Fragment key={`GamesData?.pages_${group.nextPage}`}>
@@ -85,8 +85,8 @@ function Component() {
               </button>
             )}
           </>
-      )}
-    </>
-    </BookSection>
+        )}
+      </>
+    </Section>
   )
 }

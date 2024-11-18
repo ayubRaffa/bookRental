@@ -10,7 +10,7 @@ import { z } from 'zod';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { FastSearchOptions } from '@/lib/queriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
-import { FastSearch } from '../../../utils/types'
+import { fastSearchResults } from '../../../types'
 import { baseUrls } from '@/utils/variables';
 import { formatDistance } from 'date-fns';
 import { useRouterState } from '@tanstack/react-router';
@@ -40,7 +40,7 @@ const Navbar = ({ active, setActive }: {
   } = useQuery(FastSearchOptions(String))
 
   return (
-    <nav className=" text-background  sticky top-0 py-3 px-6 z-30 bg-secondary min-h-full">
+    <nav className=" text-background  sticky top-0 py-3 px-6 z-30 bg-foreground min-h-full">
       <div className='max-w-5xl mx-auto flex flex-col gap-3'>
         <div className='flex justify-between items-center gap-6 px-2'>
           <div className='flex gap-3 items-center'>
@@ -55,7 +55,9 @@ const Navbar = ({ active, setActive }: {
                 ? <FaTimes className="text-3xl" />
                 : <TfiAlignLeft className=" text-3xl" />}
             </button>
-            Logo
+            <Link to='/'>
+              Logo
+            </Link>
           </div>
           <div className="hidden md:block">
             <Searchbox setString={setString} />
@@ -86,11 +88,11 @@ const Navbar = ({ active, setActive }: {
                         src={baseUrls.imageUrl + e.details.imageUrl}
                         alt="" />
                       <span>{e.details.title}</span>
-                      {e.details.publicationTime && formatDistance(
+                      {/* {e.details.publicationTime && formatDistance(
                         e.details.publicationTime,
                         new Date(),
                         // { addSuffix: false, locale: language === 'ar' ? ar : (language === 'fr' ? fr : undefined) },
-                      )}
+                      )} */}
                     </Link>
                     : e.searchType === "contributor" ?
                       <Link
@@ -129,13 +131,11 @@ export default Navbar
 
 const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStateAction<string>> }) => {
   const navigate = useNavigate()
-  console.count("first")
   const form = useForm({
     defaultValues: {
       string: ""
     },
     onSubmit: async ({ value }) => {
-      console.log(value)
       navigate({
         to: "/books/search", search: (s) => {
           return {
@@ -151,7 +151,6 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
         string: z.string().min(3).max(50)
       }),
       onChangeAsync: async ({ value }) => {
-        console.log('value.string', value.string)
         setString(value.string)
         return undefined
 
@@ -170,11 +169,10 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary-foreground flex justify-between gap-2 items-center py-1 px-2'>
+        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2'>
           <CiSearch className='size-5' />
           <form.Field
             name="string"
-
             children={(field) => {
               return (
                 <label htmlFor="FastSearch" className='flex flex-col gap-1 items-start self-start basis-full px-4' >
@@ -204,7 +202,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
                   {isSubmitting ? (
                     <small>...</small>
                   ) : (
-                    <small className='border rounded p-0.5 border-border'>search</small>
+                    <small className='rounded p-0.5'>search</small>
                   )}
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
