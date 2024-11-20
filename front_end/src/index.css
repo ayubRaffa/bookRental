@@ -9,7 +9,7 @@
 @font-face {
   font-family: BreatheFireIv;
   /* src: url("./assets/fonts/MetalVengeanceItalic.woff2") format('woff2'); */
-  src: url("./assets/fonts/AARAHMA-Regular.ttf") format("woff");
+  src: url("./assets/fonts/Fondamento-Regular.ttf") format("woff");
 }
 @font-face {
   font-family: Fondamento;
@@ -42,8 +42,8 @@
     /* --muted-foreground: 240 3.8% 46.1%; */
     --accent: hsl(197, 70%, 23%);
     --accent-foreground: hsl(192, 12%, 51%);
-    --destructive: hsl(0 84.2% 60.2%);
-    --destructive-foreground: hsl(351, 89%, 48%);
+    --destructive: hsl(0, 63%, 25%);
+    --destructive-foreground: hsl(62, 64%, 35%);
     --border: hsla(198, 69%, 23%, 0.337);
     --input: 240 5.9% 90%;
     --ring: 240 10% 3.9%;
@@ -108,11 +108,11 @@
     font-size: clamp(1.5em, calc(1.5em + 3vw), 3.5em);
     font-family: var(--font-head1);
     text-transform: capitalize;
-    line-height: clamp(1em, calc(1em + 6vh), 1.3em);
+    /* line-height: clamp(1em, calc(1em + 6vh), 1.3em); */
   }
   h2 {
-    font-family: var(--font-head2);
-    font-size: clamp(1.3em, calc(1.3em + 2vw), 2.5em);
+    font-family: var(--font-head1);
+    font-size: clamp(1.3em, calc(1.3em + 2vw), 1.5em);
     text-transform: capitalize;
     font-weight: lighter;
     letter-spacing: 1px;
@@ -183,7 +183,20 @@
     background-color: transparent;
   }
 }
+.star-rating {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.c-star {
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  fill: lightgrey;
 
+  &.active {
+    fill: var(--accent);
+  }
+}
 ::-webkit-scrollbar {
   @apply w-3  bg-transparent;
 }

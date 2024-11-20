@@ -5,7 +5,7 @@ import { FaArrowLeft, FaBookReader } from 'react-icons/fa'
 export const Route = createFileRoute('/book/_Book')({
   component: () => {
     return (
-      <div className="relative from-accent">
+      <div className="from-accent">
         <div className='flex items-center justify-between'>
           <Link className="p-4 flex gap-2 items-center ">
             <FaArrowLeft />

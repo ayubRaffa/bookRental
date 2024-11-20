@@ -90,7 +90,7 @@ export default {
     let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
     const skip = (limit + 1) * (PageNum - 1)
 
-    const sortByPipeline =
+    const sortBPipeline =
       sortBy === "most reviewed"
         ? { "details.reviewsCount": -1 }
         : sortBy === "rating"
@@ -109,32 +109,91 @@ export default {
 
     //todo copy condition filter
 
-    const results = await c.Books.find({
-      ...(format?.length && {
-        "details.format": { $all: format }
-      }),
-      // ...(copyCondition?.length && {
-      //   "details.copyCondition": { $in: copyCondition }
-      // }),
-      ...(inLang?.length && {
-        "details.inLanguage": { $in: inLang }
-      }),
-      ...(primaryGenres?.length && {
-        "details.primaryGenres": { $all: primaryGenres }
-      }),
-      ...(subGenres?.length && {
-        "details.subGenres": { $all: subGenres }
-      }),
-      ...(numberOfPages && {
-        "details.numPages": numberOfPages
-      })
-    }).project<bookArticle>(
-      projects.BookArticle
-      /* //! */// @ts-ignore
-    ).sort(sortByPipeline)
-      .skip(skip)
-      .limit(limit + 1)
-      .toArray()
+    const results = await c.Books.aggregate([
+      {
+        ...(copyCondition?.length
+          ? {
+            $lookup: {
+              from: c.BookCopies.collectionName,
+              localField: "_id",
+              foreignField: "book_id",
+              as: "copiesCondition",
+              pipeline: [
+                {
+                  $project: {
+                    _id: 0,
+                    condition: 1,
+                  },
+                },
+              ],
+            },
+          }
+          : {
+            $addFields: { copiesCondition: undefined },
+          }),
+      },
+      {
+        $match: {
+          ...(format?.length && {
+            "details.format": { $all: format }
+          }),
+          ...(copyCondition?.length && {
+            $elemMatch: { condition: { $in: copyCondition } }
+          }),
+          ...(inLang?.length && {
+            "details.inLanguage": { $in: inLang }
+          }),
+          ...(primaryGenres?.length && {
+            "details.primaryGenres": { $all: primaryGenres }
+          }),
+          ...(subGenres?.length && {
+            "details.subGenres": { $all: subGenres }
+          }),
+          ...(numberOfPages && {
+            "details.numPages": numberOfPages
+          })
+        }
+      },
+      {
+        $project: projects.BookArticle
+      },
+      {
+        $sort: sortBPipeline
+      },
+      {
+        $skip: skip
+      },
+      {
+        $limit: limit + 1
+      }
+    ]).toArray()
+
+    // const results = await c.Books.find({
+    //   ...(format?.length && {
+    //     "details.format": { $all: format }
+    //   }),
+    //   // ...(copyCondition?.length && {
+    //   //   "details.copyCondition": { $in: copyCondition }
+    //   // }),
+    //   ...(inLang?.length && {
+    //     "details.inLanguage": { $in: inLang }
+    //   }),
+    //   ...(primaryGenres?.length && {
+    //     "details.primaryGenres": { $all: primaryGenres }
+    //   }),
+    //   ...(subGenres?.length && {
+    //     "details.subGenres": { $all: subGenres }
+    //   }),
+    //   ...(numberOfPages && {
+    //     "details.numPages": numberOfPages
+    //   })
+    // }).project<bookArticle>(
+    //   projects.BookArticle
+    //   /* //! */// @ts-ignore
+    // ).sort(sortBPipeline)
+    //   .skip(skip)
+    //   .limit(limit + 1)
+    //   .toArray()
     // console.log('res', results)
 
     if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
@@ -170,6 +229,17 @@ export default {
           localField: "details.primaryContributor_id",
           foreignField: "_id",
           as: "primaryContributor",
+        },
+      },
+      {
+        $lookup: {
+          from: c.Series.collectionName,
+          localField: "details.bookSeries.series_id",
+          foreignField: "_id",
+          as: "series",
+          pipeline: [{
+            $project: { works: 0 }
+          }]
         },
       },
       {

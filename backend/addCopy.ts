@@ -30,6 +30,7 @@ const book_id = BookRes[i]._id
 const CopiesRes = await copyColl.find<copy>({ book_id }, {}).toArray()
 console.log("🚀 ~ CopiesRes:", CopiesRes)
 
+// const conditionindex = await readLine("conditionindex : ")
 
 const copy: copy & { _id: ObjectId } = {
   _id: new ObjectId(),
@@ -40,7 +41,7 @@ const copy: copy & { _id: ObjectId } = {
   maintenance_notes: "",
   book_Value_level: 1,
   status: "available",
-  location: "home:location1",
+  location: "home:location_1",
 }
 
 const { acknowledged } = await copyColl.insertOne(copy)
