@@ -40,7 +40,7 @@ function Component() {
     <>
       <Section title='sort and Filter' icon={
         <FiSliders className='opacity-50' />
-      } sectionStyle='[&>button]:bg-primary flex flex-col justify-between gap-14 bg-primary mt-3'>
+      } sectionStyle='[&>.titleBtn]:bg-primary flex flex-col justify-between gap-14 bg-primary mt-3'>
         <div className="flex flex-col gap-6 px-2">
           <div className='flex justify-between items-start gap-4'>
             <div className='flex items-center gap-2'>

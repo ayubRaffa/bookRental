@@ -109,7 +109,7 @@ export default {
 
     //todo copy condition filter
 
-    const results = await c.Books.aggregate([
+    const results = await c.Books.aggregate<bookArticle>([
       {
         ...(copyCondition?.length
           ? {

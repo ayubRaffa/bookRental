@@ -8,6 +8,7 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 /* // * initiate react query and localStorage Persistor */
 import "./index.css"
 import { useUser } from './lib/user'
+import { DialogHTMLAttributes, useRef } from 'react'
 
 
 
@@ -49,7 +50,12 @@ const router = createRouter({
   context: {
     queryClient,
     userState: [undefined, undefined],
+    // dialogRef: null
   },
+  // Wrap: ({ children }) => {
+  //   return <
+  //   // return <MyContext.Provider value={myContext}>{children}</MyContext>
+  // },
   defaultPendingComponent: () => (
     <div>loading</div>
   ),
@@ -89,10 +95,16 @@ if (!rootElement.innerHTML) {
 
 function App() {
   const u = useUser();
+  // const dialogRef = useRef<HTMLDialogElement>(null)
 
+  // dialogRef.current?.innerHTML = <div>lkdsfj</div>
 
   return (
-    <RouterProvider router={router} context={{ userState: u, queryClient }} />
-
-  )
+    <>
+      <RouterProvider router={router} context={{ userState: u, queryClient }} />
+      {/* <dialog
+        ref={dialogRef}
+      >
+      </dialog> */}
+    </>)
 }

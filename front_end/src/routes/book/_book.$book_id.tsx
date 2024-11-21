@@ -4,7 +4,15 @@ import { BookDetailsOptions } from '../../lib/queriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { PostErrorComponent } from '@/ui/Error'
 import { baseUrls } from '@/utils/variables'
-import { FaStarHalf } from 'react-icons/fa'
+import { FaAudioDescription, FaAward, FaInfo, FaMedal, FaSearch, FaStarHalf, FaTrophy } from 'react-icons/fa'
+import { format } from 'date-fns'
+import { Section } from '@/ui/Section'
+import { FiAward, FiFile, FiFileText, FiInfo } from 'react-icons/fi'
+import { LuAward, LuInfo, LuMedal, LuSearchSlash, LuTrophy } from 'react-icons/lu'
+import { TfiInfo, TfiInfoAlt, TfiMedall } from 'react-icons/tfi'
+import { CiMedal, CiSearch, CiSquareInfo, CiTrophy } from 'react-icons/ci'
+import Dialog from '@/ui/Dialog'
+import { useState } from 'react'
 
 export const Route = createFileRoute('/book/_Book/$book_id')({
   component: Game,
@@ -22,12 +30,16 @@ export const Route = createFileRoute('/book/_Book/$book_id')({
   errorComponent({ error, reset }) {
     console.log('🚀 ~ errorComponent ~ error:', error)
     return <PostErrorComponent error={error} reset={reset} />
-  },
+  }
 })
 
 function Game() {
   const book_id = Route.useParams().book_id
   const { data } = useSuspenseQuery(BookDetailsOptions(book_id))
+
+
+  const [showDialog, setShowDialog] = useState(false)
+
   // console.log("🚀 ~ Game ~ data:", data.series)
   return (
     <>
@@ -37,15 +49,24 @@ function Game() {
           <strong>send this book to my address</strong>
         </button>
       </div>
-      <div className="relative flex flex-col items-center gap-4 ">
+      <div className="relative flex flex-col items-center gap-4 mb-20">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
-        {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-accent rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
-        <div className="border-2 border-background rounded-2xl overflow-hidden">
+        {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
+        {/* <div className="border-2 border-background rounded-2xl overflow-hidden">
           <img
             src={baseUrls.imageUrl + data.details.imageUrl}
             alt=""
             className="w-full max-h-72 shadow-lg"
           />
+        </div> */}
+        <div className="relative">
+          <img
+            className="w-full max-h-72 rounded- rounded-r-lg h-full shadow-lg shadow-secondary "
+            src={`${baseUrls.imageUrl}${data.details.imageUrl}`}
+            alt={data.details.title}
+          // sizes="(max-width:680px) 90vw, 33vw"
+          />
+          <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
         </div>
         <div className="flex flex-col gap-6 items-center  px-4">
           <div className='text-center'>
@@ -87,16 +108,92 @@ function Game() {
             -
             <small>{data.details.reviewsCount} reviews</small>
           </div>
+          {/* <CiTrophy className='fill-amber-600' /> */}
+          {/* // ! awards */}
           <div className="flex gap-6">
             {data.details.work.awardsWon.map(e => (
-              <strong className='bg-destructive-foreground px-2 '>{e.name}</strong>
+              <div className='flex-col flex gap-2 border-b border-border px-2 rounded-md'>
+                <div className="flex flex-col">
+                  <span>{e.category}</span>
+                  <small>{e.name}</small>
+                </div>
+                <div className='flex gap-1 text-secondary'>
+                  {e.designation === "NOMINEE" ? (
+                    <FaAward className='fill-amber-600' />
+                  ) : e.designation === "WINNER" ? (
+                    <FaTrophy className='fill-amber-600' />
+                  ) : (
+                    <FaMedal className='fill-amber-600' />
+                  )}
+                  <span>{e.designation}</span>
+                </div>
+
+              </div>
             ))}
+
           </div>
-          <div className="">
-            {data.isCopyAvailable}
-          </div>
+          <Section icon={
+            <FiFileText />
+          } title='description'>
+            <div className='px-4'>
+              <p className='' dangerouslySetInnerHTML={{
+                __html: data.details.description.slice(0, 200)
+              }} ></p>
+              <button onClick={() => {
+                setShowDialog(true)
+              }} >read mre</button>
+            </div>
+          </Section>
+          <Section sectionStyle='bg-primary' icon={
+            <FiInfo />
+          } title='details'>
+            <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
+              <div className="col-span-1">
+                <small>language</small>
+              </div>
+              <div className="col-span-2">
+                <span>{data.details.inLanguage}</span>
+              </div>
+              <div className="col-span-1">
+                <small>isbn (isbn13)</small>
+              </div>
+              <div className="col-span-2">
+                <span>{data.details.isbn || data.details.isbn}</span>
+              </div>
+              <div className="col-span-1">
+                <small>genres</small>
+              </div>
+              <div className="col-span-2">
+                <span>{data.details.primaryGenres}</span>
+              </div>
+              <div className="col-span-1">
+                <small>number of pages</small>
+              </div>
+              <div className="col-span-2">
+                <span>{data.details.numPages}</span>
+              </div>
+              <div className="col-span-1">
+                <small>publication date</small>
+              </div>
+              <div className="col-span-2">
+                <span>
+                  {data.details.publicationTime ? format(
+                    new Date(data.details.publicationTime),
+                    'MMM do, yyyy',
+                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  ) : '___'}
+                </span>
+              </div>
+            </div>
+          </Section>
+
         </div>
-      </div>
+      </div >
+      <Dialog show={[showDialog, setShowDialog]} >
+        <p className='' dangerouslySetInnerHTML={{
+          __html: data.details.description
+        }} ></p>
+      </Dialog>
     </>
   )
 }
@@ -161,3 +258,28 @@ function Stars({ r = 0 }: { r: number }) {
 }
 
 
+function Awards({ awardWon }: {
+  awardWon: {
+    category: string;
+    designation: string;
+    name: string;
+    awardedAt: number;
+  }[]
+}) {
+  return (
+    <div className='grid grid-template-c gap-6'>
+      {awardWon.map((award, i) => (
+        <div key={`awardWon_${award.name}`} className="bg-primary p-6 rounded-md text-center shadow">
+          <div className="bg-[#6b5816] rounded-lg px-2 py-4 inline-block mb-6">
+            <h3 className='text-background'>
+              {award.designation === "WINNER" ? "WINNER" : "nominee"}
+            </h3>
+          </div>
+          <h4>{award.name} </h4>
+          <p>{award.category} </p>
+          <span>{new Date(award.awardedAt).toLocaleDateString()} </span>
+        </div>
+      ))}
+    </div>
+  )
+}

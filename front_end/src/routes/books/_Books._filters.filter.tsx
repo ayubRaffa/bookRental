@@ -7,7 +7,7 @@ import { Fragment } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'
 import { PostErrorComponent } from '@/ui/Error'
 import { TfiArrowRight } from 'react-icons/tfi'
-import { BookSection, Section } from '@/ui/Section'
+import { Section } from '@/ui/Section'
 import { FaBookOpen } from 'react-icons/fa'
 
 export const Route = createFileRoute('/books/_Books/_filters/filter')({
@@ -47,7 +47,7 @@ function Component() {
   } =
     useSuspenseInfiniteQuery(FilteredBooksOptions(search))
   return (
-    <Section title='books' icon={
+    <Section sectionStyle='' title='books' icon={
       <FaBookOpen className='opacity-50' />
     }>
       <>

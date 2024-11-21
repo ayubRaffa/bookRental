@@ -28,14 +28,15 @@ export function BookArticle({ book }: { book: bookArticle, }) {
                 {!book.isCopyAvailable && "available"}
               </small>
             </div>
-            <div className="h-60  w-40 ">
+            <div className="h-60  w-40 relative">
               <img
-                className="rounded-lg  w-full h-full"
+                className="rounded-l rounded-r-lg  w-full h-full shadow-lg shadow-secondary "
                 src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
                 alt={book.details.title}
                 loading="lazy"
                 sizes="(max-width:680px) 90vw, 33vw"
               />
+              <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
             </div>
           </div>
           <div className=" flex flex-col gap-4 justify-between self-stretch">

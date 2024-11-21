@@ -20,7 +20,9 @@ import { Aside } from '../ui/Aside';
 
 export interface Context {
   queryClient: QueryClient,
-  userState: ReturnType<typeof useUser> | [undefined, undefined]
+  userState: ReturnType<typeof useUser> | [undefined, undefined],
+  // dialogRef: React.RefObject<HTMLDialogElement> |
+
 }
 
 export const Route = createRootRouteWithContext<Context>()({

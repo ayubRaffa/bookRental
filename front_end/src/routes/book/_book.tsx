@@ -13,7 +13,7 @@ export const Route = createFileRoute('/book/_Book')({
           </Link>
         </div>
         <Section
-          title='book'
+          title='book info'
           sectionStyle='border-t'
           icon={
             <FaBookReader className='opacity-50' />
