@@ -14,6 +14,7 @@ import { IoBookmark } from 'react-icons/io5'
 import { MdOutlineRateReview } from "react-icons/md";
 import Reviews from '@/ui/Reviews'
 import { Section } from '@/components/Section'
+import { LuCheckCircle, LuXCircle } from 'react-icons/lu'
 
 export const Route = createFileRoute('/book/_Book/$book_id')({
   component: Component,
@@ -53,7 +54,7 @@ function Component() {
       <button>
 
       </button>
-      <div className="relative flex flex-col items-center gap-4 mb-20">
+      <div className="relative  f lex flex-col flex-wrap items-center gap-x-4 mb-20">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
         {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
         {/* <div className="border-2 border-background rounded-2xl overflow-hidden">
@@ -63,16 +64,15 @@ function Component() {
             className="w-full max-h-72 shadow-lg"
           />
         </div> */}
-        <div className="relative">
+        <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
           <img
-            className="w-full max-h-72 rounded-r-lg h-full shadow-lg shadow-secondary "
+            className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
             src={`${baseUrls.imageUrl}${data.details.imageUrl}`}
             alt={data.details.title}
           // sizes="(max-width:680px) 90vw, 33vw"
           />
           <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
-          <div className="absolute right-full  top-1 px-2 rounded-full">
-            {/* //todo share and bookmarks */}
+          <div className="absolute right-full  bottom-1 px-2 rounded-full">
             <div className="h-full flex flex-col gap-4 items-center justify-center">
               <button>
                 <IoBookmark className='text-accent-light size-5' />
@@ -81,6 +81,24 @@ function Component() {
                 <FaShareAlt className='text-accent-light size-5' />
               </button>
 
+            </div>
+          </div>
+          <div className="absolute -right-0 -top-6 w- 16 h -16  px-2 rounded-full">
+            <div className='flex gap-1 items-center '>
+              {data.isCopyAvailable ? (
+                <>
+                  <span className='text-accent'>
+                    available
+                  </span>
+                  <LuCheckCircle className='text-accent  size-5' />
+                </>
+              ) : (
+                <>
+                  <span className='text-destructive'>
+                    unavailable now
+                  </span>
+                  <LuXCircle className='text-destructive  size-5' />
+                </>)}
             </div>
           </div>
         </div>
@@ -102,7 +120,7 @@ function Component() {
               </div>
               {data?.secondaryContributors.map(e => (
                 <div key={`secondaryContributors_${e._id}`}>
-                  <small>by</small>
+                  {/* <small>and</small> */}
                   <Link
                     to='/Contributor/$Cont_id'
                     params={{ Cont_id: e._id.toString() }}
@@ -153,7 +171,7 @@ function Component() {
 
           </div>
           <div className='self-stretch'>
-            <Section icon={
+            {data.details.description ? <Section icon={
               <FiFileText />
             } title='description'>
               <div className='px-4'>
@@ -166,7 +184,7 @@ function Component() {
                   <small>read more</small>
                 </button>
               </div>
-            </Section>
+            </Section> : ''}
             <Section sectionStyle='bg-primary' icon={
               <FiInfo />
             } title='details'>
@@ -175,25 +193,40 @@ function Component() {
                   <small>language</small>
                 </div>
                 <div className="col-span-2">
-                  <span>{data.details.inLanguage}</span>
+                  <Link to='/books/filter' search={{ inLang: [data.details.inLanguage] }}>
+                    <span className='border-b'>
+                      {data.details.inLanguage}
+                    </span>
+                  </Link>
                 </div>
                 <div className="col-span-1">
                   <small>isbn (isbn13)</small>
                 </div>
                 <div className="col-span-2">
-                  <span>{data.details.isbn || data.details.isbn}</span>
+                  <span>{data.details.isbn || data.details.isbn || "__"}</span>
                 </div>
                 <div className="col-span-1">
                   <small>genres</small>
                 </div>
-                <div className="col-span-2">
-                  <span>{data.details.primaryGenres}</span>
+                <div className="col-span-2 flex flex-wrap gap-x-2 gap-y-1">
+                  {/* <span>{new Intl.ListFormat("en", {
+                    style: 'long',
+                    type: 'conjunction',
+                  }).format(data.details.subGenres)}</span> */}
+                  {data.details.subGenres.map(g => (
+                    <Link to='/books/filter' search={{ subGenres: [g] }} >
+                      <span className='border-b'>{g},</span>
+                    </Link>
+                  ))}
+                  <Link>
+                    { }
+                  </Link>
                 </div>
                 <div className="col-span-1">
                   <small>number of pages</small>
                 </div>
                 <div className="col-span-2">
-                  <span>{data.details.numPages}</span>
+                  <span>{data.details.numPages || '__'}</span>
                 </div>
                 <div className="col-span-1">
                   <small>publication date</small>
@@ -204,21 +237,23 @@ function Component() {
                       new Date(data.details.publicationTime),
                       'MMM do, yyyy',
                       // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                    ) : '___'}
+                    ) : '__'}
                   </span>
                 </div>
               </div>
             </Section>
-            <Section wrapped title='reviews' icon={
-              <MdOutlineRateReview />
-            }>
-              <Reviews id={data.details.LegacyId} />
-            </Section>
+            {data.details.reviewsCount ? (
+              <Section wrapped title='reviews' icon={
+                <MdOutlineRateReview />
+              }>
+                <Reviews id={data.details.LegacyId} />
+              </Section>
+            ) : ''}
           </div>
 
         </div>
       </div >
-      <Dialog show={showDialog} setShow={setShowDialog} >
+      <Dialog title="description" show={showDialog} setShow={setShowDialog} >
         <p className='' dangerouslySetInnerHTML={{
           __html: data.details.description
         }} ></p>

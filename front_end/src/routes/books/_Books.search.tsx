@@ -9,8 +9,8 @@ import { BookArticle } from '@/ui/BookArticle'
 import { ContributorArticle } from '@/ui/ContributorArticle'
 import { SeriesArticle } from '@/ui/SeriesArticle'
 import { FaBookOpen, FaUserCircle } from 'react-icons/fa'
-import { Section } from '@/ui/Section'
 import { LuGroup } from 'react-icons/lu'
+import { Section } from '@/components/Section'
 
 export const Route = createFileRoute('/books/_Books/search')({
   component: () => {

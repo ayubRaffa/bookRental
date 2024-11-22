@@ -5,9 +5,10 @@ import { FiMoon } from 'react-icons/fi'
 // import { FaTimesCircle, MdLightMode, MdDarkMode } from 'react-icons/all.js'
 
 
-function Dialog({ show, setShow, setShowIndex, dark = false, children, noPadding = false }: {
+function Dialog({ title, show, setShow, setShowIndex, dark = false, children, noPadding = false }: {
   noPadding?: boolean
   show: boolean
+  title?: string
   setShow?: React.Dispatch<React.SetStateAction<boolean>>,
   setShowIndex?: React.Dispatch<React.SetStateAction<number>>,
   children: JSX.Element | JSX.Element[] | string
@@ -44,11 +45,11 @@ function Dialog({ show, setShow, setShowIndex, dark = false, children, noPadding
   }, [show])
   return (
     <dialog
-
+      id="modal"
       ref={dialogRef}
-      className="bg-secondary rounded-xl overflow-hidden max-h-[95svh]  min-w-fit mx-2 md:mx-auto backdrop:bg-[#6564647e] "
+      className="bg-secondary rounded-xl overflow-hidden max-h-[95svh]  min-w-fit mx-auto backdrop:bg-[#6564647e] "
     >
-      <div id="modal" className=" flex items-center justify-between mx-1">
+      <div className=" flex items-center justify-between mx-1">
         <button onClick={() => { setDarkMode((e) => !e) }} className="mb-1 flex gap-2 items-center">
           {!darkMode ? <FiMoon className="fill-white text-xl" /> : <FaSun className="fill-white text-xl" />}
           <small className="text-sm text-background">
@@ -60,7 +61,7 @@ function Dialog({ show, setShow, setShowIndex, dark = false, children, noPadding
             closeFn()
           }}
           >
-            <FaTimesCircle />
+            <FaTimesCircle className='fill-background' />
           </button>
         ) : ''}
       </div>
@@ -73,6 +74,7 @@ function Dialog({ show, setShow, setShowIndex, dark = false, children, noPadding
       max-w-6xl overflow-scroll max-h-[80svh]
       `}
       >
+        <span className='inline-block py-3'> {title} </span>
         {children}
         <button onClick={() => {
           closeFn()

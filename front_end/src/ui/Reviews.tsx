@@ -26,7 +26,7 @@ function Reviews({ id }: { id: string }) {
   return (
     <>
       {data!.map((e, i) => (
-        <div className='rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col gap-2 border-b'>
+        <div className='rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b'>
           <small>review {i + 1}</small>
           <div className={`max-h-40 overflow-hidden `} dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(e.text)
@@ -52,10 +52,19 @@ function Reviews({ id }: { id: string }) {
 
       ))}
       {UnFold ? (
-        <Dialog show={!!UnFold} setShowIndex={setUnFold} >
+        <Dialog title='book review' show={!!UnFold} setShowIndex={setUnFold} >
           <div dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(data![UnFold - 1].text)
           }}></div>
+          <div className="flex gap-2 items-center py-1">
+            <FaStar className='fill-accent' />
+            <span className='text-accent'>
+              {data![UnFold - 1].rating.toString()}
+            </span>
+            <small>
+              ({data![UnFold - 1].likeCount} like Count)
+            </small>
+          </div>
         </Dialog>
       ) : ""}
     </>
