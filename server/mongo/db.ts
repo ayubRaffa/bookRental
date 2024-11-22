@@ -138,7 +138,7 @@ export default {
             "details.format": { $all: format }
           }),
           ...(copyCondition?.length && {
-            $elemMatch: { condition: { $in: copyCondition } }
+            copiesCondition: { $elemMatch: { condition: { $in: copyCondition } } }
           }),
           ...(inLang?.length && {
             "details.inLanguage": { $in: inLang }

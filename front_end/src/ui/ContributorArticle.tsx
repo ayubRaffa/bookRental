@@ -1,11 +1,11 @@
 import { baseUrls } from '@/utils/variables';
-import { ArticleContributor } from '../../../utils/types'
+import { contributorArticle } from '../../../types'
 import { Link } from '@tanstack/react-router';
 
 
 
 
-export function ContributorArticle({ contributor }: { contributor: ArticleContributor, }) {
+export function ContributorArticle({ contributor }: { contributor: contributorArticle, }) {
   return (
     <>
       <article

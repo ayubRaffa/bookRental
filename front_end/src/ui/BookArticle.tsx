@@ -1,10 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { bookArticle } from '../../../types'
-import { CiStar } from 'react-icons/ci';
-import { FaStar } from 'react-icons/fa';
+import { CiBookmark, CiBookmarkCheck, CiBookmarkPlus, CiStar } from 'react-icons/ci';
+import { FaBookmark, FaRegBookmark, FaShare, FaShareAlt, FaStar } from 'react-icons/fa';
 // import { colorFn } from '@/utils/utils';
 import { baseUrls } from '@/utils/variables';
 import { formatDistance } from 'date-fns';
+import { FiBookmark } from 'react-icons/fi';
+import { LuBookmarkPlus } from 'react-icons/lu';
+import { IoBookmark } from 'react-icons/io5';
 
 
 export function BookArticle({ book }: { book: bookArticle, }) {
@@ -12,7 +15,7 @@ export function BookArticle({ book }: { book: bookArticle, }) {
   return (
     <>
       <article
-        className=""
+        className="relative [&_svg]:text-accent-light"
       >
         <Link
           className='flex flex-col bg-gradient-to-t from-background to-primary rounded-lg sm:flex-row justify-start gap-2 relative h-full'
@@ -41,8 +44,8 @@ export function BookArticle({ book }: { book: bookArticle, }) {
           </div>
           <div className=" flex flex-col gap-4 justify-between self-stretch">
             <div className='flex flex-col gap-3'>
-              <div className="flex gap-2 items-center">
-                <FaStar className='fill-accent-foreground' />
+              <div className="flex gap-2 items-center text-accent">
+                <FaStar className='fill-accent' />
                 <span
                 // style={{ color: colorFn(book.details.work.statsRating?.averageRating) }}
                 >
@@ -79,7 +82,18 @@ export function BookArticle({ book }: { book: bookArticle, }) {
 
           </div>
         </Link>
+        <div className="absolute right-full  top-6 px-1 rounded-full">
+          {/* //todo share and bookmarks */}
+          <div className="h-full flex flex-col gap-2 items-center justify-center">
+            <button>
+              <IoBookmark className='' />
+            </button>
+            <button>
+              <FaShareAlt className='' />
+            </button>
 
+          </div>
+        </div>
 
       </article >
     </>

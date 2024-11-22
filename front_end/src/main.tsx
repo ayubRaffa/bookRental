@@ -8,10 +8,31 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 /* // * initiate react query and localStorage Persistor */
 import "./index.css"
 import { useUser } from './lib/user'
-import { DialogHTMLAttributes, useRef } from 'react'
+import i18next from 'i18next'
+import HttpApi from 'i18next-http-backend'
+import { initReactI18next } from 'react-i18next'
+import LanguageDetector from 'i18next-browser-languagedetector';
 
 
-
+// * initiate i18next
+i18next
+  .use(HttpApi)
+  .use(initReactI18next)
+  .use(LanguageDetector)
+  .init({
+    supportedLngs: ['en', 'fr', 'ar'],
+    // fallbackLng: 'en',
+    // keySeparator: false,
+    detection: {
+      order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
+      caches: ['sessionStorage', 'localStorage', 'cookie'],
+      lookupQuerystring: 'lng',
+    },
+    load: 'currentOnly',
+    backend: { loadPath: '/locales/translations/{{lng}}/{{ns}}.json' },
+    react: { useSuspense: false },
+    // debug: true,
+  });
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -4,18 +4,19 @@ import { BookDetailsOptions } from '../../lib/queriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { PostErrorComponent } from '@/ui/Error'
 import { baseUrls } from '@/utils/variables'
-import { FaAudioDescription, FaAward, FaInfo, FaMedal, FaSearch, FaStarHalf, FaTrophy } from 'react-icons/fa'
+import { FaAward, FaMedal, FaShareAlt, FaTrophy } from 'react-icons/fa'
 import { format } from 'date-fns'
-import { Section } from '@/ui/Section'
-import { FiAward, FiFile, FiFileText, FiInfo } from 'react-icons/fi'
-import { LuAward, LuInfo, LuMedal, LuSearchSlash, LuTrophy } from 'react-icons/lu'
-import { TfiInfo, TfiInfoAlt, TfiMedall } from 'react-icons/tfi'
-import { CiMedal, CiSearch, CiSquareInfo, CiTrophy } from 'react-icons/ci'
-import Dialog from '@/ui/Dialog'
+import { FiFileText, FiInfo } from 'react-icons/fi'
+import { CiDeliveryTruck } from 'react-icons/ci'
+import Dialog from '@/components/Dialog'
 import { useState } from 'react'
+import { IoBookmark } from 'react-icons/io5'
+import { MdOutlineRateReview } from "react-icons/md";
+import Reviews from '@/ui/Reviews'
+import { Section } from '@/components/Section'
 
 export const Route = createFileRoute('/book/_Book/$book_id')({
-  component: Game,
+  component: Component,
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.book_id))
   },
@@ -33,22 +34,25 @@ export const Route = createFileRoute('/book/_Book/$book_id')({
   }
 })
 
-function Game() {
+function Component() {
   const book_id = Route.useParams().book_id
   const { data } = useSuspenseQuery(BookDetailsOptions(book_id))
 
 
   const [showDialog, setShowDialog] = useState(false)
 
-  // console.log("🚀 ~ Game ~ data:", data.series)
   return (
     <>
-      <div className="fixed flex gap-3 items-center h-24 bottom-0 inset-x-0 px-3 z-50 bg-primary [box-shadow:0_-4px_6px_#0000001a;]">
-        <img src={baseUrls.imageUrl + data.details.imageUrl} alt="" className='h-20 rounded-lg' />
-        <button className='basis-full bg-accent rounded-lg text-primary p-6'>
-          <strong>send this book to my address</strong>
+      <div className="fixed flex gap-3 items-center  bottom-6 left-6  z-50  [box-shado w:0_-4px_6px_#0000001a;]">
+        {/* <img src={baseUrls.imageUrl + data.details.imageUrl} alt="" className='h-20 rounded-lg' /> */}
+        <button className='w-32 basis-full bg-accen t rounded-lg bg-primary'>
+          <strong>send </strong>
+          <CiDeliveryTruck className='size-8' />
         </button>
       </div>
+      <button>
+
+      </button>
       <div className="relative flex flex-col items-center gap-4 mb-20">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
         {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
@@ -61,69 +65,85 @@ function Game() {
         </div> */}
         <div className="relative">
           <img
-            className="w-full max-h-72 rounded- rounded-r-lg h-full shadow-lg shadow-secondary "
+            className="w-full max-h-72 rounded-r-lg h-full shadow-lg shadow-secondary "
             src={`${baseUrls.imageUrl}${data.details.imageUrl}`}
             alt={data.details.title}
           // sizes="(max-width:680px) 90vw, 33vw"
           />
           <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
-        </div>
-        <div className="flex flex-col gap-6 items-center  px-4">
-          <div className='text-center'>
-            <h5 className='font-thin'>{data?.series[0]?.title}</h5>
-            <h2 className="font-bold">{data.details.title}</h2>
-            <div>
-              <small>by</small>
-              <Link
-                to='/Contributor/$Cont_id'
-                params={{ Cont_id: data.primaryContributor[0]._id.toString() }}
-                className='underline underline-offset-2 px-1'
-              >
-                <small className='font-thin'>{data.primaryContributor[0].name}</small>
-              </Link>
-              <small className='font-thin'>({data.primaryContributor[0].role})</small>
+          <div className="absolute right-full  top-1 px-2 rounded-full">
+            {/* //todo share and bookmarks */}
+            <div className="h-full flex flex-col gap-4 items-center justify-center">
+              <button>
+                <IoBookmark className='text-accent-light size-5' />
+              </button>
+              <button>
+                <FaShareAlt className='text-accent-light size-5' />
+              </button>
+
             </div>
-            {data?.secondaryContributors.map(e => (
+          </div>
+        </div>
+        <div className="flex flex-col gap-10 items-center  px-4">
+          <div className='flex flex-col gap-4 items-center  px-4'>
+            <div className='text-center'>
+              <h5 className='font-thin'>{data?.series[0]?.title}</h5>
+              <h2 className="font-bold">{data.details.title}</h2>
               <div>
                 <small>by</small>
                 <Link
                   to='/Contributor/$Cont_id'
-                  params={{ Cont_id: e._id.toString() }}
+                  params={{ Cont_id: data.primaryContributor[0]._id.toString() }}
                   className='underline underline-offset-2 px-1'
                 >
-                  <small className='font-thin'>{e.name}</small>
+                  <small className='font-thin'>{data.primaryContributor[0].name}</small>
                 </Link>
-                <small className='font-thin'>({e.role})</small>
+                <small className='font-thin'>({data.primaryContributor[0].role})</small>
               </div>
-            ))}
-          </div>
-          <div className='flex gap-2 items-center'>
-            <Stars r={data.details.work.statsRating.averageRating} />
-            <small>{data.details.work.statsRating.ratingsCount} ratings </small>
-            {/* <div>{data.isCopyAvailable ? (
-              <span className='text-accent'>available</span>
-            ) : (
-              <span className='text-destructive'>not available</span>
-            )}</div> */}
-            -
-            <small>{data.details.reviewsCount} reviews</small>
+              {data?.secondaryContributors.map(e => (
+                <div key={`secondaryContributors_${e._id}`}>
+                  <small>by</small>
+                  <Link
+                    to='/Contributor/$Cont_id'
+                    params={{ Cont_id: e._id.toString() }}
+                    className='underline underline-offset-2 px-1'
+                  >
+                    <small className='font-thin'>{e.name}</small>
+                  </Link>
+                  <small className='font-thin'>({e.role})</small>
+                </div>
+              ))}
+            </div>
+            <div className='flex gap-2 items-center'>
+              <Stars r={data.details.work.statsRating.averageRating} />
+              <small>{data.details.work.statsRating.ratingsCount} ratings </small>
+              {/* <div>{data.isCopyAvailable ? (
+                <span className='text-accent'>available</span>
+              ) : (
+                <span className='text-destructive'>not available</span>
+              )}</div> */}
+              -
+              <small>{data.details.reviewsCount} reviews</small>
+            </div>
           </div>
           {/* <CiTrophy className='fill-amber-600' /> */}
           {/* // ! awards */}
-          <div className="flex gap-6">
+          <div className="flex items-stretch gap-6 flex-wrap">
             {data.details.work.awardsWon.map(e => (
-              <div className='flex-col flex gap-2 border-b border-border px-2 rounded-md'>
-                <div className="flex flex-col">
+              <div
+                key={`details.work.awardsWon_${e.name}`}
+                className='py-1 flex-col flex justify-between gap-2 border-b border-border px-2 rounded-md'>
+                <div className="flex gap-1">
                   <span>{e.category}</span>
-                  <small>{e.name}</small>
+                  <small className='text-xs'>({e.name})</small>
                 </div>
-                <div className='flex gap-1 text-secondary'>
+                <div className='flex gap-1 text-teint'>
                   {e.designation === "NOMINEE" ? (
-                    <FaAward className='fill-amber-600' />
+                    <FaAward className='fill-teint-light' />
                   ) : e.designation === "WINNER" ? (
-                    <FaTrophy className='fill-amber-600' />
+                    <FaTrophy className='fill-teint-light' />
                   ) : (
-                    <FaMedal className='fill-amber-600' />
+                    <FaMedal className='fill-teint-light' />
                   )}
                   <span>{e.designation}</span>
                 </div>
@@ -132,64 +152,73 @@ function Game() {
             ))}
 
           </div>
-          <Section icon={
-            <FiFileText />
-          } title='description'>
-            <div className='px-4'>
-              <p className='' dangerouslySetInnerHTML={{
-                __html: data.details.description.slice(0, 200)
-              }} ></p>
-              <button onClick={() => {
-                setShowDialog(true)
-              }} >read mre</button>
-            </div>
-          </Section>
-          <Section sectionStyle='bg-primary' icon={
-            <FiInfo />
-          } title='details'>
-            <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
-              <div className="col-span-1">
-                <small>language</small>
+          <div className='self-stretch'>
+            <Section icon={
+              <FiFileText />
+            } title='description'>
+              <div className='px-4'>
+                <p className='' dangerouslySetInnerHTML={{
+                  __html: data.details.description.slice(0, 200)
+                }} ></p>
+                <button className='underline text-secondary' onClick={() => {
+                  setShowDialog(true)
+                }} >
+                  <small>read more</small>
+                </button>
               </div>
-              <div className="col-span-2">
-                <span>{data.details.inLanguage}</span>
+            </Section>
+            <Section sectionStyle='bg-primary' icon={
+              <FiInfo />
+            } title='details'>
+              <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
+                <div className="col-span-1">
+                  <small>language</small>
+                </div>
+                <div className="col-span-2">
+                  <span>{data.details.inLanguage}</span>
+                </div>
+                <div className="col-span-1">
+                  <small>isbn (isbn13)</small>
+                </div>
+                <div className="col-span-2">
+                  <span>{data.details.isbn || data.details.isbn}</span>
+                </div>
+                <div className="col-span-1">
+                  <small>genres</small>
+                </div>
+                <div className="col-span-2">
+                  <span>{data.details.primaryGenres}</span>
+                </div>
+                <div className="col-span-1">
+                  <small>number of pages</small>
+                </div>
+                <div className="col-span-2">
+                  <span>{data.details.numPages}</span>
+                </div>
+                <div className="col-span-1">
+                  <small>publication date</small>
+                </div>
+                <div className="col-span-2">
+                  <span>
+                    {data.details.publicationTime ? format(
+                      new Date(data.details.publicationTime),
+                      'MMM do, yyyy',
+                      // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                    ) : '___'}
+                  </span>
+                </div>
               </div>
-              <div className="col-span-1">
-                <small>isbn (isbn13)</small>
-              </div>
-              <div className="col-span-2">
-                <span>{data.details.isbn || data.details.isbn}</span>
-              </div>
-              <div className="col-span-1">
-                <small>genres</small>
-              </div>
-              <div className="col-span-2">
-                <span>{data.details.primaryGenres}</span>
-              </div>
-              <div className="col-span-1">
-                <small>number of pages</small>
-              </div>
-              <div className="col-span-2">
-                <span>{data.details.numPages}</span>
-              </div>
-              <div className="col-span-1">
-                <small>publication date</small>
-              </div>
-              <div className="col-span-2">
-                <span>
-                  {data.details.publicationTime ? format(
-                    new Date(data.details.publicationTime),
-                    'MMM do, yyyy',
-                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                  ) : '___'}
-                </span>
-              </div>
-            </div>
-          </Section>
+            </Section>
+            <Section wrapped title='reviews' icon={
+              <MdOutlineRateReview />
+            }>
+              <Reviews id={data.details.LegacyId} />
+            </Section>
+          </div>
 
         </div>
       </div >
-      <Dialog show={[showDialog, setShowDialog]} >
+      <Dialog show={showDialog} setShow={setShowDialog} >
         <p className='' dangerouslySetInnerHTML={{
           __html: data.details.description
         }} ></p>
@@ -258,28 +287,3 @@ function Stars({ r = 0 }: { r: number }) {
 }
 
 
-function Awards({ awardWon }: {
-  awardWon: {
-    category: string;
-    designation: string;
-    name: string;
-    awardedAt: number;
-  }[]
-}) {
-  return (
-    <div className='grid grid-template-c gap-6'>
-      {awardWon.map((award, i) => (
-        <div key={`awardWon_${award.name}`} className="bg-primary p-6 rounded-md text-center shadow">
-          <div className="bg-[#6b5816] rounded-lg px-2 py-4 inline-block mb-6">
-            <h3 className='text-background'>
-              {award.designation === "WINNER" ? "WINNER" : "nominee"}
-            </h3>
-          </div>
-          <h4>{award.name} </h4>
-          <p>{award.category} </p>
-          <span>{new Date(award.awardedAt).toLocaleDateString()} </span>
-        </div>
-      ))}
-    </div>
-  )
-}

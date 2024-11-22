@@ -72,3 +72,12 @@ export const GenresOptions = () =>
     // enabled: !!string,
   })
 
+export const bookReviewsOptions = (id: string) =>
+  queryOptions({
+    queryKey: ['bookReview', id],
+    queryFn: () => fetch(async () => await client.api.books.reviews[':legacyId'].$get({
+      param: { legacyId: id }
+    })),
+    // enabled: !!string,
+  })
+

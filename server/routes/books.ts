@@ -8,6 +8,7 @@ import {
 import db from '../mongo/db';
 import { searchParamsObjectSchema, SearchQuerySchema } from '../../schema/queries';
 import { fallback } from '@tanstack/router-zod-adapter';
+import goodReads from '../../api/goodReads';
 
 // const bookPostSchema = bookSchema.omit({ _id: true })
 // const errorResponse = new Response('Unauthorized', {
@@ -59,6 +60,12 @@ export const books = new Hono()
   .get("/info/:_id",/*  zValidator("param", z.string().min(23).max(25)), */ async (c) => {
     const id = c.req.param("_id")
     const results = await db.getGameDetails(id)
+    return c.json(results)
+  })
+
+  .get("/reviews/:legacyId",/*  zValidator("param", z.string().min(23).max(25)), */ async (c) => {
+    const id = c.req.param("legacyId")
+    const results = await goodReads.ScrapeReviews(id)
     return c.json(results)
   })
 

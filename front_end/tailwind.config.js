@@ -19,6 +19,10 @@ export default {
           DEFAULT: "var(--popover)",
           foreground: "var(--popover-foreground)",
         },
+        teint: {
+          DEFAULT: "var(--teint)",
+          light: "var(--teint-light)",
+        },
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
@@ -33,7 +37,7 @@ export default {
         },
         accent: {
           DEFAULT: "var(--accent)",
-          foreground: "var(--accent-foreground)",
+          light: "var(--accent-light)",
         },
         destructive: {
           DEFAULT: "var(--destructive)",

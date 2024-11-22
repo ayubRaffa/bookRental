@@ -41,7 +41,9 @@
     --muted: 240 4.8% 95.9%;
     /* --muted-foreground: 240 3.8% 46.1%; */
     --accent: hsl(197, 70%, 23%);
-    --accent-foreground: hsl(192, 12%, 51%);
+    --accent-light: hsl(192, 12%, 51%);
+    --teint: rgb(93, 73, 43);
+    --teint-light: rgb(184, 133, 60);
     --destructive: hsl(0, 63%, 25%);
     --destructive-foreground: hsl(62, 64%, 35%);
     --border: hsla(198, 69%, 23%, 0.337);
@@ -129,13 +131,13 @@
     font-size: clamp(1em, calc(1em + 0.5vw), 1.6em);
     font-family: var(--font-head2);
     letter-spacing: var(--font-space-head2);
-    font-weight: 600;
+    font-weight: 500;
   }
   h5 {
     font-size: clamp(1em, calc(1em + 0.2vw), 1.2em);
     font-family: var(--font-head2);
     letter-spacing: var(--font-space-head2);
-    font-weight: 600;
+    font-weight: 500;
   }
   strong {
     letter-spacing: 0.05em;
@@ -211,7 +213,7 @@
 }
 .articlesContainer {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-  @apply grid gap-8 md:gap-14 grid-cols-2 md:grid-cols-3  justify-center content-center items-center justify-items-center mx-5;
+  @apply grid gap-8 md:gap-14 grid-cols-2 md:grid-cols-3  justify-center content-center items-start justify-items-center mx-5;
 }
 * {
   /* --font-head2: gabriela;
@@ -221,17 +223,17 @@
 }
 
 .activeFilter {
-  @apply bg-accent-foreground text-primary rounded-lg;
+  @apply bg-accent text-primary rounded-lg;
 }
 .activeFilter2 {
-  @apply bg-accent-foreground text-primary rounded-lg;
+  @apply bg-accent text-primary rounded-lg;
 }
 .grid-template-c {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 @layer base {
   * {
-    /* @apply border-border; */
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;

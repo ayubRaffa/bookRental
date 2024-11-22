@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
-import { CiSun } from 'react-icons/ci'
-import { FaMoon, FaSun, FaTimesCircle } from 'react-icons/fa'
-import { FiMoon, FiSun } from 'react-icons/fi'
+import { FaSun, FaTimesCircle } from 'react-icons/fa'
+import { FiMoon } from 'react-icons/fi'
 // import { FaTimesCircle, MdLightMode, MdDarkMode } from 'react-icons/all.js'
 
 
-function Dialog({ show, dark = false, children, noPadding = false }: {
+function Dialog({ show, setShow, setShowIndex, dark = false, children, noPadding = false }: {
   noPadding?: boolean
-  show: [boolean, React.Dispatch<React.SetStateAction<boolean>>]
+  show: boolean
+  setShow?: React.Dispatch<React.SetStateAction<boolean>>,
+  setShowIndex?: React.Dispatch<React.SetStateAction<number>>,
   children: JSX.Element | JSX.Element[] | string
   dark?: boolean
 }) {
@@ -18,15 +19,21 @@ function Dialog({ show, dark = false, children, noPadding = false }: {
   }, [darkMode])
 
 
+  function clickOutsideToClose(e: MouseEvent) {
+    if (!e.target) return
+    if (e.target.id === 'modal') {
+      closeFn()
+    }
+  }
+  function closeFn() {
+    if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0)
+
+  }
 
   const dialogRef = useRef<HTMLDialogElement>(null)
   useEffect(() => {
-    function clickOutsideToClose(e: MouseEvent) {
-      if (!e.target) return
-      if (e.target.id === 'modal') show[1](false)
-    }
     if (!dialogRef.current) return
-    if (show[0]) {
+    if (show) {
 
       dialogRef.current.addEventListener('click', clickOutsideToClose)
       dialogRef.current.showModal()
@@ -37,20 +44,20 @@ function Dialog({ show, dark = false, children, noPadding = false }: {
   }, [show])
   return (
     <dialog
-      id="modal"
+
       ref={dialogRef}
-      className=" bg-slate-600 bg-opacity-40 rounded-xl scrollBar min-w-fit mx-3 md:mx-auto backdrop:bg-[#6564647e] "
+      className="bg-secondary rounded-xl overflow-hidden max-h-[95svh]  min-w-fit mx-2 md:mx-auto backdrop:bg-[#6564647e] "
     >
-      <div className="max-h-full  flex items-center justify-between mx-1">
+      <div id="modal" className=" flex items-center justify-between mx-1">
         <button onClick={() => { setDarkMode((e) => !e) }} className="mb-1 flex gap-2 items-center">
-          {darkMode ? <FiMoon className="fill-white text-xl" /> : <FaSun className="fill-white text-xl" />}
-          <small className="text-xs">
-            <Trans i18nKey={darkMode ? 'dark' : 'light'} />
+          {!darkMode ? <FiMoon className="fill-white text-xl" /> : <FaSun className="fill-white text-xl" />}
+          <small className="text-sm text-background">
+            <Trans i18nKey={!darkMode ? 'dark' : 'light'} />
           </small>
         </button>
-        {show[1] ? (
+        {(setShow || setShowIndex) ? (
           <button onClick={() => {
-            if (show[1]) show[1](false)
+            closeFn()
           }}
           >
             <FaTimesCircle />
@@ -63,10 +70,17 @@ function Dialog({ show, dark = false, children, noPadding = false }: {
       ${noPadding ? '' : 'p-4'} rounded-lg
 			[&_button]:p-2 [&_button]:px-5 [&_button]:rounded-lg
 			[&_a]:underline [&_a]:underline-offset-2
-      max-w-6xl
+      max-w-6xl overflow-scroll max-h-[80svh]
       `}
       >
         {children}
+        <button onClick={() => {
+          closeFn()
+        }} className='float-end underline'>
+          <span>
+            close
+          </span>
+        </button>
       </div>
     </dialog>
   )

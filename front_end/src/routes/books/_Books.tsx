@@ -23,8 +23,8 @@ export const Route = createFileRoute('/books/_Books')({
     })
 
     return (
-      <div className=" flex flex-col [&>section]:py-12 items-center">
-        <h1>search & filter</h1>
+      <div className=" flex flex-col gap-6  items-center">
+        <h1 className=''>search & filter</h1>
         <p className="text-center ">
           Welcome to your portal for discovering new worlds!
           <br />
@@ -35,12 +35,12 @@ export const Route = createFileRoute('/books/_Books')({
           something entirely new, start your journey ere and find the stores
           that resonate with you
         </p>
-        <section className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {PrimaryGenresData.map((e) => (
             <button
               className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
-                ? 'activeFilter2'
-                : 'border-border'}
+                ? 'activeFilter2 '
+                : 'border-border [&>.name]:text-accent'}
                       border-b rounded-md  shadow-sm p-3`}
               key={`primaryGenres_${e.id}`}
               onClick={() => {
@@ -53,7 +53,7 @@ export const Route = createFileRoute('/books/_Books')({
               }}
             >
 
-              <strong className='text-accent'>
+              <strong className='name'>
                 {e.name}
               </strong>
               <small className='opacity-25 font-thin whitespace-pre-wrap'>{e.id}</small>

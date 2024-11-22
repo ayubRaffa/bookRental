@@ -1,9 +1,9 @@
 import axios from "axios";
-import { bookReviews, bookQuote } from "../utils/types"
+import { bookReviews, bookQuote } from "../types"
 
 
 export default {
-  async ScrapeViews(legacyId: string) {
+  async ScrapeReviews(legacyId: string) {
     try {
       let { data } = await axios.get(`https://www.goodreads.com/book/show/${legacyId}`)
       data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric

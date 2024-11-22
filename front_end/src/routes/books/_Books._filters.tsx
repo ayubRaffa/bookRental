@@ -9,7 +9,8 @@ import { searchParamsObject } from '../../../../types'
 import { sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
-import { Section } from '@/ui/Section'
+import { FiltersApplied } from '@/ui/FiltersApplied'
+import { Section } from '@/components/Section'
 
 
 export const Route = createFileRoute('/books/_Books/_filters')({
@@ -83,7 +84,6 @@ function Component() {
             ))}
 
           </div>
-
           <div className=" flex justify-between items-end gap-4 px-4">
             <Checkbox
               active={!!isCopyAvailable}
@@ -95,7 +95,7 @@ function Component() {
             <div className="flex flex-col gap-1 mt-6">
               <small className='px-4'>sort by</small>
               <select
-                className="px-3 py-2 text-sm bg-accent-foreground text-primary rounded-lg"
+                className="px-3 py-2 text-sm bg-accent text-primary rounded-lg"
                 value={sortBy}
                 onChange={(e) => {
                   navigate({
@@ -119,7 +119,9 @@ function Component() {
             </div>
           </div>
         </div>
+
       </Section>
+      <FiltersApplied />
 
       <Outlet />
     </>
