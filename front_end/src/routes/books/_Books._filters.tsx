@@ -11,6 +11,8 @@ import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
 import { FiltersApplied } from '@/ui/FiltersApplied'
 import { Section } from '@/components/Section'
+import { LuBookCopy, LuBookOpen, LuLanguages } from 'react-icons/lu'
+import { TbCategory2 } from 'react-icons/tb'
 
 
 export const Route = createFileRoute('/books/_Books/_filters')({
@@ -39,9 +41,10 @@ function Component() {
 
   return (
     <>
-      <Section title='sort and Filter' icon={
+      <Section title='sort and Filter' background='bg-primary' icon={
         <FiSliders className='opacity-50' />
-      } sectionStyle='[&>.titleBtn]:bg-primary flex flex-col justify-between gap-14 bg-primary mt-3'>
+      }
+      >
         <div className="flex flex-col gap-6 px-2">
           <div className='flex justify-between items-start gap-4'>
             <div className='flex items-center gap-2'>
@@ -64,22 +67,20 @@ function Component() {
           </div>
 
           <div className="flex flex-col gap-4 px-4  ">
-            {(["inLang", "genres", "copyCondition", "PageNum"]).map((e, i) => (
+
+            {([
+              ["Language", <LuLanguages />, <InLangSelecting inLang={inLang} />],
+              ["Genres", <TbCategory2 />, < GenresSelecting subGenres={subGenres} />],
+              ["Copy Condition", <LuBookCopy />, <CCSelecting copyCondition={copyCondition} />],
+              ["Number of Pages", <LuBookOpen />, <PageNumSelecting numPages={numPages} />]
+            ]).map((e) => (
               <Fragment key={`Filter_names_${e}`}>
                 <div className="flex gap-1 items-center px-2">
-                  <span>{e}</span>
+                  {e[1]}
+                  <span>{e[0]}</span>
                   <TfiAngleDown className='size-3 opa' />
                 </div>
-                {
-                  i === 0
-                    ? <InLangSelecting inLang={inLang} />
-                    : i === 1
-                      ? < GenresSelecting subGenres={subGenres} />
-                      : i === 2
-                        ? <CCSelecting copyCondition={copyCondition} />
-                        : i === 3
-                        && <PageNumSelecting numPages={numPages} />
-                }
+                {e[2]}
               </Fragment>
             ))}
 

@@ -47,7 +47,7 @@ function Component() {
   } =
     useSuspenseInfiniteQuery(FilteredBooksOptions(search))
   return (
-    <Section noWrap sectionStyle='' title='books' icon={
+    <Section noWrap title='books' icon={
       <FaBookOpen className='opacity-50' />
     }>
       <>

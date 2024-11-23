@@ -3,11 +3,11 @@ import { TfiAngleDown } from 'react-icons/tfi'
 import Dialog from '../components/Dialog';
 // import { GenresApplied } from './FiltersApplied';
 
-export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, children, title, sectionStyle = "" }: { noBorder?: boolean, dialog?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, sectionStyle?: string, title: string, children: JSX.Element | JSX.Element[] }) {
+export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, children, title, background }: { noBorder?: boolean, dialog?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: string, title: string, children: JSX.Element | JSX.Element[] }) {
   const [Wrap, setWrap] = useState(wrapped)
 
   return Wrap ? (
-    <div className={`self-stretch bg-background rounded-md `}>
+    <div className={`${background ?? " bg-background"} self-stretch rounded-md `}>
       <button
         onClick={() => {
           setWrap(false)
@@ -24,7 +24,7 @@ export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, child
       </div>
     </Dialog>
   ) : (
-    <section className={`${sectionStyle} my-6 bg-background relative rounded-xl py-6 ${noBorder ? '' : 'border'} self-stretch`}>
+    <section className={`${background ?? 'bg-background'} my-6 bg- relative rounded-xl py-6 ${noBorder ? '' : 'border'} self-stretch`}>
       <button
         onClick={() => {
           if (!noWrap) setWrap(true)

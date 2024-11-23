@@ -22,6 +22,7 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
 
   function clickOutsideToClose(e: MouseEvent) {
     if (!e.target) return
+     /* //! */// @ts-expect-error Property 'id' does exist on type 'EventTarget'
     if (e.target.id === 'modal') {
       closeFn()
     }

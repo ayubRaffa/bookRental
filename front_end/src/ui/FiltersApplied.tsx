@@ -1,6 +1,6 @@
 import { Link, useSearch } from "@tanstack/react-router"
 import { IoCheckmarkDone } from "react-icons/io5"
-import { LuBookOpen, LuCopy, LuLanguages } from "react-icons/lu"
+import { LuBookCopy, LuBookOpen, LuCopy, LuLanguages } from "react-icons/lu"
 import { TbCategory2 } from "react-icons/tb"
 import { TfiClose } from "react-icons/tfi"
 
@@ -12,16 +12,16 @@ export function FiltersApplied() {
     },
   })
   return search ? (
-    <div className="empty:contents opacity-75 px-4 [&>*]:bordr [&>*]:rounded-md self-stretch flex items-center gap-x-6 gap-y-1 flex-wrap">
+    <div className="empty:contents opacity- px-4  self-stretch flex items-center gap-x-6 gap-y-1 flex-wrap">
       {search.numPages ? (
         <Link
           search={(s) => ({ ...s, numPages: undefined })}
           replace
           to='/books/filter'
-          className='flex gap-x-2 flex-wrap gap-y-1 p-1 my-1'>
+          className='flex gap-x-2 flex-wrap items-center gap-y-1 p-1 my-1'>
           <LuBookOpen />
           <small>{search.numPages}</small>
-          <TfiClose className='size-2' />
+          <TfiClose className='size-2 fill-accent' />
         </Link>
       ) : ''}
       {search.inLang?.length ? (
@@ -51,7 +51,7 @@ export function FiltersApplied() {
               search={(s) => ({ ...s, copyCondition: s.copyCondition?.filter(el => el !== e) })}
               replace
               className='flex items-center gap-1 p-1'>
-              <LuCopy />
+              <LuBookCopy />
               <small>
                 {e}
               </small>

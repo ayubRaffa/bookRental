@@ -8,7 +8,7 @@ import Dialog from '@/components/Dialog';
 
 
 function Reviews({ id }: { id: string }) {
-  const { data, isFetching, error, isError } = useQuery(bookReviewsOptions(id))
+  const { data, isFetching, isError } = useQuery(bookReviewsOptions(id))
 
 
   const [UnFold, setUnFold] = useState<number>(0)
@@ -25,7 +25,7 @@ function Reviews({ id }: { id: string }) {
 
   return (
     <>
-      {data!.map((e, i) => (
+      {data?.map((e, i) => (
         <div className='rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b'>
           <small>review {i + 1}</small>
           <div className={`max-h-40 overflow-hidden `} dangerouslySetInnerHTML={{

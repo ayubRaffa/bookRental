@@ -1,4 +1,5 @@
 
+import { bookFullDetails } from '../../../types'
 
 // import { RefObject } from 'react'
 // import { differenceInYears, intervalToDuration, parse } from 'date-fns'
@@ -94,3 +95,15 @@
 
 // export const osSpaceNeeded = () => 75
 
+export const dataset = (data: bookFullDetails["details"]["work"]["statsRating"]) => {
+  const titles = ["worst", "skip", "meh", "recommended", "exceptional"]
+  // const d = data.ratingsCountDist
+  return data.ratingsCountDist.map((e, i) => {
+    return {
+      id: i + 1,
+      title: titles[i],
+      count: e,
+      percent: (e / data.ratingsCount * 100).toFixed(2)
+    }
+  })
+}
