@@ -88,6 +88,7 @@ export default {
   filterBooks: async (query: searchParamsObject, limit = 10) => {
     console.log("🚀 ~ filterBooks: ~ query:", query)
     let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
+    console.log("🚀 ~ filterBooks: ~ primaryGenres:", primaryGenres)
     const skip = (limit + 1) * (PageNum - 1)
 
     const sortBPipeline =
@@ -168,35 +169,9 @@ export default {
       }
     ]).toArray()
 
-    // const results = await c.Books.find({
-    //   ...(format?.length && {
-    //     "details.format": { $all: format }
-    //   }),
-    //   // ...(copyCondition?.length && {
-    //   //   "details.copyCondition": { $in: copyCondition }
-    //   // }),
-    //   ...(inLang?.length && {
-    //     "details.inLanguage": { $in: inLang }
-    //   }),
-    //   ...(primaryGenres?.length && {
-    //     "details.primaryGenres": { $all: primaryGenres }
-    //   }),
-    //   ...(subGenres?.length && {
-    //     "details.subGenres": { $all: subGenres }
-    //   }),
-    //   ...(numberOfPages && {
-    //     "details.numPages": numberOfPages
-    //   })
-    // }).project<bookArticle>(
-    //   projects.BookArticle
-    //   /* //! */// @ts-ignore
-    // ).sort(sortBPipeline)
-    //   .skip(skip)
-    //   .limit(limit + 1)
-    //   .toArray()
-    // console.log('res', results)
 
     if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
+    console.log("🚀 ~ filterBooks: ~ results:", results)
 
     const remains = !!(results.length > limit)
     if (remains) { results.length = limit; }
@@ -238,7 +213,7 @@ export default {
           foreignField: "_id",
           as: "series",
           pipeline: [{
-            $project: { works: 0 }
+            $project: { title: 1, works: 1 }
           }]
         },
       },

@@ -1,7 +1,7 @@
 // ! retrieved from db
 
 import { z } from "zod"
-import { bookDetailsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema } from "./book"
+import { bookDetailsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./book"
 import { fallback } from "@tanstack/router-zod-adapter"
 
 
@@ -35,6 +35,7 @@ export const BookFullDetailsSchema = z.object({
   }).array(),
   series: z.object({
     _id: z.any(),
+    works: seriesSchema.shape.works,
     title: z.string()
   }).array()
 })

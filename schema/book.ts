@@ -17,7 +17,7 @@ const statsRatingSchema = z.object({
 });
 
 const awardsWonSchema = z.object({
-  category: z.string(),
+  category: z.string().nullable(),
   designation: z.string(),
   name: z.string(),
   awardedAt: z.number()

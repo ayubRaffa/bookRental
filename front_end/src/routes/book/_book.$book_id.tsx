@@ -16,6 +16,8 @@ import { Section } from '@/components/Section'
 import { LuCheckCircle, LuXCircle } from 'react-icons/lu'
 import { Stars } from '@/ui/BookStars'
 import BookStats from '@/ui/Charts'
+import { GiBookshelf } from "react-icons/gi";
+import { TbBooks } from 'react-icons/tb'
 
 export const Route = createFileRoute('/book/_Book/$book_id')({
   component: Component,
@@ -53,7 +55,6 @@ function Component() {
         </button>
       </div>
       <button>
-
       </button>
       <div className="relative  f lex flex-col flex-wrap items-center gap-x-4 mb-20">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
@@ -132,26 +133,55 @@ function Component() {
                   <small className='font-thin'>({e.role})</small>
                 </div>
               ))}
+
             </div>
             <div className='flex gap-2 items-center'>
               <Stars r={data.details.work.statsRating.averageRating} />
-              <small>{data.details.work.statsRating.ratingsCount} ratings </small>
+              <small>
+                {Intl.NumberFormat("en", { maximumSignificantDigits: 3 })
+                  .format(data.details.work.statsRating.ratingsCount)} ratings
+              </small>
               {/* <div>{data.isCopyAvailable ? (
                 <span className='text-accent'>available</span>
               ) : (
                 <span className='text-destructive'>not available</span>
               )}</div> */}
               -
-              <small>{data.details.reviewsCount} reviews</small>
+              <small>
+                {Intl.NumberFormat("en", { maximumSignificantDigits: 3 })
+                  .format(data.details.reviewsCount)} reviews
+              </small>
             </div>
+            {data.series.map(e => (
+              <div className='flex flex-col md:flex-row gap-2 items-end'>
+                <small>the book number 2 in the series:</small>
+                <div className='flex gap-2 items-end'>
+                  <TbBooks />
+                  <Link
+                    className='underline'
+                    to='/series/$series_id' params={{ series_id: e._id }}>
+                    <span>{e.title}</span>
+                  </Link>
+                  <small className='px-1'>({e.works.length} books) </small>
+                </div>
+              </div>
+            ))}
           </div>
           {/* <CiTrophy className='fill-amber-600' /> */}
           {/* // ! awards */}
-          <div className="flex items-stretch gap-6 flex-wrap">
+          {/* <small>{data.details.work.originalTitle}</small> */}
+          <div className="flex items-stretch gap-x-12 gap-y-4 flex-wrap px-2 ">
             {data.details.work.awardsWon.map(e => (
               <div
                 key={`details.work.awardsWon_${e.name}`}
                 className='py-1 flex-col flex justify-between gap-2 border-b border-border px-2 rounded-md'>
+                <small className='text-xs'>
+                  {e.awardedAt ? format(
+                    new Date(e.awardedAt),
+                    'yyyy',
+                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  ) : '__'}
+                </small>
                 <div className="flex gap-1">
                   <span>{e.category}</span>
                   <small className='text-xs'>({e.name})</small>
@@ -186,7 +216,7 @@ function Component() {
                 </button>
               </div>
             </Section> : ''}
-            <Section  background='bg-primary' icon={
+            <Section background='bg-primary' icon={
               <FiInfo />
             } title='details'>
               <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
@@ -256,6 +286,19 @@ function Component() {
               <BookStats ratings={data.details.work.statsRating} />
             </Section>
           </div>
+          {data.series.map(e => (
+            <Section title='series' icon={
+              <TbBooks />
+            }>
+              <small>series: </small>
+              <span>{e.title}</span>
+              <div className="">
+                {e.works.map(w => (
+                  <small>{w.name}</small>
+                ))}
+              </div>
+            </Section>
+          ))}
         </div>
       </div >
       <Dialog title="description" show={showDialog} setShow={setShowDialog} >

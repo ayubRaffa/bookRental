@@ -3,13 +3,13 @@ import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
 import { later, readLine } from "../utils/backend";
 import {
-  type Book,
-  type Contributor,
-  type Series,
-  type BookCopies,
-  type Work,
+  type book,
+  type contributor,
+  type series,
+  type copies,
+  type work,
   type bookSeries
-} from "../utils/types";
+} from "../types";
 
 import readlineSync from "readline-sync"
 
@@ -81,8 +81,9 @@ async function BookData(webUrl: string) {
 
     const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
     const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
+    console.log("🚀 ~ awardsWon:", awardsWon)
 
-    const work: Work = {
+    const work: work = {
       originalTitle,
       publicationTime: pt ? new Date(pt).toISOString() : null,
       awardsWon,
@@ -113,7 +114,7 @@ async function BookData(webUrl: string) {
       const seriesWebUrl = apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
         SeriesWork = await getSeriesInfo("https://www.goodreads.com/" + seriesWebUrl)
 
-      const series: Series = {
+      const series: series = {
         title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
         works: SeriesWork,
         webUrl: seriesWebUrl
@@ -145,7 +146,7 @@ async function BookData(webUrl: string) {
     // ! contributor 1
     const { name, profileImageUrl, legacyId } = apolloState[__ref]
 
-    const primaryContributor: Contributor = {
+    const primaryContributor: contributor = {
       _id: new ObjectId(),
       name,
       profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
@@ -171,12 +172,12 @@ async function BookData(webUrl: string) {
     // ! contributor 2
     if (secondaryContributorEdges.length > 0) {
 
-      const secondaryContributors: Contributor[] = secondaryContributorEdges.map((e: any) => {
+      const secondaryContributors: contributor[] = secondaryContributorEdges.map((e: any) => {
         const { node: { __ref }, role } = e
         console.log("🚀 ~ apolloState[__ref]:", apolloState[__ref])
         const { name, profileImageUrl, webUrl, legacyId } = apolloState[__ref]
         console.log("🚀 ~ :ContributorType[]=secondaryContributorEdges.map ~ apolloState[__ref]:", apolloState[__ref])
-        const returns: Contributor = {
+        const returns: contributor = {
           _id: new ObjectId(),
           name,
           profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
@@ -212,7 +213,7 @@ async function BookData(webUrl: string) {
 
     // ! primary genres
     const primaryGenresFn = async () => {
-      let pg: Book['details']['primaryGenres'] = []
+      let pg: book['details']['primaryGenres'] = []
       const g = bookGenres.join()
 
       if ((/non.+fiction/i).test(g)) pg.push("Non-Fiction")
@@ -237,12 +238,13 @@ async function BookData(webUrl: string) {
       return pg
     }
     let primaryGenres = await primaryGenresFn()
+    console.log("🚀 ~ primaryGenres:", primaryGenres)
 
 
     console.log("🚀 ~ bookGenres: 1", bookGenres)
-    bookGenres = bookGenres.filter((e: any) => !primaryGenres.find(ee => (/non.+fiction|fiction|children|classic|drama|crime/i).test(ee)))
+    bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
     console.log("🚀 ~ bookGenres: 2", bookGenres)
-
+   
 
     if (!(/Arabic|French/).test(language.name)) {
       console.log('language', language)
@@ -250,7 +252,7 @@ async function BookData(webUrl: string) {
       language.name = readlineSync.question("lang : ")
     }
 
-    const bookData: Book = {
+    const bookData: book = {
       _id: newBook_id,
       details: {
         LegacyId,

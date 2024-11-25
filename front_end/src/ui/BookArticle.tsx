@@ -11,6 +11,7 @@ import { IoBookmark } from 'react-icons/io5';
 
 
 export function BookArticle({ book }: { book: bookArticle, }) {
+  console.log("🚀 ~ BookArticle ~ book:", book.details.primaryGenres)
   // console.log("🚀 ~ BookArticle ~ book:", book)
   return (
     <>

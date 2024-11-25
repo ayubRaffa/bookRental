@@ -1,14 +1,15 @@
 import { FilteredBooksOptions } from '@/lib/queriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query'
+import { createFileRoute, useRouteContext, useRouter, useSearch } from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
-import { Fragment } from 'react'
+import { Fragment, useContext } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'
 import { PostErrorComponent } from '@/ui/Error'
 import { TfiArrowRight } from 'react-icons/tfi'
 import { FaBookOpen } from 'react-icons/fa'
 import { Section } from '@/components/Section'
+import { GiBookshelf } from 'react-icons/gi'
 
 export const Route = createFileRoute('/books/_Books/_filters/filter')({
   component: Component,
@@ -37,6 +38,11 @@ export const Route = createFileRoute('/books/_Books/_filters/filter')({
 
 function Component() {
   const search = Route.useSearch()
+  const primaryGenres = useRouteContext({
+    from: "/books/_Books/_filters/filter", select(search) {
+      return search.userState[0]?.preferences.primaryGenres
+    },
+  })
 
   const {
     data,
@@ -45,10 +51,18 @@ function Component() {
     isFetchingNextPage,
 
   } =
-    useSuspenseInfiniteQuery(FilteredBooksOptions(search))
+    useSuspenseInfiniteQuery(FilteredBooksOptions({ ...search, primaryGenres: primaryGenres }))
+
+  // const g = useSearch({
+  //   from: "/books/_Books/_filters/filter", select(search) {
+  //     return search.primaryGenres
+  //   },
+  // })
+
   return (
-    <Section noWrap title='books' icon={
-      <FaBookOpen className='opacity-50' />
+    <Section noWrap title={primaryGenres ? primaryGenres[0] : "books"} icon={
+      // <FaBookOpen className='opacity-50' />
+      <GiBookshelf className='opacity-50' />
     }>
       <>
         <div >

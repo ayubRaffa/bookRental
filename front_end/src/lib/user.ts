@@ -28,7 +28,8 @@ const user: user = {
     // } else {
     //   user.preferences[t].push(p)
     // }
-    user.preferences.primaryGenres = [p]
+    console.log("🚀 ~ user.preferences.primaryGenres:", user.preferences.primaryGenres)
+    user.preferences.primaryGenres = user.preferences.primaryGenres.length ? [] : [p]
     return Object.create(user)
 
   }

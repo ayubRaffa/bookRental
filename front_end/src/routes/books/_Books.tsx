@@ -6,6 +6,8 @@ import {
   useRouteContext,
   useRouter,
 } from '@tanstack/react-router'
+import { MdCategory, MdOutlineCategory } from 'react-icons/md'
+import { TbCategory, TbCategoryFilled } from 'react-icons/tb'
 
 
 
@@ -35,6 +37,10 @@ export const Route = createFileRoute('/books/_Books')({
           something entirely new, start your journey ere and find the stores
           that resonate with you
         </p>
+        <div className="flex gap-2 items-center">
+          <MdOutlineCategory />
+          <small>categories.</small>
+        </div>
         <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {PrimaryGenresData.map((e) => (
             <button
@@ -46,8 +52,7 @@ export const Route = createFileRoute('/books/_Books')({
               onClick={() => {
                 if (DispatchPreference)
                   DispatchPreference((Old) => {
-                    const newUser = Old.updatePreferences('primaryGenres', e.id)
-                    return Object.create(newUser)
+                    return Old.updatePreferences('primaryGenres', e.id)
                   })
                 router.invalidate()
               }}
