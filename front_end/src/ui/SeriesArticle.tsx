@@ -1,24 +1,39 @@
 import { Link } from '@tanstack/react-router';
 import { seriesArticle } from '../../../types'
+import { useState } from 'react';
+
 
 export function SeriesArticle({ series }: { series: seriesArticle, }) {
+  const [ShowMore, setShowMore] = useState(false)
   return (
     <>
-      <article
-        className=""
-      >
-        <Link to='/series/$series_id' params={{ series_id: series._id.toString() }}>
-          <img
-            className=""
-            src={series.works[0].img}
-            loading="lazy"
-            sizes="(max-width:680px) 90vw, 33vw"
-          />
-          <span>{series.title} </span>
-
+      <article className="relative [&_svg]:text-accent-light">
+        <Link
+          className='flex flex-col items-start rounded-lg sm:flex-row justify-start gap-2 relative h-full'
+          to='/series/$series_id' params={{
+            series_id: series._id
+          }}
+        >
+          <h4 className='underline'>{series.title}</h4>
+          <ul className='flex flex-col py-2'>
+            {series.works.map((e, i) => {
+              if (!ShowMore && i > 3) return (<></>); return (
+                <li className='list-disc list-inside'>
+                  <small>{e.name} </small>
+                </li>
+              )
+            }
+            )}
+          </ul>
         </Link>
-
-      </article>
+        <button className='underline' onClick={() => {
+          setShowMore(e => !e)
+        }}>
+          <small>
+            {!ShowMore ? '... shw mre' : 'shw less...'}
+          </small>
+        </button>
+      </article >
     </>
 
   );

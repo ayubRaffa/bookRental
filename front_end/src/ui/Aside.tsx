@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { TfiAngleDoubleUp } from "react-icons/tfi";
 import { TfiClose } from "react-icons/tfi";
+
 export function Aside({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) {
@@ -11,10 +12,7 @@ export function Aside({ active, setActive }: {
         style={{ bottom: active ? "0%" : "100%" }}
         className=" fixed right-0 left-0 top-0 no-scrollBar  rounded-b-lg overflow-hidden z-[100]"
       >
-
-        <div
-          className="relative border from-accent bg-background md:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch h-full max-h-screen "
-        >
+        <div className="relative border from-accent bg-background md:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch h-full max-h-screen ">
           <div className="flex justify-between py-4">
             <button
               onClick={() => {
@@ -44,7 +42,7 @@ export function Aside({ active, setActive }: {
               className=''
             >
               Home
-            </Link>{' '}
+            </Link>
             <Link
               to="/books/filter"
               activeProps={{
@@ -52,7 +50,7 @@ export function Aside({ active, setActive }: {
               }}
             >
               filter
-            </Link>{' '}
+            </Link>
             <Link
               to="/books/search"
               activeProps={{
@@ -61,7 +59,7 @@ export function Aside({ active, setActive }: {
               search={{ string: "سفاح الأزقة", PageNum: 1 }}
             >
               search
-            </Link>{' '}
+            </Link>
           </div>
           <button
             type="button"

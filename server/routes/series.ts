@@ -11,9 +11,10 @@ export const series = new Hono()
 
 
 
-  .get("/Info/:id", zValidator("param", z.string().min(23).max(25)), async (c) => {
+  .get("/Info/:_id", zValidator("param", z.object({ _id: z.string().min(23).max(25) })), async (c) => {
     const series = c.req.valid("param")
-    const result = await db.getSeriesDetails(series)
+    console.log("🚀 ~ .get ~ series:", series)
+    const result = await db.getSeriesDetails(series._id)
     return c.json(result)
   })
 

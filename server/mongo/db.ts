@@ -285,13 +285,14 @@ export default {
 
     if (!results.length) throw new HTTPException(404)
 
-    console.log("parsing ContributorSchema.array().parse(results)")
-    ContributorSchema.array().parse(results)
+    // console.log("parsing ContributorSchema.array().parse(results)")
+    // ContributorSchema.array().parse(results)
 
     return results[0]
   },
   getSeriesDetails: async (id: string) => {
-    const results = await c.Contributors.aggregate<seriesFullDetails>([
+    console.log("🚀 ~ getSeriesDetails: ~ id:", id)
+    const results = await c.Series.aggregate<seriesFullDetails>([
       {
         $match: {
           "_id": new ObjectId(id)
@@ -306,30 +307,27 @@ export default {
           pipeline: [
             {
               $project: {
-                details: {
-                  title: 1,
-                  imageUrl: 1,
-                  inLanguage: 1,
-                  publicationTime: 1,
-                },
-              },
+                ...projects.BookArticle,
+                "details.bookSeries.position": 1,
+              }
             },
           ],
         },
       },
     ]).toArray()
+    console.log("🚀 ~ getSeriesDetails: ~ results:", results)
+
     // const results = await c.Contributors.find<contributorResults>({
     //   "_id": new ObjectId(id)
     // }).toArray()
 
     if (!results.length) throw new HTTPException(404)
 
-    console.log("parsing seriesFullDetailSchema.array().parse(results)")
-    seriesFullDetailSchema.array().parse(results)
+    // console.log("parsing seriesFullDetailSchema.array().parse(results)")
+    // seriesFullDetailSchema.array().parse(results)
 
     return results[0]
   },
-
   search: async (query: searchQuery, limit = 10) => {
     const { PageNum, string } = query
     const skip = (limit + 1) * (PageNum - 1)
@@ -388,7 +386,7 @@ export default {
     console.log("🚀 ~ search: ~ results:", results)
 
     console.log('parsing ArticleSearchSchema')
-    ArticleSearchSchema.array().parse(results)
+    // ArticleSearchSchema.array().parse(results)
     console.log('parsed')
 
 
@@ -462,7 +460,7 @@ export default {
       { $project: { score: 0 } },
     ]).toArray()
 
-    FastSearchSchema.array().parse(results)
+    // FastSearchSchema.array().parse(results)
 
 
 

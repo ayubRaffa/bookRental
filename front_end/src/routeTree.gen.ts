@@ -14,16 +14,16 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as IndexImport } from './routes/index'
-import { Route as SeriesSeriesImport } from './routes/series/_Series'
-import { Route as BooksBooksImport } from './routes/books/_Books'
-import { Route as BookBookImport } from './routes/book/_Book'
+import { Route as SeriesSeriesImport } from './routes/series/_series'
+import { Route as BooksBooksImport } from './routes/books/_books'
+import { Route as BookBookImport } from './routes/book/_book'
 import { Route as ContributorContImport } from './routes/Contributor/_Cont'
-import { Route as SeriesSeriesSeriesidImport } from './routes/series/_Series.$series_id'
-import { Route as BooksBooksSearchImport } from './routes/books/_Books.search'
-import { Route as BooksBooksFiltersImport } from './routes/books/_Books._filters'
-import { Route as BookBookBookidImport } from './routes/book/_Book.$book_id'
+import { Route as SeriesSeriesSeriesidImport } from './routes/series/_series.$series_id'
+import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
+import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
+import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
 import { Route as ContributorContContidImport } from './routes/Contributor/_Cont.$Cont_id'
-import { Route as BooksBooksFiltersFilterImport } from './routes/books/_Books._filters.filter'
+import { Route as BooksBooksFiltersFilterImport } from './routes/books/_books._filters.filter'
 
 // Create Virtual Routes
 
@@ -65,17 +65,17 @@ const IndexRoute = IndexImport.update({
 } as any)
 
 const SeriesSeriesRoute = SeriesSeriesImport.update({
-  id: '/_Series',
+  id: '/_series',
   getParentRoute: () => SeriesRoute,
 } as any)
 
 const BooksBooksRoute = BooksBooksImport.update({
-  id: '/_Books',
+  id: '/_books',
   getParentRoute: () => BooksRoute,
 } as any)
 
 const BookBookRoute = BookBookImport.update({
-  id: '/_Book',
+  id: '/_book',
   getParentRoute: () => BookRoute,
 } as any)
 
@@ -151,8 +151,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookImport
       parentRoute: typeof rootRoute
     }
-    '/book/_Book': {
-      id: '/book/_Book'
+    '/book/_book': {
+      id: '/book/_book'
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof BookBookImport
@@ -165,8 +165,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksImport
       parentRoute: typeof rootRoute
     }
-    '/books/_Books': {
-      id: '/books/_Books'
+    '/books/_books': {
+      id: '/books/_books'
       path: '/books'
       fullPath: '/books'
       preLoaderRoute: typeof BooksBooksImport
@@ -179,8 +179,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeriesImport
       parentRoute: typeof rootRoute
     }
-    '/series/_Series': {
-      id: '/series/_Series'
+    '/series/_series': {
+      id: '/series/_series'
       path: '/series'
       fullPath: '/series'
       preLoaderRoute: typeof SeriesSeriesImport
@@ -193,36 +193,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContributorContContidImport
       parentRoute: typeof ContributorContImport
     }
-    '/book/_Book/$book_id': {
-      id: '/book/_Book/$book_id'
+    '/book/_book/$book_id': {
+      id: '/book/_book/$book_id'
       path: '/$book_id'
       fullPath: '/book/$book_id'
       preLoaderRoute: typeof BookBookBookidImport
       parentRoute: typeof BookBookImport
     }
-    '/books/_Books/_filters': {
-      id: '/books/_Books/_filters'
+    '/books/_books/_filters': {
+      id: '/books/_books/_filters'
       path: ''
       fullPath: '/books'
       preLoaderRoute: typeof BooksBooksFiltersImport
       parentRoute: typeof BooksBooksImport
     }
-    '/books/_Books/search': {
-      id: '/books/_Books/search'
+    '/books/_books/search': {
+      id: '/books/_books/search'
       path: '/search'
       fullPath: '/books/search'
       preLoaderRoute: typeof BooksBooksSearchImport
       parentRoute: typeof BooksBooksImport
     }
-    '/series/_Series/$series_id': {
-      id: '/series/_Series/$series_id'
+    '/series/_series/$series_id': {
+      id: '/series/_series/$series_id'
       path: '/$series_id'
       fullPath: '/series/$series_id'
       preLoaderRoute: typeof SeriesSeriesSeriesidImport
       parentRoute: typeof SeriesSeriesImport
     }
-    '/books/_Books/_filters/filter': {
-      id: '/books/_Books/_filters/filter'
+    '/books/_books/_filters/filter': {
+      id: '/books/_books/_filters/filter'
       path: '/filter'
       fullPath: '/books/filter'
       preLoaderRoute: typeof BooksBooksFiltersFilterImport
@@ -369,17 +369,17 @@ export interface FileRoutesById {
   '/Contributor': typeof ContributorRouteWithChildren
   '/Contributor/_Cont': typeof ContributorContRouteWithChildren
   '/book': typeof BookRouteWithChildren
-  '/book/_Book': typeof BookBookRouteWithChildren
+  '/book/_book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
-  '/books/_Books': typeof BooksBooksRouteWithChildren
+  '/books/_books': typeof BooksBooksRouteWithChildren
   '/series': typeof SeriesRouteWithChildren
-  '/series/_Series': typeof SeriesSeriesRouteWithChildren
+  '/series/_series': typeof SeriesSeriesRouteWithChildren
   '/Contributor/_Cont/$Cont_id': typeof ContributorContContidRoute
-  '/book/_Book/$book_id': typeof BookBookBookidRoute
-  '/books/_Books/_filters': typeof BooksBooksFiltersRouteWithChildren
-  '/books/_Books/search': typeof BooksBooksSearchRoute
-  '/series/_Series/$series_id': typeof SeriesSeriesSeriesidRoute
-  '/books/_Books/_filters/filter': typeof BooksBooksFiltersFilterRoute
+  '/book/_book/$book_id': typeof BookBookBookidRoute
+  '/books/_books/_filters': typeof BooksBooksFiltersRouteWithChildren
+  '/books/_books/search': typeof BooksBooksSearchRoute
+  '/series/_series/$series_id': typeof SeriesSeriesSeriesidRoute
+  '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
 }
 
 export interface FileRouteTypes {
@@ -413,17 +413,17 @@ export interface FileRouteTypes {
     | '/Contributor'
     | '/Contributor/_Cont'
     | '/book'
-    | '/book/_Book'
+    | '/book/_book'
     | '/books'
-    | '/books/_Books'
+    | '/books/_books'
     | '/series'
-    | '/series/_Series'
+    | '/series/_series'
     | '/Contributor/_Cont/$Cont_id'
-    | '/book/_Book/$book_id'
-    | '/books/_Books/_filters'
-    | '/books/_Books/search'
-    | '/series/_Series/$series_id'
-    | '/books/_Books/_filters/filter'
+    | '/book/_book/$book_id'
+    | '/books/_books/_filters'
+    | '/books/_books/search'
+    | '/series/_series/$series_id'
+    | '/books/_books/_filters/filter'
   fileRoutesById: FileRoutesById
 }
 
@@ -481,69 +481,69 @@ export const routeTree = rootRoute
     "/book": {
       "filePath": "book",
       "children": [
-        "/book/_Book"
+        "/book/_book"
       ]
     },
-    "/book/_Book": {
-      "filePath": "book/_Book.tsx",
+    "/book/_book": {
+      "filePath": "book/_book.tsx",
       "parent": "/book",
       "children": [
-        "/book/_Book/$book_id"
+        "/book/_book/$book_id"
       ]
     },
     "/books": {
       "filePath": "books",
       "children": [
-        "/books/_Books"
+        "/books/_books"
       ]
     },
-    "/books/_Books": {
-      "filePath": "books/_Books.tsx",
+    "/books/_books": {
+      "filePath": "books/_books.tsx",
       "parent": "/books",
       "children": [
-        "/books/_Books/_filters",
-        "/books/_Books/search"
+        "/books/_books/_filters",
+        "/books/_books/search"
       ]
     },
     "/series": {
       "filePath": "series",
       "children": [
-        "/series/_Series"
+        "/series/_series"
       ]
     },
-    "/series/_Series": {
-      "filePath": "series/_Series.tsx",
+    "/series/_series": {
+      "filePath": "series/_series.tsx",
       "parent": "/series",
       "children": [
-        "/series/_Series/$series_id"
+        "/series/_series/$series_id"
       ]
     },
     "/Contributor/_Cont/$Cont_id": {
       "filePath": "Contributor/_Cont.$Cont_id.tsx",
       "parent": "/Contributor/_Cont"
     },
-    "/book/_Book/$book_id": {
-      "filePath": "book/_Book.$book_id.tsx",
-      "parent": "/book/_Book"
+    "/book/_book/$book_id": {
+      "filePath": "book/_book.$book_id.tsx",
+      "parent": "/book/_book"
     },
-    "/books/_Books/_filters": {
-      "filePath": "books/_Books._filters.tsx",
-      "parent": "/books/_Books",
+    "/books/_books/_filters": {
+      "filePath": "books/_books._filters.tsx",
+      "parent": "/books/_books",
       "children": [
-        "/books/_Books/_filters/filter"
+        "/books/_books/_filters/filter"
       ]
     },
-    "/books/_Books/search": {
-      "filePath": "books/_Books.search.tsx",
-      "parent": "/books/_Books"
+    "/books/_books/search": {
+      "filePath": "books/_books.search.tsx",
+      "parent": "/books/_books"
     },
-    "/series/_Series/$series_id": {
-      "filePath": "series/_Series.$series_id.tsx",
-      "parent": "/series/_Series"
+    "/series/_series/$series_id": {
+      "filePath": "series/_series.$series_id.tsx",
+      "parent": "/series/_series"
     },
-    "/books/_Books/_filters/filter": {
-      "filePath": "books/_Books._filters.filter.tsx",
-      "parent": "/books/_Books/_filters"
+    "/books/_books/_filters/filter": {
+      "filePath": "books/_books._filters.filter.tsx",
+      "parent": "/books/_books/_filters"
     }
   }
 }

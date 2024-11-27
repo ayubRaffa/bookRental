@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { object, z } from "zod";
 import { zodSearchValidator, fallback } from '@tanstack/router-zod-adapter'
 import { book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres } from "./queries";
+import { ArticleBooksSchema } from "./dbResults";
 
 
 export const bookSeriesSchema = z.object({
@@ -25,7 +26,7 @@ const awardsWonSchema = z.object({
 
 export const workSchema = z.object({
   originalTitle: z.string(),
-  publicationTime: z.string().nullable(),
+  publicationTime: z.union([z.number(), z.string()]).optional(),
   awardsWon: z.array(awardsWonSchema),
   statsRating: statsRatingSchema
 });
@@ -33,7 +34,7 @@ export const workSchema = z.object({
 
 
 export const bookDetailsSchema = z.object({
-  LegacyId: z.string(),
+  legacyId: z.union([z.number(), z.string()]).optional(),
   title: z.string(),
   titleComplete: z.string(),
   numPages: z.number().nullable(),
@@ -44,7 +45,7 @@ export const bookDetailsSchema = z.object({
   subGenres: z.array(z.string()),
   primaryGenres: primaryGenres,
   description: z.string(),
-  publicationTime: z.string().nullable(),
+  publicationTime: z.union([z.number(), z.string()]).optional(),
   imageUrl: z.string(),
   inLanguage: inLanguage,
   publisher: z.string(),
@@ -77,20 +78,20 @@ export const seriesSchema = z.object({
   webUrl: z.string(),
   title: z.string(),
   works: z.object({
-    legacyId: z.string(),
+    legacyId: z.union([z.number(), z.string()]).optional(),
     img: z.string(),
     name: z.string()
   }).array()
 });
 export const seriesFullDetailSchema = seriesSchema.extend({
-  books: bookLookup.array()
+  books: ArticleBooksSchema.array(),
 });
 
 export const ContributorSchema = z.object({
   _id: z.any(),
   name: z.string(),
   profileImageUrl: z.string().nullable().optional(),
-  legacyId: z.string().optional(),
+  legacyId: z.union([z.number(), z.string()]).optional(),
   webUrl: z.string().optional(),
   role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
   // booksWritten_id: z.array(z.string())

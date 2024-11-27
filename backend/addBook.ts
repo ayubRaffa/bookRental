@@ -85,7 +85,7 @@ async function BookData(webUrl: string) {
 
     const work: work = {
       originalTitle,
-      publicationTime: pt ? new Date(pt).toISOString() : null,
+      publicationTime: pt ? new Date(pt).toISOString() : undefined,
       awardsWon,
       statsRating: { averageRating, ratingsCount, ratingsCountDist }
     }
@@ -116,7 +116,7 @@ async function BookData(webUrl: string) {
 
       const series: series = {
         title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
-        works: SeriesWork,
+        allworks: SeriesWork,
         webUrl: seriesWebUrl
       }
 
@@ -244,7 +244,7 @@ async function BookData(webUrl: string) {
     console.log("🚀 ~ bookGenres: 1", bookGenres)
     bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
     console.log("🚀 ~ bookGenres: 2", bookGenres)
-   
+
 
     if (!(/Arabic|French/).test(language.name)) {
       console.log('language', language)

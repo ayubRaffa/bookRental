@@ -57,9 +57,9 @@ export const books = new Hono()
 
 
 
-  .get("/info/:_id",/*  zValidator("param", z.string().min(23).max(25)), */ async (c) => {
-    const id = c.req.param("_id")
-    const results = await db.getGameDetails(id)
+  .get("/info/:_id", zValidator("param", z.object({ _id: z.string().min(23).max(25) })), async (c) => {
+    const { _id } = c.req.valid("param")
+    const results = await db.getGameDetails(_id)
     return c.json(results)
   })
 

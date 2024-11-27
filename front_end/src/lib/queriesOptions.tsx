@@ -4,22 +4,22 @@ import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/
 import { type searchQuery, searchParamsObject } from '../../../types.js'
 import { client, fetch } from './hcClient.js'
 
-export const BookDetailsOptions = (id: string) => queryOptions({
-  queryKey: ['Book', id],
+export const BookDetailsOptions = (_id: string) => queryOptions({
+  queryKey: ['Book', _id],
   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
-    param: { _id: id }
+    param: { _id }
   })),
 })
-export const ContributorDetailsOptions = (id: string) => queryOptions({
-  queryKey: ['Contributor', id],
-  queryFn: () => fetch(async () => await client.api.contributor.Info[":id"].$get({
-    param: id
+export const ContributorDetailsOptions = (_id: string) => queryOptions({
+  queryKey: ['Contributor', _id],
+  queryFn: () => fetch(async () => await client.api.contributor.Info[":_id"].$get({
+    param: { _id }
   })),
 })
-export const SeriesDetailsOptions = (id: string) => queryOptions({
-  queryKey: ['series', id],
-  queryFn: () => fetch(async () => await client.api.series.Info[":id"].$get({
-    param: id
+export const SeriesDetailsOptions = (_id: string) => queryOptions({
+  queryKey: ['series', _id],
+  queryFn: () => fetch(async () => await client.api.series.Info[":_id"].$get({
+    param: { _id }
   })),
 })
 

@@ -42,7 +42,7 @@ export const BookFullDetailsSchema = z.object({
 
 export const contributorFastSearchSchema = z.object({
   _id: z.any(),
-  searchType: z.literal("contributor"),
+  searchType: z.literal("contributors"),
   name: ContributorSchema.shape.name,
   role: ContributorSchema.shape.role,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
@@ -63,7 +63,8 @@ export const ArticleBooksSchema = z.object({
     imageUrl: bookDetailsSchema.shape.imageUrl,
     inLanguage: bookDetailsSchema.shape.inLanguage,
     reviewsCount: bookDetailsSchema.shape.reviewsCount,
-    work: z.object({ statsRating: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() })
+    work: z.object({ statsRating: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() }),
+    bookSeries: z.object({ position: z.string() }).optional()
   })
 })
 

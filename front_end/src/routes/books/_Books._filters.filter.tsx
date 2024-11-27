@@ -1,7 +1,12 @@
 import { FilteredBooksOptions } from '@/lib/queriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query'
-import { createFileRoute, useRouteContext, useRouter, useSearch } from '@tanstack/react-router'
+import {
+  createFileRoute,
+  useRouteContext,
+  useRouter,
+  useSearch,
+} from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { Fragment, useContext } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'
@@ -11,7 +16,7 @@ import { FaBookOpen } from 'react-icons/fa'
 import { Section } from '@/components/Section'
 import { GiBookshelf } from 'react-icons/gi'
 
-export const Route = createFileRoute('/books/_Books/_filters/filter')({
+export const Route = createFileRoute('/books/_books/_filters/filter')({
   component: Component,
   validateSearch: zodSearchValidator(searchParamsObjectSchema),
   loaderDeps({ search }) {
@@ -39,19 +44,16 @@ export const Route = createFileRoute('/books/_Books/_filters/filter')({
 function Component() {
   const search = Route.useSearch()
   const primaryGenres = useRouteContext({
-    from: "/books/_Books/_filters/filter", select(search) {
+    from: '/books/_books/_filters/filter',
+    select(search) {
       return search.userState[0]?.preferences.primaryGenres
     },
   })
 
-  const {
-    data,
-    hasNextPage,
-    fetchNextPage,
-    isFetchingNextPage,
-
-  } =
-    useSuspenseInfiniteQuery(FilteredBooksOptions({ ...search, primaryGenres: primaryGenres }))
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
+    useSuspenseInfiniteQuery(
+      FilteredBooksOptions({ ...search, primaryGenres: primaryGenres }),
+    )
 
   // const g = useSearch({
   //   from: "/books/_Books/_filters/filter", select(search) {
@@ -60,12 +62,16 @@ function Component() {
   // })
 
   return (
-    <Section noWrap title={primaryGenres ? primaryGenres[0] : "books"} icon={
-      // <FaBookOpen className='opacity-50' />
-      <GiBookshelf className='opacity-50' />
-    }>
+    <Section
+      noWrap
+      title={primaryGenres ? primaryGenres[0] : 'books'}
+      icon={
+        // <FaBookOpen className='opacity-50' />
+        <GiBookshelf className="opacity-50" />
+      }
+    >
       <>
-        <div >
+        <div>
           {data.pages.map((group) => (
             <Fragment key={`GamesData?.pages_${group.nextPage}`}>
               <div className="articlesContainer">
@@ -93,7 +99,7 @@ function Component() {
                 }}
               >
                 <small>fetch next page</small>
-                <TfiArrowRight className='size-3' />
+                <TfiArrowRight className="size-3" />
                 {/* <LuArrowRightCircle />
                   <LuArrowRightSquare /> */}
               </button>

@@ -22,6 +22,7 @@ const user: user = {
   preferences: {
     primaryGenres: []
   },
+  bookRead_ids: [],
   updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => {
     // if (user.preferences[t].includes(p)) {
     //   user.preferences[t] = user.preferences[t].filter((it) => it !== p)
@@ -31,7 +32,6 @@ const user: user = {
     console.log("🚀 ~ user.preferences.primaryGenres:", user.preferences.primaryGenres)
     user.preferences.primaryGenres = user.preferences.primaryGenres.length ? [] : [p]
     return Object.create(user)
-
   }
 }
 
@@ -42,6 +42,7 @@ interface user {
     login: (userInfo: userInfo) => user,
     logout: () => undefined,
   }
+  bookRead_ids: string[]
   preferences: {
     primaryGenres: bookDetails["primaryGenres"]
   },

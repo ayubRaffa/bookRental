@@ -75,14 +75,14 @@ const Navbar = ({ active, setActive }: {
             </div>
           )}
           {(Results && String) ?
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 even:[&>*]:bg-secondary">
               {Results.map((e) => (
                 <Fragment key={`FastSearch_results_${e._id}`}>
                   {e.searchType === "book" ?
                     <Link
                       to='/book/$book_id'
                       params={{ book_id: e._id.toString() }}
-                      className="flex items-center gap-3">
+                      className="flex items-center gap-3  m-2 h-14">
                       <img
                         className='w-10 aspect-[10/16] rounded'
                         src={baseUrls.imageUrl + e.details.imageUrl}
@@ -94,20 +94,25 @@ const Navbar = ({ active, setActive }: {
                         // { addSuffix: false, locale: language === 'ar' ? ar : (language === 'fr' ? fr : undefined) },
                       )} */}
                     </Link>
-                    : e.searchType === "contributor" ?
+                    : e.searchType === "contributors" ?
                       <Link
                         to='/Contributor/$Cont_id'
                         params={{ Cont_id: e._id.toString() }}
                         className="flex items-center gap-3">
-                        <img src={baseUrls.profileImageUrl + e.profileImageUrl} alt="" />
+                        <img
+                          src={baseUrls.profileImageUrl + e.profileImageUrl}
+                          alt=""
+                          className='w-10 aspect-[10/16]' />
                         <span>{e.name}</span>
                       </Link>
                       : e.searchType === "series" ?
                         <Link
                           to='/series/$series_id'
                           params={{ series_id: e._id.toString() }}
-                          className="flex items-center gap-3">
-                          <img src="#" alt="" />
+                          className="flex items-center gap-3 m-2 h-14">
+                          <div className="w-10">
+                            <small>series</small>
+                          </div>
                           <span>{e.title}</span>
                         </Link>
                         : <></>}

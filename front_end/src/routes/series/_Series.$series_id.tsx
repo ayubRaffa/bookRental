@@ -1,10 +1,32 @@
+import { Section } from '@/components/Section'
 import { SeriesDetailsOptions } from '@/lib/queriesOptions'
-import { baseUrls } from '@/utils/variables'
+import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
+import { Fragment } from 'react'
+import { FaBookOpen } from 'react-icons/fa'
 
-export const Route = createFileRoute('/series/_Series/$series_id')({
-  component: Component,
+export const Route = createFileRoute('/series/_series/$series_id')({
+  component: () => {
+    const series_id = Route.useParams().series_id
+    const { data } = useSuspenseQuery(SeriesDetailsOptions(series_id))
+    return (
+      <div>
+        <h4>{data.title} </h4>
+        <Section title='books'
+          icon={<FaBookOpen className="opacity-50" />}
+        >
+          <div className='articlesContainer'>
+            {data.books.map(e => (
+              <Fragment key={`data.books.${e._id}`}>
+                <BookArticle book={e} />
+              </Fragment>
+            ))}
+          </div>
+        </Section>
+      </div>
+    )
+  },
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(SeriesDetailsOptions(params.series_id))
   },
@@ -15,24 +37,3 @@ export const Route = createFileRoute('/series/_Series/$series_id')({
     return <div>loading</div>
   },
 })
-
-
-
-function Component() {
-  const series_id = Route.useParams().series_id
-  const { data } = useSuspenseQuery(SeriesDetailsOptions(series_id))
-  return (
-    <div>
-      {data.works &&
-        data.works.map(e => (
-          <img src={baseUrls.imageUrl + e.img} alt="" />
-        ))
-      }
-      {data.books &&
-        data.books.map(e => (
-          <img src={baseUrls.imageUrl + e.details.imageUrl} alt="" />
-        ))
-      }
-    </div>
-  )
-}

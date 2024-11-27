@@ -12,9 +12,9 @@ export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, child
         onClick={() => {
           setWrap(false)
         }}
-        className=" underline flex items-center gap-2 px-2  py-6">
+        className="[&>svg]:size-5 underline flex items-center gap-2 px-2  py-6">
         {icon}
-        <h5 className='opacity-75'>{title}</h5>
+        <h5 className='opacity-75 whitespace-pre-wrap'>{title}</h5>
       </button>
     </div>
   ) : dialog ? (
@@ -24,19 +24,17 @@ export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, child
       </div>
     </Dialog>
   ) : (
-    <section className={`${background ?? 'bg-background'} my-6 bg- relative rounded-xl py-6 ${noBorder ? '' : 'border'} self-stretch`}>
+    <section className={`${background ?? 'bg-background'} min-w-52 my-6 relative rounded-xl p-6 ${noBorder ? '' : 'border'}`}>
       <button
         onClick={() => {
           if (!noWrap) setWrap(true)
         }}
         className={` ${noWrap ? '' : 'underline'} titleBtn flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-0 translate-x-1/2 bg-inherit px-4 py-2`}>
-        {icon}
-        <small>{title}</small>
+        <div className='size-4'>{icon}</div>
+        <small className='whitespace-pre'>{title}</small>
         <TfiAngleDown className='size-3' />
       </button>
-      <div>
-        {children}
-      </div>
+      {children}
     </section >
   )
 }

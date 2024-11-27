@@ -1,12 +1,12 @@
 import { Link, useSearch } from "@tanstack/react-router"
 import { IoCheckmarkDone } from "react-icons/io5"
-import { LuBookCopy, LuBookOpen, LuCopy, LuLanguages } from "react-icons/lu"
+import { LuBookCopy, LuBookOpen, LuLanguages } from "react-icons/lu"
 import { TbCategory2 } from "react-icons/tb"
 import { TfiClose } from "react-icons/tfi"
 
 export function FiltersApplied() {
   const search = useSearch({
-    from: "/books/_Books/_filters/filter",
+    from: "/books/_books/_filters/filter",
     select(search) {
       return search
     },

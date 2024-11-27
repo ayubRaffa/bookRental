@@ -1,111 +1,177 @@
 import { PostErrorComponent } from '@/ui/Error'
 import { GenresOptions } from '@/lib/queriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router'
+import {
+  createFileRoute,
+  Link,
+  useNavigate,
+  useRouteContext,
+  useRouter,
+  useSearch,
+} from '@tanstack/react-router'
 import { Outlet } from '@tanstack/react-router'
 import { TfiAngleDown } from 'react-icons/tfi'
 import Checkbox from '@/components/CheckBox'
 import { searchParamsObject } from '../../../../types'
-import { sorting } from '@/lib/filters'
+import { PrimaryGenresData, sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
 import { FiltersApplied } from '@/ui/FiltersApplied'
 import { Section } from '@/components/Section'
 import { LuBookCopy, LuBookOpen, LuLanguages } from 'react-icons/lu'
 import { TbCategory2 } from 'react-icons/tb'
+import { MdOutlineCategory } from 'react-icons/md'
 
-
-export const Route = createFileRoute('/books/_Books/_filters')({
+export const Route = createFileRoute('/books/_books/_filters')({
   component: Component,
-  loader({
-    context: {
-      queryClient
-    },
-  }) {
+  loader({ context: { queryClient } }) {
     return queryClient.ensureQueryData(GenresOptions())
   },
   errorComponent: ({ error, reset }) => {
     return <PostErrorComponent error={error} reset={reset} />
   },
-  pendingComponent: () => <div>loading components</div>
+  pendingComponent: () => <div>loading components</div>,
 })
 
 function Component() {
   const navigate = useNavigate()
-  const { subGenres, isCopyAvailable, sortBy, inLang, copyCondition, numPages } = useSearch({
-    from: '/books/_Books/_filters/filter', select(search) {
+  const {
+    subGenres,
+    isCopyAvailable,
+    sortBy,
+    inLang,
+    copyCondition,
+    numPages,
+  } = useSearch({
+    from: '/books/_books/_filters/filter',
+    select(search) {
       return search
+    },
+  })
+  const router = useRouter()
+  const [user, DispatchPreference] = useRouteContext({
+    from: '/books/_books',
+    select(search) {
+      return search.userState
     },
   })
   const [fold, setFold] = useState(false)
 
   return (
     <>
-      <Section title='sort and Filter' background='bg-primary' icon={
-        <FiSliders className='opacity-50' />
-      }
+      <div className="flex gap-2 items-center">
+        <MdOutlineCategory />
+        <small>categories.</small>
+      </div>
+      <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {PrimaryGenresData.map((e) => (
+          <button
+            className={` flex flex-col ${
+              user?.preferences.primaryGenres.includes(e.id)
+                ? 'activeFilter2 '
+                : 'border-border [&>.name]:text-accent'
+            }
+                      border-b rounded-md  shadow-sm p-3`}
+            key={`primaryGenres_${e.id}`}
+            onClick={() => {
+              if (DispatchPreference)
+                DispatchPreference((Old) => {
+                  return Old.updatePreferences('primaryGenres', e.id)
+                })
+              router.invalidate()
+            }}
+          >
+            <strong className="name">{e.name}</strong>
+            <small className="opacity-25 font-thin whitespace-pre-wrap">
+              {e.id}
+            </small>
+          </button>
+        ))}
+      </section>
+      <Section
+        title="sort and Filter"
+        background="bg-primary"
+        icon={<FiSliders className="opacity-50" />}
       >
         <div className="flex flex-col gap-6 px-2">
-          <div className='flex justify-between items-start gap-4'>
-            <div className='flex items-center gap-2'>
+          <div className="flex justify-between items-start gap-4">
+            <div className="flex items-center gap-2">
               <FiFilter />
               <strong>filter :</strong>
             </div>
             <div className="flex items-center gap-6">
-              <Link
-                className='underline-offset-2 underline'
-                to='/books/filter'
-              >
+              <Link className="underline-offset-2 underline" to="/books/filter">
                 <small>reset filters</small>
               </Link>
               <button
-                onClick={() => { setFold(true) }}
-                className='underline underline-offset-2'>
+                onClick={() => {
+                  setFold(true)
+                }}
+                className="underline underline-offset-2"
+              >
                 <small>close</small>
               </button>
             </div>
           </div>
 
           <div className="flex flex-col gap-4 px-4  ">
-
-            {([
-              ["Language", <LuLanguages />, <InLangSelecting inLang={inLang} />],
-              ["Genres", <TbCategory2 />, < GenresSelecting subGenres={subGenres} />],
-              ["Copy Condition", <LuBookCopy />, <CCSelecting copyCondition={copyCondition} />],
-              ["Number of Pages", <LuBookOpen />, <PageNumSelecting numPages={numPages} />]
-            ]).map((e) => (
+            {[
+              [
+                'Language',
+                <LuLanguages />,
+                <InLangSelecting inLang={inLang} />,
+              ],
+              [
+                'Genres',
+                <TbCategory2 />,
+                <GenresSelecting subGenres={subGenres} />,
+              ],
+              [
+                'Copy Condition',
+                <LuBookCopy />,
+                <CCSelecting copyCondition={copyCondition} />,
+              ],
+              [
+                'Number of Pages',
+                <LuBookOpen />,
+                <PageNumSelecting numPages={numPages} />,
+              ],
+            ].map((e) => (
               <Fragment key={`Filter_names_${e}`}>
                 <div className="flex gap-1 items-center px-2">
                   {e[1]}
                   <span>{e[0]}</span>
-                  <TfiAngleDown className='size-3 opa' />
+                  <TfiAngleDown className="size-3 opa" />
                 </div>
                 {e[2]}
               </Fragment>
             ))}
-
           </div>
           <div className=" flex justify-between items-end gap-4 px-4">
             <Checkbox
               active={!!isCopyAvailable}
               onChange={() => {
-                navigate({ to: "/books/filter", search: (s) => ({ ...s, isCopyAvailable: !isCopyAvailable }) })
-              }}>
+                navigate({
+                  to: '/books/filter',
+                  search: (s) => ({ ...s, isCopyAvailable: !isCopyAvailable }),
+                })
+              }}
+            >
               <span>only available books</span>
             </Checkbox>
             <div className="flex flex-col gap-1 mt-6">
-              <small className='px-4'>sort by</small>
+              <small className="px-4">sort by</small>
               <select
                 className="px-3 py-2 text-sm bg-accent text-primary rounded-lg"
                 value={sortBy}
                 onChange={(e) => {
                   navigate({
-                    to: "/books/filter", search: (search) => ({
+                    to: '/books/filter',
+                    search: (search) => ({
                       ...search,
-                      sortBy: e.target.value as typeof sorting[0]
-                    })
+                      sortBy: e.target.value as (typeof sorting)[0],
+                    }),
                   })
-
                 }}
                 defaultValue="default"
               >
@@ -116,11 +182,9 @@ function Component() {
                   </option>
                 ))}
               </select>
-
             </div>
           </div>
         </div>
-
       </Section>
       <FiltersApplied />
 
@@ -129,115 +193,133 @@ function Component() {
   )
 }
 
-
 function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
   const { data } = useSuspenseQuery(GenresOptions())
 
   return (
-    <div className='flex flex-wrap gap-2 px-4'>
-      {
-        data.map(g => (
-          <Link
-            key={`sub_genres_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${subGenres?.includes(g) ? 'activeFilter' : 'border  border-border'}`}
-            search={(s) => {
-              return {
-                ...s,
-                subGenres: s?.subGenres
-                  ? subGenres?.includes(g) ? s.subGenres.filter(e => g !== e) : [...s.subGenres, g]
-                  : [g]
-              }
-
-            }}
-            to='/books/filter'  >
-            <small>{g}</small>
-          </Link>
-        ))
-      }
+    <div className="flex flex-wrap gap-2 px-4">
+      {data.map((g) => (
+        <Link
+          key={`sub_genres_${g}`}
+          className={` rounded-lg py-0.5 px-2 ${subGenres?.includes(g) ? 'activeFilter' : 'border  border-border'}`}
+          search={(s) => {
+            return {
+              ...s,
+              subGenres: s?.subGenres
+                ? subGenres?.includes(g)
+                  ? s.subGenres.filter((e) => g !== e)
+                  : [...s.subGenres, g]
+                : [g],
+            }
+          }}
+          to="/books/filter"
+        >
+          <small>{g}</small>
+        </Link>
+      ))}
     </div>
   )
 }
-function InLangSelecting({ inLang }: { inLang: searchParamsObject["inLang"] | undefined }) {
-  const data: searchParamsObject["inLang"] = ["Arabic", "English", "French"] as const
-
-  return (
-    <div className='flex flex-wrap gap-2 px-4'>
-      {
-        data.map(g => (
-          <Link
-            key={`inLang_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${inLang?.includes(g) ? 'activeFilter' : 'border border-border'}`}
-            search={(s) => {
-              return {
-                ...s,
-                inLang: s?.inLang
-                  ? inLang?.includes(g) ? s.inLang.filter(e => g !== e) : [...s.inLang, g]
-                  : [g]
-              }
-
-            }}
-            to='/books/filter'  >
-            <small>{g}</small>
-          </Link>
-        ))
-      }
-    </div>
-  )
-}
-function CCSelecting({ copyCondition }: { copyCondition: searchParamsObject["copyCondition"] | undefined }) {
-  const data: searchParamsObject["copyCondition"] = ["like-new", "new", "ok", "worn"] as const
-
-  return (
-    <div className='flex flex-wrap gap-2 px-4'>
-      {
-        data.map(g => (
-          <Link
-            key={`CCSelecting_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${copyCondition?.includes(g) ? 'activeFilter' : 'border border-border'}`}
-            search={(s) => {
-              return {
-                ...s,
-                copyCondition: s?.copyCondition
-                  ? copyCondition?.includes(g) ? s.copyCondition.filter(e => g !== e) : [...s.copyCondition, g]
-                  : [g]
-              }
-
-            }}
-            to='/books/filter'  >
-            <small>{g}</small>
-          </Link>
-        ))
-      }
-    </div>
-  )
-}
-function PageNumSelecting({ numPages }: { numPages: searchParamsObject["numPages"] | undefined }) {
-  const data = [
-    [25, "less than 25 pages"],
-    [100, "up to 100 page"],
-    [500, "between 100 and 500"],
-    [1000, "1000 page or more"]
+function InLangSelecting({
+  inLang,
+}: {
+  inLang: searchParamsObject['inLang'] | undefined
+}) {
+  const data: searchParamsObject['inLang'] = [
+    'Arabic',
+    'English',
+    'French',
   ] as const
 
   return (
-    <div className='flex flex-wrap gap-2 px-4'>
-      {
-        data.map(g => (
-          <Link
-            key={`numPages_${g}`}
-            className={` rounded-lg py-0.5 px-2 ${numPages === g[0] ? 'activeFilter' : 'border border-border'}`}
-            search={(s) => {
-              return {
-                ...s,
-                numPages: numPages !== g[0] ? g[0] : undefined
-              }
+    <div className="flex flex-wrap gap-2 px-4">
+      {data.map((g) => (
+        <Link
+          key={`inLang_${g}`}
+          className={` rounded-lg py-0.5 px-2 ${inLang?.includes(g) ? 'activeFilter' : 'border border-border'}`}
+          search={(s) => {
+            return {
+              ...s,
+              inLang: s?.inLang
+                ? inLang?.includes(g)
+                  ? s.inLang.filter((e) => g !== e)
+                  : [...s.inLang, g]
+                : [g],
+            }
+          }}
+          to="/books/filter"
+        >
+          <small>{g}</small>
+        </Link>
+      ))}
+    </div>
+  )
+}
+function CCSelecting({
+  copyCondition,
+}: {
+  copyCondition: searchParamsObject['copyCondition'] | undefined
+}) {
+  const data: searchParamsObject['copyCondition'] = [
+    'like-new',
+    'new',
+    'ok',
+    'worn',
+  ] as const
 
-            }}
-            to='/books/filter'  >
-            <small>{g[1]}</small>
-          </Link>
-        ))
-      }
+  return (
+    <div className="flex flex-wrap gap-2 px-4">
+      {data.map((g) => (
+        <Link
+          key={`CCSelecting_${g}`}
+          className={` rounded-lg py-0.5 px-2 ${copyCondition?.includes(g) ? 'activeFilter' : 'border border-border'}`}
+          search={(s) => {
+            return {
+              ...s,
+              copyCondition: s?.copyCondition
+                ? copyCondition?.includes(g)
+                  ? s.copyCondition.filter((e) => g !== e)
+                  : [...s.copyCondition, g]
+                : [g],
+            }
+          }}
+          to="/books/filter"
+        >
+          <small>{g}</small>
+        </Link>
+      ))}
+    </div>
+  )
+}
+function PageNumSelecting({
+  numPages,
+}: {
+  numPages: searchParamsObject['numPages'] | undefined
+}) {
+  const data = [
+    [25, 'less than 25 pages'],
+    [100, 'up to 100 page'],
+    [500, 'between 100 and 500'],
+    [1000, '1000 page or more'],
+  ] as const
+
+  return (
+    <div className="flex flex-wrap gap-2 px-4">
+      {data.map((g) => (
+        <Link
+          key={`numPages_${g}`}
+          className={` rounded-lg py-0.5 px-2 ${numPages === g[0] ? 'activeFilter' : 'border border-border'}`}
+          search={(s) => {
+            return {
+              ...s,
+              numPages: numPages !== g[0] ? g[0] : undefined,
+            }
+          }}
+          to="/books/filter"
+        >
+          <small>{g[1]}</small>
+        </Link>
+      ))}
     </div>
   )
 }
