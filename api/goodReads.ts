@@ -1,15 +1,14 @@
 import axios from "axios";
-import { bookReviews, bookQuote } from "../types"
+import { bookReviews, bookQuote, ContributorScrapedInfo } from "../types"
+import { scrape } from "../utils/backend";
 
 
 export default {
   async ScrapeReviews(legacyId: string) {
     try {
-      let { data } = await axios.get(`https://www.goodreads.com/book/show/${legacyId}`)
-      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
-
-      data = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
-      const apolloState = data.props.pageProps.apolloState
+      const data = await scrape(`https://www.goodreads.com/book/show/${legacyId}`)
+      const apolloState = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
+        .props.pageProps.apolloState
 
       let keys = Object.keys(apolloState)
 
@@ -38,8 +37,7 @@ export default {
   },
   async ScrapeQuotes(workLegacyId: string) {
     try {
-      let { data } = await axios.get(`https://www.goodreads.com/work/quotes/${workLegacyId}`)
-      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
+      const data = await scrape(`https://www.goodreads.com/work/quotes/${workLegacyId}`)
       const r: bookQuote[] = []
 
       let q = data.match(/quoteText.*?<\/div/g).map((e: { match: (arg0: RegExp) => string[]; }) => {
@@ -58,22 +56,22 @@ export default {
 
     }
   },
-  async ScrapeContributorData(workLegacyId: string) {
+  async ScrapeContributorData(workLegacyId: string | undefined): Promise<ContributorScrapedInfo | null> {
+    if (!workLegacyId) return null
     try {
-      let { data } = await axios.get(`https://www.goodreads.com/author/show/${workLegacyId}`)
-      data = (data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
+      let data = await scrape(`https://www.goodreads.com/author/show/${workLegacyId}`)
       let birthDay: string = data.match(/birthDate.*?[^<]*/)[0].slice(11).trim()
       let deathDate: string = data.match(/deathDate.*?[^<]*/)[0].slice(11).trim()
 
       const website: string = data.match(/Website.*?<\/a/)[0].match(/http.*?[^"]*/)[0]
 
-      const info: string = data.match(/freeTextauthor.*?<\/span/)[0].slice(41, -6).replaceAll(/href=".*?"/g, 'href=""')
+      const bio: string = data.match(/freeTextauthor.*?<\/span/)[0].slice(41, -6).replaceAll(/href=".*?"/g, 'href=""')
 
       console.log({
         birthDay: new Date(birthDay).toISOString(),
         deathDate: new Date(deathDate).toISOString(),
         website,
-        info,
+        bio,
 
       })
 
@@ -81,7 +79,7 @@ export default {
         birthDay: new Date(birthDay).toISOString(),
         deathDate: new Date(deathDate).toISOString(),
         website,
-        info,
+        bio,
 
       }
 

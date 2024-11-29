@@ -13,6 +13,7 @@ import {
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
+import { ContributorFullDetailsSchema } from "../../schema/dbResults";
 
 let c: connectReturnType;
 
@@ -32,12 +33,13 @@ const projects = {
     details: {
       title: 1,
       numPages: 1,
-      format: 1,
       subGenres: 1,
       primaryGenres: 1,
       publicationTime: 1,
       imageUrl: 1,
       inLanguage: 1,
+      secondaryContributors: 1,
+      primaryContributor: 1,
       reviewsCount: 1,
       work: {
         statsRating: {
@@ -199,7 +201,7 @@ export default {
       {
         $lookup: {
           from: c.Contributors.collectionName,
-          localField: "details.primaryContributor_id",
+          localField: "details.primaryContributor._id",
           foreignField: "_id",
           as: "primaryContributor",
         },
@@ -232,10 +234,11 @@ export default {
     return result[0]
   },
   getContributorDetails: async (id: string) => {
+    const _id = new ObjectId(id)
     const results = await c.Contributors.aggregate<contributorFullDetails>([
       {
         $match: {
-          "_id": new ObjectId(id)
+          _id
         }
       },
       {
@@ -243,7 +246,7 @@ export default {
           from: c.Books.collectionName,
           localField: "_id",
           foreignField: "details.primaryContributor_id",
-          as: "booksContributed",
+          as: "booksWritten",
           pipeline: [
             {
               $project: projects.BookArticle
@@ -254,22 +257,30 @@ export default {
       {
         $lookup: {
           from: c.Books.collectionName,
-          localField: "_id",
-          foreignField: "details.secondaryContributors_ids",
-          as: "booksContributed",
+          // localField: "_id",
+          // foreignField: "details.secondaryContributors",
+          // let: { value: "$_id", },
           pipeline: [
+            {
+              $match: {
+                "details.secondaryContributors": {
+                  $elemMatch: { _id },
+                },
+              },
+            },
             {
               $project: projects.BookArticle
             },
           ],
+          as: "bookContributed",
         },
       },
     ]).toArray()
 
     if (!results.length) throw new HTTPException(404)
 
-    // console.log("parsing ContributorSchema.array().parse(results)")
-    // ContributorSchema.array().parse(results)
+    console.log("parsing ContributorSchema.array().parse(results)")
+    // ContributorFullDetailsSchema.array().parse(results)
 
     return results[0]
   },
@@ -332,7 +343,7 @@ export default {
       },
       {
         $unionWith: {
-          coll: "Contributor",
+          coll: c.Contributors.collectionName,
           pipeline: [
             { $match: { $text: { $search: string } } },
             { $addFields: { searchType: "contributor" } },
@@ -342,7 +353,6 @@ export default {
                 profileImageUrl: 1,
                 legacyId: 1,
                 webUrl: 1,
-                role: 1,
                 searchType: 1,
                 score: { $meta: "textScore" },
 
@@ -353,7 +363,7 @@ export default {
       },
       {
         $unionWith: {
-          coll: "Series",
+          coll: c.Series.collectionName,
           pipeline: [
             { $match: { $text: { $search: string } } },
             {
@@ -404,7 +414,7 @@ export default {
       },
       {
         $unionWith: {
-          coll: "Contributor",
+          coll: c.Contributors.collectionName,
           pipeline: [
             { $match: { $text: { $search: string } } },
             { $addFields: { searchType: "contributors" } },
@@ -412,7 +422,6 @@ export default {
               $project: {
                 name: 1,
                 profileImageUrl: 1,
-                role: 1,
                 searchType: 1,
                 score: { $meta: "textScore" },
 
@@ -423,7 +432,7 @@ export default {
       },
       {
         $unionWith: {
-          coll: "Series",
+          coll: c.Series.collectionName,
           pipeline: [
             { $match: { $text: { $search: string } } },
             {

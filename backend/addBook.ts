@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
-import { decodeHtmlNumeric, later, readLine } from "../utils/backend";
+import { decodeHtmlNumeric, later, readLine, scrape } from "../utils/backend";
 import {
   type book,
   type contributor,
@@ -14,7 +14,7 @@ import {
 import readlineSync from "readline-sync"
 
 import { object, type z } from "zod";
-import { bookSchema, ContributorSchema, seriesSchema } from "../schema/book";
+import { bookSchema, ContributorSchema, seriesSchema } from "../schema/dataStored";
 import { getSeriesInfo } from "./authr";
 
 const c = await connect(mongoDbClient)
@@ -39,271 +39,290 @@ async function topArabBooks(webUrl: string) {
 }
 async function BookData(webUrl: string) {
 
-  return axios(webUrl).then(async e => {
+  const data = await scrape(webUrl)
 
-    let data = (e.data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
+  // let data = (e.data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
 
-    const d = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
-    const apolloState = d.props.pageProps.apolloState
-    const legacyId = d.props.pageProps.params.book_id
+  const d = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
+  const apolloState = d.props.pageProps.apolloState
+  const legacyId = d.props.pageProps.params.book_id
 
-    const res = await BookColl.findOne({ legacyId })
-    if (res?._id) throw `book already exist _id: ${res._id}`
+  // const res = await BookColl.findOne({ "details.legacyId": legacyId })
+  // if (res?._id) throw `book already exist _id: ${res._id}`
 
-    const newBook_id = new ObjectId()
-
-
-    const book_id = apolloState.ROOT_QUERY[`getBookByLegacyId({\"legacyId\":\"${legacyId}\"})`].__ref
-    const bookReviewCount = apolloState.ROOT_QUERY.getReviews?.totalCount || 0
-
-    const bookRawData = apolloState[book_id]
-
-    const {
-      title, titleComplete, description, imageUrl,
-      work: { __ref: workId },
-      details: { format, numPages, publicationTime, publisher, isbn, isbn13, language },
-      primaryContributorEdge: { role, node: { __ref } },
-      secondaryContributorEdges
-    } = bookRawData
-
-    let bookSeries: bookSeries = null
-
-    let bookGenres = bookRawData.bookGenres.map((e: any) => e.genre.name)
+  const newBook_id = new ObjectId()
 
 
-    const { originalTitle,
-      publicationTime: pt,
-    } = apolloState[workId].details
-    let quotesUrl = apolloState[workId]["quotes({\"pagination\":{\"limit\":1}})"]
-    let primaryContributor_id: ObjectId;
-    let secondaryContributors_ids: ObjectId[] = []
-    if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com", ""); else quotesUrl = null
+  const book_id = apolloState.ROOT_QUERY[`getBookByLegacyId({\"legacyId\":\"${legacyId}\"})`].__ref
+  const bookReviewCount = apolloState.ROOT_QUERY.getReviews?.totalCount || 0
 
-    const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
-    const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
-    console.log("🚀 ~ awardsWon:", awardsWon)
+  const bookRawData = apolloState[book_id]
 
-    const work: work = {
-      originalTitle,
-      publicationTime: pt ? new Date(pt).toISOString() : undefined,
-      awardsWon,
-      statsRating: { averageRating, ratingsCount, ratingsCountDist }
+  const {
+    title, /* titleComplete, */ description, imageUrl,
+    work: { __ref: workId },
+    details: { format, numPages, publicationTime, publisher, isbn, isbn13, language },
+    primaryContributorEdge: { role, node: { __ref } },
+    secondaryContributorEdges
+  } = bookRawData
+
+  let bookSeries: bookSeries = null
+
+  let bookGenres = bookRawData.bookGenres.map((e: any) => e.genre.name)
+
+
+  const { originalTitle,
+    publicationTime: pt,
+  } = apolloState[workId].details
+  let quotesUrl = apolloState[workId]["quotes({\"pagination\":{\"limit\":1}})"]
+  let primaryContributor: book["details"]["primaryContributor"];
+  let secondaryContributors: book["details"]["secondaryContributors"] = []
+  if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com", ""); else quotesUrl = null
+
+  const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
+  const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
+  console.log("🚀 ~ awardsWon:", awardsWon)
+
+  const work: work = {
+    originalTitle,
+    publicationTime: pt ? new Date(pt).toISOString() : undefined,
+    awardsWon,
+    statsRating: { averageRating, ratingsCount, ratingsCountDist }
+  }
+
+
+  // ! series
+  if (bookRawData.bookSeries.length > 0) {
+
+    let seriesIndex = 0
+    if (bookRawData.bookSeries.length > 1) {
+      console.error("there is more than one series! ");
+      console.log(bookRawData.bookSeries.map((e: any) => ({
+        url: apolloState[e.series.__ref].webUrl,
+        title: apolloState[e.series.__ref].title
+      })))
+
+      seriesIndex = parseInt(readlineSync.question("slug: "), 10)
+
+      console.log("🚀 ~ seriesIndex:", seriesIndex)
+
     }
 
 
-    // ! series
-    if (bookRawData.bookSeries.length > 0) {
+    // bookSeries.position = parseInt(bookSeries.position.match(/[0-9]/g).join(""))
 
-      let seriesIndex = 0
-      if (bookRawData.bookSeries.length > 1) {
-        console.error("there is more than one series! ");
-        console.log(bookRawData.bookSeries.map((e: any) => ({
-          url: apolloState[e.series.__ref].webUrl,
-          title: apolloState[e.series.__ref].title
-        })))
+    const seriesWebUrl = apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
+      SeriesWork = await getSeriesInfo("https://www.goodreads.com/" + seriesWebUrl)
+    const series: series = {
+      title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
+      // allworks: SeriesWork,
+      works: SeriesWork.article,
+      desc: SeriesWork.desc,
 
-        seriesIndex = parseInt(readlineSync.question("slug: "), 10)
-
-        console.log("🚀 ~ seriesIndex:", seriesIndex)
-
-      }
-
-
-      // bookSeries.position = parseInt(bookSeries.position.match(/[0-9]/g).join(""))
-
-      const seriesWebUrl = apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
-        SeriesWork = await getSeriesInfo("https://www.goodreads.com/" + seriesWebUrl)
-      const series: series = {
-        title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
-        // allworks: SeriesWork,
-        works: SeriesWork.article,
-        desc: SeriesWork.desc,
-
-        // worksTitles: SeriesWork.title,
-        // webUrl: seriesWebUrl,
-      }
-      console.log("🚀 ~ series:", series)
-
-
-      console.log("parsing series")
-      seriesSchema.parse(series)
-
-      const res = await SeriesColl.findOne({ title: { $regex: new RegExp(series.title), $options: 'i' } })
-      let series_id: string;
-      if (res?._id) {
-        series_id = res._id.toString()
-        // await SeriesColl.updateOne(
-        //   { _id: new ObjectId(res?._id) },
-        //   { $addToSet: { books_ids: newBook_id } },
-        // )
-      } else {
-        const { insertedId } = await SeriesColl.insertOne(series)
-        series_id = insertedId.toString()
-      }
-
-      bookSeries = {
-        series_id: new ObjectId(series_id),
-        position: bookRawData.bookSeries[seriesIndex].userPosition
-      }
+      // worksTitles: SeriesWork.title,
+      // webUrl: seriesWebUrl,
     }
+    console.log("🚀 ~ series:", series)
 
-    // ! contributor 1
-    const { name, profileImageUrl, legacyId:cLegacyId } = apolloState[__ref]
 
-    const primaryContributor: contributor = {
-      _id: new ObjectId(),
-      name,
-      profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
-      legacyId: cLegacyId.toString(),
-      role,
-      // booksWritten_id: [newBook_id.toString()]
-    }
-    console.log("🚀 ~ primaryContributor:", primaryContributor)
+    console.log("parsing series")
+    seriesSchema.parse(series)
 
-    console.log('parsing contributor')
-    ContributorSchema.parse(primaryContributor)
-
-    const ContributorRes = await ContributorColl.findOne({ name, role })
-    if (ContributorRes?._id) {
-      primaryContributor_id = ContributorRes._id
-      // await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id } })
-
+    const res = await SeriesColl.findOne({ title: { $regex: new RegExp(series.title), $options: 'i' } })
+    let series_id: string;
+    if (res?._id) {
+      series_id = res._id.toString()
+      // await SeriesColl.updateOne(
+      //   { _id: new ObjectId(res?._id) },
+      //   { $addToSet: { books_ids: newBook_id } },
+      // )
     } else {
-      const { insertedId } = await ContributorColl.insertOne(primaryContributor)
-      primaryContributor_id = insertedId
+      const { insertedId } = await SeriesColl.insertOne(series)
+      series_id = insertedId.toString()
     }
 
-    // ! contributor 2
-    if (secondaryContributorEdges.length > 0) {
+    bookSeries = {
+      series_id: new ObjectId(series_id),
+      position: bookRawData.bookSeries[seriesIndex].userPosition
+    }
+  }
 
-      const secondaryContributors: contributor[] = secondaryContributorEdges.map((e: any) => {
-        const { node: { __ref }, role } = e
-        console.log("🚀 ~ apolloState[__ref]:", apolloState[__ref])
-        const { name, profileImageUrl, webUrl, legacyId } = apolloState[__ref]
-        console.log("🚀 ~ :ContributorType[]=secondaryContributorEdges.map ~ apolloState[__ref]:", apolloState[__ref])
-        const returns: contributor = {
-          _id: new ObjectId(),
-          name,
-          profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
-          webUrl: webUrl.replace("https://www.goodreads.com", ""),
-          role,
-        }
-        return returns
-      })
+  // ! contributor 1
+  const { name, profileImageUrl, legacyId: ContributorsLegacyId } = apolloState[__ref]
 
-      for await (const c of secondaryContributors) {
-        console.log('parsing secondaryContributors')
+  const primaryContributorData: contributor = {
+    _id: new ObjectId(),
+    name,
+    profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
+    legacyId: ContributorsLegacyId.toString(),
+    // booksWritten_id: [newBook_id.toString()]
+  }
+  console.log("🚀 ~ primaryContributor:", primaryContributorData)
 
-        ContributorSchema.parse(c)
+  console.log('parsing contributor')
+  ContributorSchema.parse(primaryContributorData)
 
-        const CRes = await ContributorColl.findOne({ name: c.name, role })
-        if (CRes?._id) {
-          secondaryContributors_ids.push(CRes._id)
-          // await ContributorColl.updateOne({ _id: new ObjectId(CRes?._id) },
-          //   {
-          //     $addToSet: {
-          //       booksWritten_id: newBook_id.toString()
-          //     }
-          //   })
+  const ContributorRes = await ContributorColl.findOne({ legacyId: primaryContributorData.legacyId })
+  if (ContributorRes?._id) {
+    primaryContributor = {
+      _id: ContributorRes._id,
+      role: role
+    }
+    // await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id } })
 
-        } else {
-          const { insertedId } = await ContributorColl.insertOne(c)
-          secondaryContributors_ids.push(insertedId)
-        }
+  } else {
+    const { insertedId } = await ContributorColl.insertOne(primaryContributorData)
+    primaryContributor = {
+      _id: insertedId,
+      role: role
+    }
+  }
 
+  // ! contributor 2
+  if (secondaryContributorEdges.length > 0) {
+
+    const secondaryContributorsData: contributor[] = secondaryContributorEdges.map((e: any) => {
+      const { node: { __ref }, role: secondaryContributorRole } = e
+      console.log("🚀 ~ apolloState[__ref]:", apolloState[__ref])
+      const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId } = apolloState[__ref]
+      console.log("🚀 ~ :ContributorType[]=secondaryContributorEdges.map ~ apolloState[__ref]:", apolloState[__ref])
+      const returns: contributor & { role: any } = {
+        _id: new ObjectId(),
+        legacyId: secondaryContributorsLegacyId?.toString(),
+        name,
+        profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
+        webUrl: webUrl.replace("https://www.goodreads.com", ""),
+        role: secondaryContributorRole
       }
+      return returns
+    })
 
-    }
+    console.log("🚀 ~ forawait ~ secondaryContributors:", secondaryContributors)
+    // throw " "
 
-    // ! primary genres
-    const primaryGenresFn = async () => {
-      let pg: book['details']['primaryGenres'] = []
-      const g = bookGenres.join()
 
-      if ((/non.+fiction/i).test(g)) pg.push("Non-Fiction")
-      if ((/fiction/i).test(g)) pg.push("Fiction")
-      if ((/children/i).test(g)) pg.push("Children's-literatures")
-      if ((/classic/i).test(g)) pg.push("Classic")
-      if ((/drama/i).test(g)) pg.push("Drama")
-      if ((/young/i).test(g)) pg.push("Young-readers")
-      // if ((/comics|manga/i).test(g)) pg.push("Comics")
-      if ((/crime/i).test(g)) pg.push("Crime & Mystery")
-      if (!pg.length) {
-        console.error('primaryGenres not found')
+    for await (const c of secondaryContributorsData) {
+      console.log('parsing secondaryContributors', c)
 
-        console.log("non-fiction  fiction  children's-literatures  classic  drama   young-adults   comics");
+      // ContributorSchema.parse(c)
+      // throw "jkdsj"
+      const CRes = await ContributorColl.findOne(c?.legacyId ? { legacyId: c.legacyId.toString() } : { name: c.name })
+      if (CRes?._id) {
+        console.count('first')
+        secondaryContributors.push({
+          _id: CRes?._id,
+          role: c.role
+        })
+        // await ContributorColl.updateOne({ _id: new ObjectId(CRes?._id) },
+        //   {
+        //     $addToSet: {
+        //       booksWritten_id: newBook_id.toString()
+        //     }
+        //   })
 
-        pg = (readlineSync.question("primaryGenres: ")).toString().split(",") as typeof pg
+      } else {
+        console.count("secnd")
+        const { insertedId } = await ContributorColl.insertOne(c)
+        secondaryContributors.push({
+          _id: insertedId,
+          role: c.role
+        })
       }
-
-
-
-
-      return pg
-    }
-    let primaryGenres = await primaryGenresFn()
-    console.log("🚀 ~ primaryGenres:", primaryGenres)
-
-
-    console.log("🚀 ~ bookGenres: 1", bookGenres)
-    bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
-    console.log("🚀 ~ bookGenres: 2", bookGenres)
-
-
-    if (!(/Arabic|French/).test(language.name)) {
-      console.log('language', language)
-      console.error("book not Arabic not French")
-      language.name = readlineSync.question("lang : ")
+      console.count("thriw")
     }
 
-    const bookData: book = {
-      _id: newBook_id,
-      details: {
-        legacyId,
-        title,
-        titleComplete,
-        description,
-        primaryGenres,
-        subGenres: bookGenres,
-        imageUrl: imageUrl?.replace("https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books", ""),
-        format: format?.toLowerCase() || null,
-        numPages,
-        publicationTime: publicationTime ? new Date(publicationTime).toISOString() : undefined,
-        publisher,
-        isbn,
-        isbn13,
-        inLanguage: language.name,
-        bookSeries,
-        work,
-        quotesUrl,
-        reviewsCount: bookReviewCount,
-        primaryContributor_id,
-        secondaryContributors_ids
-      },
-      addedDate: new Date().toISOString(),
-      copies_Id: [],
-      numTimeRented: 0
+  }
+
+  // ! primary genres
+  const primaryGenresFn = async () => {
+    let pg: book['details']['primaryGenres'] = []
+    const g = bookGenres.join()
+
+    if ((/non.+fiction/i).test(g)) pg.push("Non-Fiction")
+    if ((/fiction/i).test(g)) pg.push("Fiction")
+    if ((/children/i).test(g)) pg.push("Children's-literatures")
+    if ((/classic/i).test(g)) pg.push("Classic")
+    if ((/drama/i).test(g)) pg.push("Drama")
+    if ((/young/i).test(g)) pg.push("Young-readers")
+    // if ((/comics|manga/i).test(g)) pg.push("Comics")
+    if ((/crime/i).test(g)) pg.push("Crime & Mystery")
+    if (!pg.length) {
+      console.error('primaryGenres not found')
+
+      console.log("non-fiction  fiction  children's-literatures  classic  drama   young-adults   comics");
+
+      pg = (readlineSync.question("primaryGenres: ")).toString().split(",") as typeof pg
     }
 
-    console.log('parsing bookData')
-    bookSchema.parse(bookData)
-
-    console.log("🚀 ~ bookData:", bookData)
-
-    const { insertedId } = await BookColl.insertOne(bookData)
-    console.log('insertedId', insertedId)
 
 
-  }).catch(er => { console.log('er', er); return null })
+
+    return pg
+  }
+  let primaryGenres = await primaryGenresFn()
+  console.log("🚀 ~ primaryGenres:", primaryGenres)
+
+
+  console.log("🚀 ~ bookGenres: 1", bookGenres)
+  bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
+  console.log("🚀 ~ bookGenres: 2", bookGenres)
+
+
+  if (!(/Arabic|French/).test(language.name)) {
+    console.log('language', language)
+    console.error("book not Arabic not French")
+    language.name = readlineSync.question("lang : ")
+  }
+
+  const bookData: book = {
+    _id: newBook_id,
+    details: {
+      legacyId,
+      title,
+      // titleComplete,
+      description,
+      primaryGenres,
+      subGenres: bookGenres,
+      imageUrl: imageUrl?.replace("https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books", ""),
+      format: format?.toLowerCase() || null,
+      numPages,
+      publicationTime: publicationTime ? new Date(publicationTime).toISOString() : undefined,
+      publisher,
+      isbn,
+      isbn13,
+      inLanguage: language.name,
+      bookSeries,
+      work,
+      quotesUrl,
+      reviewsCount: bookReviewCount,
+      primaryContributor,
+      secondaryContributors
+    },
+    addedDate: new Date().toISOString(),
+    copies_Id: [],
+    numTimeRented: 0
+  }
+
+  console.log('parsing bookData')
+  bookSchema.parse(bookData)
+
+  console.log("🚀 ~ bookData:", bookData)
+
+  const { insertedId } = await BookColl.insertOne(bookData)
+  console.log('insertedId', insertedId)
+
+
 }
 
 
-// const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
+const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
 
-// ids.length = 1
+ids.length = 3
 
-// for await (const id of ids) {
+for await (const id of ids) {
 
-await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
-//   later(5_000)
-// }
+  await BookData(`https://www.goodreads.com/book/show/${id}`)
+  later(5_000)
+}
+
+// await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)

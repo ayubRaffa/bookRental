@@ -10,10 +10,11 @@ export const BookDetailsOptions = (_id: string) => queryOptions({
     param: { _id }
   })),
 })
-export const ContributorDetailsOptions = (_id: string) => queryOptions({
+export const ContributorDetailsOptions = (_id: string, legacyId: string | undefined) => queryOptions({
   queryKey: ['Contributor', _id],
   queryFn: () => fetch(async () => await client.api.contributor.Info[":_id"].$get({
-    param: { _id }
+    param: { _id },
+    query: { legacyId }
   })),
 })
 export const SeriesDetailsOptions = (_id: string) => queryOptions({

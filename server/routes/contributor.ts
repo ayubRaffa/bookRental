@@ -12,12 +12,25 @@ export const contributor = new Hono()
 
 
 
-  .get("/Info/:_id", zValidator("param", z.object({ _id: z.string().min(23).max(25) })), async (c) => {
-    const contributor = c.req.valid("param")
+  .get("/Info/:_id",
+    zValidator("param", z.object({ _id: z.string().min(23).max(25) })),
+    zValidator("query", z.object({ legacyId: z.string().optional() })),
+    async (c) => {
+      const param = c.req.valid("param")
+      const query = c.req.valid("query")
 
-    const result = await db.getContributorDetails(contributor._id)
-    // const scape = await goodReads.ScrapeContributorData(result.legacyId)
-    return c.json(result)
-  })
+      const [result, info] = await Promise.all([
+        db.getContributorDetails(param._id),
+        goodReads.ScrapeContributorData(query.legacyId)
+      ])
+
+      // const result = await db.getContributorDetails(contributor._id)
+      // const scape = await goodReads.ScrapeContributorData(result.legacyId)
+      console.log("🚀 ~ info:", info)
+      return c.json({
+        ...result,
+        info
+      })
+    })
 
 

@@ -4,6 +4,7 @@ import { z } from "zod"
 
 
 
+export const AuthorRole = z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")])
 export const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
 export const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
 export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young-readers", "Drama", "Children's-literatures", "Crime & Mystery"]).array()

@@ -1,6 +1,6 @@
 import { z } from "zod"
-import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema, ContributorFullDetailsSchema } from "./schema/book"
-import { ArticleBooksSchema, ArticleContributorSchema, ArticleSearchSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
+import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./schema/dataStored"
+import { ArticleBooksSchema, ArticleContributorSchema, ArticleSearchSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
 
 
@@ -20,6 +20,9 @@ export type contributor = z.infer<typeof ContributorSchema>
 export type contributorFastSearch = z.infer<typeof contributorFastSearchSchema>
 export type contributorArticle = z.infer<typeof ArticleContributorSchema>
 export type contributorFullDetails = z.infer<typeof ContributorFullDetailsSchema>
+
+export type ContributorScrapedInfo = z.infer<typeof ContributorScrapedInfoSchema>
+
 // export type contributorScrapedData =
 
 // ! series type

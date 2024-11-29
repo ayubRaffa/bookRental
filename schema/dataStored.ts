@@ -2,7 +2,8 @@
 import { ObjectId } from "mongodb";
 import { object, z } from "zod";
 import { zodSearchValidator, fallback } from '@tanstack/router-zod-adapter'
-import { book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres } from "./queries";
+import { AuthorRole, book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres } from "./queries";
+import { ArticleBooksSchema } from "./dbResults";
 
 
 export const bookSeriesSchema = z.object({
@@ -35,7 +36,7 @@ export const workSchema = z.object({
 export const bookDetailsSchema = z.object({
   legacyId: z.string().optional(),
   title: z.string(),
-  titleComplete: z.string(),
+  // titleComplete: z.string(),
   numPages: z.number().nullable(),
   format: bookFormat,
   bookSeries: bookSeriesSchema.nullable(),
@@ -49,8 +50,14 @@ export const bookDetailsSchema = z.object({
   inLanguage: inLanguage,
   publisher: z.string(),
   quotesUrl: z.string().nullable(),
-  primaryContributor_id: z.any(),
-  secondaryContributors_ids: z.any().array(),
+  primaryContributor: z.object({
+    _id: z.any(),
+    role: AuthorRole
+  }),
+  secondaryContributors: z.object({
+    _id: z.any(),
+    role: AuthorRole
+  }).array(),
   reviewsCount: z.number(),
   work: workSchema,
 })
@@ -60,17 +67,6 @@ const quotesSchema = z.object({
 }).nullable();
 
 
-
-
-const bookLookup = z.object({
-  _id: z.any(),
-  details: z.object({
-    title: bookDetailsSchema.shape.title,
-    imageUrl: bookDetailsSchema.shape.imageUrl,
-    inLanguage: bookDetailsSchema.shape.inLanguage,
-    publicationTime: bookDetailsSchema.shape.primaryContributor_id,
-  }),
-})
 
 export const seriesSchema = z.object({
   _id: z.any(),
@@ -91,16 +87,10 @@ export const ContributorSchema = z.object({
   profileImageUrl: z.string().nullable().optional(),
   legacyId: z.string().optional(),
   webUrl: z.string().optional(),
-  role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
   // booksWritten_id: z.array(z.string())
 });
 
 
-
-export const ContributorFullDetailsSchema = ContributorSchema.extend({
-  booksContributed: bookLookup.array(),
-  booksWritten: bookLookup.array()
-});
 
 export const CopiesSchema = z.object({
   _id: z.any(),

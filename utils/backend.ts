@@ -1,3 +1,6 @@
+import axios from 'axios';
+
+
 export async function readLine(prompte: string) {
   console.log(prompte)
   const iterator = process.stdin.iterator()
@@ -15,6 +18,61 @@ export function decodeHtmlNumeric(str: string) {
   if (!(/&#([0-9]{1,7});/).test(str || '')) return str
   return str.replace(/&#([0-9]{1,7});/g, (g, m1) => String.fromCharCode(parseInt(m1, 10))).replace(/&#[xX]([0-9a-fA-F]{1,6});/g, (g, m1) => String.fromCharCode(parseInt(m1, 16)));
 }
+
+
+
+
+export async function scrape(url: string) {
+  // List of user agents to mimic real browsers
+  const userAgents = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.182 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Mobile/15E148 Safari/604.1"
+  ];
+  // Function to get a random user agent
+  const getRandomUserAgent = () => {
+    return userAgents[Math.floor(Math.random() * userAgents.length)];
+  };
+
+  // Function to introduce a random delay
+  const randomDelay = (min: number, max: number) => {
+    return new Promise((resolve) => setTimeout(resolve, Math.random() * (max - min) + min));
+  };
+  // Scraping function
+  const scrapeWebsite = async (url: string) => {
+    try {
+      // Rotate user agent
+      const userAgent = getRandomUserAgent();
+
+      // Configure axios with headers and proxy (if using)
+      const response = await axios.get(url, {
+        headers: {
+          "User-Agent": userAgent
+        }
+      });
+
+      return response.data
+
+    } catch (error) {
+      console.error("Error while scraping:", error);
+      throw error;
+    }
+  };
+
+
+  await randomDelay(1000, 3000); // Add random delay before scraping
+  let data = await scrapeWebsite(url);
+  data = (data.replaceAll(/\n/g, ""))
+  return data
+
+}
+
+
+
+
+
+// Usage
 
 
 // const iterator = console[Symbol.asyncIterator]();

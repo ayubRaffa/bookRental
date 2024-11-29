@@ -1,7 +1,7 @@
 // ! retrieved from db
 
 import { z } from "zod"
-import { bookDetailsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./book"
+import { bookDetailsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./dataStored"
 import { fallback } from "@tanstack/router-zod-adapter"
 
 
@@ -18,20 +18,18 @@ import { fallback } from "@tanstack/router-zod-adapter"
 
 export const BookFullDetailsSchema = z.object({
   _id: z.any(),
-  details: bookDetailsSchema.omit({ primaryContributor_id: true, secondaryContributors_ids: true }),
+  details: bookDetailsSchema,
   addedDate: bookSchema.shape.addedDate,
   isCopyAvailable: z.boolean(),
   primaryContributor: z.object({
     _id: z.any(),
     name: ContributorSchema.shape.name,
     profileImageUrl: ContributorSchema.shape.profileImageUrl,
-    role: ContributorSchema.shape.role
   }).array(),
   secondaryContributors: z.object({
     _id: z.any(),
     name: ContributorSchema.shape.name,
     profileImageUrl: ContributorSchema.shape.profileImageUrl,
-    role: ContributorSchema.shape.role
   }).array(),
   series: z.object({
     _id: z.any(),
@@ -44,7 +42,6 @@ export const contributorFastSearchSchema = z.object({
   _id: z.any(),
   searchType: z.literal("contributors"),
   name: ContributorSchema.shape.name,
-  role: ContributorSchema.shape.role,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
 })
 
@@ -88,19 +85,17 @@ export const ArticleContributorSchema = z.object({
   _id: z.any(),
   name: ContributorSchema.shape.name,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
-  role: ContributorSchema.shape.role,
   webUrl: ContributorSchema.shape.webUrl.optional(),
   legacyId: ContributorSchema.shape.legacyId.optional(),
   searchType: z.literal("contributor")
 })
-export const contributorScrapedDataSchema = z.object({
-  name: z.string().optional(),
-  profileImageUrl: ContributorSchema.shape.profileImageUrl,
-  role: ContributorSchema.shape.role,
-  webUrl: ContributorSchema.shape.webUrl.optional(),
-  legacyId: ContributorSchema.shape.legacyId.optional(),
-  searchType: z.literal("contributor")
-})
+// export const contributorScrapedDataSchema = z.object({
+//   name: z.string().optional(),
+//   profileImageUrl: ContributorSchema.shape.profileImageUrl,
+//   webUrl: ContributorSchema.shape.webUrl.optional(),
+//   legacyId: ContributorSchema.shape.legacyId.optional(),
+//   searchType: z.literal("contributor")
+// })
 
 
 export const ArticleSeriesSchema = z.intersection(
@@ -130,6 +125,17 @@ export const FastSearchSchema = z.union([
   seriesFastSearchSchema,
 ]);
 
+export const ContributorScrapedInfoSchema = z.object({
+  birthDay: z.string(),
+  deathDate: z.string(),
+  website: z.string(),
+  bio: z.string(),
+})
+
+export const ContributorFullDetailsSchema = ContributorSchema.extend({
+  booksContributed: ArticleBooksSchema.array(),
+  booksWritten: ArticleBooksSchema.array()
+});
 
 export const seriesFullDetailSchema = seriesSchema.extend({
   books: ArticleBooksSchema.array(),

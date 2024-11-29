@@ -10,14 +10,14 @@ import { MdMarkAsUnread } from 'react-icons/md';
 import Btn from '@/components/Btn';
 
 
-export function BookArticle({ book }: { book: bookArticle }) {
-  console.log("🚀 ~ BookArticle ~ book:", book.details.primaryGenres)
+export function BookArticle({ book, contributor }: { contributor?: { name: string, _id: string, role: string }, book: bookArticle }) {
+
   const bookRead_ids = useRouteContext({
     from: "__root__", select(search) {
       return search.userState[0]?.bookRead_ids
     },
   })
-  // console.log("🚀 ~ BookArticle ~ book:", book)
+  
   return (
     <>
       <article
@@ -94,6 +94,16 @@ export function BookArticle({ book }: { book: bookArticle }) {
                         new Date(),
                         // { addSuffix: false, locale: language === 'ar' ? ar : (language === 'fr' ? fr : undefined) },
                       )}
+                    </span>
+                  </>
+                )
+                : <></>}
+              {contributor
+                ? (
+                  <>
+                    <small>role: </small>
+                    <span>
+                      {contributor.role}
                     </span>
                   </>
                 )
