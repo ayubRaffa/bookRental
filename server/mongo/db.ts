@@ -13,8 +13,6 @@ import {
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { BookFullDetailsSchema, ArticleSearchSchema, FastSearchSchema } from "../../schema/dbResults";
-import { ContributorSchema, seriesFullDetailSchema } from "../../schema/book";
 
 let c: connectReturnType;
 
@@ -213,7 +211,7 @@ export default {
           foreignField: "_id",
           as: "series",
           pipeline: [{
-            $project: { title: 1, works: 1 }
+            $project: { title: 1, worksLength: { $size: "$works" } }
           }]
         },
       },
@@ -248,14 +246,7 @@ export default {
           as: "booksContributed",
           pipeline: [
             {
-              $project: {
-                details: {
-                  title: 1,
-                  imageUrl: 1,
-                  inLanguage: 1,
-                  publicationTime: 1,
-                },
-              },
+              $project: projects.BookArticle
             },
           ],
         },
@@ -268,15 +259,7 @@ export default {
           as: "booksContributed",
           pipeline: [
             {
-              $project: {
-                details: {
-                  _id: 1,
-                  title: 1,
-                  imageUrl: 1,
-                  inLanguage: 1,
-                  publicationTime: 1,
-                },
-              },
+              $project: projects.BookArticle
             },
           ],
         },
@@ -308,6 +291,7 @@ export default {
             {
               $project: {
                 ...projects.BookArticle,
+                "details.legacyId": 1,
                 "details.bookSeries.position": 1,
               }
             },
@@ -315,6 +299,9 @@ export default {
         },
       },
     ]).toArray()
+
+
+
     console.log("🚀 ~ getSeriesDetails: ~ results:", results)
 
     // const results = await c.Contributors.find<contributorResults>({

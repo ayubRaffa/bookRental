@@ -43,6 +43,8 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
               <Cell key={`cell-${index}`} fill={colors[index % 20]} stroke="none" />
             ))}
           </Bar>
+
+          {/* @ts-expect-error ___  */}
           <XAxis dataKey="title" />
           <Tooltip
             payload={[{ name: 'percent', color: 'blue', dataKey: 'percent', stroke: '#fff', value: 'percent' }]}
@@ -55,6 +57,7 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
           {/* <Bar dataKey="percent" fill="#8884d8" activeBar={<Rectangle fill="pink" stroke="blue" />} /> */}
           {/* <Bar dataKey="count" fill="#82ca9d" activeBar={<Rectangle fill="gold" stroke="purple" />} /> */}
 
+          {/*  @ts-expect-error ___  */}
           <YAxis dataKey="count">
             {/* <Label style={{ fontSize: '.8rem', translate: '-10px 0px' }} value={'ratings'}  offset={-15} angle={-90} /> */}
           </YAxis>

@@ -4,5 +4,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
     "module": "CommonJS"
-  }
+  },
+  "exclude": ["**/node_modules", "front_end"]
 }

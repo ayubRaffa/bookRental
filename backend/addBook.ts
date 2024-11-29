@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
-import { later, readLine } from "../utils/backend";
+import { decodeHtmlNumeric, later, readLine } from "../utils/backend";
 import {
   type book,
   type contributor,
@@ -17,7 +17,7 @@ import { object, type z } from "zod";
 import { bookSchema, ContributorSchema, seriesSchema } from "../schema/book";
 import { getSeriesInfo } from "./authr";
 
-export const c = await connect(mongoDbClient)
+const c = await connect(mongoDbClient)
 const BookColl = c.Books
 const SeriesColl = c.Series
 const ContributorColl = c.Contributors
@@ -45,15 +45,15 @@ async function BookData(webUrl: string) {
 
     const d = JSON.parse(data.match(/{"props":{.*?<\/script/)[0].slice(0, -8))
     const apolloState = d.props.pageProps.apolloState
-    const LegacyId = d.props.pageProps.params.book_id
+    const legacyId = d.props.pageProps.params.book_id
 
-    const res = await BookColl.findOne({ LegacyId })
+    const res = await BookColl.findOne({ legacyId })
     if (res?._id) throw `book already exist _id: ${res._id}`
 
     const newBook_id = new ObjectId()
 
 
-    const book_id = apolloState.ROOT_QUERY[`getBookByLegacyId({\"legacyId\":\"${LegacyId}\"})`].__ref
+    const book_id = apolloState.ROOT_QUERY[`getBookByLegacyId({\"legacyId\":\"${legacyId}\"})`].__ref
     const bookReviewCount = apolloState.ROOT_QUERY.getReviews?.totalCount || 0
 
     const bookRawData = apolloState[book_id]
@@ -113,12 +113,16 @@ async function BookData(webUrl: string) {
 
       const seriesWebUrl = apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
         SeriesWork = await getSeriesInfo("https://www.goodreads.com/" + seriesWebUrl)
-
       const series: series = {
         title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
-        allworks: SeriesWork,
-        webUrl: seriesWebUrl
+        // allworks: SeriesWork,
+        works: SeriesWork.article,
+        desc: SeriesWork.desc,
+
+        // worksTitles: SeriesWork.title,
+        // webUrl: seriesWebUrl,
       }
+      console.log("🚀 ~ series:", series)
 
 
       console.log("parsing series")
@@ -144,13 +148,13 @@ async function BookData(webUrl: string) {
     }
 
     // ! contributor 1
-    const { name, profileImageUrl, legacyId } = apolloState[__ref]
+    const { name, profileImageUrl, legacyId:cLegacyId } = apolloState[__ref]
 
     const primaryContributor: contributor = {
       _id: new ObjectId(),
       name,
       profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
-      legacyId: legacyId.toString(),
+      legacyId: cLegacyId.toString(),
       role,
       // booksWritten_id: [newBook_id.toString()]
     }
@@ -255,7 +259,7 @@ async function BookData(webUrl: string) {
     const bookData: book = {
       _id: newBook_id,
       details: {
-        LegacyId,
+        legacyId,
         title,
         titleComplete,
         description,
@@ -264,7 +268,7 @@ async function BookData(webUrl: string) {
         imageUrl: imageUrl?.replace("https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books", ""),
         format: format?.toLowerCase() || null,
         numPages,
-        publicationTime: publicationTime ? new Date(publicationTime).toISOString() : null,
+        publicationTime: publicationTime ? new Date(publicationTime).toISOString() : undefined,
         publisher,
         isbn,
         isbn13,
@@ -303,4 +307,3 @@ async function BookData(webUrl: string) {
 await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
 //   later(5_000)
 // }
-

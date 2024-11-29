@@ -1,4 +1,3 @@
-import { Rang } from '@/ui/Ranger'
 import { createFileRoute } from '@tanstack/react-router'
 // import { BooksQueryOptions } from '../queries/options'
 // import { useQuery } from '@tanstack/react-query'

@@ -64,25 +64,23 @@ function Component() {
   return (
     <Section
       noWrap
-      title={primaryGenres ? primaryGenres[0] : 'books'}
+      title={primaryGenres?.length ? primaryGenres[0] : 'books'}
       icon={
         // <FaBookOpen className='opacity-50' />
         <GiBookshelf className="opacity-50" />
       }
     >
       <>
-        <div>
+        <div className="articlesContainer ">
           {data.pages.map((group) => (
             <Fragment key={`GamesData?.pages_${group.nextPage}`}>
-              <div className="articlesContainer">
-                {group?.results.map((article) => (
-                  <Fragment
-                    key={`GamesData?.pages_article_${article.details.title}`}
-                  >
-                    <BookArticle book={article} />
-                  </Fragment>
-                ))}
-              </div>
+              {group?.results.map((article) => (
+                <Fragment
+                  key={`GamesData?.pages_article_${article.details.title}`}
+                >
+                  <BookArticle book={article} />
+                </Fragment>
+              ))}
             </Fragment>
           ))}
         </div>

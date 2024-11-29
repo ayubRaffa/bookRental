@@ -32,7 +32,7 @@ export function Section({ noBorder, dialog, wrapped = false, noWrap, icon, child
         className={` ${noWrap ? '' : 'underline'} titleBtn flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-0 translate-x-1/2 bg-inherit px-4 py-2`}>
         <div className='size-4'>{icon}</div>
         <small className='whitespace-pre'>{title}</small>
-        <TfiAngleDown className='size-3' />
+        <TfiAngleDown className={`size-3 ${noWrap ? 'hidden' : ''}`} />
       </button>
       {children}
     </section >

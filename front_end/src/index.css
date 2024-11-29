@@ -9,7 +9,7 @@
 @font-face {
   font-family: BreatheFireIv;
   /* src: url("./assets/fonts/MetalVengeanceItalic.woff2") format('woff2'); */
-  src: url("./assets/fonts/Fondamento-Regular.ttf") format("woff");
+  src: url("./assets/fonts/Gabriela-Regular.ttf") format("woff");
 }
 @font-face {
   font-family: Fondamento;
@@ -18,11 +18,11 @@
 
 /* //*arabic fonts */
 @font-face {
-  font-family: ar_head2;
+  font-family: ar_head;
   src: url("./assets/fonts/Sheba Regular.ttf") format("woff2");
 }
 @font-face {
-  font-family: ar_spans;
+  font-family: ar_span;
   src: url("./assets/fonts/All-Genders-Regular-v4.woff2") format("woff2");
 }
 
@@ -58,15 +58,13 @@
 
     /*  * fonts */
     --font-p: Comfortaa;
-    --font-head1: BreatheFireIv;
-    --font-space-head2: 0em;
-    --font-head2: gabriela;
-    --font-spans: Fondamento;
+    --font-btn: BreatheFireIv;
+    --font-head: gabriela;
+    --font-span: Fondamento;
   }
   .arabic {
-    --font-head2: ar_head2;
-    --font-spans: ar_spans;
-    --font-space-head2: 0.04em;
+    --font-head: ar_head;
+    --font-span: ar_span;
   }
   .arabic span,
   .arabic strong,
@@ -99,6 +97,10 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
   }
+  * {
+    transition: 0.3s ease-out;
+    transition-property: bottom;
+  }
   p {
     line-height: 1.5rem;
     word-spacing: 0.15rem;
@@ -108,55 +110,55 @@
   }
   h1 {
     font-size: clamp(1.5em, calc(1.5em + 3vw), 3.5em);
-    font-family: var(--font-head1);
+    font-family: var(--font-head);
     text-transform: capitalize;
     /* line-height: clamp(1em, calc(1em + 6vh), 1.3em); */
   }
   h2 {
-    font-family: var(--font-head1);
+    font-family: var(--font-head);
     font-size: clamp(1.3em, calc(1.3em + 2vw), 1.5em);
     text-transform: capitalize;
     font-weight: lighter;
     letter-spacing: 1px;
   }
   h3 {
-    font-family: var(--font-head2);
-    font-size: clamp(1.1em, calc(1.1em + 1vw), 2em);
+    font-family: var(--font-head);
+    font-size: clamp(1.1em, calc(1.1em + 0.6vw), 1.7em);
     line-height: 2.4rem;
     text-transform: capitalize;
-    letter-spacing: var(--font-space-head2);
+    letter-spacing: var(--font-space-head);
     font-weight: 600;
   }
   h4 {
     font-size: clamp(1em, calc(1em + 0.5vw), 1.6em);
-    font-family: var(--font-head2);
-    letter-spacing: var(--font-space-head2);
+    font-family: var(--font-head);
+    /* letter-spacing: var(--font-space-head); */
     font-weight: 500;
   }
   h5 {
     font-size: clamp(1em, calc(1em + 0.2vw), 1.2em);
-    font-family: var(--font-head2);
-    letter-spacing: var(--font-space-head2);
+    font-family: var(--font-head);
+    /* letter-spacing: var(--font-space-head); */
     font-weight: 500;
   }
   strong {
     letter-spacing: 0.05em;
-    font-family: var(--font-spans);
-    font-weight: 800;
+    font-family: var(--font-span);
+    font-weight: 700;
   }
   b {
-    font-family: var(--font-head2);
-    letter-spacing: var(--font-space-head2);
-    font-weight: 800;
-    font-size: 1.2rem;
+    font-family: var(--font-btn);
+    /* letter-spacing: var(--font-space-btn); */
+    font-weight: 300;
+    font-size: 1rem;
   }
   em,
   q {
-    font-family: var(--font-spans);
+    font-family: var(--font-span);
     font-size: 10px;
   }
   span {
-    font-family: var(--font-spans);
+    font-family: var(--font-span);
     font-size: 0.85rem;
     line-height: 0.9rem;
     letter-spacing: 0.07em;
@@ -174,7 +176,7 @@
     font-style: italic;
   }
   small {
-    font-family: var(--font-spans);
+    font-family: var(--font-span);
     @apply text-sm opacity-70 font-light;
   }
   input,
@@ -213,13 +215,11 @@
 }
 .articlesContainer {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-  @apply grid gap-8 md:gap-14 grid-cols-1  md:grid-cols-2  justify-center content-center items-start justify-items-center mx-5;
+  @apply grid gap-8 md:gap-14 grid-cols-1  sm:grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch justify-items-center mx-5 self-stretch;
 }
-* {
-  /* --font-head2: gabriela;
-  --font-spans: Nova Slim; */
-  transition: 0.3s ease-out;
-  transition-property: bottom;
+.articlesContainer2 {
+  /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
+  @apply grid gap-8 md:gap-8 grid-cols-2  md:grid-cols-3  justify-center content-center items-start justify-items-center mx-5;
 }
 
 .activeFilter {

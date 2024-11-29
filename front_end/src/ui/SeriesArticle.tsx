@@ -19,7 +19,7 @@ export function SeriesArticle({ series }: { series: seriesArticle, }) {
             {series.works.map((e, i) => {
               if (!ShowMore && i > 3) return (<></>); return (
                 <li className='list-disc list-inside'>
-                  <small>{e.name} </small>
+                  <small>{e.name}</small>
                 </li>
               )
             }

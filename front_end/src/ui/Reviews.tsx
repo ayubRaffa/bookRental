@@ -7,8 +7,8 @@ import { bookReviewsOptions } from '@/lib/queriesOptions';
 import Dialog from '@/components/Dialog';
 
 
-function Reviews({ id }: { id: string }) {
-  const { data, isFetching, isError } = useQuery(bookReviewsOptions(id))
+function Reviews({ id }: { id: string | number }) {
+  const { data, isFetching, isError } = useQuery(bookReviewsOptions(id.toString()))
 
 
   const [UnFold, setUnFold] = useState<number>(0)

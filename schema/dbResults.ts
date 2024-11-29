@@ -35,7 +35,7 @@ export const BookFullDetailsSchema = z.object({
   }).array(),
   series: z.object({
     _id: z.any(),
-    works: seriesSchema.shape.works,
+    worksLength: z.number(),
     title: z.string()
   }).array()
 })
@@ -63,6 +63,7 @@ export const ArticleBooksSchema = z.object({
     imageUrl: bookDetailsSchema.shape.imageUrl,
     inLanguage: bookDetailsSchema.shape.inLanguage,
     reviewsCount: bookDetailsSchema.shape.reviewsCount,
+    legacyId: bookDetailsSchema.shape.legacyId.optional(),
     work: z.object({ statsRating: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() }),
     bookSeries: z.object({ position: z.string() }).optional()
   })
@@ -89,7 +90,7 @@ export const ArticleContributorSchema = z.object({
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
   role: ContributorSchema.shape.role,
   webUrl: ContributorSchema.shape.webUrl.optional(),
-  legacyId: ContributorSchema.shape.legacyId,
+  legacyId: ContributorSchema.shape.legacyId.optional(),
   searchType: z.literal("contributor")
 })
 export const contributorScrapedDataSchema = z.object({
@@ -97,7 +98,7 @@ export const contributorScrapedDataSchema = z.object({
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
   role: ContributorSchema.shape.role,
   webUrl: ContributorSchema.shape.webUrl.optional(),
-  legacyId: ContributorSchema.shape.legacyId,
+  legacyId: ContributorSchema.shape.legacyId.optional(),
   searchType: z.literal("contributor")
 })
 
@@ -128,3 +129,8 @@ export const FastSearchSchema = z.union([
   contributorFastSearchSchema,
   seriesFastSearchSchema,
 ]);
+
+
+export const seriesFullDetailSchema = seriesSchema.extend({
+  books: ArticleBooksSchema.array(),
+});

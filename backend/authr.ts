@@ -18,24 +18,28 @@ export async function getSeriesInfo(url: string) {
     .then(e => {
       let data = (e.data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
       // console.log("🚀 ~ data:", data)
+      let desc = data.match(/class="u-paddingBottomSmall".*?gr-buttonAsLink u-marginLeftTiny/)[0].match(/span.*?>.*?span>/)[0]
+        .match(/>.*?</)[0].slice(1, -1)
+      console.log("🚀 ~ article ~ desc:", desc)
 
       const article = data.match(/objectLockupContent.*?want to read/ig).map((e: any) => {
         let legacyId = e.match(/href="\/book\/show\/.*?[^"]+/)[0].match(/[0-9]+/)[0]
         let img = e.match(/compressed.photo.goodreads.com\/books.*?[^"]+/)
         if (img) img = img[0].split("compressed.photo.goodreads.com/books")[1]
         let name = e.match(/itemprop="name".*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1)
-        if (!img) return;
-        return {
+        // if (!img) return;
+        const a = {
           legacyId,
           img,
           name
         }
+        return a
 
 
         // console.log('url', name)
-      }).filter((e: any) => !!e)
+      })
 
-      return article
+      return { article, desc }
 
     })
 }

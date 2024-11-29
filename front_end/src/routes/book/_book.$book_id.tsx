@@ -17,6 +17,7 @@ import { LuCheckCircle, LuXCircle } from 'react-icons/lu'
 import { Stars } from '@/ui/BookStars'
 import BookStats from '@/ui/Charts'
 import { TbBooks } from 'react-icons/tb'
+import { book, contributor, series, copies } from '../../../../types'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: Component,
@@ -59,8 +60,23 @@ function Component() {
             alt=""
             className="w-full max-h-72 shadow-lg"
           />
+
         </div> */}
+        <div className="flex gap-1 items-center justify-center">
+          {data.isCopyAvailable ? (
+            <>
+              <span className="text-accent">available</span>
+              <LuCheckCircle className="text-accent  size-5" />
+            </>
+          ) : (
+            <>
+              <span className="text-destructive">currently unavailable</span>
+              <LuXCircle className="text-destructive  size-5" />
+            </>
+          )}
+        </div>
         <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
+
           <img
             className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
             src={`${baseUrls.imageUrl}${data.details.imageUrl}`}
@@ -78,21 +94,7 @@ function Component() {
               </button>
             </div>
           </div>
-          <div className="absolute -right-0 -top-6 w- 16 h -16  px-2 rounded-full">
-            <div className="flex gap-1 items-center ">
-              {data.isCopyAvailable ? (
-                <>
-                  <span className="text-accent">available</span>
-                  <LuCheckCircle className="text-accent  size-5" />
-                </>
-              ) : (
-                <>
-                  <span className="text-destructive">unavailable now</span>
-                  <LuXCircle className="text-destructive  size-5" />
-                </>
-              )}
-            </div>
-          </div>
+
         </div>
         <div className="flex flex-col gap-10 items-center  px-4">
           <div className="flex flex-col gap-4 items-center  px-4">
@@ -152,7 +154,7 @@ function Component() {
               </small>
             </div>
             {data.series.map((e) => (
-              <div className="flex flex-col md:flex-row gap-2 items-end">
+              <div key={`data.series.${e._id}`} className="flex flex-col md:flex-row gap-2 items-end">
                 {/* <small>the book number 2 in the series:</small> */}
                 <div className="flex gap-2 items-end">
                   <TbBooks />
@@ -163,7 +165,7 @@ function Component() {
                   >
                     <span>{e.title}</span>
                   </Link>
-                  <small className="px-1">({e.works.length} books) </small>
+                  <small className="px-1">({e.worksLength} books) </small>
                 </div>
               </div>
             ))}
@@ -171,38 +173,7 @@ function Component() {
           {/* <CiTrophy className='fill-amber-600' /> */}
           {/* // ! awards */}
           {/* <small>{data.details.work.originalTitle}</small> */}
-          <div className="flex items-stretch gap-x-12 gap-y-4 flex-wrap px-2 ">
-            {data.details.work.awardsWon.map((e) => (
-              <div
-                key={`details.work.awardsWon_${e.name}`}
-                className="py-1 flex-col flex justify-between gap-2 border-b border-border px-2 rounded-md"
-              >
-                <small className="text-xs">
-                  {e.awardedAt
-                    ? format(
-                      new Date(e.awardedAt),
-                      'yyyy',
-                      // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                    )
-                    : '__'}
-                </small>
-                <div className="flex gap-1">
-                  <span>{e.category}</span>
-                  <small className="text-xs">({e.name})</small>
-                </div>
-                <div className="flex gap-1 text-teint">
-                  {e.designation === 'NOMINEE' ? (
-                    <FaAward className="fill-teint-light" />
-                  ) : e.designation === 'WINNER' ? (
-                    <FaTrophy className="fill-teint-light" />
-                  ) : (
-                    <FaMedal className="fill-teint-light" />
-                  )}
-                  <span>{e.designation}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Awards awards={data.details.work.awardsWon} />
           <div className="self-stretch">
             {data.details.description ? (
               <Section icon={<FiFileText />} title="description">
@@ -262,7 +233,7 @@ function Component() {
                       <span className="border-b">{g},</span>
                     </Link>
                   ))}
-                  <Link>{ }</Link>
+
                 </div>
                 <div className="col-span-1">
                   <small>number of pages</small>
@@ -286,9 +257,9 @@ function Component() {
                 </div>
               </div>
             </Section>
-            {data.details.reviewsCount ? (
+            {data.details.reviewsCount && data.details.legacyId ? (
               <Section wrapped title="reviews" icon={<MdOutlineRateReview />}>
-                <Reviews id={data.details.LegacyId} />
+                <Reviews id={data.details.legacyId} />
               </Section>
             ) : (
               ''
@@ -301,17 +272,6 @@ function Component() {
               <BookStats ratings={data.details.work.statsRating} />
             </Section>
           </div>
-          {data.series.map((e) => (
-            <Section title="series" icon={<TbBooks />}>
-              <small>series: </small>
-              <span>{e.title}</span>
-              <div className="">
-                {e.works.map((w) => (
-                  <small>{w.name}</small>
-                ))}
-              </div>
-            </Section>
-          ))}
         </div>
       </div>
       <Dialog title="description" show={showDialog} setShow={setShowDialog}>
@@ -323,5 +283,58 @@ function Component() {
         ></p>
       </Dialog>
     </>
+  )
+}
+
+
+function Awards({ awards }: { awards: book["details"]["work"]["awardsWon"] }) {
+  console.log("🚀 ~ Awards ~ awards:", awards)
+  const [Sh, setSh] = useState(false)
+  const sortedAwards = awards.sort((a, b) => {
+    return b.awardedAt - a.awardedAt
+  })
+
+  return (
+    <div className="flex items-stretch gap-x-12 gap-y-4 flex-wrap px-2 ">
+      {sortedAwards.map((e, i) => {
+        if (!Sh && i > 4) return (<></>); else return (
+          <div
+            key={`details.work.awardsWon_${e.name}`}
+            className="py-1 flex-col flex justify-between gap-2 border-b border-border px-2 rounded-md"
+          >
+            <small className="text-xs">
+              {e.awardedAt
+                ? format(
+                  new Date(e.awardedAt),
+                  'yyyy',
+                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                )
+                : '__'}
+            </small>
+            <div className="flex gap-1">
+              <span>{e.category}</span>
+              <small className="text-xs">({e.name})</small>
+            </div>
+            <div className="flex gap-1 text-teint">
+              {e.designation === 'NOMINEE' ? (
+                <FaAward className="fill-teint-light" />
+              ) : e.designation === 'WINNER' ? (
+                <FaTrophy className="fill-teint-light" />
+              ) : (
+                <FaMedal className="fill-teint-light" />
+              )}
+              <span>{e.designation}</span>
+            </div>
+          </div>
+        )
+      })}
+      <button className={` underline ${awards.length < 4 ? 'hidden' : ''}`} onClick={() => {
+        setSh(e => !e)
+      }}>
+        <small>
+          {Sh ? '...show less' : 'show more...'}
+        </small>
+      </button>
+    </div>
   )
 }

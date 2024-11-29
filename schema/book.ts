@@ -3,7 +3,6 @@ import { ObjectId } from "mongodb";
 import { object, z } from "zod";
 import { zodSearchValidator, fallback } from '@tanstack/router-zod-adapter'
 import { book_Value_level, bookFormat, copyCondition, inLanguage, primaryGenres } from "./queries";
-import { ArticleBooksSchema } from "./dbResults";
 
 
 export const bookSeriesSchema = z.object({
@@ -34,7 +33,7 @@ export const workSchema = z.object({
 
 
 export const bookDetailsSchema = z.object({
-  legacyId: z.union([z.number(), z.string()]).optional(),
+  legacyId: z.string().optional(),
   title: z.string(),
   titleComplete: z.string(),
   numPages: z.number().nullable(),
@@ -75,23 +74,22 @@ const bookLookup = z.object({
 
 export const seriesSchema = z.object({
   _id: z.any(),
-  webUrl: z.string(),
+  // webUrl: z.string(),
   title: z.string(),
+  desc: z.string(),
   works: z.object({
-    legacyId: z.union([z.number(), z.string()]).optional(),
+    legacyId: z.string().optional(),
     img: z.string(),
     name: z.string()
   }).array()
 });
-export const seriesFullDetailSchema = seriesSchema.extend({
-  books: ArticleBooksSchema.array(),
-});
+
 
 export const ContributorSchema = z.object({
   _id: z.any(),
   name: z.string(),
   profileImageUrl: z.string().nullable().optional(),
-  legacyId: z.union([z.number(), z.string()]).optional(),
+  legacyId: z.string().optional(),
   webUrl: z.string().optional(),
   role: z.union([z.literal("Translator"), z.literal("Translation"), z.literal("Author"), z.literal("Adapter"), z.literal("Illustrator")]),
   // booksWritten_id: z.array(z.string())
@@ -109,7 +107,7 @@ export const CopiesSchema = z.object({
   book_id: z.any(),
   copy_number: z.number(),
   condition: copyCondition,
-  imgs: z.string().array().nullable(),
+  imgs: z.string().array().optional(),
   status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
   last_rented_on: z.string().nullable(),
   maintenance_notes: z.string(),

@@ -1,14 +1,14 @@
 import { ObjectId } from "mongodb";
 import { connect, mongoDbClient } from "../server/mongo/connexions";
 import { readLine } from "../utils/backend";
-import type { bookCopiesSchema, bookSchema } from "../schema/book";
+import type { CopiesSchema, bookSchema } from "../schema/book";
 import type { z } from "zod";
 
 const c = await connect(mongoDbClient)
 const BookColl = c.Books
 const copyColl = c.BookCopies
 
-type copy = z.infer<typeof bookCopiesSchema>
+type copy = z.infer<typeof CopiesSchema>
 type book = z.infer<typeof bookSchema>
 
 const title = await readLine("copy title : ")

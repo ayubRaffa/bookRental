@@ -15,30 +15,30 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 
 // * initiate i18next
-i18next
-  .use(HttpApi)
-  .use(initReactI18next)
-  .use(LanguageDetector)
-  .init({
-    supportedLngs: ['en', 'fr', 'ar'],
-    // fallbackLng: 'en',
-    // keySeparator: false,
-    detection: {
-      order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
-      caches: ['sessionStorage', 'localStorage', 'cookie'],
-      lookupQuerystring: 'lng',
-    },
-    load: 'currentOnly',
-    backend: { loadPath: '/locales/translations/{{lng}}/{{ns}}.json' },
-    react: { useSuspense: false },
-    // debug: true,
-  });
+// i18next
+//   .use(HttpApi)
+//   .use(initReactI18next)
+//   .use(LanguageDetector)
+//   .init({
+//     supportedLngs: ['en', 'fr', 'ar'],
+//     // fallbackLng: 'en',
+//     // keySeparator: false,
+//     detection: {
+//       order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
+//       caches: ['sessionStorage', 'localStorage', 'cookie'],
+//       lookupQuerystring: 'lng',
+//     },
+//     load: 'currentOnly',
+//     backend: { loadPath: '/locales/translations/{{lng}}/{{ns}}.json' },
+//     react: { useSuspense: false },
+//     // debug: true,
+//   });
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnReconnect: false,
-      refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
+      refetchOnWindowFocus: true,
       refetchOnMount: false,
       staleTime: 1000,
       gcTime: CACHES.default,
@@ -73,10 +73,6 @@ const router = createRouter({
     userState: [undefined, undefined],
     // dialogRef: null
   },
-  // Wrap: ({ children }) => {
-  //   return <
-  //   // return <MyContext.Provider value={myContext}>{children}</MyContext>
-  // },
   defaultPendingComponent: () => (
     <div>loading</div>
   ),

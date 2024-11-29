@@ -1,18 +1,14 @@
-import { FaBars, FaBook, FaSearch, FaTimes } from 'react-icons/fa'
-import { LuFileSearch } from 'react-icons/lu'
-import { FiAlignRight } from "react-icons/fi";
+import { FaTimes } from 'react-icons/fa'
 import { CiSearch, CiUser } from "react-icons/ci";
 import { TfiAlignLeft } from 'react-icons/tfi';
-import { FieldApiOptions, useForm } from '@tanstack/react-form';
+import { useForm } from '@tanstack/react-form';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { zodValidator } from '@tanstack/zod-form-adapter';
 import { z } from 'zod';
-import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FastSearchOptions } from '@/lib/queriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
-import { fastSearchResults } from '../../../types'
 import { baseUrls } from '@/utils/variables';
-import { formatDistance } from 'date-fns';
 import { useRouterState } from '@tanstack/react-router';
 
 

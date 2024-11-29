@@ -11,6 +11,10 @@ export function later(delay: number) {
     setTimeout(resolve, delay);
   });
 }
+export function decodeHtmlNumeric(str: string) {
+  if (!(/&#([0-9]{1,7});/).test(str || '')) return str
+  return str.replace(/&#([0-9]{1,7});/g, (g, m1) => String.fromCharCode(parseInt(m1, 10))).replace(/&#[xX]([0-9a-fA-F]{1,6});/g, (g, m1) => String.fromCharCode(parseInt(m1, 16)));
+}
 
 
 // const iterator = console[Symbol.asyncIterator]();
