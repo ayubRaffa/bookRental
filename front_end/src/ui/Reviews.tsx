@@ -3,12 +3,12 @@ import { FaStar } from 'react-icons/fa'
 /* //! */// @ts-expect-error require
 import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
-import { bookReviewsOptions } from '@/lib/queriesOptions';
+import { BookReviewsOptions } from '@/lib/queriesOptions';
 import Dialog from '@/components/Dialog';
 
 
 function Reviews({ id }: { id: string | number }) {
-  const { data, isFetching, isError } = useQuery(bookReviewsOptions(id.toString()))
+  const { data, isFetching, isError } = useQuery(BookReviewsOptions(id.toString()))
 
 
   const [UnFold, setUnFold] = useState<number>(0)

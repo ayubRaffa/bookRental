@@ -32,9 +32,13 @@ export const workSchema = z.object({
 });
 
 
-
+export const contributors_Ids = z.object({
+  _id: z.any(),
+  role: AuthorRole,
+  primary: z.boolean().optional(),
+})
 export const bookDetailsSchema = z.object({
-  legacyId: z.string().optional(),
+  legacyId: z.string().optional().nullable(),
   title: z.string(),
   // titleComplete: z.string(),
   numPages: z.number().nullable(),
@@ -50,14 +54,11 @@ export const bookDetailsSchema = z.object({
   inLanguage: inLanguage,
   publisher: z.string(),
   quotesUrl: z.string().nullable(),
-  primaryContributor: z.object({
-    _id: z.any(),
-    role: AuthorRole
-  }),
-  secondaryContributors: z.object({
-    _id: z.any(),
-    role: AuthorRole
-  }).array(),
+  contributors: contributors_Ids.array(),
+  // secondaryContributors: z.object({
+  //   _id: z.any(),
+  //   role: AuthorRole
+  // }).array(),
   reviewsCount: z.number(),
   work: workSchema,
 })
@@ -70,7 +71,7 @@ const quotesSchema = z.object({
 
 export const seriesSchema = z.object({
   _id: z.any(),
-  // webUrl: z.string(),
+  webUrl: z.string(),
   title: z.string(),
   desc: z.string(),
   works: z.object({
@@ -85,7 +86,7 @@ export const ContributorSchema = z.object({
   _id: z.any(),
   name: z.string(),
   profileImageUrl: z.string().nullable().optional(),
-  legacyId: z.string().optional(),
+  legacyId: z.string().optional().nullable(),
   webUrl: z.string().optional(),
   // booksWritten_id: z.array(z.string())
 });

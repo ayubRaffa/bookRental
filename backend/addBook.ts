@@ -14,7 +14,7 @@ import {
 import readlineSync from "readline-sync"
 
 import { object, type z } from "zod";
-import { bookSchema, ContributorSchema, seriesSchema } from "../schema/dataStored";
+import { bookSchema, contributors_Ids, ContributorSchema, seriesSchema } from "../schema/dataStored";
 import { getSeriesInfo } from "./authr";
 
 const c = await connect(mongoDbClient)
@@ -47,8 +47,11 @@ async function BookData(webUrl: string) {
   const apolloState = d.props.pageProps.apolloState
   const legacyId = d.props.pageProps.params.book_id
 
-  // const res = await BookColl.findOne({ "details.legacyId": legacyId })
-  // if (res?._id) throw `book already exist _id: ${res._id}`
+  const res = await BookColl.findOne({ "details.legacyId": legacyId })
+  if (res?._id) {
+    console.error(`book already exist _id: ${res._id}`)
+    return null
+  }
 
   const newBook_id = new ObjectId()
 
@@ -75,9 +78,9 @@ async function BookData(webUrl: string) {
     publicationTime: pt,
   } = apolloState[workId].details
   let quotesUrl = apolloState[workId]["quotes({\"pagination\":{\"limit\":1}})"]
-  let primaryContributor: book["details"]["primaryContributor"];
-  let secondaryContributors: book["details"]["secondaryContributors"] = []
-  if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com", ""); else quotesUrl = null
+  let primaryContributor: z.infer<typeof contributors_Ids>;
+  let secondaryContributors: z.infer<typeof contributors_Ids>[] = []
+  if (quotesUrl.totalCount > 0) quotesUrl = quotesUrl.webUrl.replace("https://www.goodreads.com/work/quotes/", ""); else quotesUrl = null
 
   const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
   const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
@@ -120,7 +123,7 @@ async function BookData(webUrl: string) {
       desc: SeriesWork.desc,
 
       // worksTitles: SeriesWork.title,
-      // webUrl: seriesWebUrl,
+      webUrl: seriesWebUrl,
     }
     console.log("🚀 ~ series:", series)
 
@@ -166,26 +169,25 @@ async function BookData(webUrl: string) {
   if (ContributorRes?._id) {
     primaryContributor = {
       _id: ContributorRes._id,
-      role: role
+      role: role,
+      primary: true
     }
-    // await ContributorColl.updateOne({ _id: new ObjectId(primaryContributor_id) }, { $addToSet: { booksWritten_id: newBook_id } })
-
   } else {
     const { insertedId } = await ContributorColl.insertOne(primaryContributorData)
     primaryContributor = {
       _id: insertedId,
-      role: role
+      role: role,
+      primary: true
     }
   }
+  let contributors = [primaryContributor]
 
   // ! contributor 2
   if (secondaryContributorEdges.length > 0) {
 
-    const secondaryContributorsData: contributor[] = secondaryContributorEdges.map((e: any) => {
+    const secondaryContributorsData: (contributor & { role: any })[] = secondaryContributorEdges.map((e: any) => {
       const { node: { __ref }, role: secondaryContributorRole } = e
-      console.log("🚀 ~ apolloState[__ref]:", apolloState[__ref])
       const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId } = apolloState[__ref]
-      console.log("🚀 ~ :ContributorType[]=secondaryContributorEdges.map ~ apolloState[__ref]:", apolloState[__ref])
       const returns: contributor & { role: any } = {
         _id: new ObjectId(),
         legacyId: secondaryContributorsLegacyId?.toString(),
@@ -208,30 +210,25 @@ async function BookData(webUrl: string) {
       // throw "jkdsj"
       const CRes = await ContributorColl.findOne(c?.legacyId ? { legacyId: c.legacyId.toString() } : { name: c.name })
       if (CRes?._id) {
-        console.count('first')
         secondaryContributors.push({
           _id: CRes?._id,
           role: c.role
         })
-        // await ContributorColl.updateOne({ _id: new ObjectId(CRes?._id) },
-        //   {
-        //     $addToSet: {
-        //       booksWritten_id: newBook_id.toString()
-        //     }
-        //   })
 
       } else {
-        console.count("secnd")
         const { insertedId } = await ContributorColl.insertOne(c)
         secondaryContributors.push({
           _id: insertedId,
           role: c.role
         })
       }
-      console.count("thriw")
+      c.role = undefined
+      contributors.push(...secondaryContributors)
+
     }
 
   }
+  console.log("🚀 ~ forawait ~ contributors:", contributors)
 
   // ! primary genres
   const primaryGenresFn = async () => {
@@ -295,8 +292,8 @@ async function BookData(webUrl: string) {
       work,
       quotesUrl,
       reviewsCount: bookReviewCount,
-      primaryContributor,
-      secondaryContributors
+      contributors,
+      // secondaryContributors
     },
     addedDate: new Date().toISOString(),
     copies_Id: [],
@@ -315,14 +312,60 @@ async function BookData(webUrl: string) {
 }
 
 
-const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
+// const ids = await topArabBooks("https://www.goodreads.com/list/show/8012._")
 
-ids.length = 3
+// ids.length = 10
 
-for await (const id of ids) {
+// for await (const id of ids) {
 
-  await BookData(`https://www.goodreads.com/book/show/${id}`)
-  later(5_000)
-}
+//   await BookData(`https://www.goodreads.com/book/show/${id}`)
+//   // await later(5_000)
+// }
 
 // await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
+
+
+// async function ScrapeQuotes(quotesId: string) {
+//   try {
+//     const data = await scrape(`https://www.goodreads.com/work/quotes/${quotesId}`)
+//     const r: {
+//       quote: string | null,
+//       likeCount: number | null
+//     }[] = []
+//     let q = data.match(/class=['"]quote['"].*?class=['"]quote['"]/ig).map((e: { match: (arg0: RegExp) => string[]; }) => {
+//       // console.count("first")
+//       let text: any = e.match(/<blockquote class=['"]quoteBody['"]>.*?blockquote>/)
+//       text &&= text[0].trim()
+//       let like: any = e.match(/likesCount['"]> *[0-9]*/)
+//       like &&= parseInt(like[0].slice(12).trim())
+
+//       if (!text) {
+//         let text: any = e.match(/<div class=['"]quoteText['"]>.*?<\/div>/)
+//         text &&= text[0].replace(/\/.*?['"]/, "#")
+//       }
+//       if (!like) {
+//         let like: any = e.match(/[0-9] *likes/)
+//         like &&= parseInt(like[0].slice(-5).trim(), 10)
+//       }
+
+
+//       r.push({
+//         quote: text as string,
+//         likeCount: like
+//       })
+//     })
+
+//     // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
+
+//     // console.log('r', r)
+//     return r
+
+
+//   } catch (error) {
+//     console.log("🚀 ~ getQuotes ~ error:", error)
+//     return []
+
+//   }
+// }
+
+// console.log(await ScrapeQuotes("3258721-a-dirty-job"))

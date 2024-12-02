@@ -18,6 +18,7 @@ export const contributor = new Hono()
     async (c) => {
       const param = c.req.valid("param")
       const query = c.req.valid("query")
+      console.log("🚀 ~ query:", query)
 
       const [result, info] = await Promise.all([
         db.getContributorDetails(param._id),

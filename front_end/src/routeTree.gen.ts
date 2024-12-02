@@ -2,7 +2,7 @@
 
 /* eslint-disable */
 
-// @ts-nocheck  
+// @ts-nocheck
 
 // noinspection JSUnusedGlobalSymbols
 
@@ -23,7 +23,10 @@ import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
 import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
 import { Route as ContributorContContidImport } from './routes/Contributor/_Cont.$Cont_id'
+import { Route as BookBookBookidIndexImport } from './routes/book/_book.$book_id.index'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_books._filters.filter'
+import { Route as BookBookBookidReviewsLegacyidImport } from './routes/book/_book.$book_id.reviews.$legacy_id'
+import { Route as BookBookBookidQuotesQidImport } from './routes/book/_book.$book_id.quotes.$q_id'
 
 // Create Virtual Routes
 
@@ -113,10 +116,29 @@ const ContributorContContidRoute = ContributorContContidImport.update({
   getParentRoute: () => ContributorContRoute,
 } as any)
 
+const BookBookBookidIndexRoute = BookBookBookidIndexImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BookBookBookidRoute,
+} as any)
+
 const BooksBooksFiltersFilterRoute = BooksBooksFiltersFilterImport.update({
   id: '/filter',
   path: '/filter',
   getParentRoute: () => BooksBooksFiltersRoute,
+} as any)
+
+const BookBookBookidReviewsLegacyidRoute =
+  BookBookBookidReviewsLegacyidImport.update({
+    id: '/reviews/$legacy_id',
+    path: '/reviews/$legacy_id',
+    getParentRoute: () => BookBookBookidRoute,
+  } as any)
+
+const BookBookBookidQuotesQidRoute = BookBookBookidQuotesQidImport.update({
+  id: '/quotes/$q_id',
+  path: '/quotes/$q_id',
+  getParentRoute: () => BookBookBookidRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
@@ -228,6 +250,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksBooksFiltersFilterImport
       parentRoute: typeof BooksBooksFiltersImport
     }
+    '/book/_book/$book_id/': {
+      id: '/book/_book/$book_id/'
+      path: '/'
+      fullPath: '/book/$book_id/'
+      preLoaderRoute: typeof BookBookBookidIndexImport
+      parentRoute: typeof BookBookBookidImport
+    }
+    '/book/_book/$book_id/quotes/$q_id': {
+      id: '/book/_book/$book_id/quotes/$q_id'
+      path: '/quotes/$q_id'
+      fullPath: '/book/$book_id/quotes/$q_id'
+      preLoaderRoute: typeof BookBookBookidQuotesQidImport
+      parentRoute: typeof BookBookBookidImport
+    }
+    '/book/_book/$book_id/reviews/$legacy_id': {
+      id: '/book/_book/$book_id/reviews/$legacy_id'
+      path: '/reviews/$legacy_id'
+      fullPath: '/book/$book_id/reviews/$legacy_id'
+      preLoaderRoute: typeof BookBookBookidReviewsLegacyidImport
+      parentRoute: typeof BookBookBookidImport
+    }
   }
 }
 
@@ -257,12 +300,28 @@ const ContributorRouteWithChildren = ContributorRoute._addFileChildren(
   ContributorRouteChildren,
 )
 
+interface BookBookBookidRouteChildren {
+  BookBookBookidIndexRoute: typeof BookBookBookidIndexRoute
+  BookBookBookidQuotesQidRoute: typeof BookBookBookidQuotesQidRoute
+  BookBookBookidReviewsLegacyidRoute: typeof BookBookBookidReviewsLegacyidRoute
+}
+
+const BookBookBookidRouteChildren: BookBookBookidRouteChildren = {
+  BookBookBookidIndexRoute: BookBookBookidIndexRoute,
+  BookBookBookidQuotesQidRoute: BookBookBookidQuotesQidRoute,
+  BookBookBookidReviewsLegacyidRoute: BookBookBookidReviewsLegacyidRoute,
+}
+
+const BookBookBookidRouteWithChildren = BookBookBookidRoute._addFileChildren(
+  BookBookBookidRouteChildren,
+)
+
 interface BookBookRouteChildren {
-  BookBookBookidRoute: typeof BookBookBookidRoute
+  BookBookBookidRoute: typeof BookBookBookidRouteWithChildren
 }
 
 const BookBookRouteChildren: BookBookRouteChildren = {
-  BookBookBookidRoute: BookBookBookidRoute,
+  BookBookBookidRoute: BookBookBookidRouteWithChildren,
 }
 
 const BookBookRouteWithChildren = BookBookRoute._addFileChildren(
@@ -344,10 +403,13 @@ export interface FileRoutesByFullPath {
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
   '/Contributor/$Cont_id': typeof ContributorContContidRoute
-  '/book/$book_id': typeof BookBookBookidRoute
+  '/book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
+  '/book/$book_id/': typeof BookBookBookidIndexRoute
+  '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
+  '/book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
 }
 
 export interface FileRoutesByTo {
@@ -357,10 +419,12 @@ export interface FileRoutesByTo {
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
   '/Contributor/$Cont_id': typeof ContributorContContidRoute
-  '/book/$book_id': typeof BookBookBookidRoute
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
+  '/book/$book_id': typeof BookBookBookidIndexRoute
+  '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
+  '/book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
 }
 
 export interface FileRoutesById {
@@ -375,11 +439,14 @@ export interface FileRoutesById {
   '/series': typeof SeriesRouteWithChildren
   '/series/_series': typeof SeriesSeriesRouteWithChildren
   '/Contributor/_Cont/$Cont_id': typeof ContributorContContidRoute
-  '/book/_book/$book_id': typeof BookBookBookidRoute
+  '/book/_book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/_books/_filters': typeof BooksBooksFiltersRouteWithChildren
   '/books/_books/search': typeof BooksBooksSearchRoute
   '/series/_series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
+  '/book/_book/$book_id/': typeof BookBookBookidIndexRoute
+  '/book/_book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
+  '/book/_book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
 }
 
 export interface FileRouteTypes {
@@ -395,6 +462,9 @@ export interface FileRouteTypes {
     | '/books/search'
     | '/series/$series_id'
     | '/books/filter'
+    | '/book/$book_id/'
+    | '/book/$book_id/quotes/$q_id'
+    | '/book/$book_id/reviews/$legacy_id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -403,10 +473,12 @@ export interface FileRouteTypes {
     | '/books'
     | '/series'
     | '/Contributor/$Cont_id'
-    | '/book/$book_id'
     | '/books/search'
     | '/series/$series_id'
     | '/books/filter'
+    | '/book/$book_id'
+    | '/book/$book_id/quotes/$q_id'
+    | '/book/$book_id/reviews/$legacy_id'
   id:
     | '__root__'
     | '/'
@@ -424,6 +496,9 @@ export interface FileRouteTypes {
     | '/books/_books/search'
     | '/series/_series/$series_id'
     | '/books/_books/_filters/filter'
+    | '/book/_book/$book_id/'
+    | '/book/_book/$book_id/quotes/$q_id'
+    | '/book/_book/$book_id/reviews/$legacy_id'
   fileRoutesById: FileRoutesById
 }
 
@@ -524,7 +599,12 @@ export const routeTree = rootRoute
     },
     "/book/_book/$book_id": {
       "filePath": "book/_book.$book_id.tsx",
-      "parent": "/book/_book"
+      "parent": "/book/_book",
+      "children": [
+        "/book/_book/$book_id/",
+        "/book/_book/$book_id/quotes/$q_id",
+        "/book/_book/$book_id/reviews/$legacy_id"
+      ]
     },
     "/books/_books/_filters": {
       "filePath": "books/_books._filters.tsx",
@@ -544,6 +624,18 @@ export const routeTree = rootRoute
     "/books/_books/_filters/filter": {
       "filePath": "books/_books._filters.filter.tsx",
       "parent": "/books/_books/_filters"
+    },
+    "/book/_book/$book_id/": {
+      "filePath": "book/_book.$book_id.index.tsx",
+      "parent": "/book/_book/$book_id"
+    },
+    "/book/_book/$book_id/quotes/$q_id": {
+      "filePath": "book/_book.$book_id.quotes.$q_id.tsx",
+      "parent": "/book/_book/$book_id"
+    },
+    "/book/_book/$book_id/reviews/$legacy_id": {
+      "filePath": "book/_book.$book_id.reviews.$legacy_id.tsx",
+      "parent": "/book/_book/$book_id"
     }
   }
 }

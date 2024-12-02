@@ -37,10 +37,10 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnReconnect: true,
-      refetchOnWindowFocus: true,
+      refetchOnReconnect: false,
+      refetchOnWindowFocus: false,
       refetchOnMount: false,
-      staleTime: 1000,
+      staleTime: Infinity,
       gcTime: CACHES.default,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       retry: (failedCount, err: any) => {

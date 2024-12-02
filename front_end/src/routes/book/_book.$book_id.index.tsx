@@ -1,0 +1,151 @@
+import Dialog from '@/components/Dialog'
+import { Section } from '@/components/Section'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { useState } from 'react'
+import { FiBarChart, FiFileText, FiInfo } from 'react-icons/fi'
+import { MdOutlineRateReview } from 'react-icons/md'
+import BookStats from '@/ui/Charts'
+import { BookDetailsOptions } from '@/lib/queriesOptions'
+import { format } from 'date-fns'
+import { TbQuotes } from 'react-icons/tb'
+
+export const Route = createFileRoute('/book/_book/$book_id/')({
+  component: Component,
+})
+
+
+
+function Component() {
+  // const queryClient = useQueryClient()
+  const [showDialog, setShowDialog] = useState(false)
+
+  const book_id = useParams({
+    from: "/book/_book/$book_id", select(params) {
+      return params.book_id
+    },
+  })
+  const { data: { book } } = useSuspenseQuery(BookDetailsOptions(book_id))
+  // console.log("🚀 ~ Component ~ book:", book)
+  return (
+    <div className="self-stretch">
+      {book.details.description ? (
+        <Section icon={<FiFileText />} title="description">
+          <div className="px-4">
+            <p
+              className=""
+              dangerouslySetInnerHTML={{
+                __html: book.details.description.slice(0, 200),
+              }}
+            ></p>
+            <button
+              className="underline text-secondary"
+              onClick={() => {
+                setShowDialog(true)
+              }}
+            >
+              <small>read more</small>
+            </button>
+          </div>
+        </Section>
+      ) : (
+        ''
+      )}
+
+      <Section background="bg-primary" icon={<FiInfo />} title="details">
+        <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
+          <div className="col-span-1">
+            <small>language</small>
+          </div>
+          <div className="col-span-2">
+            <Link
+              to="/books/filter"
+              search={{ inLang: [book.details.inLanguage] }}
+            >
+              <span className="border-b">{book.details.inLanguage}</span>
+            </Link>
+          </div>
+          <div className="col-span-1">
+            <small>isbn (isbn13)</small>
+          </div>
+          <div className="col-span-2">
+            <span>{book.details.isbn || book.details.isbn || '__'}</span>
+          </div>
+          <div className="col-span-1">
+            <small>genres</small>
+          </div>
+          <div className="col-span-2 flex flex-wrap gap-x-2 gap-y-1">
+            {/* <span>{new Intl.ListFormat("en", {
+          style: 'long',
+          type: 'conjunction',
+        }).format(book.details.subGenres)}</span> */}
+            {book.details.subGenres.map((g) => (
+              <Link
+                key={`details.subGenres.${g}`}
+                to="/books/filter"
+                search={{ subGenres: [g] }}
+              >
+                <span className="border-b">{g},</span>
+              </Link>
+            ))}
+          </div>
+          <div className="col-span-1">
+            <small>number of pages</small>
+          </div>
+          <div className="col-span-2">
+            <span>{book.details.numPages || '__'}</span>
+          </div>
+          <div className="col-span-1">
+            <small>publication date</small>
+          </div>
+          <div className="col-span-2">
+            <span>
+              {book.details.publicationTime
+                ? format(
+                  new Date(book.details.publicationTime),
+                  'MMM do, yyyy',
+                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                )
+                : '__'}
+            </span>
+          </div>
+        </div>
+      </Section>
+      {book.details.reviewsCount && book.details.legacyId ? (
+        <Link
+          to={"/book/$book_id/reviews/$legacy_id"} params={{ book_id: book._id, legacy_id: book.details.legacyId }}>
+          <Section to wrapped title={"reviews"} icon={
+            <MdOutlineRateReview />
+          } />
+        </Link>
+      ) : (
+        ''
+      )}
+      <Section
+        background="bg-primary"
+        title="ratings"
+        icon={<FiBarChart />}
+      >
+        <BookStats ratings={book.details.work.statsRating} />
+      </Section>
+      {/* //todo quotes count > 0 */}
+      {book.details.quotesUrl ? (
+        <Link
+          to={"/book/$book_id/quotes/$q_id"} params={{ book_id: book._id, q_id: book.details.quotesUrl?.replace("/work/quotes/", "") }}>
+          <Section to wrapped title={"Quotes"} icon={
+            <TbQuotes />
+          } />
+        </Link>
+      ) : <></>}
+
+      <Dialog title="description" show={showDialog} setShow={setShowDialog}>
+        <p
+          className=""
+          dangerouslySetInnerHTML={{
+            __html: book.details.description,
+          }}
+        ></p>
+      </Dialog>
+    </div>
+  )
+}

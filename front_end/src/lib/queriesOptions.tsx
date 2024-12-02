@@ -5,13 +5,13 @@ import { type searchQuery, searchParamsObject } from '../../../types.js'
 import { client, fetch } from './hcClient.js'
 
 export const BookDetailsOptions = (_id: string) => queryOptions({
-  queryKey: ['Book', _id],
+  queryKey: ['book', _id],
   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
     param: { _id }
   })),
 })
 export const ContributorDetailsOptions = (_id: string, legacyId: string | undefined) => queryOptions({
-  queryKey: ['Contributor', _id],
+  queryKey: ['contributor', _id],
   queryFn: () => fetch(async () => await client.api.contributor.Info[":_id"].$get({
     param: { _id },
     query: { legacyId }
@@ -73,11 +73,20 @@ export const GenresOptions = () =>
     // enabled: !!string,
   })
 
-export const bookReviewsOptions = (id: string) =>
+export const BookReviewsOptions = (id: string) =>
   queryOptions({
     queryKey: ['bookReview', id],
     queryFn: () => fetch(async () => await client.api.books.reviews[':legacyId'].$get({
       param: { legacyId: id }
+    })),
+    // enabled: !!string,
+  })
+
+export const BookQuotesOptions = (quotesId: string) =>
+  queryOptions({
+    queryKey: ['BookQuotes', quotesId],
+    queryFn: () => fetch(async () => await client.api.books.quotes[":quotesId"].$get({
+      param: { quotesId }
     })),
     // enabled: !!string,
   })

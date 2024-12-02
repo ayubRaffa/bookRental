@@ -1,0 +1,90 @@
+import Dialog from '@/components/Dialog'
+import { Section } from '@/components/Section'
+import { BookReviewsOptions } from '@/lib/queriesOptions'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+/* //! */ // @ts-expect-error require
+import DOMPurify from 'dompurify'
+import { useState } from 'react'
+import { FaStar } from 'react-icons/fa'
+import { MdOutlineRateReview } from 'react-icons/md'
+
+export const Route = createFileRoute('/book/_book/$book_id/reviews/$legacy_id')(
+  {
+    component: Component,
+    loader({ context: { queryClient }, params }) {
+      return queryClient.ensureQueryData(BookReviewsOptions(params.legacy_id))
+    },
+  },
+)
+
+function Component() {
+  const [UnFold, setUnFold] = useState<number>(0)
+
+  const { legacy_id } = useParams({
+    from: '/book/_book/$book_id/reviews/$legacy_id',
+    select(params) {
+      return params
+    },
+  })
+  const { data } = useSuspenseQuery(BookReviewsOptions(legacy_id.toString()))
+
+  return (
+    <>
+      <Section back title={'reviews'} icon={<MdOutlineRateReview />}>
+        <>
+          {data?.map((e, i) => (
+            <div className="rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b">
+              <small>review {i + 1}</small>
+              <div
+                className={`max-h-40 overflow-hidden `}
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(e.text),
+                }}
+              ></div>
+              {e.text.length > 250 ? (
+                <button
+                  className="self-end"
+                  onClick={() => {
+                    setUnFold(i + 1)
+                  }}
+                >
+                  <small className="underline">... read more</small>
+                </button>
+              ) : (
+                ''
+              )}
+              <div className="flex gap-2 items-center py-1">
+                <FaStar className="fill-accent" />
+                <span className="text-accent">{e.rating.toString()}</span>
+                <small>({e.likeCount})</small>
+              </div>
+            </div>
+          ))}
+          {UnFold ? (
+            <Dialog
+              title="book review"
+              show={!!UnFold}
+              setShowIndex={setUnFold}
+            >
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(data![UnFold - 1].text),
+                }}
+              ></div>
+              <div className="flex gap-2 items-center py-1">
+                <FaStar className="fill-accent" />
+                <span className="text-accent">
+                  {data![UnFold - 1].rating.toString()}
+                </span>
+                <small>({data![UnFold - 1].likeCount} like Count)</small>
+              </div>
+            </Dialog>
+          ) : (
+            ''
+          )}
+        </>
+      </Section>
+    </>
+  )
+}

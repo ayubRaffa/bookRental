@@ -35,18 +35,39 @@ export default {
 
     }
   },
-  async ScrapeQuotes(workLegacyId: string) {
+  async ScrapeQuotes(quotesId: string) {
     try {
-      const data = await scrape(`https://www.goodreads.com/work/quotes/${workLegacyId}`)
-      const r: bookQuote[] = []
+      const data = await scrape(`https://www.goodreads.com/work/quotes/${quotesId}`)
+      const r: {
+        quote: string | null,
+        likeCount: number | null
+      }[] = []
+      let q = data.match(/class=['"]quote['"].*?class=['"]quote['"]/ig).map((e: { match: (arg0: RegExp) => string[]; }) => {
+        // console.count("first")
+        let text: any = e.match(/<blockquote class=['"]quoteBody['"]>.*?blockquote>/)
+        text &&= text[0].trim()
+        let like: any = e.match(/likesCount['"]> *[0-9]*/)
+        like &&= parseInt(like[0].slice(12).trim())
 
-      let q = data.match(/quoteText.*?<\/div/g).map((e: { match: (arg0: RegExp) => string[]; }) => {
-        let text = e.match(/>.*?&#8213;/)[0].slice(1, -1).trim()
-        r.push(text)
+        if (!text) {
+          text = e.match(/<div class=['"]quoteText['"]>.*?<\/div>/)
+          text &&= text[0].replace(/\/.*?['"]/, "#").trim()
+        }
+        if (!like) {
+          like = e.match(/[0-9] *likes/)
+          like &&= parseInt(like[0].slice(-5).trim(), 10)
+        }
+
+
+        r.push({
+          quote: text as string,
+          likeCount: like
+        })
       })
+
       // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
 
-      console.log('r', r)
+      // console.log('r', r)
       return r
 
 
@@ -60,12 +81,17 @@ export default {
     if (!workLegacyId) return null
     try {
       let data = await scrape(`https://www.goodreads.com/author/show/${workLegacyId}`)
-      let birthDay: string = data.match(/birthDate.*?[^<]*/)[0].slice(11).trim()
-      let deathDate: string = data.match(/deathDate.*?[^<]*/)[0].slice(11).trim()
+      let birthDay: string = data.match(/birthDate.*?[^<]*/)
+      birthDay &&= birthDay[0].slice(11).trim()
+      let deathDate: string = data.match(/deathDate.*?[^<]*/)
+      deathDate &&= deathDate[0].slice(11).trim()
 
-      const website: string = data.match(/Website.*?<\/a/)[0].match(/http.*?[^"]*/)[0]
+      let website = data.match(/Website.*?<\/a/)
+      website &&= website[0].match(/http.*?[^"]*/)
+      website &&= website[0]
 
-      const bio: string = data.match(/freeTextauthor.*?<\/span/)[0].slice(41, -6).replaceAll(/href=".*?"/g, 'href=""')
+      let bio: string = data.match(/freeTextauthor.*?<\/span/)
+      bio &&= bio[0].slice(44, -6).replaceAll(/href=".*?"/g, 'href=""')
 
       console.log({
         birthDay: new Date(birthDay).toISOString(),

@@ -1,27 +1,25 @@
 import { Link } from '@tanstack/react-router';
 import { bookArticle } from '../../../types'
-import { FaCheckDouble, FaShareAlt, FaStar } from 'react-icons/fa';
+import { FaShareAlt, FaStar } from 'react-icons/fa';
 // import { colorFn } from '@/utils/utils';
 import { baseUrls } from '@/utils/variables';
 import { formatDistance } from 'date-fns';
 import { IoBookmark } from 'react-icons/io5';
-import { useRouteContext } from '@tanstack/react-router';
-import { MdMarkAsUnread } from 'react-icons/md';
-import Btn from '@/components/Btn';
+import { ReadNow } from '@/components/Btn';
 
 
-export function BookArticle({ book, contributor }: { contributor?: { name: string, _id: string, role: string }, book: bookArticle }) {
+export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: bookArticle }) {
 
-  const bookRead_ids = useRouteContext({
-    from: "__root__", select(search) {
-      return search.userState[0]?.bookRead_ids
-    },
-  })
-  
+  // const bookRead_ids = useRouteContext({
+  //   from: "__root__", select(search) {
+  //     return search.userState[0]?.bookRead_ids
+  //   },
+  // })
+
   return (
     <>
       <article
-        className="relative [&_svg]:text-accent-light"
+        className="relative [&_svg]:text-accent-light "
       >
         {book.details?.bookSeries?.position ? (
           <div className=''>
@@ -30,19 +28,20 @@ export function BookArticle({ book, contributor }: { contributor?: { name: strin
         ) : <></>}
 
         <Link
-          className=' flex flex-col sm :flex-row  bg-gradient-to-t from-background to-primary rounded-lg  justify-between gap-2 h-full p-1'
+          className='article flex flex-col sm :flex-row bg-primary px-4 py-2 rounded-lg  justify-between gap-2 h-full'
           to='/book/$book_id' params={{
             book_id: book._id
           }}
         >
           {/* <div className="absolute  bottom-0 inset-x-0 top-1/2 rounded-2xl -z-10 bg-accent" /> */}
-          <div className='relative flex flex-col'>
+          <div className='relative flex flex-col self-center'>
 
             <div className='flex items-center justify-between gap-4'>
               <small className='max-w-24'>{book.details.title}</small>
-              <small className='text-accent'>
-                {!book.isCopyAvailable && "available"}
-              </small>
+              <div className='flex gap-2 items-center'>
+                <FaStar className='fill-accent' />
+                <span>{book.details.work.statsRating?.averageRating}</span>
+              </div>
             </div>
             <div className="h-60  w-40 relative">
               <div className="absolute right-full  top-0 p-2 rounded-full">
@@ -58,7 +57,7 @@ export function BookArticle({ book, contributor }: { contributor?: { name: strin
                 </div>
               </div>
               <img
-                className="rounded-l rounded-r-lg  w-full h-full shadow-lg shadow-secondary "
+                className="rounded-l rounded-r-lg  w-full h-full shadow-lg shadow-accent-light"
                 src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
                 alt={book.details.title}
                 loading="lazy"
@@ -68,14 +67,19 @@ export function BookArticle({ book, contributor }: { contributor?: { name: strin
             </div>
           </div>
           <div className=" flex flex-col gap-2 justify-between self-stretch basis-full">
-            <div className="flex gap-2 items-center justify-between text-accent">
-              <div className='flex gap-2 items-center'>
-                <FaStar className='fill-accent' />
-                <span>{book.details.work.statsRating?.averageRating}</span>
-              </div>
+            {/* <div className="flex gap-2 items-center justify-between text-accent">
+
               <span>{book.details.inLanguage}</span>
-            </div>
-            <div className='px-2 grid grid-cols-2 gap-y-1 gap-x-2 rounded'>
+            </div> */}
+            <div className='p-2 grid grid-cols-2 gap-y-1 gap-x-2 rounded'>
+              {book.details.inLanguage ?
+                <>
+                  <small>language: </small>
+                  <span>
+                    {book.details.inLanguage}
+                  </span>
+                </>
+                : <></>}
               {book.details.numPages ?
                 <>
                   <small>pages: </small>
@@ -98,34 +102,22 @@ export function BookArticle({ book, contributor }: { contributor?: { name: strin
                   </>
                 )
                 : <></>}
-              {contributor
+              {contributor_id
                 ? (
                   <>
                     <small>role: </small>
                     <span>
-                      {contributor.role}
+                      {book.details.contributors.map((e) => {
+                        return e._id === contributor_id ? (
+                          e.role
+                        ) : (<></>)
+                      })}
                     </span>
                   </>
                 )
                 : <></>}
             </div>
-
-            {bookRead_ids?.includes(book._id) ? (
-              <div className='flex gap-2 items-center px-3 py-0.5 rounded-md bg-teint-light text-primary-foreground fill-teint'>
-                <FaCheckDouble className='fill-teint' />
-                <small>finished</small>
-                <small className='text-xs underline underline-offset-2'>read again</small>
-              </div>
-            ) : (
-              <Btn
-                icon={<MdMarkAsUnread />}
-                onClick={() => {
-
-                }}
-                text={"read now"}
-              />
-            )}
-
+            <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
           </div>
 
         </Link>

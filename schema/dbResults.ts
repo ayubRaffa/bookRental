@@ -3,6 +3,7 @@
 import { z } from "zod"
 import { bookDetailsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./dataStored"
 import { fallback } from "@tanstack/router-zod-adapter"
+import { AuthorRole } from "./queries"
 
 
 
@@ -17,43 +18,40 @@ import { fallback } from "@tanstack/router-zod-adapter"
 // })
 
 export const BookFullDetailsSchema = z.object({
-  _id: z.any(),
-  details: bookDetailsSchema,
-  addedDate: bookSchema.shape.addedDate,
-  isCopyAvailable: z.boolean(),
-  primaryContributor: z.object({
+  book: z.object({
     _id: z.any(),
-    name: ContributorSchema.shape.name,
-    profileImageUrl: ContributorSchema.shape.profileImageUrl,
+    details: bookDetailsSchema.omit({ contributors: true }),
+    addedDate: bookSchema.shape.addedDate,
+    isCopyAvailable: z.boolean(),
+    series: z.object({
+      _id: z.any(),
+      worksLength: z.number(),
+      title: z.string()
+    }).array()
+  }),
+  contributors: z.object({
+    // _id: z.any(),
+    role: AuthorRole,
+    details: ContributorSchema.array()
   }).array(),
-  secondaryContributors: z.object({
-    _id: z.any(),
-    name: ContributorSchema.shape.name,
-    profileImageUrl: ContributorSchema.shape.profileImageUrl,
-  }).array(),
-  series: z.object({
-    _id: z.any(),
-    worksLength: z.number(),
-    title: z.string()
-  }).array()
 })
 
 export const contributorFastSearchSchema = z.object({
   _id: z.any(),
-  searchType: z.literal("contributors"),
+  searchType: z.literal("contributors").optional(),
   name: ContributorSchema.shape.name,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
 })
 
 export const ArticleBooksSchema = z.object({
   _id: z.any(),
-  searchType: z.literal("book"),
-  isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
+  searchType: z.literal("book").optional(),
+  isCopyAvailable: BookFullDetailsSchema.shape.book.shape.isCopyAvailable,
   addedDate: bookSchema.shape.addedDate,
   details: z.object({
     title: bookDetailsSchema.shape.title,
     numPages: bookDetailsSchema.shape.numPages,
-    format: bookDetailsSchema.shape.format,
+    // format: bookDetailsSchema.shape.format,
     subGenres: bookDetailsSchema.shape.subGenres,
     primaryGenres: bookDetailsSchema.shape.primaryGenres,
     publicationTime: bookDetailsSchema.shape.publicationTime,
@@ -61,6 +59,8 @@ export const ArticleBooksSchema = z.object({
     inLanguage: bookDetailsSchema.shape.inLanguage,
     reviewsCount: bookDetailsSchema.shape.reviewsCount,
     legacyId: bookDetailsSchema.shape.legacyId.optional(),
+    contributors: bookDetailsSchema.shape.contributors,
+    // primaryContributor:bookDetailsSchema.shape.primaryContributor,
     work: z.object({ statsRating: z.object({ averageRating: z.number(), ratingsCount: z.number() }).optional() }),
     bookSeries: z.object({ position: z.string() }).optional()
   })
@@ -69,8 +69,8 @@ export const ArticleBooksSchema = z.object({
 
 export const BookFastSearchSchema = z.object({
   _id: z.any(),
-  searchType: z.literal("book"),
-  isCopyAvailable: BookFullDetailsSchema.shape.isCopyAvailable,
+  searchType: z.literal("book").optional(),
+  isCopyAvailable: BookFullDetailsSchema.shape.book.shape.isCopyAvailable,
   details: z.object({
     title: bookDetailsSchema.shape.title,
     imageUrl: bookDetailsSchema.shape.imageUrl,
@@ -85,8 +85,8 @@ export const ArticleContributorSchema = z.object({
   _id: z.any(),
   name: ContributorSchema.shape.name,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,
-  webUrl: ContributorSchema.shape.webUrl.optional(),
-  legacyId: ContributorSchema.shape.legacyId.optional(),
+  // webUrl: ContributorSchema.shape.webUrl.optional(),
+  legacyId: ContributorSchema.shape.legacyId.optional().nullable(),
   searchType: z.literal("contributor")
 })
 // export const contributorScrapedDataSchema = z.object({
@@ -100,14 +100,14 @@ export const ArticleContributorSchema = z.object({
 
 export const ArticleSeriesSchema = z.intersection(
   seriesSchema,
-  z.object({ searchType: z.literal("series") })
+  z.object({ searchType: z.literal("series").optional() })
 )
 
 export const seriesFastSearchSchema = z.object({
   _id: z.any(),
   title: z.string(),
   worksCount: z.number(),
-  searchType: z.literal("series"),
+  searchType: z.literal("series").optional(),
 })
 
 
@@ -134,7 +134,6 @@ export const ContributorScrapedInfoSchema = z.object({
 
 export const ContributorFullDetailsSchema = ContributorSchema.extend({
   booksContributed: ArticleBooksSchema.array(),
-  booksWritten: ArticleBooksSchema.array()
 });
 
 export const seriesFullDetailSchema = seriesSchema.extend({

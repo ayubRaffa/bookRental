@@ -13,7 +13,7 @@ import {
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { ContributorFullDetailsSchema } from "../../schema/dbResults";
+import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 
 let c: connectReturnType;
 
@@ -41,6 +41,7 @@ const projects = {
       secondaryContributors: 1,
       primaryContributor: 1,
       reviewsCount: 1,
+      contributors: 1,
       work: {
         statsRating: {
           averageRating: 1,
@@ -179,31 +180,14 @@ export default {
 
 
   },
-  getGameDetails: async (id: string) => {
+  getBookDetails: async (id: string) => {
     const result = await c.Books.aggregate<bookFullDetails>([
       {
         $match: { _id: new ObjectId(id) }
-      }, {
-        $project: {
-          details: 1,
-          addedDate: 1,
+      },
+      {
+        $addFields: {
           isCopyAvailable,
-        }
-      },
-      {
-        $lookup: {
-          from: c.Contributors.collectionName,
-          localField: "details.secondaryContributors_ids",
-          foreignField: "_id",
-          as: "secondaryContributors",
-        },
-      },
-      {
-        $lookup: {
-          from: c.Contributors.collectionName,
-          localField: "details.primaryContributor._id",
-          foreignField: "_id",
-          as: "primaryContributor",
         },
       },
       {
@@ -217,19 +201,43 @@ export default {
           }]
         },
       },
+      { "$unwind": "$details.contributors" },
+      {
+        $lookup: {
+          from: "Contributor",
+          localField: "details.contributors._id",
+          foreignField: "_id",
+          as: "con",
+        },
+      },
+      // {
+      //   $unwind: "$azer",
+      // },
+      {
+        $group: {
+          _id: "$_id",
+          book: { $first: "$$ROOT" },
+          contributors: {
+            $push: {
+              details: "$con",
+              role: "$details.contributors.role",
+            },
+          },
+        },
+      },
+
       {
         $project: {
-          details: {
-            secondaryContributors_ids: 0, primaryContributor_id: 0
-          }
+          "book.details.contributors": 0,
+          "book.con": 0,
         }
       }
     ]).toArray()
 
     if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
 
-    // console.log("parsing BookFullDetailsSchema.array().parse(result)")
-    // BookFullDetailsSchema.array().parse(result)
+    console.log("parsing BookFullDetailsSchema.array().parse(result)")
+    BookFullDetailsSchema.array().parse(result)
 
     return result[0]
   },
@@ -244,26 +252,10 @@ export default {
       {
         $lookup: {
           from: c.Books.collectionName,
-          localField: "_id",
-          foreignField: "details.primaryContributor_id",
-          as: "booksWritten",
-          pipeline: [
-            {
-              $project: projects.BookArticle
-            },
-          ],
-        },
-      },
-      {
-        $lookup: {
-          from: c.Books.collectionName,
-          // localField: "_id",
-          // foreignField: "details.secondaryContributors",
-          // let: { value: "$_id", },
           pipeline: [
             {
               $match: {
-                "details.secondaryContributors": {
+                "details.contributors": {
                   $elemMatch: { _id },
                 },
               },
@@ -272,15 +264,17 @@ export default {
               $project: projects.BookArticle
             },
           ],
-          as: "bookContributed",
+          as: "booksContributed",
         },
       },
     ]).toArray()
 
+    console.log("🚀 ~ getContributorDetails: ~ results:", results)
+
     if (!results.length) throw new HTTPException(404)
 
     console.log("parsing ContributorSchema.array().parse(results)")
-    // ContributorFullDetailsSchema.array().parse(results)
+    ContributorFullDetailsSchema.array().parse(results)
 
     return results[0]
   },

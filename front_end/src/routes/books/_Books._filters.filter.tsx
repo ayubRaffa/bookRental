@@ -1,18 +1,15 @@
 import { FilteredBooksOptions } from '@/lib/queriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
-import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query'
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import {
   createFileRoute,
   useRouteContext,
-  useRouter,
-  useSearch,
 } from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
-import { Fragment, useContext } from 'react'
+import { Fragment } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'
 import { PostErrorComponent } from '@/ui/Error'
 import { TfiArrowRight } from 'react-icons/tfi'
-import { FaBookOpen } from 'react-icons/fa'
 import { Section } from '@/components/Section'
 import { GiBookshelf } from 'react-icons/gi'
 

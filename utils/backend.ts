@@ -63,7 +63,7 @@ export async function scrape(url: string) {
 
   await randomDelay(1000, 3000); // Add random delay before scraping
   let data = await scrapeWebsite(url);
-  data = (data.replaceAll(/\n/g, ""))
+  data = data.replaceAll(/\n/g, '')
   return data
 
 }

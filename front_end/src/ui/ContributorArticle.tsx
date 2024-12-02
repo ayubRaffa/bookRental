@@ -18,9 +18,9 @@ export function ContributorArticle({ contributor }: { contributor: contributorAr
           }}
         >
           <div className='flex flex-col'>
-            <div className='flex items-center justify-between'>
+            {/* <div className='flex items-center justify-between'>
               <small>{contributor.role}</small>
-            </div>
+            </div> */}
             <div className="h-60  w-40 relative">
               <img
                 className="rounded-l rounded-r-lg  w-full h-full shadow-lg shadow-secondary "

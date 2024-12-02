@@ -76,7 +76,7 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
 }
 
 
-function BookStats({ ratings }: { ratings: bookFullDetails["details"]["work"]["statsRating"] }) {
+function BookStats({ ratings }: { ratings: bookFullDetails["book"]["details"]["work"]["statsRating"] }) {
   const data = dataset(ratings)
   return ratings ? (
     <div className=" h-80 flex flex-col-reverse md:flex-row items-center w-full gap-6 px-4">

@@ -3,14 +3,13 @@ import {
   Link,
   Outlet,
   createRootRouteWithContext,
-  useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClient } from '@tanstack/react-query'
 import { LuLoader } from "react-icons/lu";
 // import { Aside } from '@/ui/Aside';
-import { useEffect, useState } from 'react';
+import {  useState } from 'react';
 import { useUser } from '../lib/user';
 import Navbar from '../ui/Navbar';
 import { Aside } from '../ui/Aside';
@@ -57,15 +56,15 @@ export const Route = createRootRouteWithContext<Context>()({
 
 function RootComponent() {
 
-  const { status } = useRouterState()
+  // const { status } = useRouterState()
   const [active, setActive] = useState(false)
   // const { user } = useRouteContext({ from: "/" })
 
   // console.log('user', user)
 
-  useEffect(() => {
-    setActive(false)
-  }, [status])
+  // useEffect(() => {
+  //   setActive(false)
+  // }, [status])
 
   return (
     <div className='max-w-[100vw] overscroll-none '>

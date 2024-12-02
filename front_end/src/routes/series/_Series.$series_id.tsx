@@ -1,9 +1,10 @@
+import { ReadNow } from '@/components/Btn'
 import { Section } from '@/components/Section'
 import { SeriesDetailsOptions } from '@/lib/queriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
 import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { FaBookOpen } from 'react-icons/fa'
 import { TbBooks } from 'react-icons/tb'
@@ -58,21 +59,28 @@ function Component() {
       <Section title='all series books'
         icon={<TbBooks className="opacity-50" />}
       >
-        {data.works.map(e => (
-          <div key={`data.books.${e.legacyId}`} className="flex gap-3 my-2">
-            <img src={baseUrls.imageUrl + e.img} alt="" className=' w-11' />
-            <div className='flex flex-col justify-around'>
-              <strong>{e.name}</strong>
-              {legacyIds.includes(e.legacyId) ? (<></>) : (
-                <button>
-                  <b className={"underline rounded-md text-accent px-2 py-0.5"}>
-                    request this book!
-                  </b>
-                </button>
-              )}
+        <div className={"flex flex-col sm:flex-row flex-wrap gap-x-4 gap-y-2"}>
+          {data.works.map(e => (
+            <div key={`data.books.${e.legacyId}`} className="flex gap-3 my-2 bg-primary-foreground hover:bg-primary rounded">
+              <img src={baseUrls.imageUrl + e.img} alt="" className=' w-11' />
+              <div className='flex flex-col justify-around'>
+                <strong>{e.name}</strong>
+                {legacyIds.includes(e.legacyId) ? (
+                  <ReadNow
+                    _id={data.books.find(c => c.details.legacyId === e.legacyId)?._id}
+                    bookAvailable={data.books.find(c => c.details.legacyId === e.legacyId)?.isCopyAvailable as boolean} />
+                ) : (
+                  /* //todo request book */
+                  <button>
+                    <b className={"underline  rounded-md text-accent px-2 py-0.5"}>
+                      request this book!
+                    </b>
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </Section >
     </div >
   )

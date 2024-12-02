@@ -43,6 +43,7 @@ interface user {
     logout: () => undefined,
   }
   bookRead_ids: string[]
+  bookReading_id?: string
   preferences: {
     primaryGenres: bookDetails["primaryGenres"]
   },

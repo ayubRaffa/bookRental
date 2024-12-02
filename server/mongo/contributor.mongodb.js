@@ -4,21 +4,34 @@
 
 // The current database to use.
 use("bookRentalDb")
-// const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
+const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
 
 // Search for documents in the current collection.
 db.getCollection("Contributor").aggregate([
   {
     $match: {
-      _id: new ObjectId("672a728ac725fa412c19bc20"),
+      _id: new ObjectId("674b5c766c23cd39b495ff2e"),
     },
   },
   {
     $lookup: {
-      from: "Contributor",
-      localField: "legacyId",
-      foreignField: "legacyId",
-      as: "booksWritten",
+      from: "Books",
+      // localField: "_id",
+      // foreignField: "details.secondaryContributors",
+      // let: { value: "$_id", },
+      pipeline: [
+        {
+          $match: {
+            "details.contributors": {
+              $elemMatch: { _id: new ObjectId("674b5c766c23cd39b495ff2e") },
+            },
+          },
+        },
+        // {
+        //   $project: projects.BookArticle,
+        // },
+      ],
+      as: "booksContributed",
     },
   },
 ])

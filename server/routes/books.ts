@@ -59,13 +59,20 @@ export const books = new Hono()
 
   .get("/info/:_id", zValidator("param", z.object({ _id: z.string().min(23).max(25) })), async (c) => {
     const { _id } = c.req.valid("param")
-    const results = await db.getGameDetails(_id)
+    const results = await db.getBookDetails(_id)
     return c.json(results)
   })
 
-  .get("/reviews/:legacyId",/*  zValidator("param", z.string().min(23).max(25)), */ async (c) => {
-    const id = c.req.param("legacyId")
-    const results = await goodReads.ScrapeReviews(id)
+  .get("/reviews/:legacyId", zValidator("param", z.object({ legacyId: z.string() })), async (c) => {
+    const { legacyId } = c.req.valid("param")
+    const results = await goodReads.ScrapeReviews(legacyId)
+    return c.json(results)
+  })
+
+  .get("/quotes/:quotesId", zValidator("param", z.object({ quotesId: z.string() })), async (c) => {
+    const { quotesId } = c.req.valid("param")
+    console.log("🚀 ~ .get ~ quotesId:", quotesId)
+    const results = await goodReads.ScrapeQuotes(quotesId)
     return c.json(results)
   })
 

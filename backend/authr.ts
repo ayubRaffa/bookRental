@@ -18,7 +18,8 @@ export async function getSeriesInfo(url: string) {
     .then(e => {
       let data = (e.data.replaceAll(/\n/g, "")) // decodeHtmlNumeric
       // console.log("🚀 ~ data:", data)
-      let desc = data.match(/class="u-paddingBottomSmall".*?gr-buttonAsLink u-marginLeftTiny/)[0].match(/span.*?>.*?span>/)[0]
+      let desc = data.match(/class="u-paddingBottomSmall".*?expandableHtml.*?gr-buttonAsLink u-marginLeftTiny/)
+      desc &&= desc[0].match(/span.*?>.*?span>/)[0]
         .match(/>.*?</)[0].slice(1, -1)
       console.log("🚀 ~ article ~ desc:", desc)
 
