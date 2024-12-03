@@ -12,7 +12,7 @@ export const Route = createFileRoute('/book/_book/$book_id/quotes/$q_id')({
 })
 
 function Component() {
-  const { q_id } = useParams({
+  const { q_id, book_id } = useParams({
     from: '/book/_book/$book_id/quotes/$q_id',
     select(params) {
       return params
@@ -20,7 +20,7 @@ function Component() {
   })
   const { data } = useSuspenseQuery(BookQuotesOptions(q_id))
   return (
-    <Section title={'quotes'} icon={<TbQuotes />} back>
+    <Section title={'quotes'} icon={<TbQuotes />} back={{ book_id }}>
       <div className={"flex flex-col items-stretch gap-6 "}>
         {data.map((e) => {
           return e.quote ? (

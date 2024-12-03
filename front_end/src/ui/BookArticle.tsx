@@ -5,16 +5,10 @@ import { FaShareAlt, FaStar } from 'react-icons/fa';
 import { baseUrls } from '@/utils/variables';
 import { formatDistance } from 'date-fns';
 import { IoBookmark } from 'react-icons/io5';
-import { ReadNow } from '@/components/Btn';
+import { ReadNow } from '@/components/CTA';
 
 
 export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: bookArticle }) {
-
-  // const bookRead_ids = useRouteContext({
-  //   from: "__root__", select(search) {
-  //     return search.userState[0]?.bookRead_ids
-  //   },
-  // })
 
   return (
     <>

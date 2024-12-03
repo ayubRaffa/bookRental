@@ -1,4 +1,4 @@
-import { ReadNow } from '@/components/Btn'
+import { ReadNow } from '@/components/CTA'
 import { BookDetailsOptions } from '@/lib/queriesOptions'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'

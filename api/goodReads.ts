@@ -1,6 +1,7 @@
 import axios from "axios";
 import { bookReviews, bookQuote, ContributorScrapedInfo } from "../types"
 import { scrape } from "../utils/backend";
+import { HTTPException } from 'hono/http-exception'
 
 
 export default {
@@ -58,22 +59,20 @@ export default {
           like &&= parseInt(like[0].slice(-5).trim(), 10)
         }
 
-
-        r.push({
-          quote: text as string,
-          likeCount: like
-        })
+        if (text) {
+          r.push({
+            quote: text as string,
+            likeCount: like
+          })
+        }
       })
-
-      // let author = q.match(/authorOrTitle.*?<\/span/)[0].match(/>.*?</)[0].slice(1, -1).trim()
-
-      // console.log('r', r)
+      if (!r) throw "r is empty"
       return r
 
 
     } catch (error) {
       console.log("🚀 ~ getQuotes ~ error:", error)
-      return []
+      throw new HTTPException(404, { message: "no quotes where found" })
 
     }
   },

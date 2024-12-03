@@ -21,7 +21,7 @@ export const Route = createFileRoute('/book/_book/$book_id/reviews/$legacy_id')(
 function Component() {
   const [UnFold, setUnFold] = useState<number>(0)
 
-  const { legacy_id } = useParams({
+  const { legacy_id, book_id } = useParams({
     from: '/book/_book/$book_id/reviews/$legacy_id',
     select(params) {
       return params
@@ -31,7 +31,7 @@ function Component() {
 
   return (
     <>
-      <Section back title={'reviews'} icon={<MdOutlineRateReview />}>
+      <Section back={{ book_id }} title={'reviews'} icon={<MdOutlineRateReview />}>
         <>
           {data?.map((e, i) => (
             <div className="rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b">

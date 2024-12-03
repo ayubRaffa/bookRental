@@ -28,13 +28,13 @@
 
 @layer base {
   :root {
-    --background: hsl(132, 6%, 84%);
+    --background: hsl(144, 8%, 88%);
     --foreground: hsl(202, 20%, 16%);
     /* --card: 0 0% 100%; */
     /* --card-foreground: 240 10% 3.9%; */
     /* --popover: 0 0% 100%; */
     /* --popover-foreground: 240 10% 3.9%; */
-    --primary: hsl(135, 8%, 80%);
+    --primary: hsl(135, 5%, 84%);
     --primary-foreground: hsl(132, 6%, 83%);
     --secondary: hsl(213, 18%, 22%);
     /* --secondary-foreground: 30, 2%, 16%; */
@@ -57,7 +57,7 @@
     --radius: 0.5rem;
 
     /*  * fonts */
-    --font-p: Comfortaa;
+    --font-p: BreatheFireIv;
     --font-btn: BreatheFireIv;
     --font-head: gabriela;
     --font-span: Fondamento;
@@ -225,7 +225,7 @@
 }
 .articlesContainer {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-  @apply grid gap-8 md:gap-14 grid-cols-1  sm:grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch justify-items-center mx-5 self-stretch;
+  @apply grid gap-8 md:gap-14 grid-cols-1  sm:grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch justify-items-stretch mx-5 self-stretch;
 }
 .articlesContainer2 {
   /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */

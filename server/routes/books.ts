@@ -71,7 +71,6 @@ export const books = new Hono()
 
   .get("/quotes/:quotesId", zValidator("param", z.object({ quotesId: z.string() })), async (c) => {
     const { quotesId } = c.req.valid("param")
-    console.log("🚀 ~ .get ~ quotesId:", quotesId)
     const results = await goodReads.ScrapeQuotes(quotesId)
     return c.json(results)
   })

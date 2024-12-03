@@ -20,9 +20,9 @@ function Component() {
   // const queryClient = useQueryClient()
   const [showDialog, setShowDialog] = useState(false)
 
-  const book_id = useParams({
+  const { book_id } = useParams({
     from: "/book/_book/$book_id", select(params) {
-      return params.book_id
+      return params
     },
   })
   const { data: { book } } = useSuspenseQuery(BookDetailsOptions(book_id))
@@ -131,7 +131,7 @@ function Component() {
       {/* //todo quotes count > 0 */}
       {book.details.quotesUrl ? (
         <Link
-          to={"/book/$book_id/quotes/$q_id"} params={{ book_id: book._id, q_id: book.details.quotesUrl?.replace("/work/quotes/", "") }}>
+          to={"/book/$book_id/quotes/$q_id"} params={{ book_id: book._id, q_id: book.details.quotesUrl }}>
           <Section to wrapped title={"Quotes"} icon={
             <TbQuotes />
           } />

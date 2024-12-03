@@ -4,14 +4,9 @@ import { Link, useParams } from '@tanstack/react-router';
 // import { GenresApplied } from './FiltersApplied';
 
 export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, children, title, background }:
-  { noBorder?: boolean, back?: boolean, to?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: string, title: string, children?: JSX.Element | JSX.Element[] }) {
+  { noBorder?: boolean, back?: { book_id: string }, to?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: string, title: string, children?: JSX.Element | JSX.Element[] }) {
   const [Wrap, setWrap] = useState(wrapped)
-  const { book_id } = useParams({
-    from: '/book/_book/$book_id',
-    select(params) {
-      return params
-    },
-  })
+
   return to ? (
     <div className={`${background ?? " bg-background"} self-stretch rounded-md `}>
       <div className={"[&>svg]:size-5 underline flex items-center gap-2 px-2  py-6"}>
@@ -45,7 +40,7 @@ export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, chi
         <>
           <Link
             className={` ${noWrap ? '' : 'underline'} titleBtn flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-0 translate-x-1/2 bg-inherit px-4 py-2`}
-            to={'/book/$book_id'} params={{ book_id }}>
+            to={'/book/$book_id'} params={{ book_id: back.book_id }}>
             <div className='size-4'>{icon}</div>
             <small className='whitespace-pre capitalize'>{title}</small>
             <TfiAngleDown className={`size-3 ${noWrap ? 'hidden' : ''}`} />
