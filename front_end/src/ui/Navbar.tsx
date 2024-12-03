@@ -10,7 +10,7 @@ import { FastSearchOptions } from '@/lib/queriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { baseUrls } from '@/utils/variables';
 import { useRouterState } from '@tanstack/react-router';
-
+import { Pagination } from './Pagination';
 
 const Navbar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
@@ -18,7 +18,7 @@ const Navbar = ({ active, setActive }: {
   // const [HideResults, setHideResults] = useState(true)
   const queryClient = useQueryClient()
   const { status } = useRouterState()
-  const [_, reRender] = useState(false)
+  // const [_, reRender] = useState(false)
   const [String, setString] = useState<string>("")
 
   // console.log('user', user)
@@ -82,7 +82,8 @@ const Navbar = ({ active, setActive }: {
                       <img
                         className='w-10 aspect-[10/16] rounded'
                         src={baseUrls.imageUrl + e.details.imageUrl}
-                        alt="" />
+                        alt={e.details.title}
+                      />
                       <span>{e.details.title}</span>
                       {/* {e.details.publicationTime && formatDistance(
                         e.details.publicationTime,
@@ -97,7 +98,7 @@ const Navbar = ({ active, setActive }: {
                         className="flex items-center gap-3">
                         <img
                           src={baseUrls.profileImageUrl + e.profileImageUrl}
-                          alt=""
+                          // alt={e.name}
                           className='w-10 aspect-[10/16]' />
                         <span>{e.name}</span>
                       </Link>
@@ -119,9 +120,10 @@ const Navbar = ({ active, setActive }: {
             ''}
         </div>
 
+        <div className={"hidden md:block"}>
+          <Pagination />
+        </div>
       </div>
-
-
     </nav>
   )
 }
@@ -170,7 +172,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2'>
+        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
           <CiSearch className='size-5' />
           <form.Field
             name="string"

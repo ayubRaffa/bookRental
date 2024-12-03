@@ -66,11 +66,10 @@ function Component() {
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {PrimaryGenresData.map((e) => (
           <button
-            className={` flex flex-col ${
-              user?.preferences.primaryGenres.includes(e.id)
-                ? 'activeFilter2 '
-                : 'border-border [&>.name]:text-accent'
-            }
+            className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
+              ? 'activeFilter2 '
+              : 'border-border [&>.name]:text-accent'
+              }
                       border-b rounded-md  shadow-sm p-3`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
@@ -201,7 +200,7 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
       {data.map((g) => (
         <Link
           key={`sub_genres_${g}`}
-          className={` rounded-lg py-0.5 px-2 ${subGenres?.includes(g) ? 'activeFilter' : 'border  border-border'}`}
+          className={` rounded-lg py-0.5 px-2 `}
           search={(s) => {
             return {
               ...s,
@@ -214,7 +213,7 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
           }}
           to="/books/filter"
         >
-          <small>{g}</small>
+          <small className={subGenres?.includes(g) ? 'activeFilter' : ''}>{g}</small>
         </Link>
       ))}
     </div>
@@ -236,7 +235,7 @@ function InLangSelecting({
       {data.map((g) => (
         <Link
           key={`inLang_${g}`}
-          className={` rounded-lg py-0.5 px-2 ${inLang?.includes(g) ? 'activeFilter' : 'border border-border'}`}
+          className={` rounded-lg py-0.5 px-2 `}
           search={(s) => {
             return {
               ...s,
@@ -249,7 +248,7 @@ function InLangSelecting({
           }}
           to="/books/filter"
         >
-          <small>{g}</small>
+          <small className={inLang?.includes(g) ? 'activeFilter' : ''}>{g}</small>
         </Link>
       ))}
     </div>
@@ -272,7 +271,7 @@ function CCSelecting({
       {data.map((g) => (
         <Link
           key={`CCSelecting_${g}`}
-          className={` rounded-lg py-0.5 px-2 ${copyCondition?.includes(g) ? 'activeFilter' : 'border border-border'}`}
+          className={` rounded-lg py-0.5 px-2 `}
           search={(s) => {
             return {
               ...s,
@@ -285,7 +284,7 @@ function CCSelecting({
           }}
           to="/books/filter"
         >
-          <small>{g}</small>
+          <small className={copyCondition?.includes(g) ? 'activeFilter' : ''}>{g}</small>
         </Link>
       ))}
     </div>
@@ -308,7 +307,7 @@ function PageNumSelecting({
       {data.map((g) => (
         <Link
           key={`numPages_${g}`}
-          className={` rounded-lg py-0.5 px-2 ${numPages === g[0] ? 'activeFilter' : 'border border-border'}`}
+          className={` rounded-lg py-0.5 px-2 `}
           search={(s) => {
             return {
               ...s,
@@ -317,7 +316,7 @@ function PageNumSelecting({
           }}
           to="/books/filter"
         >
-          <small>{g[1]}</small>
+          <small className={numPages === g[0] ? 'activeFilter' : 'qsdfs'}>{g[1]}</small>
         </Link>
       ))}
     </div>

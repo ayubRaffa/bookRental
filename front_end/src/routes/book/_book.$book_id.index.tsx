@@ -11,12 +11,12 @@ import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
-  component: Component,
+  component: C,
 })
 
 
 
-function Component() {
+function C() {
   // const queryClient = useQueryClient()
   const [showDialog, setShowDialog] = useState(false)
 

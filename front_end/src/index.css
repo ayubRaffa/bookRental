@@ -1,6 +1,19 @@
-@import url("https://unpkg.com/typeface-gabriela@1.1.13/index.css");
+/* @import url("https://unpkg.com/typeface-gabriela@1.1.13/index.css"); */
 @import url("https://unpkg.com/typeface-comfortaa@1.1.13/index.css");
 @import url("https://unpkg.com/typeface-nova-slim@1.1.13/index.css");
+
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
+/* Crimson Text */
+@import url("https://fonts.googleapis.com/css2?family=Bad+Script&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
+/*  "Bad Script", cursive; */
+@import url("https://fonts.googleapis.com/css2?family=Bad+Script&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Quintessential&display=swap");
+/* "Quintessential", serif; */
+@import url("https://fonts.googleapis.com/css2?family=Bad+Script&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Quintessential&family=Xanh+Mono:ital@0;1&display=swap");
+/* "Xanh Mono", monospace; */
+@import url("https://fonts.googleapis.com/css2?family=Bad+Script&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Elsie:wght@400;900&family=Quintessential&family=Xanh+Mono:ital@0;1&display=swap");
+/* "Elsie", serif; */
+@import url("https://fonts.googleapis.com/css2?family=Bad+Script&family=Bellefair&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Elsie:wght@400;900&family=Quintessential&family=Xanh+Mono:ital@0;1&display=swap");
+/* "Bellefair", serif; */
 
 @tailwind base;
 @tailwind components;
@@ -9,12 +22,20 @@
 @font-face {
   font-family: BreatheFireIv;
   /* src: url("./assets/fonts/MetalVengeanceItalic.woff2") format('woff2'); */
-  src: url("./assets/fonts/Gabriela-Regular.ttf") format("woff");
+  src: url("./assets/fonts/Gabriela-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: Fondamento;
-  src: url("./assets/fonts/Fondamento-Regular.ttf") format("woff2");
+  font-family: OleoScriptSwashCaps;
+  src: url("./assets/fonts/OleoScriptSwashCaps-Regular.ttf") format("woff2");
 }
+@font-face {
+  font-family: HerokingReg;
+  src: url("./assets/fonts/HerokingReg.woff2") format("woff2");
+}
+/*
+
+
+*/
 
 /* //*arabic fonts */
 @font-face {
@@ -23,13 +44,20 @@
 }
 @font-face {
   font-family: ar_span;
-  src: url("./assets/fonts/All-Genders-Regular-v4.woff2") format("woff2");
+  src: url("./assets/fonts/Alfl-Genders-Regular-v4.wof2") format("woff2");
 }
 
 @layer base {
   :root {
+    /*  * fonts */
+    --font-p: BreatheFireIv;
+    --font-head: Elsie;
+    --font-span: BreatheFireIv;
+    --font-q: Bad Script;
+
     --background: hsl(144, 8%, 88%);
     --foreground: hsl(202, 20%, 16%);
+    /* --foreground-light: hsla(203, 20%, 16%, 0.29); */
     /* --card: 0 0% 100%; */
     /* --card-foreground: 240 10% 3.9%; */
     /* --popover: 0 0% 100%; */
@@ -55,22 +83,16 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
-
-    /*  * fonts */
-    --font-p: BreatheFireIv;
-    --font-btn: BreatheFireIv;
-    --font-head: gabriela;
-    --font-span: Fondamento;
   }
-  .arabic {
+  /* .arabic {
     --font-head: ar_head;
     --font-span: ar_span;
-  }
-  .arabic span,
+  } */
+  /* .arabic span,
   .arabic strong,
   .arabic small {
     letter-spacing: 0.02em;
-  }
+  } */
   .dark {
     --background: hsl(240 10% 3.9%);
     --foreground: hsl(0 0% 98%);
@@ -113,7 +135,7 @@
     font-weight: 400;
   }
   h1 {
-    font-size: clamp(1.5em, calc(1.5em + 3vw), 3.5em);
+    font-size: clamp(1.5em, calc(1.5em + 2vw), 2.5em);
     font-family: var(--font-head);
     text-transform: capitalize;
     /* line-height: clamp(1em, calc(1em + 6vh), 1.3em); */
@@ -146,42 +168,31 @@
     font-weight: 500;
   }
   strong {
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     font-family: var(--font-span);
-    font-weight: 700;
+    font-weight: 900;
   }
   b {
-    font-family: var(--font-btn);
-    /* letter-spacing: var(--font-space-btn); */
+    font-family: var(--font-p);
+    /* letter-spacing: var(--font-space-p); */
     font-weight: 300;
     font-size: 1rem;
   }
   em,
-  q {
-    font-family: var(--font-span);
+  q,
+  blockquote {
+    font-family: var(--font-q);
     font-size: 10px;
   }
   span {
     font-family: var(--font-span);
-    font-size: 0.85rem;
-    line-height: 0.9rem;
-    letter-spacing: 0.07em;
-    font-weight: 600;
-  }
-  ul {
-    list-style: none;
-  }
-  li {
-    font-family: var(--font-p);
-    font-weight: 500;
-    /* letter-spacing: 0.0em; */
-  }
-  em {
-    font-style: italic;
+    /* font-size: 0.85rem; */
+    /* line-height: 0.9rem; */
+    letter-spacing: 0.05em;
+    font-weight: 400;
   }
   small {
     font-family: var(--font-span);
-    @apply text-sm opacity-70 font-light;
   }
   input,
   select {
@@ -233,7 +244,7 @@
 }
 
 .activeFilter {
-  @apply bg-accent text-primary rounded-lg;
+  @apply text-accent bg-primary font-extrabold text-base;
 }
 .activeFilter2 {
   @apply bg-accent text-primary rounded-lg;
@@ -247,5 +258,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  p {
+    @apply opacity-85;
+  }
+  small {
+    @apply text-sm opacity-70 font-light;
   }
 }

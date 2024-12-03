@@ -17,7 +17,6 @@ export default [
     ],
     max_books_per_month: 3,
     max_concurrent_books: 1,
-
     // additional_benefits: null
   },
   {
@@ -58,6 +57,21 @@ export default [
   }
 ] as plans[]
 
+export const plansInfo = {
+  plans: {
+    header: "subscription plans",
+    slogans: [
+      "books delivered, dreams unlocked",
+      "discover, read, repeat - join now",
+      "more books, less hassle",
+      "unlimited stories, one simple subscription"
+    ],
+    desc: [
+      "Discover the joy of reading with flexible plans tailored to your pace. Enjoy a world of stories delivered to your door—subscribe today and start your next adventure!",
+      "Discover endless adventures, knowledge, and inspiration with our book rental plans. Choose a subscription that fits your reading habits and enjoy access to a wide selection of books delivered right to your doorstep. From casual readers to avid book lovers, there’s a plan for everyone. Join now and start your journey through the pages of your next favorite story!"
+    ],
+  }
+}
 
 export interface plans {
   id: "basic" | "premium" | "pro",
