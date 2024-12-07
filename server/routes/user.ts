@@ -25,7 +25,7 @@ const payload = (payload: payload) => ({
   permissions: ['read', 'write'],// User's permissions
   // nbf:
 })
-const secret = Bun.env.SECRET!
+const secret = Bun.env.JWT_SECRET!
 
 export const user = new Hono()
   .put("/register", zValidator("form", userMutationSchema), async (c) => {

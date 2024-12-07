@@ -3,7 +3,7 @@ import { UpperSection } from '@/components/Upper'
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { TbWriting } from 'react-icons/tb'
 
-export const Route = createFileRoute('/Contributor/_Cont')({
+export const Route = createFileRoute('/Contributor/_contributor')({
   component: () => (
     <UpperSection>
       <Section

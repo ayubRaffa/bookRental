@@ -1,11 +1,18 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { BiHome, BiUser } from "react-icons/bi";
+import { GiBookshelf } from "react-icons/gi";
+import { MdOutlineDeleteSweep } from "react-icons/md";
 import { TfiAngleDoubleUp, TfiClose } from "react-icons/tfi";
+import { bookFullDetails } from '../../../types'
+import { baseUrls } from "@/utils/variables";
+import { useState } from "react";
 
-export function Pagination({ active, setActive }:
-  { active?: boolean, setActive?: React.Dispatch<React.SetStateAction<boolean>> }
+export function NavBar({ setActive }:
+  { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
 ) {
   return (
-    <div className="relative border from-accent bg-background md:bg-transparent md:px-0 px-8 z-20 flex flex-col md:flex-row gap-2 justify-start items-stretch h-full md:h-fit max-h-screen ">
+    <div className="relative bor der from-accent bg-background md:bg-transparent md:px-0 px-8 pb-14 z-20 flex flex-col md: flex- row gap-2 justify-start items-stretch h-full  max-h-screen ">
       <div className="flex md:flex-col justify-between py-4 md:hidden">
         <button
           onClick={() => {
@@ -24,20 +31,17 @@ export function Pagination({ active, setActive }:
 
       <div className="border-b-2 md:hidden" />
 
-      <div className="flex flex-col md:flex-row  gap-y-6 gap-x-12 px-2 [&>a]:capitalize "
+      <nav className="flex flex-col flex-wrap max-h-[25vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
       >
 
         <Link
           to="/"
-          // activeProps={{
-          //   className: 'font-bold',
-          // }}
           activeOptions={{ exact: true }}
           inactiveProps={{ className: "opacity-75" }}
-        // activeProps={{ className: `text-red-600` }}
-
-        // className='active:text-red-600'
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
         >
+          <BiHome className={"size-5 text-accent"} />
           <strong>
             Home
           </strong>
@@ -45,32 +49,102 @@ export function Pagination({ active, setActive }:
         <Link
           to="/books/filter"
           inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+
         >
+          <GiBookshelf className={"size-5 text-accent"} />
           <strong>
-            filter
+            books
           </strong>
         </Link>
         <Link
-          to="/books/search"
+          to="/user/account"
           inactiveProps={{ className: "opacity-75" }}
-          search={{ string: "سفاح الأزقة", PageNum: 1 }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
         >
+          <BiUser className={"size-5 text-accent"} />
           <strong>
-            search
+            account
           </strong>
         </Link>
-      </div>
+      </nav>
+      <SearchHistory />
+      <Link to={"/user"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+        <strong className={" underline  uppercase"}>
+          sign in
+        </strong>
+      </Link>
       <button
         type="button"
         onClick={() => {
           if (setActive)
             setActive(e => !e)
         }}
-        className="md:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-5 bg-accent from-secondary"
+        className="md:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
       >
         <TfiAngleDoubleUp className="size-7 fill-background" />
       </button>
 
+    </div >
+  )
+}
+
+
+function SearchHistory() {
+  const queryClient = useQueryClient()
+  const history = queryClient.getQueriesData<bookFullDetails>({ queryKey: ["book"] })
+  const [, setReRender] = useState(false)
+
+  if (!history.length) return <></>
+
+  return (
+    <div>
+      <small>
+        history
+      </small>
+      <div className="shadow-sm shadow-slate-500 md:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
+        {history.reverse().map((book) => (
+          <Link
+            key={`QueriedGames_${book[0][1]}`}
+            to={"/book/$book_id"}
+            params={{ book_id: book[0][1] as string }}
+            className="w-full overflow-hidden [&>div]:hover:opacity-100"
+          >
+            <div
+              style={{ backgroundImage: `url(${baseUrls.imageUrl + book[1]?.book.details.imageUrl})` }}
+              className="relative h-20 opacity-60 w-full bg-no-repeat bg-cover bg-origin-border bg-[50%_50%] flex justify-center items-center overflow-hidden
+                    [&>.invisible]:hover:visible"
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundPositionY = '50%' }}
+              onMouseMove={(e) => {
+                /* //! */// @ts-expect-error stuff
+                const a = parseInt(e.currentTarget?.style?.backgroundPositionY?.match(/\d+/)[0], 10) + e.movementX
+                e.currentTarget.style.backgroundPositionY = a > 100 ? '100%' : `${Math.abs(a) || 1}%`
+              }}
+            >
+              <div className="justify-between absolute z-10 inset-y-0 flex right-0 [&>*]:hover:scale-110 mix-blend-difference">
+                {/* // * clear */}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    queryClient.removeQueries({ queryKey: book[0], exact: true, type: 'inactive' })
+                    setReRender((r) => !r)
+                  }}
+                  className={"py-2 px-4 "}
+                >
+                  <MdOutlineDeleteSweep className="fill-white size-5" />
+                </button>
+              </div>
+              <strong className={`text-white mix-blend-difference`}>{/*    ${id === book[0][1] ? 'visible' : 'invisible'} */}
+                {book[1]?.book.details.title}
+              </strong>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   )
 }
+

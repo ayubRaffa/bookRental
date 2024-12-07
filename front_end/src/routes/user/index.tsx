@@ -6,7 +6,7 @@ import {
   useRouteContext,
 } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/user/_user/')({
+export const Route = createFileRoute('/user/')({
   component: C,
 })
 
@@ -21,9 +21,5 @@ function C() {
     return <Outlet />
   }
 
-  return status === "verifying" ? (
-    <Verify />
-  ) : (
-    <SignUp />
-  )
+  return status === 'verifying' ? <Verify /> : <SignUp />
 }

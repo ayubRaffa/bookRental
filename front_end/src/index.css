@@ -201,6 +201,9 @@
     outline: none;
     background-color: transparent;
   }
+  .glow-text {
+    text-shadow: 2px 1px 0px #e9eaee;
+  }
   .link {
     @apply text-accent underline hover:scale-[1.03];
   }

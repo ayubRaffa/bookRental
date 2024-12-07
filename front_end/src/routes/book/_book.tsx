@@ -4,9 +4,8 @@ import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { FaArrowLeft, FaBook } from 'react-icons/fa'
 
 export const Route = createFileRoute('/book/_book')({
-  component: Component
+  component: Component,
 })
-
 
 function Component() {
   return (

@@ -17,7 +17,7 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
 
   return (data) ? (
 
-    <div className='lg:w-[35rem] md:w-[30rem]  w-96 h-80'>
+    <div className='lg:w-[25rem]  w-96 h-80'>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           desc="the number of ratings  "

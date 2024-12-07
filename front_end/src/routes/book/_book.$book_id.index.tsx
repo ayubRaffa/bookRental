@@ -14,18 +14,19 @@ export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,
 })
 
-
-
 function C() {
   // const queryClient = useQueryClient()
   const [showDialog, setShowDialog] = useState(false)
 
   const { book_id } = useParams({
-    from: "/book/_book/$book_id", select(params) {
+    from: '/book/_book/$book_id',
+    select(params) {
       return params
     },
   })
-  const { data: { book } } = useSuspenseQuery(BookDetailsOptions(book_id))
+  const {
+    data: { book },
+  } = useSuspenseQuery(BookDetailsOptions(book_id))
   // console.log("🚀 ~ Component ~ book:", book)
   return (
     <div className="self-stretch">
@@ -102,10 +103,10 @@ function C() {
             <span>
               {book.details.publicationTime
                 ? format(
-                  new Date(book.details.publicationTime),
-                  'MMM do, yyyy',
-                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                )
+                    new Date(book.details.publicationTime),
+                    'MMM do, yyyy',
+                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  )
                 : '__'}
             </span>
           </div>
@@ -113,30 +114,33 @@ function C() {
       </Section>
       {book.details.reviewsCount && book.details.legacyId ? (
         <Link
-          to={"/book/$book_id/reviews/$legacy_id"} params={{ book_id: book._id, legacy_id: book.details.legacyId }}>
-          <Section to wrapped title={"reviews"} icon={
-            <MdOutlineRateReview />
-          } />
+          to={'/book/$book_id/reviews/$legacy_id'}
+          params={{ book_id: book._id, legacy_id: book.details.legacyId }}
+        >
+          <Section
+            to
+            wrapped
+            title={'reviews'}
+            icon={<MdOutlineRateReview />}
+          />
         </Link>
       ) : (
         ''
       )}
-      <Section
-        background="bg-primary"
-        title="ratings"
-        icon={<FiBarChart />}
-      >
+      <Section background="bg-primary" title="ratings" icon={<FiBarChart />}>
         <BookStats ratings={book.details.work.statsRating} />
       </Section>
       {/* //todo quotes count > 0 */}
       {book.details.quotesUrl ? (
         <Link
-          to={"/book/$book_id/quotes/$q_id"} params={{ book_id: book._id, q_id: book.details.quotesUrl }}>
-          <Section to wrapped title={"Quotes"} icon={
-            <TbQuotes />
-          } />
+          to={'/book/$book_id/quotes/$q_id'}
+          params={{ book_id: book._id, q_id: book.details.quotesUrl }}
+        >
+          <Section to wrapped title={'Quotes'} icon={<TbQuotes />} />
         </Link>
-      ) : <></>}
+      ) : (
+        <></>
+      )}
 
       <Dialog title="description" show={showDialog} setShow={setShowDialog}>
         <p

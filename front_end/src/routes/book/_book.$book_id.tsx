@@ -41,13 +41,7 @@ function Component() {
 
   return (
     <>
-      {/* <div className="fixed flex gap-3 items-center  bottom-6 left-6  z-50  [box-shadow:0_-4px_6px_#0000001a;]">
-        <button className="w-32 basis-full bg-accen t rounded-lg bg-primary">
-          <strong>send </strong>
-          <CiDeliveryTruck className="size-8" />
-        </button>
-      </div> */}
-      <div className="relative  f lex flex-col flex-wrap items-center gap-x-4 mb-20">
+      <div className="relative  flex flex-col lg:flex-row lg:items-start items-center gap-x-4 mb-20 pt-6">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
         {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
         {/* <div className="border-2 border-background rounded-2xl overflow-hidden">
@@ -58,103 +52,107 @@ function Component() {
           />
 
         </div> */}
-        <div className="flex gap-1 items-center justify-center">
-          {book.isCopyAvailable ? (
-            <>
-              <span className="text-accent">available</span>
-              <LuCheckCircle className="text-accent  size-5" />
-            </>
-          ) : (
-            <>
-              <ReadNow _id={'sdf'} bookAvailable={book.isCopyAvailable} />
+        <div className={"basis-1/2 grow "}>
+          <div className="flex gap-1 items-center justify-center">
+            {book.isCopyAvailable ? (
+              <>
+                <span className="text-accent">available</span>
+                <LuCheckCircle className="text-accent  size-5" />
+              </>
+            ) : (
+              <>
+                <ReadNow _id={'sdf'} bookAvailable={book.isCopyAvailable} />
 
-              {/* <span className="text-destructive">currently unavailable</span>
-              <LuXCircle className="text-destructive  size-5" /> */}
-            </>
-          )}
-        </div>
-        <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
-          <img
-            className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
-            src={`${baseUrls.imageUrl}${book.details?.imageUrl}`}
-            alt={book.details.title}
-          // sizes="(max-width:680px) 90vw, 33vw"
-          />
-          <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
-          <div className="absolute right-full  bottom-1 px-2 rounded-full">
-            <div className="h-full flex flex-col gap-4 items-center justify-center">
-              <button>
-                <IoBookmark className="text-accent-light size-5" />
-              </button>
-              <button>
-                <FaShareAlt className="text-accent-light size-5" />
-              </button>
+                {/* <span className="text-destructive">currently unavailable</span>
+                <LuXCircle className="text-destructive  size-5" /> */}
+              </>
+            )}
+          </div>
+          <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
+            <img
+              className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
+              src={`${baseUrls.imageUrl}${book.details?.imageUrl}`}
+              alt={book.details.title}
+            // sizes="(max-width:680px) 90vw, 33vw"
+            />
+            <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
+            <div className="absolute right-full  bottom-1 px-2 rounded-full">
+              <div className="h-full flex flex-col gap-4 items-center justify-center">
+                <button>
+                  <IoBookmark className="text-accent-light size-5" />
+                </button>
+                <button>
+                  <FaShareAlt className="text-accent-light size-5" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="flex flex-col gap-10 items-center  px-4">
-          <div className="flex flex-col gap-4 items-center  px-4">
-            <div className="text-center">
-              <h5 className="font-thin">{book.series[0]?.title}</h5>
-              <h2 className="font-bold">{book.details.title}</h2>
-              {contributors.map((e, i) => (
-                <div key={`secondaryContributors_${e.details[0]._id}`}>
-                  {i === 0 ? <small>by</small> : <small>and</small>}
-                  <Link
-                    to="/Contributor/$Cont_id"
-                    params={{ Cont_id: e.details[0]._id.toString() }}
-                    search={{ legacyId: e.details[0].legacyId ?? undefined }}
-                    className="underline underline-offset-2 px-1"
-                  >
-                    <small className="font-thin">{e.details[0].name}</small>
-                  </Link>
-                  <small className="font-thin">({e.role})</small>
+          <div className="flex flex-col gap-10 items-center  px-4">
+            <div className="flex flex-col gap-4 items-center  px-4">
+              <div className="text-center">
+                <h5 className="font-thin">{book.series[0]?.title}</h5>
+                <h2 className="font-bold">{book.details.title}</h2>
+                {contributors.map((e, i) => (
+                  <div key={`secondaryContributors_${e.details[0]._id}`}>
+                    {i === 0 ? <small>by</small> : <small>and</small>}
+                    <Link
+                      to="/Contributor/$Cont_id"
+                      params={{ Cont_id: e.details[0]._id.toString() }}
+                      search={{ legacyId: e.details[0].legacyId ?? undefined }}
+                      className="underline underline-offset-2 px-1"
+                    >
+                      <small className="font-thin">{e.details[0].name}</small>
+                    </Link>
+                    <small className="font-thin">({e.role})</small>
+                  </div>
+                ))}
+              </div>
+              <div className="flex gap-2 items-center">
+                <Stars r={book.details.work.statsRating.averageRating} />
+                <small>
+                  {Intl.NumberFormat('en', {
+                    maximumSignificantDigits: 3,
+                  }).format(book.details.work.statsRating.ratingsCount)}{' '}
+                  ratings
+                </small>
+                {/* <div>{data.isCopyAvailable ? (
+                  <span className='text-accent'>available</span>
+                ) : (
+                  <span className='text-destructive'>not available</span>
+                )}</div> */}
+                -
+                <small>
+                  {Intl.NumberFormat('en', {
+                    maximumSignificantDigits: 3,
+                  }).format(book.details.reviewsCount)}{' '}
+                  reviews
+                </small>
+              </div>
+              {book.series.map((e) => (
+                <div
+                  key={`book.series.${e._id}`}
+                  className="flex flex-col md:flex-row gap-2 items-end"
+                >
+                  {/* <small>the book number 2 in the series:</small> */}
+                  <div className="flex gap-2 items-end">
+                    <TbBooks />
+                    <Link
+                      className="underline"
+                      to="/series/$series_id"
+                      params={{ series_id: e._id }}
+                    >
+                      <span>{e.title}</span>
+                    </Link>
+                    <small className="px-1">({e.worksLength} books) </small>
+                  </div>
                 </div>
               ))}
             </div>
-            <div className="flex gap-2 items-center">
-              <Stars r={book.details.work.statsRating.averageRating} />
-              <small>
-                {Intl.NumberFormat('en', {
-                  maximumSignificantDigits: 3,
-                }).format(book.details.work.statsRating.ratingsCount)}{' '}
-                ratings
-              </small>
-              {/* <div>{data.isCopyAvailable ? (
-                <span className='text-accent'>available</span>
-              ) : (
-                <span className='text-destructive'>not available</span>
-              )}</div> */}
-              -
-              <small>
-                {Intl.NumberFormat('en', {
-                  maximumSignificantDigits: 3,
-                }).format(book.details.reviewsCount)}{' '}
-                reviews
-              </small>
-            </div>
-            {book.series.map((e) => (
-              <div
-                key={`book.series.${e._id}`}
-                className="flex flex-col md:flex-row gap-2 items-end"
-              >
-                {/* <small>the book number 2 in the series:</small> */}
-                <div className="flex gap-2 items-end">
-                  <TbBooks />
-                  <Link
-                    className="underline"
-                    to="/series/$series_id"
-                    params={{ series_id: e._id }}
-                  >
-                    <span>{e.title}</span>
-                  </Link>
-                  <small className="px-1">({e.worksLength} books) </small>
-                </div>
-              </div>
-            ))}
+            {/* // ! awards */}
+            <Awards awards={book.details.work.awardsWon} />
           </div>
-          {/* // ! awards */}
-          <Awards awards={book.details.work.awardsWon} />
+        </div>
+        <div className=" basis-1/2 grow-0 shrink">
           <Outlet />
         </div>
       </div>

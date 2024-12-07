@@ -50,7 +50,7 @@ function Component() {
   })
   const router = useRouter()
   const [user, DispatchPreference] = useRouteContext({
-    from: '/books/_books',
+    from: '/books',
     select(search) {
       return search.userState
     },
@@ -66,10 +66,11 @@ function Component() {
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {PrimaryGenresData.map((e) => (
           <button
-            className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
-              ? 'activeFilter2 '
-              : 'border-border [&>.name]:text-accent'
-              }
+            className={` flex flex-col ${
+              user?.preferences.primaryGenres.includes(e.id)
+                ? 'activeFilter2 '
+                : 'border-border [&>.name]:text-accent'
+            }
                       border-b rounded-md  shadow-sm p-3`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
@@ -213,7 +214,9 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
           }}
           to="/books/filter"
         >
-          <small className={subGenres?.includes(g) ? 'activeFilter' : ''}>{g}</small>
+          <small className={subGenres?.includes(g) ? 'activeFilter' : ''}>
+            {g}
+          </small>
         </Link>
       ))}
     </div>
@@ -248,7 +251,9 @@ function InLangSelecting({
           }}
           to="/books/filter"
         >
-          <small className={inLang?.includes(g) ? 'activeFilter' : ''}>{g}</small>
+          <small className={inLang?.includes(g) ? 'activeFilter' : ''}>
+            {g}
+          </small>
         </Link>
       ))}
     </div>
@@ -284,7 +289,9 @@ function CCSelecting({
           }}
           to="/books/filter"
         >
-          <small className={copyCondition?.includes(g) ? 'activeFilter' : ''}>{g}</small>
+          <small className={copyCondition?.includes(g) ? 'activeFilter' : ''}>
+            {g}
+          </small>
         </Link>
       ))}
     </div>
@@ -316,7 +323,9 @@ function PageNumSelecting({
           }}
           to="/books/filter"
         >
-          <small className={numPages === g[0] ? 'activeFilter' : 'qsdfs'}>{g[1]}</small>
+          <small className={numPages === g[0] ? 'activeFilter' : 'qsdfs'}>
+            {g[1]}
+          </small>
         </Link>
       ))}
     </div>

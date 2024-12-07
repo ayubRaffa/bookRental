@@ -1,10 +1,7 @@
 import { FilteredBooksOptions } from '@/lib/bookQueriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
-import {
-  createFileRoute,
-  useRouteContext,
-} from '@tanstack/react-router'
+import { createFileRoute, useRouteContext } from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { Fragment } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'

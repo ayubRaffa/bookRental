@@ -45,7 +45,7 @@ export const Route = createFileRoute('/books/_books/search')({
                     title="authors & contributors"
                     icon={<FaUserCircle className="opacity-50" />}
                   >
-                    <div className='articlesContainer'>
+                    <div className="articlesContainer">
                       <ContributorArticle
                         key={`${article._id.toString()}`}
                         contributor={article}
@@ -58,7 +58,7 @@ export const Route = createFileRoute('/books/_books/search')({
                       title="works & series"
                       icon={<MdLibraryBooks className="opacity-50" />}
                     >
-                      <div className='articlesContainer'>
+                      <div className="articlesContainer">
                         <SeriesArticle
                           key={`${article._id.toString()}`}
                           series={article}

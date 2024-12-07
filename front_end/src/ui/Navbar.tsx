@@ -10,9 +10,8 @@ import { FastSearchOptions } from '@/lib/bookQueriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { baseUrls } from '@/utils/variables';
 import { useRouterState } from '@tanstack/react-router';
-import { Pagination } from './Pagination';
 
-const Navbar = ({ active, setActive }: {
+const TopBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) => {
   // const [HideResults, setHideResults] = useState(true)
@@ -36,7 +35,7 @@ const Navbar = ({ active, setActive }: {
   } = useQuery(FastSearchOptions(String))
 
   return (
-    <nav className=" text-background  sticky top-0 py-3 px-6 z-30 bg-foreground min-h-full">
+    <div className=" text-background  sticky top-0 py-3 px-6 z-30 bg-foreground min-h-full">
       <div className='max-w-5xl mx-auto flex flex-col gap-3'>
         <div className='flex justify-between items-center gap-6 px-2'>
           <div className='flex gap-3 items-center'>
@@ -45,7 +44,7 @@ const Navbar = ({ active, setActive }: {
               onClick={() => {
                 setActive(e => !e)
               }}
-              className=""
+              className="lg:hidden"
             >
               {active
                 ? <FaTimes className="text-3xl" />
@@ -120,15 +119,15 @@ const Navbar = ({ active, setActive }: {
             ''}
         </div>
 
-        <div className={"hidden md:block"}>
+        {/* <div className={"hidden md:block"}>
           <Pagination />
-        </div>
+        </div> */}
       </div>
-    </nav>
+    </div>
   )
 }
 
-export default Navbar
+export default TopBar
 
 
 

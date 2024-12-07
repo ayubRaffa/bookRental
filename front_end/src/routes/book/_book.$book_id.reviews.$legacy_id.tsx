@@ -31,17 +31,21 @@ function Component() {
 
   return (
     <>
-      <Section back={{ book_id }} title={'reviews'} icon={<MdOutlineRateReview />}>
+      <Section
+        back={{ book_id }}
+        title={'reviews'}
+        icon={<MdOutlineRateReview />}
+      >
         <>
           {data?.map((e, i) => (
             <div className="rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b">
               <small>review {i + 1}</small>
-              <div
+              <q
                 className={`max-h-40 overflow-hidden `}
                 dangerouslySetInnerHTML={{
                   __html: DOMPurify.sanitize(e.text),
                 }}
-              ></div>
+              ></q>
               {e.text.length > 250 ? (
                 <button
                   className="self-end"

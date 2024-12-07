@@ -45,7 +45,7 @@ const apiRoutes = app.basePath("/api")
   .use(async (c, next) => {
     try {
       const jwtMiddleware = jwt({
-        secret//c.env.JWT_SECRET,
+        secret,//c.env.JWT_SECRET
       })
       await jwtMiddleware(c, next)
       return next()
