@@ -8,12 +8,14 @@ import {
   type searchParamsObject,
   type bookArticle,
   type contributorFullDetails,
-  seriesFullDetails
+  seriesFullDetails,
+  userStoredData
 } from '../../types'
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
+import { InputRegex } from "../../utils/regex";
 
 let c: connectReturnType;
 
@@ -76,14 +78,15 @@ export default {
       new HTTPException(500, { message: error?.message || "unable to connect to database" })
     }
   },
+  // ! books contributors and series
   getAllSubGenres: async () => {
     const result = await c.Books.distinct('details.subGenres',/*  { 'details.genres': { $ne: null } }, */)
-    if (!result || result.length === 0) throw new HTTPException(500)
+    if (!result?.length) throw new HTTPException(500)
     return result.sort() as string[]
   },
   getAllFormats: async () => {
     const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, *//*  { collation } */)
-    if (!result || result.length === 0) throw new HTTPException(500, { message: "database_error" })
+    if (!result?.length) throw new HTTPException(500, { message: "database_error" })
     return result.sort()
   },
   filterBooks: async (query: searchParamsObject, limit = 10) => {
@@ -459,5 +462,71 @@ export default {
     return results
 
   },
+
+  // ! user
+  findUser: async (email: string) => {
+    const results = await c.Users.find({ email }).toArray()
+    if (!results?.length) throw new HTTPException(404, { message: "no such user" })
+    return results[0]
+  },
+  getUserData: async (_id: string) => {
+    const results = await c.Users.find({ _id: new ObjectId(_id) }).toArray()
+    if (!results?.length) throw new HTTPException(404, { message: "no such user" })
+    return results[0]
+  },
+  isUserExist: async (email: string): Promise<boolean> => {
+    const [user] = await c.Users.find({ email }).project({ _id: 1 }).toArray()
+    return !!user
+  },
+  addUser: async (newUser: userStoredData) => {
+    const { acknowledged, insertedId } = await c.Users.insertOne(newUser)
+    if (!insertedId) throw new HTTPException(500)
+    return insertedId
+  },
+  updateUser: (id: string) => {
+    const filter = InputRegex('mongodb_Id').test(id) ? { _id: new ObjectId(id) } : { email: id }
+    const update = async (PipeLine: object) => {
+      const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
+        filter,
+        update,
+      )
+      if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+      if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+      if (!modifiedCount) {
+        return { modified: false }
+      }
+      if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+      return { upsertedId, modified: !upsertedId }
+    }
+    //todo
+    // const setComment = async (comment: { gameId: string, text: string }) => db({
+    //   $addToSet: {
+    //     'feedBack.comments': {
+    //     },
+    //   },
+    // })
+    // const ResetPassWord = async (p: USER['passwordReset']) => db({ $set: { passwordReset: p } })
+    // const updatePassword = async (oldPass: string, newPass: string) => db({ $set: { password: newPass } })
+    // const setFavorites = async (fav: string) => db({ $addToSet: { favorites: fav } })
+    // const DeleteFavorites = async (fav: string) => db({ $pull: { favorites: fav } })
+    // const specs = async (s: USER_SPECS) => db({ $set: { pcSpecs: s } })
+    const ValidateUser = async (v: userStoredData["validation"]) => update({ $set: v })
+    const UpdateValidationString = async (string: string) => update({ $set: { 'validation.validationString': string } })
+    const UpdatePassWordValidationString = async (string: string) => update({ $set: { 'passwordReset.randString': string } })
+    const sendNotifications = async (notify: boolean) => update({ $set: { notify } })
+    return {
+      // setComment,
+      // setFavorites,
+      // DeleteFavorites,
+      // specs,
+      // updatePassword,
+      // ResetPassWord,
+      ValidateUser,
+      sendNotifications,
+      UpdateValidationString,
+      UpdatePassWordValidationString,
+    }
+  },
+
 
 }

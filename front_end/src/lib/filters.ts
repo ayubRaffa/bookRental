@@ -1,18 +1,8 @@
-import { primaryGenres as G, sortBy as S } from '../../../schema/queries'
+import { primaryGenres, sortBy } from '../../../schema/queries'
 import { z } from 'zod'
 
-type primaryGenresSchema = z.infer<typeof G>
-// const primaryGenres: primaryGenresSchema = [
-//   "Children's-literatures",
-//   'Classic',
-//   'Crime & Mystery',
-//   'Drama',
-//   'Fiction',
-//   'Non-Fiction',
-//   'Young-readers',
-// ]
-const sortBySchema = S.array()
-export const sorting: z.infer<typeof sortBySchema> = [
+
+export const sorting: z.infer<typeof sortBy>[] = [
   "most read",
   "most reviewed",
   "rating",
@@ -22,7 +12,7 @@ export const sorting: z.infer<typeof sortBySchema> = [
 
 
 export const PrimaryGenresData: {
-  id: primaryGenresSchema[0],
+  id: z.infer<typeof primaryGenres>[0],
   name: string,
   guid: string,
   desc: string

@@ -1,4 +1,4 @@
-import { FilteredBooksOptions } from '@/lib/queriesOptions'
+import { FilteredBooksOptions } from '@/lib/bookQueriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import {

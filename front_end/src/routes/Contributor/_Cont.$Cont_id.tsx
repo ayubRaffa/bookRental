@@ -2,7 +2,7 @@
 // import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { ContributorDetailsOptions } from '../../lib/queriesOptions'
+import { ContributorDetailsOptions } from '../../lib/bookQueriesOptions'
 import { baseUrls } from '../../utils/variables'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { z } from 'zod'

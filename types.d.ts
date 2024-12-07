@@ -2,6 +2,7 @@ import { z } from "zod"
 import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./schema/dataStored"
 import { ArticleBooksSchema, ArticleContributorSchema, ArticleSearchSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
+import { userStoredDataSchema } from "./schema/user"
 
 
 // ! book types
@@ -47,6 +48,11 @@ export type articleSearchResults = (bookArticle | contributorArticle | seriesArt
 
 
 export type searchParamsObject = z.infer<typeof searchParamsObjectSchema>
+
+
+// ! user
+
+export type userStoredData =z.infer<typeof userStoredDataSchema>
 
 
 // ! error type

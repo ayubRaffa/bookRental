@@ -35,7 +35,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
       ) : status === "unavailable" && (
         <div className={"flex gap-2 justify-center"}>
           <LuXCircle className='stroke-teint' />
-          <span className={"text-xs text-teint"}>unavailable</span>
+          <span className={"text-teint"}>unavailable</span>
           <span className='text-teint  underline underline-offset-2'>join list</span>
         </div>
       )}

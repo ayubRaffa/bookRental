@@ -88,6 +88,7 @@ export const ContributorSchema = z.object({
   profileImageUrl: z.string().nullable().optional(),
   legacyId: z.string().optional().nullable(),
   webUrl: z.string().optional(),
+  totalCount:z.number()
   // booksWritten_id: z.array(z.string())
 });
 

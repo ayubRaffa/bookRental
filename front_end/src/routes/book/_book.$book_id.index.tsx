@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { FiBarChart, FiFileText, FiInfo } from 'react-icons/fi'
 import { MdOutlineRateReview } from 'react-icons/md'
 import BookStats from '@/ui/Charts'
-import { BookDetailsOptions } from '@/lib/queriesOptions'
+import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
 import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
 

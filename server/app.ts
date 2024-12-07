@@ -11,8 +11,13 @@ import {
 import db from "./mongo/db"
 import { contributor } from "./routes/contributor"
 import { series } from "./routes/series"
+import { user } from "./routes/user"
+import { secured } from "./routes/secured"
 
 const app = new Hono<Context>()
+
+const secret = Bun.env.SECRET!
+
 
 // const Cors = cors({
 //   origin: 'http://example.com',
@@ -35,28 +40,32 @@ const apiRoutes = app.basePath("/api")
   .route("/books", books)
   .route("/contributor", contributor)
   .route("/series", series)
+  .route("/user", user)
+  .basePath("/auth")
+  .use(async (c, next) => {
+    try {
+      const jwtMiddleware = jwt({
+        secret//c.env.JWT_SECRET,
+      })
+      await jwtMiddleware(c, next)
+      return next()
+    } catch (error) {
+      console.log("🚀 ~ app.use ~ error:", error)
+      throw new HTTPException(403)
+    }
+  })
 
-app.use('/auth/*', async (c, next) => {
-  try {
-    const jwtMiddleware = jwt({
-      secret: "secret key" //c.env.JWT_SECRET,
-    })
-    await jwtMiddleware(c, next)
-    return next()
-  } catch (error) {
-    console.log("🚀 ~ app.use ~ error:", error)
-    throw new HTTPException(401, { message: "lskfdj" })
-  }
-})
-app.get('/auth/page', (c, next) => {
-  const user_id = c.get('jwtPayload')
-  console.log("🚀 ~ app.get ~ user_id:", user_id)
-  if (!user_id) {
-    throw new HTTPException(401)
-  }
-  c.set("user_id", user_id)
-  return c.json({ message: "ok" })
-})
+  .route("/", secured)
+
+// app.get('/auth/page', (c, next) => {
+//   const user_id = c.get('jwtPayload')
+//   console.log("🚀 ~ app.get ~ user_id:", user_id)
+//   if (!user_id) {
+//     throw new HTTPException(401)
+//   }
+//   c.set("user_id", user_id)
+//   return c.json({ message: "ok" })
+// })
 
 // app.onError((err, e) => {
 //   if (err instanceof HTTPException) {

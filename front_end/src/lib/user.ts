@@ -1,16 +1,30 @@
 import { useState } from 'react'
 import { bookDetails } from '../../../types'
+import { z } from 'zod'
+import { userInfoSchema } from '../../../schema/user'
 
+type userInfo = z.infer<typeof userInfoSchema>
 
 export const useUser = () => useState(user)
+
 
 const user: user = {
   auth: {
     status: 'loggedOut',
     userInfo: undefined,
     login(userInfo: userInfo) {
+      if (!userInfo.token) {
+        user.auth.userInfo = undefined
+        user.auth.status = "verifying"
+      } else {
+        user.auth.userInfo = userInfo
+        user.auth.status = 'loggedIn'
+      }
+      return Object.create(user)
+    },
+    verifying(userInfo: userInfo) {
       user.auth.userInfo = userInfo
-      user.auth.status = 'loggedIn'
+      user.auth.status = "verifying"
       return Object.create(user)
     },
     logout() {
@@ -36,11 +50,19 @@ const user: user = {
 }
 
 interface user {
-  auth: {
-    status: 'loggedIn' | 'loggedOut'
-    userInfo: userInfo | undefined,
+  auth: ({
+    status: 'loggedIn'
+    userInfo: userInfo,
+  } | {
+    status: 'loggedOut'
+    userInfo: undefined,
+  } | {
+    status: 'verifying'
+    userInfo: { email: string },
+  }) & {
     login: (userInfo: userInfo) => user,
     logout: () => undefined,
+    verifying: (userInfo: userInfo) => user
   }
   bookRead_ids: string[]
   bookReading_id?: string
@@ -53,16 +75,3 @@ interface user {
 }
 
 
-interface userInfo {
-  userName: string
-  email: string
-  token: string
-  password: string
-  ageDate: string
-  userLang?: string
-  FavBooks?: string[],
-  limits?: {
-    ordersLeft: number
-    maxOrders: number
-  }
-}

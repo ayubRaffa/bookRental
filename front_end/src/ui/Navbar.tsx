@@ -6,7 +6,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { zodValidator } from '@tanstack/zod-form-adapter';
 import { z } from 'zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FastSearchOptions } from '@/lib/queriesOptions';
+import { FastSearchOptions } from '@/lib/bookQueriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { baseUrls } from '@/utils/variables';
 import { useRouterState } from '@tanstack/react-router';
@@ -158,6 +158,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
         return undefined
 
       },
+      onChangeAsyncDebounceMs: 500,
     },
     asyncDebounceMs: 500,
     validatorAdapter: zodValidator()

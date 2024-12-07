@@ -69,7 +69,24 @@ export async function scrape(url: string) {
 }
 
 
+export function generateRandomDigits(numberOFDigits: number) {
+  const min = 10 ** numberOFDigits;
+  const max = min * 10 - 1;
 
+  // Generate a random number within the range [min, max]
+  const g = Math.floor(Math.random() * (max - min + 1)) + min;
+  return g.toString()
+}
+
+export function addTime(milliseconds: number): Date {
+  // Create a new Date object to avoid mutating the original one
+  const newDate = new Date();
+
+  // Add 30 minutes (30 * 60 * 1000 milliseconds)
+  newDate.setTime(newDate.getTime() + milliseconds);
+
+  return newDate;
+}
 
 
 // Usage

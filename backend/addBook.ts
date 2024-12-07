@@ -84,7 +84,6 @@ async function BookData(webUrl: string) {
 
   const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
   const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
-  console.log("🚀 ~ awardsWon:", awardsWon)
 
   const work: work = {
     originalTitle,
@@ -151,15 +150,16 @@ async function BookData(webUrl: string) {
   }
 
   // ! contributor 1
-  const { name, profileImageUrl, legacyId: ContributorsLegacyId } = apolloState[__ref]
+  const { name, profileImageUrl, legacyId: ContributorsLegacyId, webUrl: ContributorWebUrl, works: { totalCount } } = apolloState[__ref]
 
   const primaryContributorData: contributor = {
     _id: new ObjectId(),
     name,
     profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
-    legacyId: ContributorsLegacyId.toString(),
-    // booksWritten_id: [newBook_id.toString()]
+    legacyId: ContributorsLegacyId.toString() || ContributorWebUrl.replace("https://www.goodreads.com/author/show/", "").split(".")[0],
+    totalCount
   }
+
   console.log("🚀 ~ primaryContributor:", primaryContributorData)
 
   console.log('parsing contributor')
@@ -187,14 +187,16 @@ async function BookData(webUrl: string) {
 
     const secondaryContributorsData: (contributor & { role: any })[] = secondaryContributorEdges.map((e: any) => {
       const { node: { __ref }, role: secondaryContributorRole } = e
-      const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId } = apolloState[__ref]
+      const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId, webUrl: SContributorWebUrl, works: { totalCount } } = apolloState[__ref]
       const returns: contributor & { role: any } = {
         _id: new ObjectId(),
-        legacyId: secondaryContributorsLegacyId?.toString(),
+        // legacyId: secondaryContributorsLegacyId?.toString(),
         name,
         profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
         webUrl: webUrl.replace("https://www.goodreads.com", ""),
-        role: secondaryContributorRole
+        role: secondaryContributorRole,
+        legacyId: secondaryContributorsLegacyId.toString() || SContributorWebUrl.replace("https://www.goodreads.com/author/show/", "").split(".")[0],
+        totalCount
       }
       return returns
     })
@@ -369,3 +371,8 @@ async function BookData(webUrl: string) {
 // }
 
 // console.log(await ScrapeQuotes("3258721-a-dirty-job"))
+
+
+
+
+// ScrapeContributorData("1503841._#")

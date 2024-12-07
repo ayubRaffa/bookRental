@@ -1,5 +1,5 @@
 import { PostErrorComponent } from '@/ui/Error'
-import { GenresOptions } from '@/lib/queriesOptions'
+import { GenresOptions } from '@/lib/bookQueriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import {
   createFileRoute,

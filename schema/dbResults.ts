@@ -126,10 +126,11 @@ export const FastSearchSchema = z.union([
 ]);
 
 export const ContributorScrapedInfoSchema = z.object({
-  birthDay: z.string(),
-  deathDate: z.string(),
-  website: z.string(),
-  bio: z.string(),
+  birthDay: z.string().nullable(),
+  deathDate: z.string().nullable(),
+  website: z.string().nullable(),
+  bio: z.string().nullable(),
+  bornIn: z.string().nullable()
 })
 
 export const ContributorFullDetailsSchema = ContributorSchema.extend({

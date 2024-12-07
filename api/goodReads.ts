@@ -85,19 +85,22 @@ export default {
       let deathDate: string = data.match(/deathDate.*?[^<]*/)
       deathDate &&= deathDate[0].slice(11).trim()
 
+      let bornIn = data.match(/dataTitle["']> *born *<\/div>[^<]*/i)
+      bornIn &&= bornIn[0].replace(/dataTitle["']> *born *<\/div>/i, "").trim()
+
       let website = data.match(/Website.*?<\/a/)
       website &&= website[0].match(/http.*?[^"]*/)
       website &&= website[0]
 
       let bio: string = data.match(/freeTextauthor.*?<\/span/)
-      bio &&= bio[0].slice(44, -6).replaceAll(/href=".*?"/g, 'href=""')
+      bio &&= bio[0].replace(/.*?>/, "").slice(0, -6).replaceAll(/href=['"].*?['"]/g, 'href=""')
 
       console.log({
-        birthDay: new Date(birthDay).toISOString(),
-        deathDate: new Date(deathDate).toISOString(),
+        birthDay: birthDay ? new Date(birthDay).toISOString() : null,
+        deathDate: deathDate ? new Date(deathDate).toISOString() : null,
+        bornIn,
         website,
         bio,
-
       })
 
       return {
@@ -105,7 +108,7 @@ export default {
         deathDate: new Date(deathDate).toISOString(),
         website,
         bio,
-
+        bornIn
       }
 
 
@@ -114,19 +117,7 @@ export default {
       return null
 
     }
-
-
   }
-
 }
 
 
-
-// getViews("https://www.goodreads.com/book/show/8077831")
-
-
-
-
-
-
-// getQuotes("84457524")

@@ -3,7 +3,7 @@ import { FaStar } from 'react-icons/fa'
 /* //! */// @ts-expect-error require
 import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
-import { BookReviewsOptions } from '@/lib/queriesOptions';
+import { BookReviewsOptions } from '@/lib/bookQueriesOptions';
 import Dialog from '@/components/Dialog';
 
 

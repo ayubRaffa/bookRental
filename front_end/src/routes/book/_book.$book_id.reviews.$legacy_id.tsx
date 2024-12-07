@@ -1,6 +1,6 @@
 import Dialog from '@/components/Dialog'
 import { Section } from '@/components/Section'
-import { BookReviewsOptions } from '@/lib/queriesOptions'
+import { BookReviewsOptions } from '@/lib/bookQueriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 /* //! */ // @ts-expect-error require
