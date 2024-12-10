@@ -1,36 +1,47 @@
 import { useForm } from "@tanstack/react-form"
 import { useMutation } from "@tanstack/react-query"
-import { useNavigate, useRouter } from "@tanstack/react-router"
+import { Navigate, useNavigate, useRouter } from "@tanstack/react-router"
 import { zodValidator } from "@tanstack/zod-form-adapter"
-import { BiCheck, BiUser } from "react-icons/bi"
+import { BiCheck, BiShow, BiUser } from "react-icons/bi"
 import { CiMail } from "react-icons/ci"
-import { FaTimes } from "react-icons/fa"
+import { FaPassport, FaTimes } from "react-icons/fa"
 import { GiCogLock } from "react-icons/gi"
 import { z } from "zod"
 import { password, userMutationSchema } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
 import { useRouteContext } from "@tanstack/react-router"
-import { MdEmail } from "react-icons/md"
+import { MdEmail, MdPassword } from "react-icons/md"
+import { BsEyeSlash } from "react-icons/bs"
 import { SignUpMutationFn } from "@/lib/userMutateOptions"
+import { useTranslation } from "react-i18next"
+import { useEffect, useState } from "react"
 
 const SignUp = () => {
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
   const router = useRouter()
-  const dispatch = useRouteContext({
-    from: "__root__", select(search) {
-      return search.userState[1]!
+  const { i18n: { language } } = useTranslation()
+
+  const user = useRouteContext({
+    from: '/user/_user',
+    select(search) {
+      return search.userState
     },
   })
 
   const saveUserMutation = useMutation({
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
-      if (data.status === "code_sent") {
-        dispatch((e) => {
-          return e.auth.verifying({ email: data.email, token: null })
-        })
+      if (data) {
+        if (user)
+          user.verifying({ email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null })
         router.invalidate()
       }
+    },
+    onSettled(data, error, variables, context) {
+      // console.log("🚀 ~ onSettled ~ error:", error)
+      // console.log("🚀 ~ onSettled ~ variables:", variables)
+      // console.log("🚀 ~ onSettled ~ context:", context)
+      // console.log('data', data)
     },
   })
   const form = useForm({
@@ -38,10 +49,10 @@ const SignUp = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      userLang: "ar"
+      userLang: language || "fr"
     },
     onSubmit: async ({ value: { email, password, userLang } }) => {
-      saveUserMutation.mutate({ email, password, userLang })
+      await saveUserMutation.mutateAsync({ email, password, userLang })
     },
 
     validators: {
@@ -61,9 +72,11 @@ const SignUp = () => {
 
       // },
     },
-    asyncDebounceMs: 500,
+    // asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })
+  const [ShowPassword, setShowPassword] = useState(false)
+
   return (
     <div className='basis-full'>
       <form
@@ -73,13 +86,13 @@ const SignUp = () => {
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
+        <div className=' bg-seconda ry flex flex-col justify-between gap-2 items-center py-1 px-2 rounded-lg'>
           <form.Field
             name="email"
             children={(field) => {
               return (
                 <label htmlFor="email" className="flex gap-3 items-center p-2" >
-                  <MdEmail className="text-2xl md:text-3xl shrink-0" />
+                  <BiUser className="text-2xl md:text-3xl shrink-0" />
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
@@ -97,13 +110,14 @@ const SignUp = () => {
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>
+                  {!field.state.meta.isTouched ? (
+                    <div></div>
+                  ) :
+                    field.state.meta.errors.length ? (
                       <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                    </em>
-                  ) : (
-                    <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                  )}
+                    ) : (
+                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                    )}
                 </label>
               )
             }}
@@ -113,31 +127,40 @@ const SignUp = () => {
             children={(field) => {
               return (
                 <label htmlFor="password" className="flex gap-3 items-center p-2" >
-                  <GiCogLock className="text-2xl md:text-3xl shrink-0" />
-                  <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
+                  <MdPassword className="text-2xl md:text-3xl shrink-0" />
+                  <div className={"flex flex-col grow relative"}>
+                    <div className="flex justify-between items-baseline ">
                       <small>
                         Password:
                       </small>
                     </div>
                     <input
-                      type="password"
+                      type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
                       id={"password"}
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className=' bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
+                    <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
+
+                      setShowPassword((e) => !e)
+                    }}>
+                      {ShowPassword
+                        ? <BiShow />
+                        : <BsEyeSlash />}
+                    </button>
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>
+                  {!field.state.meta.isTouched ? (
+                    <div></div>
+                  ) :
+                    field.state.meta.errors.length ? (
                       <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                    </em>
-                  ) : (
-                    <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                  )}
+                    ) : (
+                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                    )}
                 </label>
               )
             }}
@@ -147,7 +170,7 @@ const SignUp = () => {
             children={(field) => {
               return (
                 <label htmlFor="confirmPassword" className="flex gap-3 items-center p-2" >
-                  <BiUser className="text-2xl md:text-3xl shrink-0" />
+                  <MdPassword className="text-2xl md:text-3xl shrink-0" />
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
@@ -157,6 +180,7 @@ const SignUp = () => {
                     <input
                       type="password"
                       placeholder='confirmPassword...'
+                      autoComplete="new-password"
                       id={"confirmPassword"}
                       name={field.name}
                       value={field.state.value}
@@ -165,13 +189,14 @@ const SignUp = () => {
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>
+                  {!field.state.meta.isTouched ? (
+                    <div></div>
+                  ) :
+                    field.state.meta.errors.length ? (
                       <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                    </em>
-                  ) : (
-                    <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                  )}
+                    ) : (
+                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                    )}
                 </label>
               )
             }}

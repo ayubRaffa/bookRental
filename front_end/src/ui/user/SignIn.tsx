@@ -9,21 +9,22 @@ import { FaTimes } from "react-icons/fa";
 import { BiCheck } from "react-icons/bi";
 import { GiCogLock } from "react-icons/gi";
 import { TfiEmail } from "react-icons/tfi";
+import { useTranslation } from "react-i18next";
 
 const SignIn = () => {
   const router = useRouter()
-  const dispatch = useRouteContext({
-    from: "__root__", select(search) {
-      return search.userState[1]!
+  const { i18n: { language } } = useTranslation()
+
+  const user = useRouteContext({
+    from: "/user/_user", select(search) {
+      return search.userState!
     },
   })
   const UserSigninMutation = useMutation({
     mutationFn: UserSigninMutationFn,
-    onSuccess: (user) => {
-      if (user.token) {
-        dispatch((e) => {
-          return e.auth.login(user)
-        })
+    onSuccess: (newUser) => {
+      if (newUser.token) {
+        user.login(newUser)
         router.invalidate()
       }
     },
@@ -35,7 +36,7 @@ const SignIn = () => {
       password: "",
     },
     onSubmit: async ({ value }) => {
-      UserSigninMutation.mutate(value)
+      await UserSigninMutation.mutateAsync(value)
     },
 
     validators: {
@@ -82,14 +83,14 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
+                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
+                      <em>
+                        <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
+                      </em>
+                    ) : (
+                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                    )}
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>
-                      <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                    </em>
-                  ) : (
-                    <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                  )}
                 </label>
               )
             }}
@@ -116,18 +117,19 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
+                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
+                      <em>
+                        <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
+                      </em>
+                    ) : (
+                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                    )}
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>
-                      <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                    </em>
-                  ) : (
-                    <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                  )}
                 </label>
               )
             }}
           />
+
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (

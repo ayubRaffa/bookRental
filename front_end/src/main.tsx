@@ -7,11 +7,8 @@ import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } fro
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
 import "./index.css"
-import { useUser } from './lib/user'
-import i18next from 'i18next'
-import HttpApi from 'i18next-http-backend'
-import { initReactI18next } from 'react-i18next'
-import LanguageDetector from 'i18next-browser-languagedetector';
+import { user } from './lib/user'
+import Pending from './components/pending'
 
 
 // * initiate i18next
@@ -70,11 +67,10 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    userState: [undefined, undefined],
-    // dialogRef: null
+    userState: undefined,
   },
   defaultPendingComponent: () => (
-    <div>loading</div>
+    <Pending page />
   ),
   // defaultOnCatch(error, errorInfo) {
   //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
@@ -111,14 +107,15 @@ if (!rootElement.innerHTML) {
 
 
 function App() {
-  const u = useUser();
+  // const u = useUser();
+  // console.log("🚀 ~ App ~ u:", u[0])
   // const dialogRef = useRef<HTMLDialogElement>(null)
 
   // dialogRef.current?.innerHTML = <div>lkdsfj</div>
 
   return (
     <>
-      <RouterProvider router={router} context={{ userState: u, queryClient }} />
+      <RouterProvider router={router} context={{ userState: user, queryClient }} />
       {/* <dialog
         ref={dialogRef}
       >

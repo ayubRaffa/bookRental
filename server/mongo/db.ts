@@ -485,11 +485,14 @@ export default {
   },
   updateUser: (id: string) => {
     const filter = InputRegex('mongodb_Id').test(id) ? { _id: new ObjectId(id) } : { email: id }
+    console.log("🚀 ~ filter:", filter)
     const update = async (PipeLine: object) => {
+      console.log("🚀 ~ update ~ PipeLine:", PipeLine)
       const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
         filter,
         update,
       )
+      // throw "klsfdj"
       if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
       if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
       if (!modifiedCount) {
@@ -510,9 +513,9 @@ export default {
     // const setFavorites = async (fav: string) => db({ $addToSet: { favorites: fav } })
     // const DeleteFavorites = async (fav: string) => db({ $pull: { favorites: fav } })
     // const specs = async (s: USER_SPECS) => db({ $set: { pcSpecs: s } })
-    const ValidateUser = async (v: userStoredData["validation"]) => update({ $set: v })
-    const UpdateValidationString = async (string: string) => update({ $set: { 'validation.validationString': string } })
-    const UpdatePassWordValidationString = async (string: string) => update({ $set: { 'passwordReset.randString': string } })
+    const ValidateUser = async (v: userStoredData["validation"]) => update({ $set: { validation: v } })
+    // const UpdateValidationString = async (v: userStoredData["validation"]) => update({ $set: { 'validation.validationCode': string } })
+    const UpdatePassWordValidationString = async (string: string) => update({ $set: { 'validation': string } })
     const sendNotifications = async (notify: boolean) => update({ $set: { notify } })
     return {
       // setComment,
@@ -523,7 +526,7 @@ export default {
       // ResetPassWord,
       ValidateUser,
       sendNotifications,
-      UpdateValidationString,
+      // UpdateValidationString,
       UpdatePassWordValidationString,
     }
   },

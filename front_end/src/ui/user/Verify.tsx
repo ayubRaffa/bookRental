@@ -4,40 +4,60 @@ import { userMutationSchema, verifyUserMutationSchema } from "../../../../schema
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { useMutation } from "@tanstack/react-query"
 import { BiUser } from "react-icons/bi"
-import { VerifyUserMutationFn } from "@/lib/userMutateOptions"
+import { ResendUserMutationFn, VerifyUserMutationFn } from "@/lib/userMutateOptions"
+import { Section } from "@/components/Section"
+import { TfiEmail } from "react-icons/tfi"
+import { FaThumbsUp } from "react-icons/fa"
 
 const Verify = () => {
   const router = useRouter()
-  const [user, dispatch] = useRouteContext({
+  const user = useRouteContext({
     from: "__root__", select(search) {
-      return search.userState
+      return search.userState!
     },
   })
   const verifyUserMutation = useMutation({
     mutationFn: VerifyUserMutationFn,
-    onSuccess: (user) => {
-      if (user) {
-        if (dispatch)
-          dispatch((e) => {
-            return e.auth.login(user)
-          })
-        router.invalidate()
-      }
+    onSuccess: (newUser) => {
+      if (newUser) return
+      // dispatch((e) => {
+      //   return e.login(newUser)
+      // })
+      user.login(newUser)
+      router.invalidate()
+
     }
   })
+  const ResendUserMutation = useMutation({
+    mutationFn: ResendUserMutationFn,
+    onSuccess: (newUser) => {
+      if (newUser) return
+      // dispatch((e) => {
+      //   return e.login(newUser)
+      // })
+      user.login(newUser)
+      router.invalidate()
+
+    }
+  })
+
+
   const form = useForm({
     defaultValues: {
-      email: user!.auth.userInfo!.email,
+      email: user?.info?.email || "",
       verificationCode: ""
     },
     onSubmit: async ({ value }) => {
-      verifyUserMutation.mutate(value)
+      await verifyUserMutation.mutateAsync(value)
     },
-
+    onSubmitInvalid(props) {
+      return "lksjfd"
+    },
     validators: {
       onChange: verifyUserMutationSchema,
       onChangeAsync: async ({ value }) => {
-        verifyUserMutation.mutate(value)
+        if (value.email.length < 7)
+          await verifyUserMutation.mutateAsync(value)
         return undefined
       },
     },
@@ -45,15 +65,40 @@ const Verify = () => {
     validatorAdapter: zodValidator()
   })
   return (
-    <div className='basis-full'>
+    <Section title={"email verification"} icon={
+      <TfiEmail />
+    }>
+      <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
+        <h4 className="text-teint flex gap-2 items-center">
+          nicely done <FaThumbsUp />
+        </h4>
+        <div>
+          <p>
+            an email was sent to
+            <a href="mailto:" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 focus:opacity-75">
+              <span className="px-1 text-sky-500">
+                {' "'}
+                <span className="underline underline-offset-2 ">{user.info?.email}</span>
+                {'" '}
+              </span>
+            </a>
+            .
+          </p>
+          <p>
+            check your inbox and verify your account
+          </p>
+        </div>
+
+      </div>
       <form
+        className={" py-1 px-2 flex flex-col gap-4 items-stretch"}
         onSubmit={(e) => {
           e.preventDefault()
           e.stopPropagation()
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
+        <div className=' bg-primary flex justify-between gap-2 items-center rounded-lg'>
           <form.Field
             name="verificationCode"
             children={(field) => {
@@ -74,13 +119,13 @@ const Verify = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className='bg-transparent w-full text-lg text-start md:min-w-60 lg:min-w-80 '
                     />
+                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
+                      <small>{field.state.meta.errors.join(',')}</small>
+                    ) : null}
+                    {field.state.meta.isValidating ? 'Validating...' : null}
                   </div>
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>{field.state.meta.errors.join(',')}</em>
-                  ) : null}
-                  {field.state.meta.isValidating ? 'Validating...' : null}
                 </label>
               )
             }}
@@ -93,7 +138,7 @@ const Verify = () => {
                   {isSubmitting ? (
                     <small>...</small>
                   ) : (
-                    <small className='rounded p-0.5'>search</small>
+                    <small className='rounded p-0.5'>send</small>
                   )}
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
@@ -103,9 +148,24 @@ const Verify = () => {
             )}
           />
         </div>
-
+        <button
+          className={"self-start"}
+          onClick={async () => {
+            return ResendUserMutation.mutateAsync(user.info!.email)
+          }}
+        >
+          <small>send again</small>
+        </button>
+        <div className="relative">
+          <small className="">
+            couldn&apos;t find the email?
+          </small>
+          <small>
+            check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
+          </small>
+        </div>
       </form>
-    </div>
+    </Section>
   )
 }
 

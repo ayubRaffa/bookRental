@@ -49,13 +49,13 @@ function Component() {
     },
   })
   const router = useRouter()
-  const [user, DispatchPreference] = useRouteContext({
+  const user = useRouteContext({
     from: '/books',
     select(search) {
-      return search.userState
+      return search.userState!
     },
   })
-  const [fold, setFold] = useState(false)
+  // const [fold, setFold] = useState(false)
 
   return (
     <>
@@ -66,18 +66,14 @@ function Component() {
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {PrimaryGenresData.map((e) => (
           <button
-            className={` flex flex-col ${
-              user?.preferences.primaryGenres.includes(e.id)
-                ? 'activeFilter2 '
-                : 'border-border [&>.name]:text-accent'
-            }
+            className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
+              ? 'activeFilter2 '
+              : 'border-border [&>.name]:text-accent'
+              }
                       border-b rounded-md  shadow-sm p-3`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
-              if (DispatchPreference)
-                DispatchPreference((Old) => {
-                  return Old.updatePreferences('primaryGenres', e.id)
-                })
+              user.updatePreferences('primaryGenres', e.id)
               router.invalidate()
             }}
           >
@@ -103,14 +99,14 @@ function Component() {
               <Link className="underline-offset-2 underline" to="/books/filter">
                 <small>reset filters</small>
               </Link>
-              <button
+              {/* <button
                 onClick={() => {
                   setFold(true)
                 }}
                 className="underline underline-offset-2"
               >
                 <small>close</small>
-              </button>
+              </button> */}
             </div>
           </div>
 

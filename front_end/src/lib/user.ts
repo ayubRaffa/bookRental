@@ -1,71 +1,47 @@
 import { useState } from 'react'
 import { bookDetails } from '../../../types'
 import { z } from 'zod'
-import { userInfoSchema } from '../../../schema/user'
+import { userClientSchema } from '../../../schema/user'
 
-type userInfo = z.infer<typeof userInfoSchema>
+type userInfo = z.infer<typeof userClientSchema>
 
-export const useUser = () => useState(user)
+// export const useUser = () => useState(user)
 
 
-const user: user = {
-  auth: {
-    status: 'loggedOut',
-    userInfo: undefined,
-    login(userInfo: userInfo) {
-      if (!userInfo.token) {
-        user.auth.userInfo = undefined
-        user.auth.status = "verifying"
-      } else {
-        user.auth.userInfo = userInfo
-        user.auth.status = 'loggedIn'
-      }
-      return Object.create(user)
-    },
-    verifying(userInfo: userInfo) {
-      user.auth.userInfo = userInfo
-      user.auth.status = "verifying"
-      return Object.create(user)
-    },
-    logout() {
-      user.auth.userInfo = undefined
-      user.auth.status = 'loggedOut'
-      return undefined
-    },
+export const user: user = {
+  status: 'loggedOut',
+  info: undefined,
+  login(userInfo: userInfo) {
+    user.status = "loggedIn"
+    user.info = userInfo
+    // return { ...user, status: "loggedIn", userInfo }
+  },
+  verifying(userInfo: userInfo) {
+    user.status = "verifying"
+    user.info = userInfo
+    // return { ...user, status: "verifying", userInfo }
+
+  },
+  logout() {
+    return { ...user, status: "loggedOut", userInfo: undefined }
+
   },
   preferences: {
     primaryGenres: []
   },
-  bookRead_ids: [],
+  // bookRead_ids: [],
   updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => {
-    // if (user.preferences[t].includes(p)) {
-    //   user.preferences[t] = user.preferences[t].filter((it) => it !== p)
-    // } else {
-    //   user.preferences[t].push(p)
-    // }
-    console.log("🚀 ~ user.preferences.primaryGenres:", user.preferences.primaryGenres)
-    user.preferences.primaryGenres = user.preferences.primaryGenres.length ? [] : [p]
+    user.preferences.primaryGenres = [p]
     return Object.create(user)
   }
 }
 
 interface user {
-  auth: ({
-    status: 'loggedIn'
-    userInfo: userInfo,
-  } | {
-    status: 'loggedOut'
-    userInfo: undefined,
-  } | {
-    status: 'verifying'
-    userInfo: { email: string },
-  }) & {
-    login: (userInfo: userInfo) => user,
-    logout: () => undefined,
-    verifying: (userInfo: userInfo) => user
-  }
-  bookRead_ids: string[]
-  bookReading_id?: string
+  status: 'loggedIn' | 'loggedOut' | 'verifying'
+  info: userInfo | undefined,
+  login: (userInfo: userInfo) => void,
+  logout: () => user,
+  verifying: (userInfo: userInfo) => void
   preferences: {
     primaryGenres: bookDetails["primaryGenres"]
   },

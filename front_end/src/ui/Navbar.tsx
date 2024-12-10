@@ -178,11 +178,11 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
             name="string"
             children={(field) => {
               return (
-                <label htmlFor="FastSearch" className='flex flex-col gap-1 items-start self-start basis-full px-4' >
+                <label htmlFor="Fast_Search" className='flex flex-col gap-1 items-start self-start basis-full px-4' >
                   <input
                     type="text"
                     placeholder='search books, authors and series'
-                    id={"FastSearch"}
+                    id={"Fast_Search"}
                     name={field.name}
                     value={field.state.value}
                     onBlur={field.handleBlur}

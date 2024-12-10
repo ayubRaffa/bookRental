@@ -3,7 +3,6 @@ import {
   Link,
   Outlet,
   createRootRouteWithContext,
-  useRouteContext,
   useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
@@ -12,16 +11,17 @@ import { QueryClient } from '@tanstack/react-query'
 import { LuLoader } from "react-icons/lu";
 // import { Aside } from '@/ui/Aside';
 import { useEffect, useState } from 'react';
-import { useUser } from '../lib/user';
-import { Aside, AsideLG } from '../ui/Aside';
+// import { useUser } from '../lib/user';
+import { Aside } from '../ui/Aside';
 import TopBar from '../ui/Navbar';
+import { user } from '@/lib/user';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
 
 export interface Context {
   queryClient: QueryClient,
-  userState: ReturnType<typeof useUser> | [undefined, undefined],
+  userState: typeof user | undefined,
   // dialogRef: React.RefObject<HTMLDialogElement> |
 
 }
@@ -31,6 +31,9 @@ export const Route = createRootRouteWithContext<Context>()({
   onError(err) {
     console.log("🚀 ~ onError ~ err:", err.message)
 
+  },
+  loader(ctx) {
+    return ctx.context.userState
   },
   errorComponent: ({ error }) => {
     return (
@@ -60,7 +63,8 @@ function RootComponent() {
 
   const { status } = useRouterState()
   const [active, setActive] = useState(false)
-  // const { user } = useRouteContext({ from: "/" })
+  // const [user] = useLoaderData({ from: "__root__" })
+  // console.log("🚀 ~ RootComponent ~ user:", user)
 
   // console.log('user', user)
 
@@ -76,7 +80,7 @@ function RootComponent() {
         <Aside active={active} setActive={setActive} />
 
         <div className="hidden lg:block basis-48 shrink-0">
-          <AsideLG />
+          <Aside lg />
 
         </div>
         {/* <div className="border-r border-accent basis-0 grow-0"></div> */}

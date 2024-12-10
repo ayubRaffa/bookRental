@@ -1,6 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
-import { userMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
+import { userClientSchema, userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
 import { HTTPException } from 'hono/http-exception'
 
 import { sign } from 'hono/jwt'
@@ -46,6 +46,9 @@ export const user = new Hono()
     db.addUser({
       email,
       hashedPassword,
+      memberShipStatus: "inactive",
+      trust_Level: "pathfinder",
+      subscription: null,
       role: "user",
       userLang,
       validation: {
@@ -68,28 +71,53 @@ export const user = new Hono()
     console.log("🚀 ~ .post ~ email:", email)
     console.log("🚀 ~ .post ~ verificationCode:", verificationCode)
 
-    const { _id, role, validation } = await db.findUser(email)
+    const user = await db.findUser(email)
 
-    if (verificationCode !== validation.verificationCode)
+    if (verificationCode !== user.validation.verificationCode)
       throw new HTTPException(401, { message: "unable t verify user" })
 
-    if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
+    if (!user.validation.expirationDate || new Date().toISOString() > user.validation.expirationDate)
       throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email." })
 
 
+    console.log("🚀 ~ .post ~ email:", email)
     await db.updateUser(email).ValidateUser({ isValid: true })
 
 
 
 
     const token = await sign(payload({
-      _id: _id.toString(),
-      role
+      _id: user._id.toString(),
+      role: user.role
     }), secret)
 
+    const userClient = {
+      token,
+      ...user,
+      validation: undefined,
+      hashedPassword: undefined,
+      trust_Level: undefined
+
+    }
+
+    return c.json(userClient)
+  })
+  .post("/resendEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
+
+    const { email } = c.req.valid('form')
+
+    const user = await db.findUser(email)
 
 
-    return c.json({ email, token, role })
+    const verificationCode = generateRandomDigits(6)
+    db.updateUser(email).ValidateUser({
+      isValid: false,
+      expirationDate: addTime(3 * 60 * 1000).toISOString(),
+      verificationCode,
+    })
+
+
+    return c.json({ status: "code_sent", email })
   })
 
   .post("/signin", zValidator("form", UserSigninMutationSchema), async (c) => {
@@ -98,23 +126,32 @@ export const user = new Hono()
     console.log("🚀 ~ .post ~ email:", email)
     console.log("🚀 ~ .post ~ password:", password)
 
-    const { hashedPassword, validation, _id, role } = await db.findUser(email)
+    const user = await db.findUser(email)
 
-    const isMatch = await Bun.password.verify(password, hashedPassword);
+    const isMatch = await Bun.password.verify(password, user.hashedPassword);
     if (!isMatch)
       throw new HTTPException(401, { message: "password incorrect" })
 
-    if (!validation.isValid)
+    if (!user.validation.isValid)
       throw new HTTPException(401, { message: "you need to verify you account first", cause: 499 })
 
 
     const token = await sign(payload({
-      _id: _id.toString(),
-      role
+      _id: user._id.toString(),
+      role: user.role
     }), secret)
 
+    const userClient = {
+      token,
+      ...user,
+      validation: undefined,
+      hashedPassword: undefined,
+      trust_Level: undefined
 
-    return c.json({ email, token })
+    }
+
+
+    return c.json(userClient)
   })
 
 

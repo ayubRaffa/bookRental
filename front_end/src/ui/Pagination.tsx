@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { BiHome, BiUser } from "react-icons/bi";
 import { GiBookshelf } from "react-icons/gi";
-import { MdOutlineDeleteSweep } from "react-icons/md";
+import { MdClearAll, MdOutlineDeleteSweep } from "react-icons/md";
 import { TfiAngleDoubleUp, TfiClose } from "react-icons/tfi";
 import { bookFullDetails } from '../../../types'
 import { baseUrls } from "@/utils/variables";
@@ -101,9 +101,23 @@ function SearchHistory() {
 
   return (
     <div>
-      <small>
-        history
-      </small>
+      <div>
+        <small>
+          history
+        </small>
+        <button
+          className={history?.length ? 'flex items-center opacity-50 hover:opacity-100 ' : 'hidden'}
+          onClick={() => {
+            queryClient.removeQueries({ queryKey: ['book'], exact: false, type: 'inactive' })
+            setReRender((e) => !e)
+          }}
+        >
+          <small>
+            clear
+          </small>
+          <MdClearAll className="fill-white" />
+        </button>
+      </div>
       <div className="shadow-sm shadow-slate-500 md:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
         {history.reverse().map((book) => (
           <Link

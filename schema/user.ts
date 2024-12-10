@@ -2,7 +2,8 @@ import { z } from "zod";
 import { InputRegex } from "../utils/regex";
 
 export const password = z.string().regex(InputRegex("password"))
-
+const memberShipStatus = z.enum(["active", "inactive", "suspended", "pending"])
+const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfinder")
 // interface userInfo {
 //   email: string
 //   token: string | null
@@ -18,14 +19,45 @@ export const userStoredDataSchema = z.object({
   hashedPassword: password,
   // confirmPassword: password,
   userLang: z.string().optional(),
+  readingLanguages: z.string().array().optional(),
   FavBooks: z.string().array().optional(),
+  booksRead: z.string().array().optional(),
+  phoneNum: z.string().optional(),
+  booksReading: z.string().array().optional(),
   role: z.enum(["user", "admin"]),
   validation: z.object({
     isValid: z.boolean(),
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
-  })
+  }),
+  memberShipStatus,
+  subscription: z.object({
+    subscription_plan_id: z.any(),
+    subscription_start_date: z.string(),
+    subscription_end_date: z.string(),
+  }).nullable(),
+  rental_history: z.array(z.any()).optional(),
+  addresses: z.object({
+    addresses_list: z.object({
+      street1: z.string(), //"street adresses, company name",
+      street2: z.string().optional(), //"apartment, suite , unit, building, floor ets",
+      city: z.string(),
+      region: z.string(),
+      postal_code: z.string()
+    })
+    ,
+    active_address_index: z.number(),
+  }).optional(),
+  preferred_genres_ids: z.string().array().optional(),
+  profile_picture_url: z.string().optional(),
+  trust_Level
 })
+
+export const userClientSchema = userStoredDataSchema
+  .merge(z.object({
+    token: z.string().nullable(),
+  }))
+  .omit({ hashedPassword: true, validation: true, trust_Level: true })
 
 
 export const userMutationSchema = z.object({
@@ -36,7 +68,10 @@ export const userMutationSchema = z.object({
 })
 export const verifyUserMutationSchema = z.object({
   email: z.string().email(),
-  verificationCode: z.string()
+  verificationCode: z.string().length(7)
+})
+export const UserResendEmailMutationSchema = z.object({
+  email: z.string().email(),
 })
 export const UserSigninMutationSchema = z.object({
   email: z.string().email(),

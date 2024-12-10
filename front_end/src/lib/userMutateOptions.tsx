@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { userMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../../schema/user";
+import { userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../../schema/user";
 import { client, fetch } from "./hcClient";
 
 
@@ -12,8 +12,13 @@ export const VerifyUserMutationFn = (newUser: z.infer<typeof verifyUserMutationS
   fetch(async () => await client.api.user["verify"].$post({
     form: newUser
   }))
+export const ResendUserMutationFn = (email: string) =>
+  fetch(async () => await client.api.user["resendEmail"].$post({
+    form: { email }
+  }))
 
 export const UserSigninMutationFn = (user: z.infer<typeof UserSigninMutationSchema>) =>
   fetch(async () => await client.api.user["signin"].$post({
     form: user
   }))
+

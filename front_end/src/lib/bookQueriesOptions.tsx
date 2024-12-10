@@ -4,6 +4,17 @@ import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/
 import { type searchQuery, searchParamsObject } from '../../../types.js'
 import { client, fetch } from './hcClient.js'
 
+
+// export const UserDataFn = (t: string) =>
+//   queryKey: ['book', _id],
+
+export const UserDataFn = (t: string) => queryOptions({
+  queryKey: ['user', t],
+  queryFn: () => fetch(async () => await client.api.auth.$post({
+    Headers: { Authorization: `Bearer ${t}` }
+  }))
+})
+
 export const BookDetailsOptions = (_id: string) => queryOptions({
   queryKey: ['book', _id],
   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({

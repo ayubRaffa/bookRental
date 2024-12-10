@@ -13,6 +13,8 @@ import { contributor } from "./routes/contributor"
 import { series } from "./routes/series"
 import { user } from "./routes/user"
 import { secured } from "./routes/secured"
+import { zValidator } from "@hono/zod-validator"
+import { z } from "zod"
 
 const app = new Hono<Context>()
 
