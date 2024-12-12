@@ -16,16 +16,16 @@ export function Features({ opacity = '100%' }: { opacity?: string }) {
       {highlightFeatures.map((e, i) => (
         <button
           style={{ opacity }}
-        
+
           onClick={() => setFeature({ ...e })}
           className={` flex flex-col ${i === 9 ? 'activeFilter2 ' : 'border-border [&>.name]:text-accent'
             }
                   border-b rounded-md  shadow-sm p-3`}
           key={`features_${e.feature}`}
         >
-          <div className={'flex gap-2 items-center'}>
+          <div className={'flex gap-3 items-center justify-start'}>
             <e.Icon className={'fill-accent size-5 shrink-0'} />
-            <strong className="name">{e.feature}</strong>
+            <strong className="name text-start">{e.feature}</strong>
           </div>
           <small className="opacity-75 hidden font-thin whitespace-pre-wrap">
             {e.desc}

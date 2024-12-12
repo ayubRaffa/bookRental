@@ -55,4 +55,8 @@ export const baseUrls = {
 } as const
 
 
-export const verificationCode_length = 6
+export const verificationCode = {
+  _length: 6, // 6 digits
+  _age: 1000 * 60 * 5 // 5 min
+
+} as const

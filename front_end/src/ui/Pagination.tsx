@@ -7,7 +7,9 @@ import { TfiAngleDoubleUp, TfiClose } from "react-icons/tfi";
 import { bookFullDetails } from '../../../types'
 import { useState } from "react";
 import { baseUrls } from "../../../utils/constants";
-
+import { CiUnlock } from "react-icons/ci";
+import { FiUnlock } from "react-icons/fi";
+// import { LuLockKeyholeOpen } from "react-icons/lu";
 export function NavBar({ setActive }:
   { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
 ) {
@@ -31,7 +33,7 @@ export function NavBar({ setActive }:
 
       <div className="border-b-2 md:hidden" />
 
-      <nav className="flex flex-col flex-wrap max-h-[25vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
+      <nav className="flex flex-col flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
       >
 
         <Link
@@ -69,6 +71,17 @@ export function NavBar({ setActive }:
             account
           </strong>
         </Link>
+        <Link
+          to="/plans"
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <FiUnlock className={"size-5 text-accent stroke"} />
+          <strong>
+            subscription plans
+          </strong>
+        </Link>
       </nav>
       <SearchHistory />
       <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
@@ -101,21 +114,21 @@ function SearchHistory() {
 
   return (
     <div>
-      <div>
+      <div className={"flex gap-2 justify-between"}>
         <small>
           history
         </small>
         <button
-          className={history?.length ? 'flex items-center opacity-50 hover:opacity-100 ' : 'hidden'}
+          className={'flex items-center gap-2 opacity-50 hover:opacity-100 '}
           onClick={() => {
             queryClient.removeQueries({ queryKey: ['book'], exact: false, type: 'inactive' })
             setReRender((e) => !e)
           }}
         >
           <small>
-            clear
+            clear all
           </small>
-          <MdClearAll className="fill-white" />
+          <MdOutlineDeleteSweep className="" />
         </button>
       </div>
       <div className="shadow-sm shadow-slate-500 md:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">

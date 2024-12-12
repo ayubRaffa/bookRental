@@ -73,7 +73,7 @@ function RootComponent() {
     <div className='max-w-[100vw] overscroll-none '>
       <TopBar active={active} setActive={setActive} />
 
-      <div className="lg:fl ex relative min-h-screen max-w-5xl lg:max-w-max mx-auto p-4 md:p-6 lg:p-10">
+      <div className="lg:fl ex relative min-h-screen max-w-5xl mx-auto p-4 md:p-6 lg:p-10">
         <Aside active={active} setActive={setActive} />
 
         <div className="hidden lg:block basis-48 shrink-0">
@@ -81,7 +81,7 @@ function RootComponent() {
 
         </div>
         {/* <div className="border-r border-accent basis-0 grow-0"></div> */}
-        <div className="max-w-5xl self-st retch">
+        <div className="max-w-5xl">
           <Outlet />
         </div>
 

@@ -1,6 +1,5 @@
-import { UserSigninMutationFn } from "@/lib/userMutateOptions";
+import { useReactMutation, UserSigninMutationFn } from "@/lib/userMutateOptions";
 import { useForm } from "@tanstack/react-form";
-import { useMutation } from "@tanstack/react-query";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
 import { UserSigninMutationSchema } from "../../../../schema/user";
@@ -20,7 +19,7 @@ const SignIn = () => {
       return search.userState![1]!
     },
   })
-  const UserSigninMutation = useMutation({
+  const UserSigninMutation = useReactMutation({
     mutationFn: UserSigninMutationFn,
     onSuccess: (user) => {
         dispatch(old => old.login(user))

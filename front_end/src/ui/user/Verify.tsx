@@ -2,41 +2,39 @@ import { useForm } from "@tanstack/react-form"
 import { useRouteContext, useRouter } from "@tanstack/react-router"
 import { userMutationSchema, verifyUserMutationSchema } from "../../../../schema/user"
 import { zodValidator } from "@tanstack/zod-form-adapter"
-import { useMutation } from "@tanstack/react-query"
 import { BiUser } from "react-icons/bi"
-import { ResendUserMutationFn, VerifyUserMutationFn } from "@/lib/userMutateOptions"
+import { ResendUserMutationFn, useReactMutation, VerifyUserMutationFn } from "@/lib/userMutateOptions"
 import { Section } from "@/components/Section"
 import { TfiEmail } from "react-icons/tfi"
 import { FaThumbsUp } from "react-icons/fa"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { differenceInSeconds } from "date-fns"
+import { addTime } from "../../../../utils/utils"
+import Err from "@/components/errs/Err"
+import LoaderDots from "@/components/loadersMaterials/LoaderDots"
+import LoaderCercle from "@/components/loadersMaterials/LoaderCercle"
 
 const Verify = () => {
-  const router = useRouter()
   const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState!
     },
   })
-  const verifyUserMutation = useMutation({
+  const verifyUserMutation = useReactMutation({
     mutationFn: VerifyUserMutationFn,
     onSuccess: (newUser) => {
       if (dispatch)
         dispatch((e) => {
           return e.login(newUser)
         })
-      // user.login(newUser)
-      // router.invalidate()
 
-    }
+    },
+    onSettled(data, error, variables, context) {
+      console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
+
+    },
   })
-  const ResendUserMutation = useMutation({
-    mutationFn: ResendUserMutationFn,
-    onSuccess: (newUser) => {
 
-      // user.login(newUser)
-      // router.invalidate()
-
-    }
-  })
 
 
   const form = useForm({
@@ -47,25 +45,20 @@ const Verify = () => {
     onSubmit: async ({ value }) => {
       await verifyUserMutation.mutateAsync(value)
     },
-    onSubmitInvalid(props) {
-      return "lksjfd"
-    },
     validators: {
       onChange: verifyUserMutationSchema,
       onChangeAsync: async ({ value }) => {
-        if (value.email.length < 7)
-          await verifyUserMutation.mutateAsync(value)
+        await verifyUserMutation.mutateAsync(value)
         return undefined
       },
     },
-    asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })
   return (
     <Section title={"email verification"} icon={
       <TfiEmail />
     }>
-      <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
+      <div className="flex flex-col gap-6 p-4 max-w-3xl mx-auto border rounded-lg border-slate-400 border-opacity-20">
         <h4 className="text-teint flex gap-2 items-center">
           nicely done <FaThumbsUp />
         </h4>
@@ -73,7 +66,7 @@ const Verify = () => {
           <p>
             an email was sent to
             <a href="mailto:" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 focus:opacity-75">
-              <span className="px-1 text-sky-500">
+              <span className="px-1 text-accent">
                 {' "'}
                 <span className="underline underline-offset-2 ">{user!.info?.email}</span>
                 {'" '}
@@ -85,90 +78,150 @@ const Verify = () => {
             check your inbox and verify your account
           </p>
         </div>
-
-      </div>
-      <form
-        className={" py-1 px-2 flex flex-col gap-4 items-stretch"}
-        onSubmit={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          form.handleSubmit()
-        }}
-      >
-        <div className=' bg-primary flex justify-between gap-2 items-center rounded-lg'>
-          <form.Field
-            name="verificationCode"
-            children={(field) => {
-              return (
-                <label htmlFor="Code" className="flex gap-3 items-center p-2" >
-                  <BiUser className="text-2xl md:text-3xl shrink-0" />
-                  <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
-                      <small>
-                        Code:
-                      </small>
+        <form
+          className={" py-1 px-2 flex flex-col gap-4 items-stretch"}
+          onSubmit={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            form.handleSubmit()
+          }}
+        >
+          <div className=' bg-primary flex justify-between gap-2 items-center rounded-lg'>
+            <form.Field
+              name="verificationCode"
+              children={(field) => {
+                return (
+                  <label htmlFor="Code" className="flex gap-3 items-center p-2" >
+                    <BiUser className="text-2xl md:text-3xl shrink-0 fill-white" />
+                    <div className={"flex flex-col grow"}>
+                      <div className="flex justify-between items-baseline">
+                        <small>
+                          Code:
+                        </small>
+                      </div>
+                      <input
+                        type="text"
+                        placeholder='6 digits code...'
+                        id={"Code"}
+                        name={field.name}
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        className='bg-transparent w-full text-lg text-start md:min-w-60 lg:min-w-80 '
+                      />
+                      {field.state.meta.isTouched && field.state.meta.errors.length ? (
+                        <small>{field.state.meta.errors.join(',')}</small>
+                      ) : null}
+                      <em>
+                        {field.state.meta.isValidating ? 'Validating...' : null}
+                      </em>
                     </div>
-                    <input
-                      type="text"
-                      placeholder='Code...'
-                      id={"Code"}
-                      name={field.name}
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-lg text-start md:min-w-60 lg:min-w-80 '
-                    />
-                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                      <small>{field.state.meta.errors.join(',')}</small>
-                    ) : null}
-                    <em>
-                      {field.state.meta.isValidating ? 'Validating...' : null}
-                    </em>
-                  </div>
-                </label>
-              )
-            }}
-          />
-          <form.Subscribe
-            selector={(state) => [state.canSubmit, state.isSubmitting]}
-            children={([canSubmit, isSubmitting]) => (
-              <>
-                <button type="submit" disabled={!canSubmit}>
-                  {isSubmitting ? (
-                    <small>...</small>
-                  ) : (
-                    <small className='rounded p-0.5'>send</small>
-                  )}
-                </button>
-                {/* <button type="reset" onClick={() => form.reset()}>
+                  </label>
+                )
+              }}
+            />
+            <form.Subscribe
+              selector={(state) => [state.canSubmit]}
+              children={([canSubmit]) => (
+                <>
+                  <button type="submit" disabled={!canSubmit}>
+                    {(verifyUserMutation.isPending) ? (
+                      <LoaderCercle />
+                    ) : (
+                      <small className='rounded p-0.5'>send</small>
+                    )}
+                  </button>
+                  {/* <button type="reset" onClick={() => form.reset()}>
                 Reset
               </button> */}
-              </>
-            )}
-          />
-        </div>
-        {/* //todo (new Date().toTimeString() - ResendUserMutation.data.sentAt < 10) */}
-        {ResendUserMutation.isSuccess ? <small>email sent</small> : (
-          <button
-            className={"self-start"}
-            onClick={async () => {
-              return ResendUserMutation.mutateAsync(user!.info!.email)
-            }}
-          >
-            send again
-          </button>
-        )}
-        <div className="relative">
-          <small className="">
-            couldn&apos;t find the email?
-          </small>
-          <small>
-            check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
-          </small>
-        </div>
-      </form>
+                </>
+              )}
+            />
+          </div>
+          <ResendEmail />
+          <div className="relative">
+            <small className="">
+              couldn&apos;t find the email?
+              <br />
+              check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
+            </small>
+          </div>
+          {verifyUserMutation.isError ? (
+            <div>
+              <Err err={verifyUserMutation.error} />
+            </div>
+          ) : <></>}
+        </form>
+      </div>
+
     </Section >
   )
 }
 
 export default Verify
+
+
+function ResendEmail() {
+  const user = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState[0]!
+    },
+  })
+
+
+  const [SentAt, setSentAt] = useState(new Date())
+  const ResendUserMutation = useReactMutation({
+    mutationFn: ResendUserMutationFn,
+    onSuccess: (user) => {
+      setSentAt(new Date(user.sentAt))
+    }
+  })
+  const date = useMemo(() => new Date(), [ResendUserMutation.isSuccess])
+
+  const DiffInSecond = useMemo(() => {
+    return differenceInSeconds(SentAt, date)
+  }, [SentAt])
+
+  const CanResend = useMemo(() => {
+    if (ResendUserMutation.isIdle) return true
+    return !!(DiffInSecond > 30)
+  }, [DiffInSecond, ResendUserMutation.isIdle])
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      if (CanResend || DiffInSecond > 30) return clearInterval(intervalId)
+      console.count("first")
+      setSentAt((prevCount) => new Date(addTime(1000, prevCount)));
+    }, 1000);
+    return () => clearInterval(intervalId);
+  }, [CanResend]);
+
+  return (
+    <>
+      {/* //todo (new Date().toTimeString() - ResendUserMutation.data.sentAt < 10) */}
+      {ResendUserMutation.isPending
+        ? <small><LoaderDots /></small>
+        : !CanResend
+          ? (
+            <div className={"flex gap-2 justify-between"}>
+              <small className={"text-accent"}>email sent </small>
+              <small className={"px-4"}>send again in {30 - DiffInSecond} </small>
+            </div>
+          )
+          : (
+            <>
+              <button
+                className={`self-start underline text-accent`}
+                onClick={async () => {
+                  return ResendUserMutation.mutateAsync(user!.info!.email)
+                }}
+              >
+                <small>
+                  send code again
+                </small>
+              </button>
+            </>
+          )}
+    </>
+  )
+}

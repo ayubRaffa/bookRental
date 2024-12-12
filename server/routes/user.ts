@@ -7,7 +7,7 @@ import { sign } from 'hono/jwt'
 import { z } from "zod";
 import db from "../mongo/db";
 import { addTime, generateRandomDigits } from "../../utils/utils";
-import { verificationCode_length } from "../../utils/constants";
+import { verificationCode } from "../../utils/constants";
 
 // type userInfo = z.infer<typeof userInfoSchema>
 type payload = {
@@ -42,7 +42,7 @@ export const user = new Hono()
       cost: 8, // number between 4-31
     });
 
-    const verificationCode = generateRandomDigits(verificationCode_length)
+    // const verificationCode = generateRandomDigits(verificationCode)
 
     db.addUser({
       email,
@@ -54,8 +54,8 @@ export const user = new Hono()
       userLang,
       validation: {
         isValid: false,
-        expirationDate: addTime(3 * 60 * 1000).toISOString(),
-        verificationCode
+        expirationDate: addTime(verificationCode._age).toISOString(),
+        verificationCode: generateRandomDigits(verificationCode._length)
       },
 
     })
@@ -69,19 +69,16 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-    console.log("🚀 ~ .post ~ email:", email)
-    console.log("🚀 ~ .post ~ verificationCode:", verificationCode)
 
     const user = await db.findUser(email)
 
     if (verificationCode !== user.validation.verificationCode)
-      throw new HTTPException(401, { message: "unable t verify user" })
+      throw new HTTPException(401, { message: "verification code is not correct", cause: 434 })
 
     if (!user.validation.expirationDate || new Date().toISOString() > user.validation.expirationDate)
       throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email." })
 
 
-    console.log("🚀 ~ .post ~ email:", email)
     await db.updateUser(email).ValidateUser({ isValid: true })
 
 

@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, keepPreviousData, queryOptions, useQuery, } from '@tanstack/react-query'
 // import axios from 'axios'
 import { type searchQuery, searchParamsObject } from '../../../types.js'
 import { client, fetch } from './hcClient.js'
+import { customErr } from './userMutateOptions.js'
 
 
 // export const UserDataFn = (t: string) =>

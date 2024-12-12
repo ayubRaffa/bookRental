@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { verificationCode_length } from "../utils/constants";
 import { InputRegex } from "../utils/utils";
+import { verificationCode } from "../utils/constants";
 
 export const password = z.string().regex(InputRegex("password"), {
   message: "password"
@@ -75,7 +75,7 @@ export const verifyUserMutationSchema = z.object({
   email: z.string().email({
     message: "email"
   }),
-  verificationCode: z.string().length(verificationCode_length, {
+  verificationCode: z.string().length(verificationCode._length, {
     message: "verificationCode"
   })
 })

@@ -98,9 +98,9 @@ export function generateRandomDigits(numberOFDigits: number) {
   return g.toString()
 }
 
-export function addTime(milliseconds: number): Date {
+export function addTime(milliseconds: number, newDate = new Date()): Date {
   // Create a new Date object to avoid mutating the original one
-  const newDate = new Date();
+  // const newDate = new Date();
 
   // Add 30 minutes (30 * 60 * 1000 milliseconds)
   newDate.setTime(newDate.getTime() + milliseconds);

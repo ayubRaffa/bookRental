@@ -487,8 +487,8 @@ export default {
   updateUser: (id: string) => {
     const filter = InputRegex('mongodb_Id').test(id) ? { _id: new ObjectId(id) } : { email: id }
     console.log("🚀 ~ filter:", filter)
-    const update = async (PipeLine: object) => {
-      console.log("🚀 ~ update ~ PipeLine:", PipeLine)
+    const updateFn = async (update: object) => {
+      console.log("🚀 ~ update ~ PipeLine:", update)
       const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
         filter,
         update,
@@ -514,10 +514,10 @@ export default {
     // const setFavorites = async (fav: string) => db({ $addToSet: { favorites: fav } })
     // const DeleteFavorites = async (fav: string) => db({ $pull: { favorites: fav } })
     // const specs = async (s: USER_SPECS) => db({ $set: { pcSpecs: s } })
-    const ValidateUser = async (v: userStoredData["validation"]) => update({ $set: { validation: v } })
+    const ValidateUser = async (v: userStoredData["validation"]) => updateFn({ $set: { validation: v } })
     // const UpdateValidationString = async (v: userStoredData["validation"]) => update({ $set: { 'validation.validationCode': string } })
-    const UpdatePassWordValidationString = async (string: string) => update({ $set: { 'validation': string } })
-    const sendNotifications = async (notify: boolean) => update({ $set: { notify } })
+    const UpdatePassWordValidationString = async (string: string) => updateFn({ $set: { 'validation': string } })
+    const sendNotifications = async (notify: boolean) => updateFn({ $set: { notify } })
     return {
       // setComment,
       // setFavorites,
