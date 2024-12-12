@@ -4,6 +4,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import {
   createFileRoute,
   Link,
+  useLoaderData,
   useNavigate,
   useRouteContext,
   useRouter,
@@ -24,7 +25,8 @@ import { MdOutlineCategory } from 'react-icons/md'
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: Component,
-  loader({ context: { queryClient } }) {
+  loader({ context: { queryClient, userState } }) {
+    console.log("🚀 ~ loader ~ userState:", userState)
     return queryClient.ensureQueryData(GenresOptions())
   },
   errorComponent: ({ error, reset }) => {
@@ -48,14 +50,15 @@ function Component() {
       return search
     },
   })
-  const router = useRouter()
-  const user = useRouteContext({
-    from: '/books',
+  // const router = useRouter()
+  const [user, dispatch] = useRouteContext({
+    from: '/books/_books/_filters',
     select(search) {
       return search.userState!
     },
   })
   // const [fold, setFold] = useState(false)
+  // console.log('user?.preferences.primaryGenres', user.preferences?.primaryGenres)
 
   return (
     <>
@@ -66,15 +69,18 @@ function Component() {
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {PrimaryGenresData.map((e) => (
           <button
-            className={` flex flex-col ${user?.preferences.primaryGenres.includes(e.id)
+            className={` flex flex-col ${user?.preferences?.primaryGenres.includes(e.id)
               ? 'activeFilter2 '
               : 'border-border [&>.name]:text-accent'
               }
                       border-b rounded-md  shadow-sm p-3`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
-              user.updatePreferences('primaryGenres', e.id)
-              router.invalidate()
+              // if (!user) return
+              // user.updatePreferences('primaryGenres', e.id)
+              // router.invalidSate()
+              if (dispatch)
+                dispatch(old => old.updatePreferences("primaryGenres", e.id))
             }}
           >
             <strong className="name">{e.name}</strong>

@@ -6,7 +6,8 @@ import { HTTPException } from 'hono/http-exception'
 import { sign } from 'hono/jwt'
 import { z } from "zod";
 import db from "../mongo/db";
-import { addTime, generateRandomDigits } from "../../utils/backend";
+import { addTime, generateRandomDigits } from "../../utils/utils";
+import { verificationCode_length } from "../../utils/constants";
 
 // type userInfo = z.infer<typeof userInfoSchema>
 type payload = {
@@ -41,7 +42,7 @@ export const user = new Hono()
       cost: 8, // number between 4-31
     });
 
-    const verificationCode = generateRandomDigits(6)
+    const verificationCode = generateRandomDigits(verificationCode_length)
 
     db.addUser({
       email,
@@ -117,7 +118,7 @@ export const user = new Hono()
     })
 
 
-    return c.json({ status: "code_sent", email })
+    return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
   })
 
   .post("/signin", zValidator("form", UserSigninMutationSchema), async (c) => {
@@ -129,6 +130,7 @@ export const user = new Hono()
     const user = await db.findUser(email)
 
     const isMatch = await Bun.password.verify(password, user.hashedPassword);
+
     if (!isMatch)
       throw new HTTPException(401, { message: "password incorrect" })
 

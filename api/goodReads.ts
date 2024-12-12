@@ -1,6 +1,6 @@
 import axios from "axios";
 import { bookReviews, bookQuote, ContributorScrapedInfo } from "../types"
-import { scrape } from "../utils/backend";
+import { scrape } from "../utils/utils";
 import { HTTPException } from 'hono/http-exception'
 
 

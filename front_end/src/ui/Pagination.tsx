@@ -5,8 +5,8 @@ import { GiBookshelf } from "react-icons/gi";
 import { MdClearAll, MdOutlineDeleteSweep } from "react-icons/md";
 import { TfiAngleDoubleUp, TfiClose } from "react-icons/tfi";
 import { bookFullDetails } from '../../../types'
-import { baseUrls } from "@/utils/variables";
 import { useState } from "react";
+import { baseUrls } from "../../../utils/constants";
 
 export function NavBar({ setActive }:
   { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
@@ -71,7 +71,7 @@ export function NavBar({ setActive }:
         </Link>
       </nav>
       <SearchHistory />
-      <Link to={"/user"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+      <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
         <strong className={" underline  uppercase"}>
           sign in
         </strong>
@@ -121,7 +121,7 @@ function SearchHistory() {
       <div className="shadow-sm shadow-slate-500 md:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
         {history.reverse().map((book) => (
           <Link
-            key={`QueriedGames_${book[0][1]}`}
+            key={`history.${book[0][1]}`}
             to={"/book/$book_id"}
             params={{ book_id: book[0][1] as string }}
             className="w-full overflow-hidden [&>div]:hover:opacity-100"

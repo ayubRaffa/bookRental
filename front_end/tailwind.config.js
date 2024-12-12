@@ -31,9 +31,9 @@ export default {
           DEFAULT: "var(--secondary)",
           foreground: "var(--secondary-foreground)",
         },
-        muted: {
-          DEFAULT: "var(--muted)",
-          foreground: "var(--muted-foreground)",
+        valid: {
+          DEFAULT: "var(--valid)",
+          foreground: "var(--valid-foreground)",
         },
         accent: {
           DEFAULT: "var(--accent)",

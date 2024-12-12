@@ -1,14 +1,15 @@
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
-import { CACHES } from './utils/variables'
 import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
 import "./index.css"
-import { user } from './lib/user'
+import { user, useUser } from './lib/user'
 import Pending from './components/pending'
+import { CACHES } from '../../utils/constants'
+import { useEffect } from 'react'
 
 
 // * initiate i18next
@@ -67,7 +68,7 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    userState: undefined,
+    userState: [undefined, undefined],
   },
   defaultPendingComponent: () => (
     <Pending page />
@@ -107,15 +108,14 @@ if (!rootElement.innerHTML) {
 
 
 function App() {
-  // const u = useUser();
-  // console.log("🚀 ~ App ~ u:", u[0])
-  // const dialogRef = useRef<HTMLDialogElement>(null)
-
-  // dialogRef.current?.innerHTML = <div>lkdsfj</div>
-
+  const [user, dispatchUser] = useUser();
+  useEffect(() => {
+    if (user)
+      router.invalidate()
+  }, [user])
   return (
     <>
-      <RouterProvider router={router} context={{ userState: user, queryClient }} />
+      <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
       {/* <dialog
         ref={dialogRef}
       >

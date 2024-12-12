@@ -22,14 +22,14 @@ export const Route = createFileRoute('/books/_books/_filters/filter')({
   loader({
     context: {
       queryClient,
-      userState: { '0': user },
+      userState,
     },
     deps: { search },
   }) {
     return queryClient.ensureInfiniteQueryData(
       FilteredBooksOptions({
         ...search,
-        primaryGenres: user?.preferences.primaryGenres,
+        primaryGenres: userState[0]?.preferences.primaryGenres,
       }),
     )
   },

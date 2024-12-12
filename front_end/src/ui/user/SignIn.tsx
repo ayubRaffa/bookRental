@@ -12,21 +12,18 @@ import { TfiEmail } from "react-icons/tfi";
 import { useTranslation } from "react-i18next";
 
 const SignIn = () => {
-  const router = useRouter()
   const { i18n: { language } } = useTranslation()
 
-  const user = useRouteContext({
+
+  const dispatch = useRouteContext({
     from: "/user/_user", select(search) {
-      return search.userState!
+      return search.userState![1]!
     },
   })
   const UserSigninMutation = useMutation({
     mutationFn: UserSigninMutationFn,
-    onSuccess: (newUser) => {
-      if (newUser.token) {
-        user.login(newUser)
-        router.invalidate()
-      }
+    onSuccess: (user) => {
+        dispatch(old => old.login(user))
     },
   })
 
@@ -38,7 +35,6 @@ const SignIn = () => {
     onSubmit: async ({ value }) => {
       await UserSigninMutation.mutateAsync(value)
     },
-
     validators: {
       onChange: UserSigninMutationSchema,
       // onChangeAsync: async ({ value }) => {
@@ -147,6 +143,11 @@ const SignIn = () => {
               </>
             )}
           />
+        </div>
+        <div>
+          <strong className={"err"}>
+            {UserSigninMutation.isError && UserSigninMutation.error.message}
+          </strong>
         </div>
 
       </form>

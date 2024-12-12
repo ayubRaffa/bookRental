@@ -4,8 +4,8 @@ import { Navigate, useNavigate, useRouter } from "@tanstack/react-router"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiCheck, BiShow, BiUser } from "react-icons/bi"
 import { CiMail } from "react-icons/ci"
-import { FaPassport, FaTimes } from "react-icons/fa"
-import { GiCogLock } from "react-icons/gi"
+import { FaPassport, FaTimes, FaTruckLoading } from "react-icons/fa"
+import { GiArchiveRegister, GiCogLock } from "react-icons/gi"
 import { z } from "zod"
 import { password, userMutationSchema } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
@@ -15,16 +15,19 @@ import { BsEyeSlash } from "react-icons/bs"
 import { SignUpMutationFn } from "@/lib/userMutateOptions"
 import { useTranslation } from "react-i18next"
 import { useEffect, useState } from "react"
+import { Section } from "@/components/Section"
+import LoaderDots from "@/components/LoaderDots"
+import { Features } from "../ServiceFeatures"
 
 const SignUp = () => {
   // const navigate = useNavigate()
-  const router = useRouter()
+  // const router = useRouter()
   const { i18n: { language } } = useTranslation()
 
-  const user = useRouteContext({
+  const [user, dispatch] = useRouteContext({
     from: '/user/_user',
     select(search) {
-      return search.userState
+      return search.userState!
     },
   })
 
@@ -32,17 +35,17 @@ const SignUp = () => {
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
       if (data) {
-        if (user)
-          user.verifying({ email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null })
-        router.invalidate()
+        if (dispatch)
+          dispatch(old => old.verifying({ email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }))
       }
     },
     onSettled(data, error, variables, context) {
-      // console.log("🚀 ~ onSettled ~ error:", error)
-      // console.log("🚀 ~ onSettled ~ variables:", variables)
-      // console.log("🚀 ~ onSettled ~ context:", context)
-      // console.log('data', data)
+      console.log("🚀 ~ onSettled ~ error:", error)
+      console.log("🚀 ~ onSettled ~ variables:", variables)
+      console.log("🚀 ~ onSettled ~ context:", context)
+      console.log('data', data)
     },
+
   })
   const form = useForm({
     defaultValues: {
@@ -66,6 +69,16 @@ const SignUp = () => {
             });
           }
         }),
+      // onBlur: userMutationSchema.merge(z.object({ confirmPassword: password }))
+      //   .superRefine(({ confirmPassword, password }, ctx) => {
+      //     if (confirmPassword !== password) {
+      //       ctx.addIssue({
+      //         code: "custom",
+      //         message: "The passwords did not match",
+      //         path: ['confirmPassword']
+      //       });
+      //     }
+      //   }),
       // onChangeAsync: async ({ value }) => {
       // setString(value.string)
       // return undefined
@@ -78,7 +91,15 @@ const SignUp = () => {
   const [ShowPassword, setShowPassword] = useState(false)
 
   return (
-    <div className='basis-full'>
+    <Section title={"sign Up"} icon={
+      <GiArchiveRegister />
+    } >
+      <div className={"py-6"}>
+        <h3 >unlock Endless Stories!</h3>
+        <span>your gateway to a word of books, delivered to your door.</span>
+      </div>
+      <Features opacity={'75%'} />
+
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -86,13 +107,17 @@ const SignUp = () => {
           form.handleSubmit()
         }}
       >
-        <div className=' bg-seconda ry flex flex-col justify-between gap-2 items-center py-1 px-2 rounded-lg'>
+        <small className={"px-3"}>registration</small>
+        <div className='bg-primary  flex flex-col gap-2  py-1 px-2 rounded-lg'>
           <form.Field
             name="email"
+            validators={{
+              onBlur: userMutationSchema.shape.email
+            }}
             children={(field) => {
               return (
-                <label htmlFor="email" className="flex gap-3 items-center p-2" >
-                  <BiUser className="text-2xl md:text-3xl shrink-0" />
+                <label htmlFor="email" className="flex gap-3 items-center p-2 " >
+                  <BiUser className="text-2xl md:text-3xl shrink-0 fill-white" />
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
@@ -109,14 +134,15 @@ const SignUp = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
+                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
                   ) :
-                    field.state.meta.errors.length ? (
-                      <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
+                    field.state.meta.errorMap.onChange?.valueOf() ? (
+                      <FaTimes className="unchecked fill-destructive text-lg pointer-events-none" />
                     ) : (
-                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                      <BiCheck className="checked fill-valid text-2xl pointer-events-none" />
                     )}
                 </label>
               )
@@ -124,16 +150,18 @@ const SignUp = () => {
           />
           <form.Field
             name="password"
+            validators={{
+              onBlur: userMutationSchema.shape.password
+            }}
             children={(field) => {
               return (
-                <label htmlFor="password" className="flex gap-3 items-center p-2" >
-                  <MdPassword className="text-2xl md:text-3xl shrink-0" />
+                <label htmlFor="password" className="flex gap-3 items-center p-2 rounded bg-background" >
+                  <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
+
                   <div className={"flex flex-col grow relative"}>
-                    <div className="flex justify-between items-baseline ">
-                      <small>
-                        Password:
-                      </small>
-                    </div>
+                    <small>
+                      Password:
+                    </small>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
@@ -145,21 +173,21 @@ const SignUp = () => {
                       className=' bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
                     <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
-
                       setShowPassword((e) => !e)
                     }}>
                       {ShowPassword
                         ? <BiShow />
                         : <BsEyeSlash />}
                     </button>
+                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
                   ) :
-                    field.state.meta.errors.length ? (
-                      <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
+                    field.state.meta.errorMap.onChange?.valueOf() ? (
+                      <FaTimes className="unchecked fill-destructive text-lg pointer-events-none" />
                     ) : (
-                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                      <BiCheck className="checked fill-valid text-2xl pointer-events-none" />
                     )}
                 </label>
               )
@@ -167,10 +195,15 @@ const SignUp = () => {
           />
           <form.Field
             name="confirmPassword"
+            validators={{
+
+              onBlurListenTo: ["password"],
+              onChangeListenTo: ["password"]
+            }}
             children={(field) => {
               return (
-                <label htmlFor="confirmPassword" className="flex gap-3 items-center p-2" >
-                  <MdPassword className="text-2xl md:text-3xl shrink-0" />
+                <label htmlFor="confirmPassword" className="flex gap-3 items-center p-2  rounded-lg" >
+                  <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
@@ -178,7 +211,7 @@ const SignUp = () => {
                       </small>
                     </div>
                     <input
-                      type="password"
+                      type={ShowPassword ? 'text' : 'password'}
                       placeholder='confirmPassword...'
                       autoComplete="new-password"
                       id={"confirmPassword"}
@@ -188,28 +221,32 @@ const SignUp = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
+                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()} </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
                   ) :
-                    field.state.meta.errors.length ? (
-                      <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
+                    field.state.meta.errorMap.onChange?.valueOf() ? (
+                      <FaTimes className="unchecked fill-destructive text-lg pointer-events-none" />
                     ) : (
-                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
+                      <BiCheck className="checked fill-valid text-2xl pointer-events-none" />
                     )}
                 </label>
               )
             }}
           />
+          {/*  /* //todo terms & policies  */}
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <button type="submit" disabled={!canSubmit}>
+                <button
+                  className={""}
+                  type="submit" disabled={!canSubmit}>
                   {isSubmitting ? (
-                    <small>...</small>
+                    <LoaderDots />
                   ) : (
-                    <small className='rounded p-0.5'>sign up</small>
+                    <strong className='rounded p-0.5 underline'>join now</strong>
                   )}
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
@@ -221,7 +258,20 @@ const SignUp = () => {
         </div>
 
       </form>
-    </div>
+
+      {saveUserMutation.isError ? (
+        <div className={"flex flex-col py-2"}>
+          <small>
+            error :
+          </small>
+          <em className={"err"}>
+            {saveUserMutation.error.message}!
+          </em>
+        </div>
+
+      ) : <></>}
+
+    </Section>
   )
 }
 

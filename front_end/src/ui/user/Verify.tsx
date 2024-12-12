@@ -11,7 +11,7 @@ import { FaThumbsUp } from "react-icons/fa"
 
 const Verify = () => {
   const router = useRouter()
-  const user = useRouteContext({
+  const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState!
     },
@@ -19,24 +19,21 @@ const Verify = () => {
   const verifyUserMutation = useMutation({
     mutationFn: VerifyUserMutationFn,
     onSuccess: (newUser) => {
-      if (newUser) return
-      // dispatch((e) => {
-      //   return e.login(newUser)
-      // })
-      user.login(newUser)
-      router.invalidate()
+      if (dispatch)
+        dispatch((e) => {
+          return e.login(newUser)
+        })
+      // user.login(newUser)
+      // router.invalidate()
 
     }
   })
   const ResendUserMutation = useMutation({
     mutationFn: ResendUserMutationFn,
     onSuccess: (newUser) => {
-      if (newUser) return
-      // dispatch((e) => {
-      //   return e.login(newUser)
-      // })
-      user.login(newUser)
-      router.invalidate()
+
+      // user.login(newUser)
+      // router.invalidate()
 
     }
   })
@@ -78,7 +75,7 @@ const Verify = () => {
             <a href="mailto:" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 focus:opacity-75">
               <span className="px-1 text-sky-500">
                 {' "'}
-                <span className="underline underline-offset-2 ">{user.info?.email}</span>
+                <span className="underline underline-offset-2 ">{user!.info?.email}</span>
                 {'" '}
               </span>
             </a>
@@ -124,7 +121,9 @@ const Verify = () => {
                     {field.state.meta.isTouched && field.state.meta.errors.length ? (
                       <small>{field.state.meta.errors.join(',')}</small>
                     ) : null}
-                    {field.state.meta.isValidating ? 'Validating...' : null}
+                    <em>
+                      {field.state.meta.isValidating ? 'Validating...' : null}
+                    </em>
                   </div>
                 </label>
               )
@@ -148,14 +147,17 @@ const Verify = () => {
             )}
           />
         </div>
-        <button
-          className={"self-start"}
-          onClick={async () => {
-            return ResendUserMutation.mutateAsync(user.info!.email)
-          }}
-        >
-          <small>send again</small>
-        </button>
+        {/* //todo (new Date().toTimeString() - ResendUserMutation.data.sentAt < 10) */}
+        {ResendUserMutation.isSuccess ? <small>email sent</small> : (
+          <button
+            className={"self-start"}
+            onClick={async () => {
+              return ResendUserMutation.mutateAsync(user!.info!.email)
+            }}
+          >
+            send again
+          </button>
+        )}
         <div className="relative">
           <small className="">
             couldn&apos;t find the email?
@@ -165,7 +167,7 @@ const Verify = () => {
           </small>
         </div>
       </form>
-    </Section>
+    </Section >
   )
 }
 

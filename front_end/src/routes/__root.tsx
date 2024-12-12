@@ -14,14 +14,15 @@ import { useEffect, useState } from 'react';
 // import { useUser } from '../lib/user';
 import { Aside } from '../ui/Aside';
 import TopBar from '../ui/Navbar';
-import { user } from '@/lib/user';
+import { user, useUser } from '@/lib/user';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
 
 export interface Context {
   queryClient: QueryClient,
-  userState: typeof user | undefined,
+  userState: ReturnType<typeof useUser> | [undefined, undefined],
+  // userState: typeof user | undefined,
   // dialogRef: React.RefObject<HTMLDialogElement> |
 
 }
@@ -63,10 +64,6 @@ function RootComponent() {
 
   const { status } = useRouterState()
   const [active, setActive] = useState(false)
-  // const [user] = useLoaderData({ from: "__root__" })
-  // console.log("🚀 ~ RootComponent ~ user:", user)
-
-  // console.log('user', user)
 
   useEffect(() => {
     setActive(false)

@@ -4,20 +4,20 @@ import { LuXCircle } from "react-icons/lu"
 import { MdOutlinePinDrop } from "react-icons/md"
 
 export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: string }) => {
-  const { bookRead_ids, bookReading_id } = useRouteContext({
+  const user = useRouteContext({
     from: "__root__", select(search) {
       return search.userState[0]!
     },
   })
   const status = !bookAvailable
     ? "unavailable"
-    : bookRead_ids.includes(_id)
+    : user.info?.booksRead?.includes(_id)
       ? "wasRead"
-      : bookReading_id === _id
+      : user.info?.booksReading?.includes(_id)
         ? "reading"
         : "available"
   return (
-    <Link to={"."} params={{ _id }} >
+    <Link to={"/user/account"} params={{ _id }} >
       {status === "available" ? (
         <div className='link hover:bg-primary hover:text-accent flex gap-2 items-center px-3 py-0.5 rounded-md bg-secondary text-background'>
           <MdOutlinePinDrop />

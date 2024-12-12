@@ -8,8 +8,8 @@ import { z } from 'zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FastSearchOptions } from '@/lib/bookQueriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
-import { baseUrls } from '@/utils/variables';
 import { useRouterState } from '@tanstack/react-router';
+import { baseUrls } from '../../../utils/constants';
 
 const TopBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>

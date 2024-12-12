@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
-import { decodeHtmlNumeric, later, readLine, scrape } from "../utils/backend";
+import { decodeHtmlNumeric, later, readLine, scrape } from "../utils/utils";
 import {
   type book,
   type contributor,

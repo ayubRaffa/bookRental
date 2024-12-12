@@ -2,12 +2,12 @@ import { ReadNow } from '@/components/CTA'
 import { Section } from '@/components/Section'
 import { SeriesDetailsOptions } from '@/lib/bookQueriesOptions'
 import { BookArticle } from '@/ui/BookArticle'
-import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { FaBookOpen } from 'react-icons/fa'
 import { TbBooks } from 'react-icons/tb'
+import { baseUrls } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/series/_series/$series_id')({
   component: Component,

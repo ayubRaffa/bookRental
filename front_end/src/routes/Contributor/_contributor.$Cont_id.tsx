@@ -1,17 +1,15 @@
 // import { ContributorDetailsOptions } from '@/lib/queriesOptions'
-// import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { ContributorDetailsOptions } from '../../lib/bookQueriesOptions'
-import { baseUrls } from '../../utils/variables'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { z } from 'zod'
 import { Section } from '@/components/Section'
-import { TbBooks, TbWriting } from 'react-icons/tb'
 import { Fragment } from 'react'
 import { BookArticle } from '@/ui/BookArticle'
 import { FaBook, FaUserCircle } from 'react-icons/fa'
 import { format } from 'date-fns'
+import { baseUrls } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/Contributor/_contributor/$Cont_id')({
   component: Component,

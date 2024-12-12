@@ -1,7 +1,10 @@
 import { z } from "zod";
-import { InputRegex } from "../utils/regex";
+import { verificationCode_length } from "../utils/constants";
+import { InputRegex } from "../utils/utils";
 
-export const password = z.string().regex(InputRegex("password"))
+export const password = z.string().regex(InputRegex("password"), {
+  message: "password"
+})
 const memberShipStatus = z.enum(["active", "inactive", "suspended", "pending"])
 const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfinder")
 // interface userInfo {
@@ -61,19 +64,29 @@ export const userClientSchema = userStoredDataSchema
 
 
 export const userMutationSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email({
+    message: "email"
+  }),
   password,
   userLang: z.string()
   // confirmPassword: password,
 })
 export const verifyUserMutationSchema = z.object({
-  email: z.string().email(),
-  verificationCode: z.string().length(7)
+  email: z.string().email({
+    message: "email"
+  }),
+  verificationCode: z.string().length(verificationCode_length, {
+    message: "verificationCode"
+  })
 })
 export const UserResendEmailMutationSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email({
+    message: "email"
+  }),
 })
 export const UserSigninMutationSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email({
+    message: "email"
+  }),
   password
 })

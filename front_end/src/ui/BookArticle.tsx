@@ -1,11 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { bookArticle } from '../../../types'
 import { FaShareAlt, FaStar } from 'react-icons/fa';
-// import { colorFn } from '@/utils/utils';
-import { baseUrls } from '@/utils/variables';
 import { formatDistance } from 'date-fns';
 import { IoBookmark } from 'react-icons/io5';
 import { ReadNow } from '@/components/CTA';
+import { baseUrls } from '../../../utils/constants';
 
 
 export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: bookArticle }) {

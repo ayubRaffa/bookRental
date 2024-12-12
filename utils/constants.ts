@@ -53,3 +53,6 @@ export const baseUrls = {
   imageUrl: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books",
   webUrl: "https://www.goodreads.com"
 } as const
+
+
+export const verificationCode_length = 6

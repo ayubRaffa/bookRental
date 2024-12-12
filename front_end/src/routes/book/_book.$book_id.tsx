@@ -3,13 +3,13 @@ import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { PostErrorComponent } from '@/ui/Error'
-import { baseUrls } from '@/utils/variables'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
 import { IoBookmark } from 'react-icons/io5'
 import { LuCheckCircle } from 'react-icons/lu'
 import { TbBooks } from 'react-icons/tb'
+import { baseUrls } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: Component,

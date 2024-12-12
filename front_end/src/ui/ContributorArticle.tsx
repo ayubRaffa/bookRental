@@ -1,6 +1,6 @@
-import { baseUrls } from '@/utils/variables';
 import { contributorArticle } from '../../../types'
 import { Link } from '@tanstack/react-router';
+import { baseUrls } from '../../../utils/constants';
 
 
 

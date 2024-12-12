@@ -1,4 +1,5 @@
 import { UserDataFn } from '@/lib/bookQueriesOptions'
+import SignIn from '@/ui/user/SignIn'
 import SignUp from '@/ui/user/SignUp'
 import Verify from '@/ui/user/Verify'
 import {
@@ -12,7 +13,7 @@ import { useState } from 'react'
 export const Route = createFileRoute('/user/_user')({
   component: C,
   loader({ context: { userState } }) {
-    return { ...userState }
+    return { ...userState[0] }
   },
 })
 
@@ -22,5 +23,5 @@ function C() {
     return <Outlet />
   }
 
-  return user.status === 'verifying' ? <Verify /> : <Verify />
+  return user.status === 'verifying' ? <Verify /> : <SignUp />
 }
