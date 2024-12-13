@@ -17,7 +17,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
             <strong className="px-2">{d.percent}</strong>
             {' % '}
             <p>
-              <Trans ns="gameDetails" i18nKey="stats.summary.s1">of gamers found this game exceptional</Trans>
+              <Trans ns="gameDetails" i18nKey="stats.summary.s1">of readers find this book exceptional</Trans>
             </p>
           </>
         )
@@ -29,7 +29,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 {' % '}
               </strong>
               <p>
-                <Trans ns="gameDetails" i18nKey="stats.summary.s2">of gamers do recommend this game to play</Trans>
+                <Trans ns="gameDetails" i18nKey="stats.summary.s2">of readers do recommend this book </Trans>
               </p>
             </>
           )
@@ -39,7 +39,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  <Trans ns="gameDetails" i18nKey="stats.summary.s3">of gamers find this game an average game</Trans>
+                  <Trans ns="gameDetails" i18nKey="stats.summary.s3">of readers find this book  average</Trans>
                 </p>
               </>
             )
@@ -48,7 +48,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  <Trans ns="gameDetails" i18nKey="stats.summary.s4">of gamers didn&apos;t like this game</Trans>
+                  <Trans ns="gameDetails" i18nKey="stats.summary.s4">of readers didn&apos;t like this book</Trans>
                 </p>
               </>
             )}

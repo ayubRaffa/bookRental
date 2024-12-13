@@ -9,22 +9,28 @@ export const useUser = () => useState(user)
 
 
 export const user: user = {
-  status: 'loggedOut',
+  status: 'visiter',
+  stayedIn: false,
   info: undefined,
-  login(userInfo: userInfo) {
+  login(userInfo: userInfo, stayedIn: boolean) {
     // user.status = "loggedIn"
     // user.info = userInfo
-    return { ...user, status: "loggedIn", info: userInfo }
+    return { ...user, status: "loggedIn", info: userInfo, stayedIn }
   },
   verifying(userInfo: userInfo) {
     // user.status = "verifying"
     // user.info = userInfo
-    return { ...user, status: "verifying", info: userInfo }
+    return { ...user, status: "verifying", info: userInfo, stayedIn: false }
 
   },
   logout() {
     return { ...user, status: "loggedOut", info: undefined }
-
+  },
+  visitor() {
+    return { ...user, status: "visiter", info: undefined }
+  },
+  havingAccount() {
+    return { ...user, status: "loggedOut", info: undefined }
   },
   preferences: {
     primaryGenres: []
@@ -37,10 +43,13 @@ export const user: user = {
 }
 
 interface user {
-  status: 'loggedIn' | 'loggedOut' | 'verifying'
+  status: 'loggedIn' | 'loggedOut' | 'verifying' | 'visiter'
+  stayedIn: boolean
   info: userInfo | undefined,
-  login: (userInfo: userInfo) => user,
+  login: (userInfo: userInfo, stayedIn: boolean) => user,
+  havingAccount: () => user,
   logout: () => user,
+  visitor: () => user,
   verifying: (userInfo: userInfo) => user
   preferences: {
     primaryGenres: bookDetails["primaryGenres"]

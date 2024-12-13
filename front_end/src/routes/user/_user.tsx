@@ -22,6 +22,14 @@ function C() {
   if (user.status === 'loggedIn') {
     return <Outlet />
   }
+  return (
+    <div className={"md:max-w-md md:min-w-[40rem]  mx-auto"}>
+      {user.status === 'verifying'
+        ? <Verify />
+        : user.status === 'visiter'
+          ? < SignUp />
+          : <SignIn />}
+    </div>
+  )
 
-  return user.status === 'verifying' ? <Verify /> : <SignUp />
 }

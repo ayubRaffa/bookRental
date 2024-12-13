@@ -2,7 +2,7 @@ import Dialog from '@/components/Dialog'
 import { Features } from '@/ui/ServiceFeatures'
 import { faq, highlightFeatures } from '@/utils/FAQ'
 import plans, { plansInfo, type plans as P } from '@/utils/plans'
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { FaCheck, FaCheckDouble, FaFire } from 'react-icons/fa'
 import { IoIosRadioButtonOn, IoIosRadioButtonOff } from 'react-icons/io'
@@ -22,14 +22,14 @@ function C() {
       <p className="text-center  self-center pb-2">{plansInfo.plans.desc[0]}</p>
       <Features />
       <div className={'flex flex-col gap-8  '}>
-        <div className={'mx-6 relative bg-primary'}>
+        <div className={'mx-6 relative bg-primary rounded-lg'}>
           <div
             className={
-              ' rounded-xl z-10 gap-4 flex justify-around items-center relative'
+              ' z-10 gap-4 flex justify-around items-center relative'
             }
           >
             <button
-              className={`px-4 py-2 basis-1/2 shrink-0 grow-0 ${!YearlyFee ? 'text-primary' : ''}`}
+              className={`px-4 py-2 basis-1/2 shrink-0 grow-0  ${!YearlyFee ? 'text-primary' : ''}`}
               onClick={() => {
                 return setYearlyFee(false)
               }}
@@ -125,13 +125,14 @@ function C() {
             )
           })}
         </div>
-        <button
+        <Link
+          to={"/user/payment"}
           className={
             'self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary'
           }
         >
           <strong className={'uppercase'}>subscribe</strong>
-        </button>
+        </Link>
       </div>
       {/* <Outlet /> */}
       {/* //! faq */}

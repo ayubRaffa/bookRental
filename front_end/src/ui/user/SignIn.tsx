@@ -1,17 +1,27 @@
 import { useReactMutation, UserSigninMutationFn } from "@/lib/userMutateOptions";
-import { useForm } from "@tanstack/react-form";
+import { Field, useForm } from "@tanstack/react-form";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
 import { UserSigninMutationSchema } from "../../../../schema/user";
-import { MdEmail } from "react-icons/md";
+import { MdEmail, MdPassword } from "react-icons/md";
 import { FaTimes } from "react-icons/fa";
-import { BiCheck } from "react-icons/bi";
-import { GiCogLock } from "react-icons/gi";
+import { BiCheck, BiRegistered, BiShow } from "react-icons/bi";
+import { GiArchiveRegister, GiCogLock } from "react-icons/gi";
 import { TfiEmail } from "react-icons/tfi";
 import { useTranslation } from "react-i18next";
+import Checkbox from "@/components/CheckBox";
+import { useEffect, useState } from "react";
+import { Section } from "@/components/Section";
+import { TbRegistered } from "react-icons/tb";
+import { BsEyeSlash, BsSignIntersection } from "react-icons/bs";
+import { Features } from "../ServiceFeatures";
+import Err from "@/components/errs/Err";
+import LoaderDots from "@/components/loadersMaterials/LoaderDots";
 
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
+
+  const StayInState = useState(false)
 
 
   const dispatch = useRouteContext({
@@ -22,7 +32,7 @@ const SignIn = () => {
   const UserSigninMutation = useReactMutation({
     mutationFn: UserSigninMutationFn,
     onSuccess: (user) => {
-        dispatch(old => old.login(user))
+      dispatch(old => old.login(user, StayInState[0]))
     },
   })
 
@@ -36,32 +46,43 @@ const SignIn = () => {
     },
     validators: {
       onChange: UserSigninMutationSchema,
-      // onChangeAsync: async ({ value }) => {
-      // setString(value.string)
-      // return undefined
-
-      // },
-      onChangeAsyncDebounceMs: 500,
     },
     asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })
+
+  const [ShowPassword, setShowPassword] = useState(false)
+
+
   return (
-    <div className='basis-full'>
+    <Section noWrap noBorder title={"sign in"} icon={
+      <GiArchiveRegister />
+    } >
+      <div className={"flex flex-col gap-2 items-center"}>
+        <h3 >welcome back!</h3>
+        <span >sign in to continue your reading journey.</span>
+      </div>
+      <Features opacity={'75%'} />
+
       <form
+        className={"flex flex-col gap-4"}
         onSubmit={(e) => {
           e.preventDefault()
           e.stopPropagation()
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
+        <div className=' bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
           <form.Field
             name="email"
+            validators={{
+              onChange: UserSigninMutationSchema.shape.email,
+              onBlur: UserSigninMutationSchema.shape.email
+            }}
             children={(field) => {
               return (
                 <label htmlFor="email" className="flex gap-3 items-center p-2" >
-                  <TfiEmail className="text-2xl md:text-3xl shrink-0" />
+                  <TfiEmail className="text-2xl fill-white md:text-3xl shrink-0" />
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
@@ -78,32 +99,36 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
-                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                      <em>
-                        <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                      </em>
-                    ) : (
-                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                    )}
+                    <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
+                  {!field.state.meta.isTouched ? (
+                    <div></div>
+                  ) :
+                    field.state.meta.errorMap.onChange?.valueOf() ? (
+                      <FaTimes className="unchecked fill-destructive text-lg pointer-events-none" />
+                    ) : (
+                      <BiCheck className="checked fill-valid text-2xl pointer-events-none" />
+                    )}
                 </label>
               )
             }}
           />
           <form.Field
             name="password"
+            validators={{
+              onChange: UserSigninMutationSchema.shape.password,
+              onBlur: UserSigninMutationSchema.shape.password,
+            }}
             children={(field) => {
               return (
                 <label htmlFor="password" className="flex gap-3 items-center p-2" >
-                  <GiCogLock className="text-2xl md:text-3xl shrink-0" />
-                  <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
-                      <small>
-                        Password:
-                      </small>
-                    </div>
+                  <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
+                  <div className={"flex flex-col grow relative"}>
+                    <small>
+                      Password:
+                    </small>
                     <input
-                      type="password"
+                      type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
                       id={"password"}
                       name={field.name}
@@ -112,46 +137,109 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                     />
-                    {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                      <em>
-                        <FaTimes className="unchecked fill-red-300 text-lg pointer-events-none" />
-                      </em>
-                    ) : (
-                      <BiCheck className="checked fill-green-500 text-2xl pointer-events-none" />
-                    )}
+                    <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
+                      setShowPassword((e) => !e)
+                    }}>
+                      {ShowPassword
+                        ? <BiShow />
+                        : <BsEyeSlash />}
+                    </button>
+                    <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
+                  {!field.state.meta.isTouched ? (
+                    <div></div>
+                  ) :
+                    field.state.meta.errorMap.onChange?.valueOf() ? (
+                      <FaTimes className="unchecked fill-destructive text-lg pointer-events-none" />
+                    ) : (
+                      <BiCheck className="checked fill-valid text-2xl pointer-events-none" />
+                    )}
                 </label>
               )
             }}
           />
+          <div className="flex items-center justify-between py-2">
+            <RememberMe StayInState={StayInState} />
+            {/* //todo * forgot password */}
+            {/* <Link to={`../${PATHS.user.passwordReset}`}>
+        <small className="text-[12px] block underline underline-offset-2">
+          <Trans ns="user" i18nKey="forgotPassword">forgot passWord</Trans>
+        </small>
+      </Link> */}
+          </div>
 
+
+        </div>
+        <div className={"flex flex-col items-center gap-2"}>
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <button type="submit" disabled={!canSubmit}>
+                <button
+                  className={"self-center mt-6 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                  type="submit" disabled={!canSubmit}>
                   {isSubmitting ? (
-                    <small>...</small>
+                    <LoaderDots />
                   ) : (
-                    <small className='rounded p-0.5'>log in</small>
+                    <strong className='rounded p-0.5 underline'>
+                      sign in
+                    </strong>
                   )}
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
-                Reset
-              </button> */}
+                  Reset
+                </button> */}
               </>
             )}
           />
-        </div>
-        <div>
-          <strong className={"err"}>
-            {UserSigninMutation.isError && UserSigninMutation.error.message}
-          </strong>
+          <button
+            className={"underline"}
+            onClick={() => {
+              dispatch!(old => old.visitor())
+            }}>
+            <small>
+              dont have an account ?
+            </small>
+          </button>
         </div>
 
+
       </form>
-    </div>
+      {UserSigninMutation.isError ? (
+        <div className={"flex flex-col py-2 my-6"}>
+          <small>
+            error :
+          </small>
+          <Err err={UserSigninMutation.error} />
+        </div>
+
+      ) : <></>}
+    </Section>
   )
 }
 
 export default SignIn
+
+
+function RememberMe({ StayInState }: { StayInState: [boolean, React.Dispatch<React.SetStateAction<boolean>>] }) {
+
+  // const [user, dispatch] = useRouteContext({
+  //   from: "__root__", select(search) {
+  //     return search.userState
+  //   },
+  // })
+
+  return (
+    <Checkbox
+      onChange={() => {
+        StayInState[1](e => !e)
+      }}
+      active={StayInState[0]}
+      styles="flex-row-reverse "
+    >
+      <small>
+        remember me in this device
+      </small>
+    </Checkbox>
+  )
+}

@@ -58,7 +58,7 @@ const Verify = () => {
     <Section title={"email verification"} icon={
       <TfiEmail />
     }>
-      <div className="flex flex-col gap-6 p-4 max-w-3xl mx-auto border rounded-lg border-slate-400 border-opacity-20">
+      <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
         <h4 className="text-teint flex gap-2 items-center">
           nicely done <FaThumbsUp />
         </h4>

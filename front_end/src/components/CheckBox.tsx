@@ -26,8 +26,8 @@ function Checkbox({ children, active, styles = '', onChange, reverse = false }: 
           }}
           className="w-6 min-w-[1rem] h-4 invisible focus:visible [&~div]:checked:border-none [&~div>div]:checked:block"
         />
-        <div className="box min-w-[1rem] h-4 rounded-sm absolute top-0 m-[3px] left-0 right-0 bottom-0 bg-transparent border border-accent-foreground">
-          <div className="box min-w-[1.3rem] hidden w-full -rotate-45 border-b-4 border-l-4 h-1/2 border-accent-foreground" />
+        <div className="box min-w-[1rem] h-4 rounded-sm absolute top-0 m-[3px] left-0 right-0 bottom-0 bg-transparent border border-accent">
+          <div className="box min-w-[1.3rem] hidden w-full -rotate-45 border-b-4 border-l-4 h-1/2 border-accent" />
         </div>
       </div>
     </label>
