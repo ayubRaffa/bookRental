@@ -8,10 +8,8 @@ export const client = hc<ApiRoutes>("/")
 export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
 
   const res = await clientResponse()
-  console.log("🚀 ~ res:", res)
   if (!res.ok) {
     const error = await res.text()
-    console.log("🚀 ~ error:", error)
     throw { message: error || res.statusText || "server_error", status: res.status || 500 }
   }
   const data = await res.json();

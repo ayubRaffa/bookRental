@@ -21,7 +21,7 @@ import { InputRegex } from "../../utils/utils";
 let c: connectReturnType;
 
 // const collation = {
-//   locale: 'en',
+//   locale: 'ar',
 //   strength: 2,
 //   alternate: 'shifted',
 //   maxVariable: 'punct',
@@ -62,9 +62,10 @@ export default {
       if (c) return;
       c = await connect(mongoDbClient)
       console.count("connected")
+      // c.Books.dropIndexes()
       c.Books.createIndex(
-        { 'details.titleComplete': 'text', "details.isbn": 'text' },
-        { name: 'text.name_alternative_names' },
+        { 'details.title': 'text', "work.originalTitle": "text" },
+        { name: 'title' },
       )
       c.Contributors.createIndex({
         "name": 'text'
@@ -452,6 +453,7 @@ export default {
       { $sort: { score: { $meta: 'textScore' } } },
       { $limit: 10 },
       { $project: { score: 0 } },
+      // { $collation: collation }
     ]).toArray()
 
     // FastSearchSchema.array().parse(results)

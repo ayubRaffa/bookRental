@@ -1,4 +1,4 @@
-import { PostErrorComponent } from '@/ui/Error'
+import { ErrorC } from '@/components/errs/ErrorC'
 import { GenresOptions } from '@/lib/bookQueriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import {
@@ -22,20 +22,19 @@ import { Section } from '@/components/Section'
 import { LuBookCopy, LuBookOpen, LuLanguages } from 'react-icons/lu'
 import { TbCategory2 } from 'react-icons/tb'
 import { MdOutlineCategory } from 'react-icons/md'
+import { FaSortAmountDownAlt } from 'react-icons/fa'
 
 export const Route = createFileRoute('/books/_books/_filters')({
-  component: Component,
+  component: C,
   loader({ context: { queryClient, userState } }) {
     console.log("🚀 ~ loader ~ userState:", userState)
     return queryClient.ensureQueryData(GenresOptions())
   },
-  errorComponent: ({ error, reset }) => {
-    return <PostErrorComponent error={error} reset={reset} />
-  },
+  errorComponent: ErrorC,
   pendingComponent: () => <div>loading components</div>,
 })
 
-function Component() {
+function C() {
   const navigate = useNavigate()
   const {
     subGenres,
@@ -162,7 +161,10 @@ function Component() {
               <span>only available books</span>
             </Checkbox>
             <div className="flex flex-col gap-1 mt-6">
-              <small className="px-4">sort by</small>
+              <div className={"flex gap-2 items-start"}>
+                <FaSortAmountDownAlt />
+                <small className="">sort by</small>
+              </div>
               <select
                 className="px-3 py-2 text-sm bg-accent text-primary rounded-lg"
                 value={sortBy}

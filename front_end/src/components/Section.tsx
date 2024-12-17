@@ -27,7 +27,7 @@ export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, chi
       </button>
     </div>
   ) : (
-    <section className={`${background ?? 'bg-background'} min-w-52 my-6 relative rounded-xl p-6 ${noBorder ? '' : 'border'}`}>
+    <section className={`${background ?? 'bg-background'}  my-6 relative rounded-xl p-6 ${noBorder ? '' : 'border'}`}>
       {!back ? <button
         onClick={() => {
           if (!noWrap) setWrap(true)

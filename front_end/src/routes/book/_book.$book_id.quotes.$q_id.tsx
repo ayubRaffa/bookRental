@@ -4,8 +4,10 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import { TbQuotes } from 'react-icons/tb'
 import { RiDoubleQuotesR, RiDoubleQuotesL } from 'react-icons/ri'
+import { ErrorC } from '@/components/errs/ErrorC'
 export const Route = createFileRoute('/book/_book/$book_id/quotes/$q_id')({
   component: Component,
+  errorComponent: ErrorC,
   loader({ context: { queryClient }, params }) {
     return queryClient.ensureQueryData(BookQuotesOptions(params.q_id))
   },

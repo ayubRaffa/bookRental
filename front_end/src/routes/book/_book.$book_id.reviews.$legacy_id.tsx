@@ -1,8 +1,9 @@
 import Dialog from '@/components/Dialog'
+import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
 import { BookReviewsOptions } from '@/lib/bookQueriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { createFileRoute, useParams } from '@tanstack/react-router'
 /* //! */ // @ts-expect-error require
 import DOMPurify from 'dompurify'
 import { useState } from 'react'
@@ -12,6 +13,7 @@ import { MdOutlineRateReview } from 'react-icons/md'
 export const Route = createFileRoute('/book/_book/$book_id/reviews/$legacy_id')(
   {
     component: Component,
+    errorComponent: ErrorC,
     loader({ context: { queryClient }, params }) {
       return queryClient.ensureQueryData(BookReviewsOptions(params.legacy_id))
     },

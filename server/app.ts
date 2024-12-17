@@ -34,8 +34,18 @@ app.use("*", logger())
 
 
 app.use(async (c, next) => {
-  await db.connectToGamesDB()
-  return next()
+  try {
+    await db.connectToGamesDB()
+    return await next()
+  } catch (error) {
+    if (error instanceof HTTPException) {
+
+      return c.json(error.message, error.status);
+    }
+    // Handle other errors
+    return c.json({ message: 'server error' }, 500);
+  }
+
 })
 
 const apiRoutes = app.basePath("/api")
@@ -70,6 +80,7 @@ const apiRoutes = app.basePath("/api")
 // })
 
 // app.onError((err, e) => {
+//   console.log("🚀 ~ app.onError ~ err:", err)
 //   if (err instanceof HTTPException) {
 //     // Get the custom response
 //     return err.getResponse()

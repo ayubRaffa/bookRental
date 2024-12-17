@@ -15,8 +15,8 @@ import { Section } from "@/components/Section";
 import { TbRegistered } from "react-icons/tb";
 import { BsEyeSlash, BsSignIntersection } from "react-icons/bs";
 import { Features } from "../ServiceFeatures";
-import Err from "@/components/errs/Err";
 import LoaderDots from "@/components/loadersMaterials/LoaderDots";
+import { ErrorC } from "@/components/errs/ErrorC";
 
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
@@ -159,7 +159,7 @@ const SignIn = () => {
             }}
           />
           <div className="flex items-center justify-between py-2">
-            <RememberMe StayInState={StayInState} />
+            <RememberMe StayInState={StayInState} reverse />
             {/* //todo * forgot password */}
             {/* <Link to={`../${PATHS.user.passwordReset}`}>
         <small className="text-[12px] block underline underline-offset-2">
@@ -210,7 +210,7 @@ const SignIn = () => {
           <small>
             error :
           </small>
-          <Err err={UserSigninMutation.error} />
+          <ErrorC error={UserSigninMutation.error} />
         </div>
 
       ) : <></>}
@@ -221,13 +221,7 @@ const SignIn = () => {
 export default SignIn
 
 
-function RememberMe({ StayInState }: { StayInState: [boolean, React.Dispatch<React.SetStateAction<boolean>>] }) {
-
-  // const [user, dispatch] = useRouteContext({
-  //   from: "__root__", select(search) {
-  //     return search.userState
-  //   },
-  // })
+export function RememberMe({ StayInState, reverse }: { reverse?: boolean, StayInState: [boolean, React.Dispatch<React.SetStateAction<boolean>>] }) {
 
   return (
     <Checkbox
@@ -235,7 +229,7 @@ function RememberMe({ StayInState }: { StayInState: [boolean, React.Dispatch<Rea
         StayInState[1](e => !e)
       }}
       active={StayInState[0]}
-      styles="flex-row-reverse "
+      styles={reverse ? "flex-row-reverse" : "flex-row"}
     >
       <small>
         remember me in this device

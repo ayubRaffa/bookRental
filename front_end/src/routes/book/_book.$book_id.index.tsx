@@ -9,9 +9,11 @@ import BookStats from '@/ui/Charts'
 import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
 import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
+import { ErrorC } from '@/components/errs/ErrorC'
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,
+  errorComponent: ErrorC,
 })
 
 function C() {
@@ -103,10 +105,10 @@ function C() {
             <span>
               {book.details.publicationTime
                 ? format(
-                    new Date(book.details.publicationTime),
-                    'MMM do, yyyy',
-                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                  )
+                  new Date(book.details.publicationTime),
+                  'MMM do, yyyy',
+                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                )
                 : '__'}
             </span>
           </div>

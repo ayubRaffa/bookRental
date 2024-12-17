@@ -2,7 +2,7 @@ import { ReadNow } from '@/components/CTA'
 import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
-import { PostErrorComponent } from '@/ui/Error'
+import { ErrorC } from '@/components/errs/ErrorC'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
@@ -12,7 +12,8 @@ import { TbBooks } from 'react-icons/tb'
 import { baseUrls } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
-  component: Component,
+  component: C,
+  errorComponent: ErrorC,
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.book_id))
   },
@@ -22,13 +23,12 @@ export const Route = createFileRoute('/book/_book/$book_id')({
   pendingComponent: () => {
     return <div>loading</div>
   },
-  errorComponent({ error, reset }) {
-    console.log('🚀 ~ errorComponent ~ error:', error)
-    return <PostErrorComponent error={error} reset={reset} />
-  },
+  // errorComponent({ error }) {
+  //   return <ErrorC error={error} />
+  // },
 })
 
-function Component() {
+function C() {
   const book_id = Route.useParams().book_id
   // const user = useRouteContext({
   //   from: "__root__", select(search) {

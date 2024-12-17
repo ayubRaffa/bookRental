@@ -2,10 +2,9 @@ import { z } from "zod";
 import { userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../../schema/user";
 import { client, fetch } from "./hcClient";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
+import { RequestsError } from "@/components/errs/Err";
 
-export interface customErr extends Error {
-  status: number
-}
+
 
 export const SignUpMutationFn = (newUser: z.infer<typeof userMutationSchema>) =>
   fetch(async () => await client.api.user["register"].$put({
@@ -26,11 +25,11 @@ export const UserSigninMutationFn = (user: z.infer<typeof UserSigninMutationSche
     form: user
   }))
 
-export const useReactMutation = <T, D>(options: UseMutationOptions<T, customErr, D, unknown> = {}) => {
+export const useReactMutation = <T, D>(options: UseMutationOptions<T, RequestsError, D, unknown> = {}) => {
   // const { dispatch, user } = useContext(AuthContext)
   // const { t } = useTranslation()
 
-  const mutation = useMutation<T, customErr, D>({
+  const mutation = useMutation<T, RequestsError, D>({
     ...options,
     // onError: (error, variables, context) => {
     // if (options.onError) {

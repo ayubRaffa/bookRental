@@ -1,3 +1,4 @@
+import { ErrorC } from '@/components/errs/ErrorC'
 import { UserDataFn } from '@/lib/bookQueriesOptions'
 import SignIn from '@/ui/user/SignIn'
 import SignUp from '@/ui/user/SignUp'
@@ -12,6 +13,7 @@ import { useState } from 'react'
 
 export const Route = createFileRoute('/user/_user')({
   component: C,
+  errorComponent: ErrorC,
   loader({ context: { userState } }) {
     return { ...userState[0] }
   },
@@ -23,11 +25,11 @@ function C() {
     return <Outlet />
   }
   return (
-    <div className={"md:max-w-md md:min-w-[40rem]  mx-auto"}>
+    <div className={"md:max-w-md mx-auto "}>
       {user.status === 'verifying'
         ? <Verify />
         : user.status === 'visiter'
-          ? < SignUp />
+          ? <SignUp />
           : <SignIn />}
     </div>
   )

@@ -1,4 +1,4 @@
-import { RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
+import { ErrorComponent, Link, RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
@@ -10,7 +10,9 @@ import { user, useUser } from './lib/user'
 import Pending from './components/pending'
 import { CACHES } from '../../utils/constants'
 import { useEffect } from 'react'
-
+import { ErrorC } from './components/errs/ErrorC'
+import { RxReset } from "react-icons/rx";
+import { BiHome } from 'react-icons/bi'
 
 // * initiate i18next
 // i18next
@@ -42,10 +44,9 @@ const queryClient = new QueryClient({
       gcTime: CACHES.default,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       retry: (failedCount, err: any) => {
-        console.log("🚀 ~ err:", err)
         const statusCode = err?.status as number
         if (statusCode) {
-          if (statusCode >= 500) return !(failedCount === 4)
+          if (statusCode >= 500) return !(failedCount === 3)
           if (statusCode >= 400) return false
         }
         return !(failedCount === 3)
@@ -70,9 +71,47 @@ const router = createRouter({
     queryClient,
     userState: [undefined, undefined],
   },
-  defaultPendingComponent: () => (
-    <Pending page />
-  ),
+  defaultNotFoundComponent() {
+    return (
+      <div className={"mx-auto"}>
+        <div className={"flex gap-2 items-stretch py-8"}>
+          <em className={"err text-xl"}>
+            404
+          </em>
+          <div className="border-l bg-destructive"></div>
+          <div className={"flex flex-col gap-2 items-stretch "}>
+            <strong className={"err text-xl"}>
+              this page page does not exist
+            </strong>
+            <div className={"flex gap-2 justify-between items-center"}>
+              <div className={"flex gap-2 items-center"}>
+                <RxReset />
+                <Link to=".." className={"underline"}>
+                  <span>go back</span>
+                </Link>
+              </div>
+              <div className={"flex gap-2 items-center"}>
+                <BiHome />
+                <Link to="/" className={" underline"}>
+                  <span>Start Over</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div >
+    )
+  },
+  defaultErrorComponent({ error }) {
+    return (
+      <ErrorC error={error} />
+    )
+  },
+  defaultPendingComponent() {
+    return (
+      <Pending page />
+    )
+  },
   // defaultOnCatch(error, errorInfo) {
   //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
   //   console.error("🚀 ~ defaultOnCatch ~ error:", error)

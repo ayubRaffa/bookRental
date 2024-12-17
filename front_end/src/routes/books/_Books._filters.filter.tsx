@@ -5,19 +5,17 @@ import { createFileRoute, useRouteContext } from '@tanstack/react-router'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { Fragment } from 'react'
 import { searchParamsObjectSchema } from '../../../../schema/queries'
-import { PostErrorComponent } from '@/ui/Error'
+import { ErrorC } from '@/components/errs/ErrorC'
 import { TfiArrowRight } from 'react-icons/tfi'
 import { Section } from '@/components/Section'
 import { GiBookshelf } from 'react-icons/gi'
 
 export const Route = createFileRoute('/books/_books/_filters/filter')({
   component: Component,
+  errorComponent: ErrorC,
   validateSearch: zodSearchValidator(searchParamsObjectSchema),
   loaderDeps({ search }) {
     return { search }
-  },
-  errorComponent: ({ error, reset }) => {
-    return <PostErrorComponent error={error} reset={reset} />
   },
   loader({
     context: {

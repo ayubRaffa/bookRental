@@ -16,8 +16,7 @@ import { useEffect, useState } from "react"
 import { Section } from "@/components/Section"
 import { Features } from "../ServiceFeatures"
 import LoaderDots from "@/components/loadersMaterials/LoaderDots"
-import { Link } from "@tanstack/react-router"
-import Err from "@/components/errs/Err"
+import { ErrorC } from "@/components/errs/ErrorC"
 
 const SignUp = () => {
   // const navigate = useNavigate()
@@ -269,7 +268,7 @@ const SignUp = () => {
           <small>
             error :
           </small>
-          <Err err={saveUserMutation.error} />
+          <ErrorC error={saveUserMutation.error} />
         </div>
 
       ) : <></>}

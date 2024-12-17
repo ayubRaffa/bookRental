@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { Aside } from '../ui/Aside';
 import TopBar from '../ui/Navbar';
 import { user, useUser } from '@/lib/user';
+import { Page } from '@/components/Page';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
@@ -35,28 +36,6 @@ export const Route = createRootRouteWithContext<Context>()({
   },
   loader(ctx) {
     return ctx.context.userState
-  },
-  errorComponent: ({ error }) => {
-    return (
-      <ErrorComponent error={error} />
-    )
-  },
-  pendingComponent() {
-    return (
-      <>
-        <div>
-          <LuLoader />
-        </div>
-      </>
-    )
-  },
-  notFoundComponent: () => {
-    return (
-      <div>
-        <p>This is the notFoundComponent configured on root route</p>
-        <Link to="/">Start Over</Link>
-      </div>
-    )
   },
 })
 
@@ -81,9 +60,9 @@ function RootComponent() {
 
         </div>
         {/* <div className="border-r border-accent basis-0 grow-0"></div> */}
-        <div className="max-w-5xl">
+        <Page>
           <Outlet />
-        </div>
+        </Page>
 
       </div>
       {/* <ReactQueryDevtools /> */}

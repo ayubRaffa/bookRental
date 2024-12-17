@@ -10,9 +10,10 @@ import { FaThumbsUp } from "react-icons/fa"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { differenceInSeconds } from "date-fns"
 import { addTime } from "../../../../utils/utils"
-import Err from "@/components/errs/Err"
 import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import LoaderCercle from "@/components/loadersMaterials/LoaderCercle"
+import { RememberMe } from "./SignIn"
+import { ErrorC } from "@/components/errs/ErrorC"
 
 const Verify = () => {
   const [user, dispatch] = useRouteContext({
@@ -20,12 +21,14 @@ const Verify = () => {
       return search.userState!
     },
   })
+  const StayInState = useState(false)
+
   const verifyUserMutation = useReactMutation({
     mutationFn: VerifyUserMutationFn,
     onSuccess: (newUser) => {
       if (dispatch)
         dispatch((e) => {
-          return e.login(newUser)
+          return e.login(newUser, StayInState[0])
         })
 
     },
@@ -120,6 +123,7 @@ const Verify = () => {
                 )
               }}
             />
+
             <form.Subscribe
               selector={(state) => [state.canSubmit]}
               children={([canSubmit]) => (
@@ -139,6 +143,7 @@ const Verify = () => {
             />
           </div>
           <ResendEmail />
+          <RememberMe StayInState={StayInState} />
           <div className="relative">
             <small className="">
               couldn&apos;t find the email?
@@ -148,7 +153,7 @@ const Verify = () => {
           </div>
           {verifyUserMutation.isError ? (
             <div>
-              <Err err={verifyUserMutation.error} />
+              <ErrorC error={verifyUserMutation.error} />
             </div>
           ) : <></>}
         </form>

@@ -72,14 +72,14 @@ export function NavBar({ setActive }:
           </strong>
         </Link>
         <Link
-          to="/plans"
+          to="/user/plans"
           inactiveProps={{ className: "opacity-75" }}
           activeProps={{ className: "bg-primary rounded " }}
           className={"flex gap-4 items-center px-1"}
         >
           <FiUnlock className={"size-5 text-accent stroke"} />
           <strong>
-            subscription plans
+            subscriptions
           </strong>
         </Link>
       </nav>
