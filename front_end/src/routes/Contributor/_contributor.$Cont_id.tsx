@@ -68,22 +68,22 @@ function Component() {
               <span>
                 {data.info?.birthDay
                   ? format(
-                      new Date(data.info?.birthDay),
-                      'MMM do, yyyy',
-                      // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                    )
+                    new Date(data.info?.birthDay),
+                    'MMM do, yyyy',
+                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  )
                   : '__'}{' '}
               </span>
             </div>
             <div className={'flex flex-col p-1 justify-between items-center '}>
               <small>death</small>
               <span>
-                {data.booksContributed.length
+                {data.info?.deathDate
                   ? format(
-                      new Date(data.booksContributed.length),
-                      'MMM do, yyyy',
-                      // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
-                    )
+                    new Date(data.info?.deathDate),
+                    'MMM do, yyyy',
+                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  )
                   : '__'}
               </span>
             </div>
@@ -91,7 +91,7 @@ function Component() {
               <small>website</small>
               <a className={'link inline'} href={data.info?.website || '#'}>
                 {data.info?.website ? (
-                  <span>{data.info?.website}</span>
+                  <span>{data.info?.website.match(/.*?\.\w*\//)}</span>
                 ) : (
                   <>__</>
                 )}

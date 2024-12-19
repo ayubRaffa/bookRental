@@ -26,7 +26,7 @@ const payload = (payload: payload) => ({
   permissions: ['read', 'write'],// User's permissions
   // nbf:
 })
-const secret = Bun.env.JWT_SECRET!
+const secret = Bun.env.JWT_SECRET || "4991_test"
 
 export const user = new Hono()
   .put("/register", zValidator("form", userMutationSchema), async (c) => {
@@ -69,14 +69,17 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-
     const user = await db.findUser(email)
 
+    if (user.validation.isValid)
+      throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: "sign_in" })
+
     if (verificationCode !== user.validation.verificationCode)
-      throw new HTTPException(401, { message: "verification code is not correct", cause: 434 })
+      throw new HTTPException(401, { message: "verification code is not correct" })
+
 
     if (!user.validation.expirationDate || new Date().toISOString() > user.validation.expirationDate)
-      throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email." })
+      throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: "resend_verification_mail" })
 
 
     await db.updateUser(email).ValidateUser({ isValid: true })
@@ -132,7 +135,7 @@ export const user = new Hono()
       throw new HTTPException(401, { message: "password incorrect" })
 
     if (!user.validation.isValid)
-      throw new HTTPException(401, { message: "you need to verify you account first", cause: 499 })
+      throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })
 
 
     const token = await sign(payload({

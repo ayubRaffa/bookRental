@@ -3,7 +3,7 @@ import { bookDetails } from '../../../types'
 import { z } from 'zod'
 import { userClientSchema } from '../../../schema/user'
 
-type userInfo = z.infer<typeof userClientSchema>
+export type userInfo = z.infer<typeof userClientSchema>
 
 export const useUser = () => useState(user)
 

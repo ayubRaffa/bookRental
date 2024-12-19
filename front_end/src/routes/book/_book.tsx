@@ -5,7 +5,6 @@ import { FaArrowLeft, FaBook } from 'react-icons/fa'
 
 export const Route = createFileRoute('/book/_book')({
   component: Component,
-  errorComponent: ErrorC,
 })
 
 

@@ -14,7 +14,6 @@ import { MdLibraryBooks, MdOutlineManageSearch } from 'react-icons/md'
 
 export const Route = createFileRoute('/books/_books/search')({
   component: C,
-  errorComponent: ErrorC,
   validateSearch: zodSearchValidator(SearchQuerySchema),
   loaderDeps(opts) { return opts },
   loader({ context: { queryClient }, deps: { search } }) {

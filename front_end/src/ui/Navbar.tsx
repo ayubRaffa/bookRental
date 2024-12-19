@@ -2,7 +2,7 @@ import { FaTimes } from 'react-icons/fa'
 import { CiSearch, CiUser } from "react-icons/ci";
 import { TfiAlignLeft } from 'react-icons/tfi';
 import { useForm } from '@tanstack/react-form';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { zodValidator } from '@tanstack/zod-form-adapter';
 import { z } from 'zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,20 +10,22 @@ import { FastSearchOptions } from '@/lib/bookQueriesOptions';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls } from '../../../utils/constants';
+import LoaderCercle from '@/components/loadersMaterials/LoaderCercle';
 
 const TopBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) => {
-  // const [HideResults, setHideResults] = useState(true)
   const queryClient = useQueryClient()
   const { status } = useRouterState()
-  // const [_, reRender] = useState(false)
+  const userInfo = useRouteContext({
+    from: '__root__', select(search) {
+      return search.userState[0]!.info
+    },
+  })
   const [String, setString] = useState<string>("")
 
-  // console.log('user', user)
 
   useEffect(() => {
-    // setHideResults(true)
     setString("")
     queryClient.invalidateQueries({ queryKey: ["fast_search"], exact: false })
   }, [queryClient, status])
@@ -31,6 +33,7 @@ const TopBar = ({ active, setActive }: {
   const {
     data: Results,
     isFetching,
+    fetchStatus,
     isRefetching,
   } = useQuery(FastSearchOptions(String))
 
@@ -57,19 +60,29 @@ const TopBar = ({ active, setActive }: {
           <div className="hidden md:block">
             <Searchbox setString={setString} />
           </div>
-          <CiUser />
+          {(
+            <Link to={"/user/account"} className={"flex gap-2 items-center"}>
+              <em>
+                {userInfo?.email.replace(/@.*/, "")}
+              </em>
+              <CiUser />
+            </Link>
+          )}
         </div>
+
+
+
         <div className="md:hidden">
           <Searchbox setString={setString} />
         </div>
 
         <div className="">
-          {(isFetching && !isRefetching) && (
+          {(fetchStatus === "fetching" && !isRefetching) && (
             <div className="opacity-50 text-center mx-2  bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-md">
               loading...
             </div>
           )}
-          {(Results && String) ?
+          {(Results?.length) ?
             <div className="flex flex-col gap-2 even:[&>*]:bg-secondary">
               {Results.map((e) => (
                 <Fragment key={`FastSearch_results_${e._id}`}>
@@ -93,6 +106,7 @@ const TopBar = ({ active, setActive }: {
                     : e.searchType === "contributors" ?
                       <Link
                         to='/Contributor/$Cont_id'
+                        search={{ legacyId: e.legacyId || '' }}
                         params={{ Cont_id: e._id.toString() }}
                         className="flex items-center gap-3">
                         <img
@@ -178,7 +192,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
             name="string"
             children={(field) => {
               return (
-                <label htmlFor="Fast_Search" className='flex flex-col gap-1 items-start self-start basis-full px-4' >
+                <label htmlFor="Fast_Search"  >
                   <input
                     type="text"
                     placeholder='search books, authors and series'
@@ -189,10 +203,6 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
                     onChange={(e) => field.handleChange(e.target.value)}
                     className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
                   />
-                  {field.state.meta.isTouched && field.state.meta.errors.length ? (
-                    <em>{field.state.meta.errors.join(',')}</em>
-                  ) : null}
-                  {field.state.meta.isValidating ? 'Validating...' : null}
                 </label>
               )
             }}
@@ -200,18 +210,13 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
-              <>
-                <button type="submit" disabled={!canSubmit}>
-                  {isSubmitting ? (
-                    <small>...</small>
-                  ) : (
-                    <small className='rounded p-0.5'>search</small>
-                  )}
-                </button>
-                {/* <button type="reset" onClick={() => form.reset()}>
-                Reset
-              </button> */}
-              </>
+              <button type="submit" disabled={!canSubmit}>
+                {isSubmitting ? (
+                  <LoaderCercle styles={"w-5 "} accent />
+                ) : (
+                  <small className='rounded p-0.5'>search</small>
+                )}
+              </button>
             )}
           />
         </div>

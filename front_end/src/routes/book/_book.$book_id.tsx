@@ -13,7 +13,6 @@ import { baseUrls } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
-  errorComponent: ErrorC,
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.book_id))
   },

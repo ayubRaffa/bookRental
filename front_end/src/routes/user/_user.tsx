@@ -15,7 +15,7 @@ export const Route = createFileRoute('/user/_user')({
   component: C,
   errorComponent: ErrorC,
   loader({ context: { userState } }) {
-    return { ...userState[0] }
+    return userState[0]
   },
 })
 

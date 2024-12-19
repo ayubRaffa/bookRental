@@ -13,7 +13,6 @@ import { ErrorC } from '@/components/errs/ErrorC'
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,
-  errorComponent: ErrorC,
 })
 
 function C() {
@@ -129,7 +128,7 @@ function C() {
       ) : (
         ''
       )}
-      <Section background="bg-primary" title="ratings" icon={<FiBarChart />}>
+      <Section wrapped background="bg-primary" title="ratings" icon={<FiBarChart />}>
         <BookStats ratings={book.details.work.statsRating} />
       </Section>
       {/* //todo quotes count > 0 */}

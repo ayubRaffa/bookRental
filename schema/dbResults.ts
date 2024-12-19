@@ -38,6 +38,7 @@ export const BookFullDetailsSchema = z.object({
 
 export const contributorFastSearchSchema = z.object({
   _id: z.any(),
+  legacyId: z.string(),
   searchType: z.literal("contributors").optional(),
   name: ContributorSchema.shape.name,
   profileImageUrl: ContributorSchema.shape.profileImageUrl,

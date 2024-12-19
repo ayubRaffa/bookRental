@@ -58,7 +58,7 @@ const Verify = () => {
     validatorAdapter: zodValidator()
   })
   return (
-    <Section title={"email verification"} icon={
+    <Section noWrap title={"email verification"} icon={
       <TfiEmail />
     }>
       <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
@@ -82,14 +82,14 @@ const Verify = () => {
           </p>
         </div>
         <form
-          className={" py-1 px-2 flex flex-col gap-4 items-stretch"}
+          className={" flex flex-col gap-4 items-stretch"}
           onSubmit={(e) => {
             e.preventDefault()
             e.stopPropagation()
             form.handleSubmit()
           }}
         >
-          <div className=' bg-primary flex justify-between gap-2 items-center rounded-lg'>
+          <div className='py-1 px-2 bg-primary flex justify-between gap-2 items-center rounded-lg'>
             <form.Field
               name="verificationCode"
               children={(field) => {
@@ -110,7 +110,7 @@ const Verify = () => {
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className='bg-transparent w-full text-lg text-start md:min-w-60 lg:min-w-80 '
+                        className='bg-transparent w-full text-lg text-start  '
                       />
                       {field.state.meta.isTouched && field.state.meta.errors.length ? (
                         <small>{field.state.meta.errors.join(',')}</small>
@@ -142,20 +142,32 @@ const Verify = () => {
               )}
             />
           </div>
-          <ResendEmail />
-          <RememberMe StayInState={StayInState} />
-          <div className="relative">
-            <small className="">
-              couldn&apos;t find the email?
-              <br />
-              check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
-            </small>
-          </div>
           {verifyUserMutation.isError ? (
             <div>
               <ErrorC error={verifyUserMutation.error} />
             </div>
           ) : <></>}
+          <ResendEmail />
+          <RememberMe StayInState={StayInState} />
+          <div className="relative mt-5">
+            <small className="">
+              couldn&apos;t find the email?
+              <br />
+              check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
+            </small>
+
+          </div>
+
+          <button
+            className={"underline text-accent"}
+            onClick={() => {
+              dispatch!(old => old.havingAccount())
+            }}>
+            <small>
+              start over !
+            </small>
+          </button>
+
         </form>
       </div>
 

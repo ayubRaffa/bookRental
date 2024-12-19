@@ -36,14 +36,19 @@ app.use("*", logger())
 app.use(async (c, next) => {
   try {
     await db.connectToGamesDB()
-    return await next()
+    await next()
   } catch (error) {
+    console.log("🚀 ~ app.use ~ error:", error)
     if (error instanceof HTTPException) {
 
-      return c.json(error.message, error.status);
+
+      return c.text(
+        `${error.message}::${error.cause || ""}`
+        , error.status
+      );
     }
     // Handle other errors
-    return c.json({ message: 'server error' }, 500);
+    return c.text('server error', 500);
   }
 
 })
@@ -79,14 +84,18 @@ const apiRoutes = app.basePath("/api")
 //   return c.json({ message: "ok" })
 // })
 
-// app.onError((err, e) => {
-//   console.log("🚀 ~ app.onError ~ err:", err)
-//   if (err instanceof HTTPException) {
-//     // Get the custom response
-//     return err.getResponse()
-//   }
-//   return e.json({ message: "no found" }, 404)
-// })
+app.onError((error, c) => {
+  if (error instanceof HTTPException) {
+
+
+    return c.text(
+      `${error.message}::${error.cause || ""}`
+      , error.status
+    );
+  }
+  // Handle other errors
+  return c.text('server error', 500);
+})
 
 export type ApiRoutes = typeof apiRoutes
 export default app

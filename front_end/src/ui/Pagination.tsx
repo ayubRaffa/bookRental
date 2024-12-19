@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { BiHome, BiUser } from "react-icons/bi";
 import { GiBookshelf } from "react-icons/gi";
 import { MdClearAll, MdOutlineDeleteSweep } from "react-icons/md";
@@ -13,9 +13,14 @@ import { FiUnlock } from "react-icons/fi";
 export function NavBar({ setActive }:
   { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
 ) {
+  const userStatus = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState[0]!.status
+    },
+  })
   return (
-    <div className="relative bor der from-accent bg-background md:bg-transparent md:px-0 px-8 pb-14 z-20 flex flex-col md: flex- row gap-2 justify-start items-stretch h-full  max-h-screen ">
-      <div className="flex md:flex-col justify-between py-4 md:hidden">
+    <div className="relative bor der from-accent bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
+      <div className="flex lg:flex-col justify-between py-4 lg:hidden">
         <button
           onClick={() => {
             if (setActive)
@@ -31,7 +36,7 @@ export function NavBar({ setActive }:
         </div>
       </div>
 
-      <div className="border-b-2 md:hidden" />
+      <div className="border-b-2 lg:hidden" />
 
       <nav className="flex flex-col flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
       >
@@ -66,7 +71,10 @@ export function NavBar({ setActive }:
           activeProps={{ className: "bg-primary rounded " }}
           className={"flex gap-4 items-center px-1"}
         >
-          <BiUser className={"size-5 text-accent"} />
+          <div className={"relative"}>
+            <div className={`${userStatus === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
+            <BiUser className={"size-5 text-accent"} />
+          </div>
           <strong>
             account
           </strong>
@@ -95,7 +103,7 @@ export function NavBar({ setActive }:
           if (setActive)
             setActive(e => !e)
         }}
-        className="md:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
+        className="lg:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
       >
         <TfiAngleDoubleUp className="size-7 fill-background" />
       </button>
@@ -131,7 +139,7 @@ function SearchHistory() {
           <MdOutlineDeleteSweep className="" />
         </button>
       </div>
-      <div className="shadow-sm shadow-slate-500 md:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
+      <div className="shadow-sm shadow-slate-500 lg:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
         {history.reverse().map((book) => (
           <Link
             key={`history.${book[0][1]}`}

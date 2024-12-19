@@ -95,13 +95,6 @@ export default {
       let bio: string = data.match(/freeTextauthor.*?<\/span/)
       bio &&= bio[0].replace(/.*?>/, "").slice(0, -6).replaceAll(/href=['"].*?['"]/g, 'href=""')
 
-      console.log({
-        birthDay: birthDay ? new Date(birthDay).toISOString() : null,
-        deathDate: deathDate ? new Date(deathDate).toISOString() : null,
-        bornIn,
-        website,
-        bio,
-      })
 
       return {
         birthDay: new Date(birthDay).toISOString(),

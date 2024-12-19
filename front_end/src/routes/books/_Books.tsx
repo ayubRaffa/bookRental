@@ -5,7 +5,6 @@ import { FiFilter } from 'react-icons/fi'
 import { SiMeilisearch } from "react-icons/si";
 export const Route = createFileRoute('/books/_books')({
   component: Component,
-  errorComponent: ErrorC,
 })
 
 function Component() {

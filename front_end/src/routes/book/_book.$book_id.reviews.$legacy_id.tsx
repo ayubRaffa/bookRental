@@ -13,7 +13,6 @@ import { MdOutlineRateReview } from 'react-icons/md'
 export const Route = createFileRoute('/book/_book/$book_id/reviews/$legacy_id')(
   {
     component: Component,
-    errorComponent: ErrorC,
     loader({ context: { queryClient }, params }) {
       return queryClient.ensureQueryData(BookReviewsOptions(params.legacy_id))
     },
@@ -34,6 +33,7 @@ function Component() {
   return (
     <>
       <Section
+        wrapped={false}
         back={{ book_id }}
         title={'reviews'}
         icon={<MdOutlineRateReview />}

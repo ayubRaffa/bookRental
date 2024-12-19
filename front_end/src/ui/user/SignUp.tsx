@@ -1,18 +1,16 @@
 import { useForm } from "@tanstack/react-form"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiCheck, BiShow, BiUser } from "react-icons/bi"
-import { CiMail } from "react-icons/ci"
-import { FaPassport, FaTimes, FaTruckLoading } from "react-icons/fa"
-import { GiArchiveRegister, GiCogLock } from "react-icons/gi"
-import { z } from "zod"
-import { password, userMutationSchema } from "../../../../schema/user"
+import { FaTimes } from "react-icons/fa"
+import { GiArchiveRegister } from "react-icons/gi"
+import { userMutationSchema } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
 import { useRouteContext } from "@tanstack/react-router"
-import { MdEmail, MdPassword } from "react-icons/md"
+import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
 import { SignUpMutationFn, useReactMutation } from "@/lib/userMutateOptions"
 import { useTranslation } from "react-i18next"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Section } from "@/components/Section"
 import { Features } from "../ServiceFeatures"
 import LoaderDots from "@/components/loadersMaterials/LoaderDots"
@@ -23,10 +21,10 @@ const SignUp = () => {
   // const router = useRouter()
   const { i18n: { language } } = useTranslation()
 
-  const [user, dispatch] = useRouteContext({
+  const dispatch = useRouteContext({
     from: '/user/_user',
     select(search) {
-      return search.userState!
+      return search.userState[1]!
     },
   })
 
@@ -34,10 +32,9 @@ const SignUp = () => {
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
       if (data) {
-        if (dispatch)
-          dispatch(old => old.verifying(
-            { email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }
-          ))
+        dispatch(old => old.verifying(
+          { email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }
+        ))
       }
     },
 
@@ -52,35 +49,6 @@ const SignUp = () => {
     onSubmit: async ({ value: { email, password, userLang } }) => {
       await saveUserMutation.mutateAsync({ email, password, userLang })
     },
-
-    validators: {
-      onChange: userMutationSchema.merge(z.object({ confirmPassword: password }))
-        .superRefine(({ confirmPassword, password }, ctx) => {
-          if (confirmPassword !== password) {
-            ctx.addIssue({
-              code: "custom",
-              message: "The passwords did not match",
-              path: ['confirmPassword']
-            });
-          }
-        }),
-      // onBlur: userMutationSchema.merge(z.object({ confirmPassword: password }))
-      //   .superRefine(({ confirmPassword, password }, ctx) => {
-      //     if (confirmPassword !== password) {
-      //       ctx.addIssue({
-      //         code: "custom",
-      //         message: "The passwords did not match",
-      //         path: ['confirmPassword']
-      //       });
-      //     }
-      //   }),
-      // onChangeAsync: async ({ value }) => {
-      // setString(value.string)
-      // return undefined
-
-      // },
-    },
-    // asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })
   const [ShowPassword, setShowPassword] = useState(false)
@@ -110,7 +78,8 @@ const SignUp = () => {
           <form.Field
             name="email"
             validators={{
-              onBlur: userMutationSchema.shape.email
+              onBlur: userMutationSchema.shape.email,
+              onChange: userMutationSchema.shape.email,
             }}
             children={(field) => {
               return (
@@ -130,7 +99,7 @@ const SignUp = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className='bg-transparent w-full text-start '
                     />
                     <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
@@ -149,7 +118,8 @@ const SignUp = () => {
           <form.Field
             name="password"
             validators={{
-              onBlur: userMutationSchema.shape.password
+              onBlur: userMutationSchema.shape.password,
+              onChange: userMutationSchema.shape.password
             }}
             children={(field) => {
               return (
@@ -168,7 +138,7 @@ const SignUp = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className=' bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className=' bg-transparent w-full text-start '
                     />
                     <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
                       setShowPassword((e) => !e)
@@ -194,9 +164,18 @@ const SignUp = () => {
           <form.Field
             name="confirmPassword"
             validators={{
-
-              onBlurListenTo: ["password"],
-              onChangeListenTo: ["password"]
+              // onBlurListenTo: ["password"],
+              onChangeListenTo: ["password"],
+              onChange: ({ value, fieldApi }) => {
+                if (value !== fieldApi.form.getFieldValue("password"))
+                  return 'passwords d not match'
+                return undefined
+              },
+              onBlur: ({ value, fieldApi }) => {
+                if (value !== fieldApi.form.getFieldValue("password"))
+                  return 'passwords d not match'
+                return undefined
+              }
             }}
             children={(field) => {
               return (
@@ -217,9 +196,9 @@ const SignUp = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className='bg-transparent w-full text-start '
                     />
-                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()} </em>
+                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
@@ -251,7 +230,7 @@ const SignUp = () => {
             )}
           />
           <button
-            className={"underline"}
+            className={"underline text-accent"}
             onClick={() => {
               dispatch!(old => old.havingAccount())
             }}>

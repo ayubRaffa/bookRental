@@ -23,17 +23,11 @@ import { Page } from '@/components/Page';
 export interface Context {
   queryClient: QueryClient,
   userState: ReturnType<typeof useUser> | [undefined, undefined],
-  // userState: typeof user | undefined,
-  // dialogRef: React.RefObject<HTMLDialogElement> |
 
 }
 
 export const Route = createRootRouteWithContext<Context>()({
   component: RootComponent,
-  onError(err) {
-    console.log("🚀 ~ onError ~ err:", err.message)
-
-  },
   loader(ctx) {
     return ctx.context.userState
   },

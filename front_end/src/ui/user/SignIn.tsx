@@ -34,6 +34,11 @@ const SignIn = () => {
     onSuccess: (user) => {
       dispatch(old => old.login(user, StayInState[0]))
     },
+    onError(error, variables) {
+      if (error?.cause === "unverified")
+        dispatch(old => old.verifying({ email: variables.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }))
+
+    },
   })
 
   const form = useForm({
@@ -97,7 +102,7 @@ const SignIn = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className='bg-transparent w-full text-start'
                     />
                     <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
@@ -135,7 +140,7 @@ const SignIn = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
+                      className='bg-transparent w-full text-start '
                     />
                     <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
                       setShowPassword((e) => !e)
@@ -193,7 +198,7 @@ const SignIn = () => {
             )}
           />
           <button
-            className={"underline"}
+            className={"underline text-accent"}
             onClick={() => {
               dispatch!(old => old.visitor())
             }}>
@@ -232,7 +237,7 @@ export function RememberMe({ StayInState, reverse }: { reverse?: boolean, StayIn
       styles={reverse ? "flex-row-reverse" : "flex-row"}
     >
       <small>
-        remember me in this device
+        remember me on this device
       </small>
     </Checkbox>
   )

@@ -18,7 +18,7 @@ function C() {
   const [Plan, setPlan] = useState<P>(plans[0])
 
   return (
-    <Section title={'subscription plan'} noBorder icon={<FiUnlock />}>
+    <Section noWrap title={'subscription plan'} noBorder icon={<FiUnlock />}>
       <div className="md:max-w-md md:min-w-[40rem]  mx-auto">
         <h1 className="text-center">{plansInfo.plans.slogans[0]}</h1>
         <p className="text-center  self-center pb-2">

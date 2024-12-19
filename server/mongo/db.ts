@@ -422,6 +422,7 @@ export default {
                 name: 1,
                 profileImageUrl: 1,
                 searchType: 1,
+                legacyId: 1,
                 score: { $meta: "textScore" },
 
               },
@@ -457,7 +458,6 @@ export default {
     ]).toArray()
 
     // FastSearchSchema.array().parse(results)
-
 
 
     if (results.length === 0) throw new HTTPException(404)

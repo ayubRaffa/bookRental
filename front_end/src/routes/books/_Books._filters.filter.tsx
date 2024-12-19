@@ -12,7 +12,6 @@ import { GiBookshelf } from 'react-icons/gi'
 
 export const Route = createFileRoute('/books/_books/_filters/filter')({
   component: Component,
-  errorComponent: ErrorC,
   validateSearch: zodSearchValidator(searchParamsObjectSchema),
   loaderDeps({ search }) {
     return { search }

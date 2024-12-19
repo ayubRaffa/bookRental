@@ -10,7 +10,13 @@ export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, n
   const res = await clientResponse()
   if (!res.ok) {
     const error = await res.text()
-    throw { message: error || res.statusText || "server_error", status: res.status || 500 }
+    const [message, cause] = error.split("::")
+
+    throw {
+      message: message || res.statusText || "server_error",
+      status: res.status || 500,
+      cause
+    }
   }
   const data = await res.json();
   return data

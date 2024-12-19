@@ -13,6 +13,7 @@ import { useEffect } from 'react'
 import { ErrorC } from './components/errs/ErrorC'
 import { RxReset } from "react-icons/rx";
 import { BiHome } from 'react-icons/bi'
+import NotFoundC from './components/errs/NotFoundC'
 
 // * initiate i18next
 // i18next
@@ -71,54 +72,14 @@ const router = createRouter({
     queryClient,
     userState: [undefined, undefined],
   },
-  defaultNotFoundComponent() {
-    return (
-      <div className={"mx-auto"}>
-        <div className={"flex gap-2 items-stretch py-8"}>
-          <em className={"err text-xl"}>
-            404
-          </em>
-          <div className="border-l bg-destructive"></div>
-          <div className={"flex flex-col gap-2 items-stretch "}>
-            <strong className={"err text-xl"}>
-              this page page does not exist
-            </strong>
-            <div className={"flex gap-2 justify-between items-center"}>
-              <div className={"flex gap-2 items-center"}>
-                <RxReset />
-                <Link to=".." className={"underline"}>
-                  <span>go back</span>
-                </Link>
-              </div>
-              <div className={"flex gap-2 items-center"}>
-                <BiHome />
-                <Link to="/" className={" underline"}>
-                  <span>Start Over</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div >
-    )
-  },
-  defaultErrorComponent({ error }) {
-    return (
-      <ErrorC error={error} />
-    )
-  },
-  defaultPendingComponent() {
-    return (
-      <Pending page />
-    )
-  },
-  // defaultOnCatch(error, errorInfo) {
-  //   console.error("🚀 ~ defaultOnCatch ~ errorInfo:", errorInfo)
-  //   console.error("🚀 ~ defaultOnCatch ~ error:", error)
-
-  // },
+  // defaultComponent: NotFoundC,
+  defaultNotFoundComponent: NotFoundC,
+  defaultErrorComponent: ErrorC,
+  defaultPendingComponent: () => <Pending page />,
   // defaultPreloadDelay: Infinity,
   defaultPreload: false,
+  defaultPendingMs: 500,
+  defaultPendingMinMs: 250,
   // Since we're using React Query, we don't want loader calls to ever be stale
   // This will ensure that the loader is always called when the route is preloaded or visited
   defaultPreloadStaleTime: 0,

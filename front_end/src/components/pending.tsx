@@ -1,4 +1,4 @@
-import { BiLoader } from "react-icons/bi"
+import LoaderCercle from "./loadersMaterials/LoaderCercle"
 
 const Pending = ({ page, }: { page?: boolean }) => {
   return (
@@ -6,7 +6,7 @@ const Pending = ({ page, }: { page?: boolean }) => {
       <strong>
         loading components
       </strong>
-      <BiLoader />
+      <LoaderCercle accent />
     </div>
   )
 }

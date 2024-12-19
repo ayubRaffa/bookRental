@@ -27,11 +27,8 @@ import { FaSortAmountDownAlt } from 'react-icons/fa'
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,
   loader({ context: { queryClient, userState } }) {
-    console.log("🚀 ~ loader ~ userState:", userState)
     return queryClient.ensureQueryData(GenresOptions())
   },
-  errorComponent: ErrorC,
-  pendingComponent: () => <div>loading components</div>,
 })
 
 function C() {
