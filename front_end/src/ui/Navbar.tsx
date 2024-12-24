@@ -6,7 +6,7 @@ import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { zodValidator } from '@tanstack/zod-form-adapter';
 import { z } from 'zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FastSearchOptions } from '@/lib/bookQueriesOptions';
+import { FastSearchOptions } from '@/lib/booksQueries/Options';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls } from '../../../utils/constants';
@@ -38,7 +38,7 @@ const TopBar = ({ active, setActive }: {
   } = useQuery(FastSearchOptions(String))
 
   return (
-    <div className=" text-background  sticky top-0 py-3 px-6 z-30 bg-foreground min-h-full">
+    <div className=" text-background z-[110] sticky top-0 py-3 px-6  bg-foreground min-h-full">
       <div className='max-w-5xl mx-auto flex flex-col gap-3'>
         <div className='flex justify-between items-center gap-6 px-2'>
           <div className='flex gap-3 items-center'>

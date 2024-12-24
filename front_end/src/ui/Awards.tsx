@@ -1,13 +1,12 @@
 import { z } from "zod"
-import { workSchema } from "../../../schema/dataStored"
 import { useState } from "react"
 import { format } from "date-fns"
 import { FaAward, FaMedal, FaTrophy } from "react-icons/fa"
+import { WORK } from "../../../types"
 
 
-type work = z.infer<typeof workSchema>
 
-export function Awards({ awards }: { awards: work["awardsWon"] }) {
+export function Awards({ awards }: { awards: WORK["storedData"]["awardsWon"] }) {
   console.log("🚀 ~ Awards ~ awards:", awards)
   const [Sh, setSh] = useState(false)
   const sortedAwards = awards.sort((a, b) => {

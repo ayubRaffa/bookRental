@@ -1,11 +1,13 @@
 import * as React from 'react'
 
 import { useQueryErrorResetBoundary } from '@tanstack/react-query'
-import { ErrorComponentProps, Link, useRouteContext, useRouter } from '@tanstack/react-router'
+import { ErrorComponentProps, Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
-import { BiTagAlt, BiUser } from 'react-icons/bi';
-import { userInfo } from '../../lib/user'
-export function ErrorC({ error, user }: { user?: userInfo, error: ErrorComponentProps["error"] | RequestsError }) {
+import { BiError, BiUser } from 'react-icons/bi';
+import { updateUser } from '../../lib/user'
+import Dialog from '../Dialog';
+import { SERVER_ERROR, USER } from '../../../../types';
+export function ErrorC({ error, user }: { user?: USER["client"], error: ErrorComponentProps["error"] | SERVER_ERROR }) {
   const router = useRouter()
 
   if (!error?.status) {
@@ -22,10 +24,13 @@ export function ErrorC({ error, user }: { user?: userInfo, error: ErrorComponent
       return search.userState[1]!
     },
   })
-
+  console.log('error.cause', error.cause)
   React.useEffect(() => {
     queryErrorResetBoundary.reset()
   }, [queryErrorResetBoundary])
+
+  const location = useLocation()
+  const navigate = useNavigate()
 
   return (
     <div className={"mx-auto"}>
@@ -57,13 +62,43 @@ export function ErrorC({ error, user }: { user?: userInfo, error: ErrorComponent
                 <div>
                   {error.cause === "sign_in"
                     ? (
-                      <Link to={"/user/account"}
+                      <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
                         className={"flex gap-2 items-center underline "}>
                         <small>sign in</small>
                         <BiUser />
                       </Link>
                     )
-                    : <></>}
+                    : error.cause === "sign_up"
+                      ? (
+                        <button onClick={() => {
+                          dispatch(old => updateUser(old).visitor())
+                          navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                        }}
+                          className={"flex gap-2 items-center underline "}>
+                          <small>sign up</small>
+                          <BiUser />
+                        </button>
+                      )
+                      : error.cause.toString().startsWith('JwtTokenExpired') ? <>
+                        <Dialog show  >
+                          <div className={"flex gap-3 flex-col "}>
+                            <BiError />
+                            <p className={"err font-extrabold"}>
+                              session expired sign in again
+                            </p>
+                            <button onClick={() => {
+                              dispatch(old => updateUser(old).logout())
+                              navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                            }}
+                              className={"flex gap-2 items-center underline "}>
+                              <small>sign in</small>
+                              <BiUser />
+                            </button>
+                          </div>
+                        </Dialog>
+                      </> :
+
+                        <></>}
                 </div>
               )
               : <></>}
@@ -74,11 +109,3 @@ export function ErrorC({ error, user }: { user?: userInfo, error: ErrorComponent
   )
 }
 
-
-export interface RequestsError {
-  message: string;
-  name: string;
-  stack?: string | undefined;
-  cause?: unknown;
-  status: number
-}

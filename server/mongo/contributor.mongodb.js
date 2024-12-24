@@ -4,34 +4,14 @@
 
 // The current database to use.
 use("bookRentalDb")
-const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
-
 // Search for documents in the current collection.
-db.getCollection("Contributor").aggregate([
+db.getCollection("azer").updateOne(
+  { id: "ttt" },
   {
-    $match: {
-      _id: new ObjectId("674b5c766c23cd39b495ff2e"),
+    $set: {
+      id: "ttt",
+      azer: "azer_azer",
     },
   },
-  {
-    $lookup: {
-      from: "Books",
-      // localField: "_id",
-      // foreignField: "details.secondaryContributors",
-      // let: { value: "$_id", },
-      pipeline: [
-        {
-          $match: {
-            "details.contributors": {
-              $elemMatch: { _id: new ObjectId("674b5c766c23cd39b495ff2e") },
-            },
-          },
-        },
-        // {
-        //   $project: projects.BookArticle,
-        // },
-      ],
-      as: "booksContributed",
-    },
-  },
-])
+  { upsert: true }
+)

@@ -1,4 +1,4 @@
-import { useReactMutation, UserSigninMutationFn } from "@/lib/userMutateOptions";
+import { useReactMutation, UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
 import { Field, useForm } from "@tanstack/react-form";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
@@ -17,6 +17,7 @@ import { BsEyeSlash, BsSignIntersection } from "react-icons/bs";
 import { Features } from "../ServiceFeatures";
 import LoaderDots from "@/components/loadersMaterials/LoaderDots";
 import { ErrorC } from "@/components/errs/ErrorC";
+import { updateUser } from "@/lib/user";
 
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
@@ -31,13 +32,12 @@ const SignIn = () => {
   })
   const UserSigninMutation = useReactMutation({
     mutationFn: UserSigninMutationFn,
-    onSuccess: (user) => {
-      dispatch(old => old.login(user, StayInState[0]))
+    onSuccess: (userInfo) => {
+      dispatch(old => updateUser(old).login(userInfo, StayInState[0]))
     },
     onError(error, variables) {
       if (error?.cause === "unverified")
-        dispatch(old => old.verifying({ email: variables.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }))
-
+        dispatch(old => updateUser(old).verify({ email: variables.email, token: null }))
     },
   })
 
@@ -200,7 +200,7 @@ const SignIn = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => old.visitor())
+              dispatch!(old => updateUser(old).visitor())
             }}>
             <small>
               dont have an account ?

@@ -1,16 +1,16 @@
-// export const APP_INFO = {
-//   name: 'Gaming X Dragon',
-//   domain: 'gamingxdragon',
-//   protocol: 'https://',
-//   extension: '.com',
-//   email: 'raffa4991@gmail.com',
-//   designer: {
-//     name: 'raffa',
-//     email: 'raffa4991games@gmail.com',
-//   },
-//   slogan: 'Gaming For All',
-//   version: '8.7',
-// } as const
+export const APP_INFO = {
+  name: 'chapiterWahr',
+  domain: 'gamingxdragon',
+  protocol: 'https://',
+  extension: '.com',
+  email: 'raffa4991@gmail.com',
+  designer: {
+    name: 'raffa',
+    email: 'raffa4991games@gmail.com',
+  },
+  slogan: 'Gaming For All',
+  version: '8.7',
+} as const
 
 
 export const CACHES = {
@@ -57,6 +57,6 @@ export const baseUrls = {
 
 export const verificationCode = {
   _length: 6, // 6 digits
-  _age: 1000 * 60 * 5 // 5 min
+  _age: 1000 * 60 * 60 * 24 // 1 day
 
 } as const

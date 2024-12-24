@@ -19,15 +19,15 @@ import { Page } from '@/components/Page';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
-
 export interface Context {
   queryClient: QueryClient,
-  userState: ReturnType<typeof useUser> | [undefined, undefined],
+  userState: ReturnType<typeof useUser> | [typeof user, undefined],
 
 }
 
 export const Route = createRootRouteWithContext<Context>()({
   component: RootComponent,
+
   loader(ctx) {
     return ctx.context.userState
   },

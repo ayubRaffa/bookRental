@@ -1,5 +1,5 @@
 import { Section } from '@/components/Section'
-import { BookQuotesOptions } from '@/lib/bookQueriesOptions'
+import { BookQuotesOptions } from '@/lib/booksQueries/Options'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import { TbQuotes } from 'react-icons/tb'

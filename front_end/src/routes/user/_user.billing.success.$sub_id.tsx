@@ -1,0 +1,121 @@
+import Pending from '@/components/pending'
+import { updateUser } from '@/lib/user'
+import { SubscriptionQueryFn } from '@/lib/userQueries/paymentsOptions'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter } from '@tanstack/react-router'
+import { useEffect } from 'react'
+import { MdCelebration } from 'react-icons/md'
+import { APP_INFO } from '../../../../utils/constants'
+import { SiBookstack, SiProcesswire } from 'react-icons/si'
+import { GrPowerReset } from 'react-icons/gr'
+
+export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
+  component: C,
+  loaderDeps({ search }) {
+    return { search }
+  },
+  pendingComponent() {
+    return (
+      <div>
+        <Pending label={"processing request..."} />
+      </div>
+    )
+  },
+  loader({ context: { queryClient, userState }, params }) {
+    console.log('first', userState[0])
+    return queryClient.ensureQueryData(
+      SubscriptionQueryFn({
+        subscription_id: params.sub_id,
+        token: userState[0].info!.token,
+      }),
+    )
+  },
+})
+
+function C() {
+  const navigate = useNavigate()
+  const router = useRouter()
+  const [user, dispatch] = useRouteContext({
+    from: '__root__', select(search) {
+      return search.userState
+    },
+  })
+  const { __tempKey } = useLocation().state
+  const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
+  const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id, token: user.info!.token! }))
+
+  useEffect(() => {
+    if (data)
+      dispatch!(old => updateUser(old).info("subscription", data))
+    // navigate({ replace: true, to: __tempKey || "/user/account", })
+  }, [__tempKey, data, dispatch, navigate, sub_id])
+
+
+  return (
+    <div>
+      {user.info?.subscription?.status === "ACTIVE"
+        ? (
+          <div>
+            <div>
+              <h4 className={"flex items-center gap-2 "}>
+                congratulations!<MdCelebration />
+              </h4>
+              <span>
+                subscription was successfully registered
+              </span>
+              <p className={"py-6"}>
+                thank you for Subscribing to our plan!
+                we're thrilled to have you onboard. Enjoy exploring our collection of books.
+                if you have any question, feel free to reach out to us.
+              </p>
+              <small>
+                happy reading!
+                <br />
+                <em>
+                  {APP_INFO.name}
+                </em>
+              </small>
+            </div>
+            <div className={"flex gap-4 items-center justify-between"}>
+              <Link to={"/books/filter"} className={"flex gap-2 items-center underline"}>
+                <span>
+                  explore books
+                </span>
+                <SiBookstack />
+              </Link>
+              <Link to={__tempKey} className={"flex gap-2 items-center underline"}>
+                <span>
+                  back from where i came
+                </span>
+                <GrPowerReset />
+              </Link>
+            </div>
+          </div>
+        )
+        : user.info?.subscription?.status === "APPROVAL_PENDING"
+          ? (
+            <div>
+              <h4 className={"flex items-center gap-2 "}>
+                subscription is being processed! <SiProcesswire />
+              </h4>
+              <p className={"py-4"}>
+                your subscription is currently being processed and is awaiting approval.
+              </p>
+              <p className={"py-4"}>
+                please retry after a couple of seconds
+              </p>
+              <button
+                className={"py-1 px-4 bg-accent text-primary"}
+                onClick={() => {
+                  router.invalidate()
+                }}>
+                <span>
+                  retry now!
+                </span>
+              </button>
+            </div>
+          )
+          : <></>}
+    </div>
+  )
+}

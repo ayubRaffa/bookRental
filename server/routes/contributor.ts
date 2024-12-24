@@ -18,16 +18,12 @@ export const contributor = new Hono()
     async (c) => {
       const param = c.req.valid("param")
       const query = c.req.valid("query")
-      console.log("🚀 ~ query:", query)
-
       const [result, info] = await Promise.all([
-        db.getContributorDetails(param._id),
+        db.resources.getContributorDetails(param._id),
         goodReads.ScrapeContributorData(query.legacyId)
       ])
 
-      // const result = await db.getContributorDetails(contributor._id)
-      // const scape = await goodReads.ScrapeContributorData(result.legacyId)
-      console.log("🚀 ~ info:", info)
+
       return c.json({
         ...result,
         info

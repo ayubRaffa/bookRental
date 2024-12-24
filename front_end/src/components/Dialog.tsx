@@ -29,7 +29,7 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
     }
   }
   function closeFn() {
-    if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0)
+    if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0); else dialogRef.current!.hidden = true
 
   }
 
@@ -50,9 +50,9 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
     <div
       id="modal"
       ref={dialogRef}
-      className={`${show ? "fixed" : "hidden"} z-50 inset-0 grid content-center place-items-center backdrop-blur-sm`}
+      className={`${show ? "fixed" : "hidden"} z-[500] inset-0 grid content-center place-items-center backdrop-blur-sm`}
     >
-      <div className="  bg-secondary rounded-xl overflow-hidden mx-4 lg:max-w-[40rem]">
+      <div className=" border bg-secondary rounded-xl overflow-hidden mx-4 lg:max-w-[40rem]">
         <div className={"flex items-center justify-between px-2"}>
           <button onClick={() => { setDarkMode((e) => !e) }} className="mb-1  flex gap-2 items-center">
             {!darkMode ? <FiMoon className="fill-white text-xl" /> : <FaSun className="fill-white text-xl" />}

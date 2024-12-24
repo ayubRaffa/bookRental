@@ -1,23 +1,18 @@
 import { z } from "zod";
 import { InputRegex } from "../utils/utils";
 import { verificationCode } from "../utils/constants";
+import { subscriptionsStoredData } from "./subscription";
 
 export const password = z.string().regex(InputRegex("password"), {
   message: "password"
 })
 const memberShipStatus = z.enum(["active", "inactive", "suspended", "pending"])
 const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfinder")
-// interface userInfo {
-//   email: string
-//   token: string | null
-//   userLang?: string
-//   FavBooks?: string[],
-//   limits?: {
-//     ordersLeft: number
-//     maxOrders: number
-//   }
-// }
+
+
+
 export const userStoredDataSchema = z.object({
+  _id: z.any(),
   email: z.string().email(),
   hashedPassword: password,
   // confirmPassword: password,
@@ -27,18 +22,13 @@ export const userStoredDataSchema = z.object({
   booksRead: z.string().array().optional(),
   phoneNum: z.string().optional(),
   booksReading: z.string().array().optional(),
-  role: z.enum(["user", "admin"]),
+  role: z.enum(["user", "admin"]).optional(),
   validation: z.object({
     isValid: z.boolean(),
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
   }),
-  memberShipStatus,
-  subscription: z.object({
-    subscription_plan_id: z.any(),
-    subscription_start_date: z.string(),
-    subscription_end_date: z.string(),
-  }).nullable(),
+  // memberShipStatus,
   rental_history: z.array(z.any()).optional(),
   addresses: z.object({
     addresses_list: z.object({
@@ -56,11 +46,15 @@ export const userStoredDataSchema = z.object({
   trust_Level
 })
 
-export const userClientSchema = userStoredDataSchema
+export const userResults = userStoredDataSchema
   .merge(z.object({
-    token: z.string().nullable(),
+    subscription: subscriptionsStoredData.omit({ cancel_time: true, user_id: true, create_time: true, }).optional(),
   }))
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
+export const userClientSchema = userResults.merge(z.object({
+  token: z.string(),
+}))
+
 
 
 export const userMutationSchema = z.object({

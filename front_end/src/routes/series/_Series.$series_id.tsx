@@ -1,6 +1,6 @@
 import { ReadNow } from '@/components/CTA'
 import { Section } from '@/components/Section'
-import { SeriesDetailsOptions } from '@/lib/bookQueriesOptions'
+import { SeriesDetailsOptions } from '@/lib/booksQueries/Options'
 import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'

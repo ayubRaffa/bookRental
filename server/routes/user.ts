@@ -8,25 +8,23 @@ import { z } from "zod";
 import db from "../mongo/db";
 import { addTime, generateRandomDigits } from "../../utils/utils";
 import { verificationCode } from "../../utils/constants";
+import { USER } from "../../types";
 
-// type userInfo = z.infer<typeof userInfoSchema>
 type payload = {
   // email: string,
   _id: string
-  role: string
+  email: string
 }
-
-
 
 
 const payload = (payload: payload) => ({
   ...payload,
-  exp: Math.floor(Date.now() / 1000) + 60 * 5, // Token expires in 5 minutes
+  exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30, // Token expires in 30 days
   iat: Math.floor(Date.now() / 1000), // Issued at timestamp
   permissions: ['read', 'write'],// User's permissions
   // nbf:
 })
-const secret = Bun.env.JWT_SECRET || "4991_test"
+const secret = Bun.env.JWT_SECRET!
 
 export const user = new Hono()
   .put("/register", zValidator("form", userMutationSchema), async (c) => {
@@ -34,7 +32,7 @@ export const user = new Hono()
     const { email, password, userLang } = c.req.valid('form')
     console.log("🚀 ~ .post ~ password:", password)
 
-    if (await db.isUserExist(email))
+    if (await db.user.Exists({ email }))
       throw new HTTPException(400, { message: "email Already Exist" })
 
     const hashedPassword = await Bun.password.hash(password, {
@@ -44,12 +42,10 @@ export const user = new Hono()
 
     // const verificationCode = generateRandomDigits(verificationCode)
 
-    db.addUser({
+    db.user.add({
       email,
       hashedPassword,
-      memberShipStatus: "inactive",
       trust_Level: "pathfinder",
-      subscription: null,
       role: "user",
       userLang,
       validation: {
@@ -69,49 +65,49 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-    const user = await db.findUser(email)
+    const userVerification = await db.user.getVerificationInfo({ email })
 
-    if (user.validation.isValid)
+    if (userVerification.isValid)
       throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: "sign_in" })
 
-    if (verificationCode !== user.validation.verificationCode)
+    if (verificationCode !== userVerification.verificationCode)
       throw new HTTPException(401, { message: "verification code is not correct" })
 
 
-    if (!user.validation.expirationDate || new Date().toISOString() > user.validation.expirationDate)
+    if (!userVerification.expirationDate || new Date().toISOString() > userVerification.expirationDate)
       throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: "resend_verification_mail" })
 
 
-    await db.updateUser(email).ValidateUser({ isValid: true })
+    const [_, user] = await Promise.all([
+      db.user.update(email).Validate({ isValid: true }),
+      db.user.find({ email })
 
+    ])
 
 
 
     const token = await sign(payload({
       _id: user._id.toString(),
-      role: user.role
+      email: user.email
     }), secret)
 
-    const userClient = {
+    const userClient: USER["client"] = {
       token,
-      ...user,
-      validation: undefined,
-      hashedPassword: undefined,
-      trust_Level: undefined
-
+      ...user
     }
 
     return c.json(userClient)
   })
-  .post("/resendEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
+  .post("/resendValidationEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
 
     const { email } = c.req.valid('form')
 
-    const user = await db.findUser(email)
-
+    const { isValid } = await db.user.getVerificationInfo({ email })
+    if (isValid)
+      throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: "sign_in" })
 
     const verificationCode = generateRandomDigits(6)
-    db.updateUser(email).ValidateUser({
+    db.user.update(email).Validate({
       isValid: false,
       expirationDate: addTime(3 * 60 * 1000).toISOString(),
       verificationCode,
@@ -124,36 +120,36 @@ export const user = new Hono()
   .post("/signin", zValidator("form", UserSigninMutationSchema), async (c) => {
 
     const { email, password } = c.req.valid('form')
-    console.log("🚀 ~ .post ~ email:", email)
-    console.log("🚀 ~ .post ~ password:", password)
 
-    const user = await db.findUser(email)
+    const { exist, user: { _id, hashedPassword } } = await db.user.Exists({ email })
 
-    const isMatch = await Bun.password.verify(password, user.hashedPassword);
+    if (!exist)
+      throw new HTTPException(400, { message: "account does not exist", cause: "sign_up" })
+
+    const isMatch = await Bun.password.verify(password, hashedPassword);
 
     if (!isMatch)
       throw new HTTPException(401, { message: "password incorrect" })
 
-    if (!user.validation.isValid)
+
+    const { isValid } = await db.user.getVerificationInfo({ email })
+
+    if (!isValid)
       throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })
 
 
+    const userResults = await db.user.find({ _id })
+
     const token = await sign(payload({
-      _id: user._id.toString(),
-      role: user.role
+      _id,
+      email
     }), secret)
 
-    const userClient = {
+
+    return c.json({
       token,
-      ...user,
-      validation: undefined,
-      hashedPassword: undefined,
-      trust_Level: undefined
-
-    }
-
-
-    return c.json(userClient)
+      ...userResults,
+    })
   })
 
 

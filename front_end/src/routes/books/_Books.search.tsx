@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { SearchOptions } from '../../lib/bookQueriesOptions'
+import { SearchOptions } from '../../lib/booksQueries/Options'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { ErrorC } from '../../components/errs/ErrorC'

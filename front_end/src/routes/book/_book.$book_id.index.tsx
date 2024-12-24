@@ -6,10 +6,10 @@ import { useState } from 'react'
 import { FiBarChart, FiFileText, FiInfo } from 'react-icons/fi'
 import { MdOutlineRateReview } from 'react-icons/md'
 import BookStats from '@/ui/Charts'
-import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
 import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
 import { ErrorC } from '@/components/errs/ErrorC'
+import { BookDetailsOptions } from '@/lib/booksQueries/Options'
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,

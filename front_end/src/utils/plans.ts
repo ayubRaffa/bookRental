@@ -1,13 +1,21 @@
 
 
-export default [
+export const plans: plans[] = [
   {
     id: "basic",
     label: "story seeker",
     description: "for those exploring the joy of reading",
-    fee: {
-      monthly: 49,
-      yearly: 39
+    periods: {
+      monthly: {
+        period: "MONTH",
+        plan_id: "P-0GW95993UR4227408M5TTLZI",
+        monthFee: 69
+      },
+      yearly: {
+        period: "YEAR",
+        plan_id: "P-0GW95993UR4227408M5TTLZI",
+        monthFee: 59
+      },
     },
     features: [
       "Rent up to <strong>3</strong> books per month",
@@ -23,9 +31,17 @@ export default [
     id: "pro",
     label: "tale traveler",
     description: "for readers journeying through various genres",
-    fee: {
-      monthly: 79,
-      yearly: 69
+    periods: {
+      monthly: {
+        period: "MONTH",
+        plan_id: "P-0GW95993UR4227408M5TTLZI",
+        monthFee: 79
+      },
+      yearly: {
+        period: "YEAR",
+        plan_id: "",
+        monthFee: 69
+      },
     },
     features: [
       "Rent up to <strong>5</strong> books per month",
@@ -41,9 +57,17 @@ export default [
     id: "family",
     label: "generations plan",
     description: "for book lovers of all ages under one roof",
-    fee: {
-      monthly: 99,
-      yearly: 79
+    periods: {
+      monthly: {
+        period: "MONTH",
+        plan_id: "",
+        monthFee: 99
+      },
+      yearly: {
+        period: "YEAR",
+        plan_id: "",
+        monthFee: 89
+      },
     },
     features: [
       "Rent up to <strong>6</strong> books per month",
@@ -55,7 +79,7 @@ export default [
     max_concurrent_books: 3,
     // additional_benefits: null
   }
-] as plans[]
+]
 
 export const plansInfo = {
   plans: {
@@ -74,12 +98,20 @@ export const plansInfo = {
 }
 
 export interface plans {
-  id: "basic" | "premium" | "pro",
+  id: "basic" | "family" | "pro",
   label: string,
   description: string,
-  fee: {
-    monthly: number,
-    yearly: number
+  periods: {
+    monthly: {
+      period: "MONTH",
+      plan_id: string,
+      monthFee: number
+    },
+    yearly: {
+      period: "YEAR",
+      plan_id: string,
+      monthFee: number
+    },
   },
   features: string[]
   max_books_per_month: number,

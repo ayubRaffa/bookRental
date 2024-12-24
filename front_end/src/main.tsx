@@ -6,7 +6,7 @@ import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } fro
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 /* // * initiate react query and localStorage Persistor */
 import "./index.css"
-import { user, useUser } from './lib/user'
+import { saveUserData, user, useUser } from './lib/user'
 import Pending from './components/pending'
 import { CACHES } from '../../utils/constants'
 import { useEffect } from 'react'
@@ -14,6 +14,7 @@ import { ErrorC } from './components/errs/ErrorC'
 import { RxReset } from "react-icons/rx";
 import { BiHome } from 'react-icons/bi'
 import NotFoundC from './components/errs/NotFoundC'
+import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 
 // * initiate i18next
 // i18next
@@ -70,7 +71,7 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    userState: [undefined, undefined],
+    userState: [user, undefined],
   },
   // defaultComponent: NotFoundC,
   defaultNotFoundComponent: NotFoundC,
@@ -110,12 +111,18 @@ if (!rootElement.innerHTML) {
 function App() {
   const [user, dispatchUser] = useUser();
   useEffect(() => {
-    if (user)
-      router.invalidate()
+    saveUserData(user)
+    router.invalidate()
   }, [user])
   return (
     <>
-      <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
+      <PayPalScriptProvider options={{
+        clientId: "test",
+        intent: "capture",// "subscription",
+        vault: "true"
+      }}>
+        <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
+      </PayPalScriptProvider>
       {/* <dialog
         ref={dialogRef}
       >

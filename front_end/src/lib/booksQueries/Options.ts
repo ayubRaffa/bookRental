@@ -1,19 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, keepPreviousData, QueryKey, queryOptions, useQuery, UseQueryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
-import { type searchQuery, searchParamsObject } from '../../../types.js'
-import { client, fetch } from './hcClient.js'
+import { client, fetch } from '../hcClient.js'
+import { PARAMS } from '../../../../types.js'
 
 
 // export const UserDataFn = (t: string) =>
 //   queryKey: ['book', _id],
 
-export const UserDataFn = (t: string) => queryOptions({
-  queryKey: ['user', t],
-  queryFn: () => fetch(async () => await client.api.auth.$post({
-    Headers: { Authorization: `Bearer ${t}` }
-  }))
-})
+// export const UserDataFn = (t: string) => queryOptions({
+//   queryKey: ['user', t],
+//   queryFn: () => fetch(async () => await client.api.auth. $post({
+//     Headers: { Authorization: `Bearer ${t}` }
+//   }))
+// })
 
 export const BookDetailsOptions = (_id: string) => queryOptions({
   queryKey: ['book', _id],
@@ -35,7 +35,7 @@ export const SeriesDetailsOptions = (_id: string) => queryOptions({
   })),
 })
 
-export const SearchOptions = (query: searchQuery) =>
+export const SearchOptions = (query: PARAMS["searchQuery"]) =>
   infiniteQueryOptions({
     queryKey: ['search', query],
     queryFn: ({ pageParam = 1 }) => fetch(async () => await client.api.books["BookSearch"].$get({
@@ -62,7 +62,7 @@ export const FastSearchOptions = (string: string) =>
 
 
 // type query = typeof client.api.books.filters.$get
-export const FilteredBooksOptions = (query: searchParamsObject) =>
+export const FilteredBooksOptions = (query: PARAMS["filtersQuery"]) =>
   infiniteQueryOptions({
     queryKey: ['filtered__Books', query],
     queryFn: ({ pageParam = 1 }) => fetch(async () => await client.api.books["filters"].$post({
@@ -102,3 +102,11 @@ export const BookQuotesOptions = (quotesId: string) =>
     // enabled: !!string,
   })
 
+
+// export const useReactQuery = <T>(options: Omit<UseQueryOptions<T, RequestsError, T, QueryKey>, 'initialData'>) => {
+//   // const { user, dispatch } = useContext(AuthContext)
+//   // const { t } = useTranslation()
+//   return useQuery<T, RequestsError>({
+//     ...options,
+//   })
+// }

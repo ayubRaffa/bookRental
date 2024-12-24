@@ -1,5 +1,5 @@
 import { ErrorC } from '@/components/errs/ErrorC'
-import { GenresOptions } from '@/lib/bookQueriesOptions'
+import { GenresOptions } from '@/lib/booksQueries/Options'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import {
   createFileRoute,
@@ -23,9 +23,11 @@ import { LuBookCopy, LuBookOpen, LuLanguages } from 'react-icons/lu'
 import { TbCategory2 } from 'react-icons/tb'
 import { MdOutlineCategory } from 'react-icons/md'
 import { FaSortAmountDownAlt } from 'react-icons/fa'
+import { updateUser } from '@/lib/user'
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,
+
   loader({ context: { queryClient, userState } }) {
     return queryClient.ensureQueryData(GenresOptions())
   },
@@ -72,11 +74,8 @@ function C() {
                       border-b rounded-md  shadow-sm p-3`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
-              // if (!user) return
-              // user.updatePreferences('primaryGenres', e.id)
-              // router.invalidSate()
               if (dispatch)
-                dispatch(old => old.updatePreferences("primaryGenres", e.id))
+                dispatch(old => updateUser(old).preference("primaryGenres", e.id))
             }}
           >
             <strong className="name">{e.name}</strong>

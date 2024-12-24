@@ -3,7 +3,7 @@ import { useRouteContext, useRouter } from "@tanstack/react-router"
 import { userMutationSchema, verifyUserMutationSchema } from "../../../../schema/user"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiUser } from "react-icons/bi"
-import { ResendUserMutationFn, useReactMutation, VerifyUserMutationFn } from "@/lib/userMutateOptions"
+import { ResendUserMutationFn, useReactMutation, VerifyUserMutationFn } from "@/lib/userQueries/userMutateOptions"
 import { Section } from "@/components/Section"
 import { TfiEmail } from "react-icons/tfi"
 import { FaThumbsUp } from "react-icons/fa"
@@ -14,6 +14,7 @@ import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import LoaderCercle from "@/components/loadersMaterials/LoaderCercle"
 import { RememberMe } from "./SignIn"
 import { ErrorC } from "@/components/errs/ErrorC"
+import { updateUser } from "@/lib/user"
 
 const Verify = () => {
   const [user, dispatch] = useRouteContext({
@@ -27,8 +28,8 @@ const Verify = () => {
     mutationFn: VerifyUserMutationFn,
     onSuccess: (newUser) => {
       if (dispatch)
-        dispatch((e) => {
-          return e.login(newUser, StayInState[0])
+        dispatch((old) => {
+          return updateUser(old).login(newUser, StayInState[0])
         })
 
     },
@@ -161,7 +162,7 @@ const Verify = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => old.havingAccount())
+              dispatch!(old => updateUser(old).logout())
             }}>
             <small>
               start over !

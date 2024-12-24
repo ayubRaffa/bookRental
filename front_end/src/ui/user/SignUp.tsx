@@ -8,13 +8,14 @@ import { userMutationSchema } from "../../../../schema/user"
 import { useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
-import { SignUpMutationFn, useReactMutation } from "@/lib/userMutateOptions"
+import { SignUpMutationFn, useReactMutation } from "@/lib/userQueries/userMutateOptions"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
 import { Section } from "@/components/Section"
 import { Features } from "../ServiceFeatures"
 import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import { ErrorC } from "@/components/errs/ErrorC"
+import { updateUser } from "@/lib/user"
 
 const SignUp = () => {
   // const navigate = useNavigate()
@@ -32,9 +33,9 @@ const SignUp = () => {
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
       if (data) {
-        dispatch(old => old.verifying(
-          { email: data.email, token: null, memberShipStatus: "inactive", role: "user", subscription: null }
-        ))
+        dispatch(old => updateUser(old).verify({
+          email: data.email, token: "",
+        }))
       }
     },
 
@@ -232,7 +233,7 @@ const SignUp = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => old.havingAccount())
+              dispatch!(old => updateUser(old).logout())
             }}>
             <small>
               already  have an account ?

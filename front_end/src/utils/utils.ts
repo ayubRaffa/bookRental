@@ -1,5 +1,5 @@
 
-import { bookFullDetails } from '../../../types'
+import { BOOK } from '../../../types'
 
 // import { RefObject } from 'react'
 // import { differenceInYears, intervalToDuration, parse } from 'date-fns'
@@ -95,7 +95,7 @@ import { bookFullDetails } from '../../../types'
 
 // export const osSpaceNeeded = () => 75
 
-export const dataset = (data: bookFullDetails["book"]["details"]["work"]["statsRating"]) => {
+export const dataset = (data: BOOK["details"]["work"]["statsRating"]) => {
   const titles = ["worst", "skip", "meh", "recommended", "exceptional"]
   // const d = data.ratingsCountDist
   return data.ratingsCountDist.map((e, i) => {

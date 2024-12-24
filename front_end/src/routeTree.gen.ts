@@ -21,15 +21,16 @@ import { Route as SeriesSeriesImport } from './routes/series/_series'
 import { Route as BooksBooksImport } from './routes/books/_books'
 import { Route as BookBookImport } from './routes/book/_book'
 import { Route as ContributorContributorImport } from './routes/Contributor/_contributor'
+import { Route as UserUserPaymentImport } from './routes/user/_user.payment'
 import { Route as UserUserAccountImport } from './routes/user/_user.account'
 import { Route as SeriesSeriesSeriesidImport } from './routes/series/_series.$series_id'
 import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
 import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
 import { Route as ContributorContributorContidImport } from './routes/Contributor/_contributor.$Cont_id'
-import { Route as UserUserPaymentIndexImport } from './routes/user/_user.payment/index'
 import { Route as BookBookBookidIndexImport } from './routes/book/_book.$book_id.index'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_books._filters.filter'
+import { Route as UserUserBillingSuccessSubidImport } from './routes/user/_user.billing.success.$sub_id'
 import { Route as BookBookBookidReviewsLegacyidImport } from './routes/book/_book.$book_id.reviews.$legacy_id'
 import { Route as BookBookBookidQuotesQidImport } from './routes/book/_book.$book_id.quotes.$q_id'
 
@@ -116,6 +117,12 @@ const ContributorContributorRoute = ContributorContributorImport.update({
   getParentRoute: () => ContributorRoute,
 } as any)
 
+const UserUserPaymentRoute = UserUserPaymentImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => UserUserRoute,
+} as any)
+
 const UserUserAccountRoute = UserUserAccountImport.update({
   id: '/account',
   path: '/account',
@@ -152,12 +159,6 @@ const ContributorContributorContidRoute =
     getParentRoute: () => ContributorContributorRoute,
   } as any)
 
-const UserUserPaymentIndexRoute = UserUserPaymentIndexImport.update({
-  id: '/payment/',
-  path: '/payment/',
-  getParentRoute: () => UserUserRoute,
-} as any)
-
 const BookBookBookidIndexRoute = BookBookBookidIndexImport.update({
   id: '/',
   path: '/',
@@ -169,6 +170,13 @@ const BooksBooksFiltersFilterRoute = BooksBooksFiltersFilterImport.update({
   path: '/filter',
   getParentRoute: () => BooksBooksFiltersRoute,
 } as any)
+
+const UserUserBillingSuccessSubidRoute =
+  UserUserBillingSuccessSubidImport.update({
+    id: '/billing/success/$sub_id',
+    path: '/billing/success/$sub_id',
+    getParentRoute: () => UserUserRoute,
+  } as any)
 
 const BookBookBookidReviewsLegacyidRoute =
   BookBookBookidReviewsLegacyidImport.update({
@@ -320,6 +328,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserUserAccountImport
       parentRoute: typeof UserUserImport
     }
+    '/user/_user/payment': {
+      id: '/user/_user/payment'
+      path: '/payment'
+      fullPath: '/user/payment'
+      preLoaderRoute: typeof UserUserPaymentImport
+      parentRoute: typeof UserUserImport
+    }
     '/books/_books/_filters/filter': {
       id: '/books/_books/_filters/filter'
       path: '/filter'
@@ -334,13 +349,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookBookBookidIndexImport
       parentRoute: typeof BookBookBookidImport
     }
-    '/user/_user/payment/': {
-      id: '/user/_user/payment/'
-      path: '/payment'
-      fullPath: '/user/payment'
-      preLoaderRoute: typeof UserUserPaymentIndexImport
-      parentRoute: typeof UserUserImport
-    }
     '/book/_book/$book_id/quotes/$q_id': {
       id: '/book/_book/$book_id/quotes/$q_id'
       path: '/quotes/$q_id'
@@ -354,6 +362,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/book/$book_id/reviews/$legacy_id'
       preLoaderRoute: typeof BookBookBookidReviewsLegacyidImport
       parentRoute: typeof BookBookBookidImport
+    }
+    '/user/_user/billing/success/$sub_id': {
+      id: '/user/_user/billing/success/$sub_id'
+      path: '/billing/success/$sub_id'
+      fullPath: '/user/billing/success/$sub_id'
+      preLoaderRoute: typeof UserUserBillingSuccessSubidImport
+      parentRoute: typeof UserUserImport
     }
   }
 }
@@ -484,12 +499,14 @@ const SeriesRouteWithChildren =
 
 interface UserUserRouteChildren {
   UserUserAccountRoute: typeof UserUserAccountRoute
-  UserUserPaymentIndexRoute: typeof UserUserPaymentIndexRoute
+  UserUserPaymentRoute: typeof UserUserPaymentRoute
+  UserUserBillingSuccessSubidRoute: typeof UserUserBillingSuccessSubidRoute
 }
 
 const UserUserRouteChildren: UserUserRouteChildren = {
   UserUserAccountRoute: UserUserAccountRoute,
-  UserUserPaymentIndexRoute: UserUserPaymentIndexRoute,
+  UserUserPaymentRoute: UserUserPaymentRoute,
+  UserUserBillingSuccessSubidRoute: UserUserBillingSuccessSubidRoute,
 }
 
 const UserUserRouteWithChildren = UserUserRoute._addFileChildren(
@@ -522,11 +539,12 @@ export interface FileRoutesByFullPath {
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/account': typeof UserUserAccountRoute
+  '/user/payment': typeof UserUserPaymentRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id/': typeof BookBookBookidIndexRoute
-  '/user/payment': typeof UserUserPaymentIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
   '/book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
+  '/user/billing/success/$sub_id': typeof UserUserBillingSuccessSubidRoute
 }
 
 export interface FileRoutesByTo {
@@ -542,11 +560,12 @@ export interface FileRoutesByTo {
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/account': typeof UserUserAccountRoute
+  '/user/payment': typeof UserUserPaymentRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id': typeof BookBookBookidIndexRoute
-  '/user/payment': typeof UserUserPaymentIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
   '/book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
+  '/user/billing/success/$sub_id': typeof UserUserBillingSuccessSubidRoute
 }
 
 export interface FileRoutesById {
@@ -570,11 +589,12 @@ export interface FileRoutesById {
   '/books/_books/search': typeof BooksBooksSearchRoute
   '/series/_series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/_user/account': typeof UserUserAccountRoute
+  '/user/_user/payment': typeof UserUserPaymentRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
   '/book/_book/$book_id/': typeof BookBookBookidIndexRoute
-  '/user/_user/payment/': typeof UserUserPaymentIndexRoute
   '/book/_book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
   '/book/_book/$book_id/reviews/$legacy_id': typeof BookBookBookidReviewsLegacyidRoute
+  '/user/_user/billing/success/$sub_id': typeof UserUserBillingSuccessSubidRoute
 }
 
 export interface FileRouteTypes {
@@ -593,11 +613,12 @@ export interface FileRouteTypes {
     | '/books/search'
     | '/series/$series_id'
     | '/user/account'
+    | '/user/payment'
     | '/books/filter'
     | '/book/$book_id/'
-    | '/user/payment'
     | '/book/$book_id/quotes/$q_id'
     | '/book/$book_id/reviews/$legacy_id'
+    | '/user/billing/success/$sub_id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -612,11 +633,12 @@ export interface FileRouteTypes {
     | '/books/search'
     | '/series/$series_id'
     | '/user/account'
+    | '/user/payment'
     | '/books/filter'
     | '/book/$book_id'
-    | '/user/payment'
     | '/book/$book_id/quotes/$q_id'
     | '/book/$book_id/reviews/$legacy_id'
+    | '/user/billing/success/$sub_id'
   id:
     | '__root__'
     | '/'
@@ -638,11 +660,12 @@ export interface FileRouteTypes {
     | '/books/_books/search'
     | '/series/_series/$series_id'
     | '/user/_user/account'
+    | '/user/_user/payment'
     | '/books/_books/_filters/filter'
     | '/book/_book/$book_id/'
-    | '/user/_user/payment/'
     | '/book/_book/$book_id/quotes/$q_id'
     | '/book/_book/$book_id/reviews/$legacy_id'
+    | '/user/_user/billing/success/$sub_id'
   fileRoutesById: FileRoutesById
 }
 
@@ -755,7 +778,8 @@ export const routeTree = rootRoute
       "parent": "/user",
       "children": [
         "/user/_user/account",
-        "/user/_user/payment/"
+        "/user/_user/payment",
+        "/user/_user/billing/success/$sub_id"
       ]
     },
     "/user/plans": {
@@ -797,6 +821,10 @@ export const routeTree = rootRoute
       "filePath": "user/_user.account.tsx",
       "parent": "/user/_user"
     },
+    "/user/_user/payment": {
+      "filePath": "user/_user.payment.tsx",
+      "parent": "/user/_user"
+    },
     "/books/_books/_filters/filter": {
       "filePath": "books/_books._filters.filter.tsx",
       "parent": "/books/_books/_filters"
@@ -805,10 +833,6 @@ export const routeTree = rootRoute
       "filePath": "book/_book.$book_id.index.tsx",
       "parent": "/book/_book/$book_id"
     },
-    "/user/_user/payment/": {
-      "filePath": "user/_user.payment/index.tsx",
-      "parent": "/user/_user"
-    },
     "/book/_book/$book_id/quotes/$q_id": {
       "filePath": "book/_book.$book_id.quotes.$q_id.tsx",
       "parent": "/book/_book/$book_id"
@@ -816,6 +840,10 @@ export const routeTree = rootRoute
     "/book/_book/$book_id/reviews/$legacy_id": {
       "filePath": "book/_book.$book_id.reviews.$legacy_id.tsx",
       "parent": "/book/_book/$book_id"
+    },
+    "/user/_user/billing/success/$sub_id": {
+      "filePath": "user/_user.billing.success.$sub_id.tsx",
+      "parent": "/user/_user"
     }
   }
 }

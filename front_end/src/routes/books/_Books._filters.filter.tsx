@@ -1,4 +1,4 @@
-import { FilteredBooksOptions } from '@/lib/bookQueriesOptions'
+import { FilteredBooksOptions } from '@/lib/booksQueries/Options'
 import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { createFileRoute, useRouteContext } from '@tanstack/react-router'
@@ -23,6 +23,7 @@ export const Route = createFileRoute('/books/_books/_filters/filter')({
     },
     deps: { search },
   }) {
+    console.log('first', userState[0])
     return queryClient.ensureInfiniteQueryData(
       FilteredBooksOptions({
         ...search,

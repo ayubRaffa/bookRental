@@ -1,13 +1,8 @@
-import { memo, useMemo } from 'react'
-import { BarChart, Bar, Legend, ReferenceArea, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, Rectangle, Label } from 'recharts';
-import { bookFullDetails } from '../../../types'
+import { memo } from 'react'
+import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import RatingsSummary from './RatingsSummary';
 import { dataset } from '@/utils/utils';
-// import { RAWG_API } from '../../../../../types/games.js'
-// import { client, fetch } from '../hcClient.js'
-
-//  const Ratings: ReturnType<typeof BookDetailsOptions>["queryFn"]
-// const Ratings: typeof client.api.books.info[":_id"]
+import { BOOK } from '../../../types';
 
 
 
@@ -76,7 +71,7 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
 }
 
 
-function BookStats({ ratings }: { ratings: bookFullDetails["book"]["details"]["work"]["statsRating"] }) {
+function BookStats({ ratings }: { ratings: BOOK["details"]["work"]["statsRating"] }) {
   const data = dataset(ratings)
   return ratings ? (
     <div className=" h-80 flex flex-col-reverse md:flex-row items-center w-full gap-6 px-4">

@@ -14,9 +14,6 @@ export const sortBy = z.enum(["rating", "most reviewed", "most read", "recently 
 export const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
 
 
-// export const searchType = z.enum(["Books", "Contributor", "Series"])
-// export type searprimaryGenresject = z.infer<typeof primaryGenres>
-
 // ! filters and sort
 
 export const searchParamsObjectSchema = z.object({

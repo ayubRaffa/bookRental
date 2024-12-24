@@ -10,15 +10,6 @@ import { searchParamsObjectSchema, SearchQuerySchema } from '../../schema/querie
 import { fallback } from '@tanstack/router-zod-adapter';
 import goodReads from '../../api/goodReads';
 
-// const bookPostSchema = bookSchema.omit({ _id: true })
-// const errorResponse = new Response('Unauthorized', {
-//   status: 401,
-//   statusText: "",
-//   headers: {
-//     Authenticate: 'error="invalid_token"',
-//   },
-// })
-
 
 export const books = new Hono()
 
@@ -26,7 +17,7 @@ export const books = new Hono()
 
   .post("/filters", zValidator("json", searchParamsObjectSchema), async (c) => {
     const query = c.req.valid("json")
-    const { results, remains } = await db.filterBooks(query)
+    const { results, remains } = await db.resources.filter(query)
     return c.json({
       results,
       nextPage: remains ? ((query.PageNum || 1) + 1) : undefined
@@ -37,7 +28,7 @@ export const books = new Hono()
 
   .get("/BookSearch", zValidator("query", SearchQuerySchema), async (c) => {
     const query = c.req.valid("query")
-    const { results, remains } = await db.search(query)
+    const { results, remains } = await db.resources.search(query)
     return c.json({
       results,
       nextPage: remains ? ((query.PageNum || 1) + 1) : undefined
@@ -50,7 +41,7 @@ export const books = new Hono()
   .get("/FastBookSearch", zValidator("query", z.object({ string: z.string().min(3) })), async (c) => {
     const { string } = c.req.valid("query")
 
-    const results = await db.fastSearch(string)
+    const results = await db.resources.fastSearch(string)
     return c.json(results)
   })
 
@@ -58,7 +49,7 @@ export const books = new Hono()
 
   .get("/info/:_id", zValidator("param", z.object({ _id: z.string().min(23).max(25) })), async (c) => {
     const { _id } = c.req.valid("param")
-    const results = await db.getBookDetails(_id)
+    const results = await db.resources.getBookDetails(_id)
     return c.json(results)
   })
 
@@ -76,7 +67,7 @@ export const books = new Hono()
 
 
   .get("/subGenres", async (c) => {
-    const results = await db.getAllSubGenres()
+    const results = await db.resources.getAllSubGenres()
     return c.json(results)
   })
 

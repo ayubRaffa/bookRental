@@ -4,11 +4,10 @@ import { BiHome, BiUser } from "react-icons/bi";
 import { GiBookshelf } from "react-icons/gi";
 import { MdClearAll, MdOutlineDeleteSweep } from "react-icons/md";
 import { TfiAngleDoubleUp, TfiClose } from "react-icons/tfi";
-import { bookFullDetails } from '../../../types'
 import { useState } from "react";
 import { baseUrls } from "../../../utils/constants";
-import { CiUnlock } from "react-icons/ci";
 import { FiUnlock } from "react-icons/fi";
+import { BOOK } from "../../../types";
 // import { LuLockKeyholeOpen } from "react-icons/lu";
 export function NavBar({ setActive }:
   { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
@@ -115,7 +114,7 @@ export function NavBar({ setActive }:
 
 function SearchHistory() {
   const queryClient = useQueryClient()
-  const history = queryClient.getQueriesData<bookFullDetails>({ queryKey: ["book"] })
+  const history = queryClient.getQueriesData<BOOK["fullDetails"]>({ queryKey: ["book"] })
   const [, setReRender] = useState(false)
 
   if (!history.length) return <></>

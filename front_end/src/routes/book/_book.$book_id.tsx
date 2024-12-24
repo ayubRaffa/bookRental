@@ -1,5 +1,5 @@
 import { ReadNow } from '@/components/CTA'
-import { BookDetailsOptions } from '@/lib/bookQueriesOptions'
+import { BookDetailsOptions } from '@/lib/booksQueries/Options'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { ErrorC } from '@/components/errs/ErrorC'

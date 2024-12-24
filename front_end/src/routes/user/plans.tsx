@@ -1,8 +1,13 @@
+import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
+import { UserSubscriptionMutationFn } from '@/lib/userQueries/paymentsOptions'
+import { updateUser } from '@/lib/user'
+import { useReactMutation } from '@/lib/userQueries/userMutateOptions'
 import { Features } from '@/ui/ServiceFeatures'
 import { faq } from '@/utils/FAQ'
-import plans, { plansInfo, type plans as P } from '@/utils/plans'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { plans, plansInfo, type plans as P } from '@/utils/plans'
+import { PayPalButtons } from '@paypal/react-paypal-js'
+import { createFileRoute, Link, useRouteContext } from '@tanstack/react-router'
 import { useState } from 'react'
 import { FaCheck, FaFire } from 'react-icons/fa'
 import { FiUnlock } from 'react-icons/fi'
@@ -87,12 +92,12 @@ function C() {
                     {YearlyFee ? (
                       <div>
                         <small className={'line-through'}>
-                          {e.fee.monthly}
+                          {e.periods.monthly.monthFee}
                         </small>{' '}
                         <strong
                           className={`text-xl ${e.id === Plan?.id ? 'text-accent' : ''} inline-flex gap-1`}
                         >
-                          {e.fee.yearly}
+                          {e.periods.yearly.monthFee}
                           <>.د.م </>
                         </strong>
                         <small>/ month</small>
@@ -102,7 +107,7 @@ function C() {
                         <strong
                           className={`text-xl ${e.id === Plan?.id ? 'text-accent' : ''} inline-flex gap-1`}
                         >
-                          {e.fee.monthly}
+                          {e.periods.monthly.monthFee}
                           <>.د.م </>
                         </strong>
                         <small>/ month</small>
@@ -133,14 +138,7 @@ function C() {
               )
             })}
           </div>
-          <Link
-            to={'/user/payment'}
-            className={
-              'self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary'
-            }
-          >
-            <strong className={'uppercase'}>subscribe</strong>
-          </Link>
+          <PayPal plan_id={Plan.periods[YearlyFee ? 'yearly' : 'monthly'].plan_id} />
         </div>
         {/* <Outlet /> */}
         {/* //! faq */}
@@ -178,5 +176,76 @@ function Faq() {
         )
       })}
     </>
+  )
+}
+
+
+function PayPal({ plan_id }: { plan_id: string }) {
+  const [user, dispatch] = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState
+    },
+  })
+  // const mutation = useReactMutation({
+  //   mutationFn: UserSubscriptionMutationFn,
+  //   onSuccess(data, variables, context) {
+  //     console.log('data', data)
+  //   },
+  // })
+
+  const [error, setError] = useState<Error>()
+  if (!user?.info) return (
+    <Link
+      to={'/user/payment'}
+      className={
+        'self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary'
+      }
+    >
+      <strong className={'uppercase'}>subscribe</strong>
+    </Link>
+  )
+  return (
+    <div className={"max-w-md mx-auto my-4"}>
+      {/* <button className={"py-5"} onClick={async (e) => {
+        await mutation.mutateAsync({ plan_id, token: userInfo.token! })
+        console.log("mutation", mutation.data?.id || "")
+
+      }}>
+        sqdfsqdfsdfsfd
+      </button> */}
+      <PayPalButtons
+        createSubscription={async () => {
+          try {
+            const { id } = await UserSubscriptionMutationFn({ plan_id, token: user.info!.token! })
+            console.log("id:", id)
+            return id
+          } catch (error) {
+            setError(error as Error)
+            return ''
+          }
+        }}
+        onApprove={async (subscription) => {
+
+          // if (dispatch)
+          //   dispatch(old => updateUser(old).info(
+          //     "subscription",
+          //     {
+          //       status: "active",
+          //       subscription_id: subscription.subscriptionID,
+          //       subscription_end_date: "lkdsfj",
+          //       subscription_plan_id: plan_id,
+          //       subscription_start_date: "ds"
+          //     }))
+        }}
+        className={"z-0"}
+        style={{
+          disableMaxWidth: false,
+          shape: 'pill',
+          color: 'silver',
+          layout: 'vertical',
+          label: 'subscribe'
+        }} />
+      {error && <ErrorC error={error} />}
+    </div>
   )
 }

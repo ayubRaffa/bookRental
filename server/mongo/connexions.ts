@@ -1,7 +1,8 @@
 import { MongoClient, type Db } from 'mongodb'
 // import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../../schema/book'
 import { z } from 'zod'
-import { book, contributor, series, copies, userStoredData } from '../../types'
+import { BOOK, CONTRIBUTOR, COPIES, SERIES, SUBSCRIPTION, USER } from '../../types'
+
 // import { userStoredDataSchema } from '../../schema/user'
 
 
@@ -18,16 +19,16 @@ export type connectReturnType = Awaited<ReturnType<typeof connect>>;
 export async function connect(client: () => Promise<Db>) {
   const c = await client()
   return {
-    Books: c.collection<book>("Books"),
-    Contributors: c.collection<contributor>("Contributor"),
-    Series: c.collection<series>("Series"),
-    BookCopies: c.collection<copies>("BookCopies"),
-    Users: c.collection<userStoredData>("Users"),
+    Books: c.collection<BOOK["storedData"]>("Books"),
+    Contributors: c.collection<CONTRIBUTOR["storedData"]>("Contributor"),
+    Series: c.collection<SERIES["storedData"]>("Series"),
+    BookCopies: c.collection<COPIES["storedData"]>("BookCopies"),
+    Users: c.collection<USER["storedData"]>("Users"),
     SubscriptionPlans: c.collection("SubscriptionPlans"),
     Rentals: c.collection("Rentals"),
     Reservations: c.collection("Reservations"),
     FavoriteBooks: c.collection("FavoriteBooks"),
-    Payments: c.collection("Payments"),
+    subscriptions: c.collection<SUBSCRIPTION["storedData"]>("subscriptions"),
   }
 
 }
