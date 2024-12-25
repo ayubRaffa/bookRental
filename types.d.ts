@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./schema/dataStored"
-import { ArticleBooksSchema, ArticleContributorSchema, ArticleSearchSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
+import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
 import { userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "./schema/user"
 import { subscriptionsResults, subscriptionsStoredData } from "./schema/subscription"
@@ -38,16 +38,9 @@ export interface WORK {
 }
 
 
-
-type bookArticle = z.infer<typeof ArticleBooksSchema>
-type bookFastSearch = z.infer<typeof BookFastSearchSchema>
-type seriesFastSearchSchema = z.infer<typeof seriesFastSearchSchema>
-type seriesArticle = z.infer<typeof ArticleSeriesSchema>
-type contributorFastSearch = z.infer<typeof contributorFastSearchSchema>
-type contributorArticle = z.infer<typeof ArticleContributorSchema>
 export interface SEARCH_RESULTS {
-  fastSearch: (bookFastSearch | contributorFastSearch | seriesFastSearchSchema)
-  articleSearch: (bookArticle | contributorArticle | seriesArticle)
+  fastSearch: z.infer<typeof BookFastSearchSchema> | z.infer<typeof contributorFastSearchSchema> | z.infer<typeof seriesFastSearchSchema>
+  articleSearch: z.infer<typeof ArticleBooksSchema> | z.infer<typeof ArticleContributorSchema> | z.infer<typeof ArticleSeriesSchema>
 }
 
 
@@ -76,7 +69,6 @@ export interface SUBSCRIPTION {
 
 }
 
-// ! error type
 export interface SERVER_ERROR {
 
   message: string;

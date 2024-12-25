@@ -46,18 +46,18 @@ export const payPal = new Hono()
 
     // Handle different webhook events based on the event_type
     switch (event_type) {
-      case 'BILLING.SUBSCRIPTION.CREATED':
-        // Handle subscription creation event
-        await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
-          status: "APPROVAL_PENDING",
-          create_time: resource.create_time,
-          payPal_subscription_id: resource.id,
-          user_id: resource.custom_id,
-          plan_id: resource.plan_id,
-          start_time: null,
-          next_billing_time: null,
-        })
-        break;
+      // case 'BILLING.SUBSCRIPTION.CREATED':
+      //   // Handle subscription creation event
+      //   await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
+      //     status: "APPROVAL_PENDING",
+      //     create_time: resource.create_time,
+      //     payPal_subscription_id: resource.id,
+      //     user_id: resource.custom_id,
+      //     plan_id: resource.plan_id,
+      //     start_time: null,
+      //     next_billing_time: null,
+      //   })
+      //   break;
       case 'BILLING.SUBSCRIPTION.CANCELLED':
         // Handle subscription cancellation event
         await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
@@ -72,7 +72,7 @@ export const payPal = new Hono()
         break;
 
       case 'PAYMENT.SALE.COMPLETED':
-        const { next_billing_time, start_time } = await p.subscriptionDetails(resource.billing_agreement_id)
+        const { next_billing_time, start_time, id } = await p.subscriptionDetails(resource.billing_agreement_id)
         await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
           status: "ACTIVE",
           payPal_subscription_id: resource.id,
@@ -89,3 +89,7 @@ export const payPal = new Hono()
     // Return a response to acknowledge receipt of the webhook
     return c.json({ status: 'success' });
   })
+// const { next_billing_time, start_time } = await p.subscriptionDetails("I-NEX4RU3NCFLA")
+//
+//
+// console.log(await p.reviseSubscription('I-NEX4RU3NCFLA', "P-1FY97642RX4011125M5VVWOQ"))

@@ -9,10 +9,9 @@ import { InputRegex } from "../../utils/utils";
 import { BOOK, CONTRIBUTOR, PARAMS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
 import { userClientSchema } from "../../schema/user";
 import { password } from "bun";
+import { collections as c } from "../app";
 
-
-let c: connectReturnType;
-
+// let c: connectReturnType
 // const collation = {
 //   locale: 'ar',
 //   strength: 2,
@@ -50,20 +49,23 @@ const projects = {
 
 
 export default {
-  connectToGamesDB: async () => {
+  connectToGamesDB: async (saveCollectionsConnexion: Function) => {
+    if (c) return;
+
     try {
-      if (c) return;
-      c = await connect(mongoDbClient)
-      console.count("connected")
+      saveCollectionsConnexion(await connect(mongoDbClient))
+      console.count("connected");
       // c.Books.dropIndexes()
-      c.Books.createIndex(
+      const { Books, Contributors, Series } = c as connectReturnType
+
+      Books.createIndex(
         { 'details.title': 'text', "work.originalTitle": "text" },
         { name: 'title' },
-      )
-      c.Contributors.createIndex({
+      );
+      Contributors.createIndex({
         "name": 'text'
       })
-      c.Series.createIndex({
+      Series.createIndex({
         'title': "text"
       })
 
@@ -85,9 +87,7 @@ export default {
       return result.sort()
     },
     filter: async (query: PARAMS["filtersQuery"], limit = 10) => {
-      console.log("🚀 ~ filterBooks: ~ query:", query)
       let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
-      console.log("🚀 ~ filterBooks: ~ primaryGenres:", primaryGenres)
       const skip = (limit + 1) * (PageNum - 1)
 
       const sortBPipeline =
@@ -170,7 +170,6 @@ export default {
 
 
       if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
-      console.log("🚀 ~ filterBooks: ~ results:", results)
 
       const remains = !!(results.length > limit)
       if (remains) { results.length = limit; }
@@ -554,9 +553,9 @@ export default {
   },
 
   subscription: {
-    find: async (user_id: string) => {
+    find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {
       const results = await c.subscriptions
-        .find({ user_id: new ObjectId(user_id) })
+        .find(payPal_subscription_id ? { payPal_subscription_id } : { user_id: new ObjectId(user_id) })
         .project<SUBSCRIPTION["results"]>({
           cancel_time: 0,
           create_time: 0,

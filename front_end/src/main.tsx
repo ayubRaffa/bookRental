@@ -111,14 +111,15 @@ if (!rootElement.innerHTML) {
 function App() {
   const [user, dispatchUser] = useUser();
   useEffect(() => {
+    console.log("🚀 ~ App ~ user:", user)
     saveUserData(user)
     router.invalidate()
   }, [user])
   return (
     <>
       <PayPalScriptProvider options={{
-        clientId: "test",
-        intent: "capture",// "subscription",
+        clientId: "AQXiYwVxwY1VqObtoTXLNLVIqasbzqXHht6q7bLIPWtFh5bZ4OZmkSkBsfR0cv-k1-bJTODA-eqi8QXD",
+        intent: "subscription",
         vault: "true"
       }}>
         <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />

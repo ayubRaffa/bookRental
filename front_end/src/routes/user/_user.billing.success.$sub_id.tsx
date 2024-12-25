@@ -4,10 +4,11 @@ import { SubscriptionQueryFn } from '@/lib/userQueries/paymentsOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { MdCelebration } from 'react-icons/md'
+import { MdCelebration, MdOutlineCelebration } from 'react-icons/md'
 import { APP_INFO } from '../../../../utils/constants'
 import { SiBookstack, SiProcesswire } from 'react-icons/si'
 import { GrPowerReset } from 'react-icons/gr'
+import { GiFireworkRocket, GiGlassCelebration } from 'react-icons/gi'
 
 export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
   component: C,
@@ -55,11 +56,11 @@ function C() {
     <div>
       {user.info?.subscription?.status === "ACTIVE"
         ? (
-          <div>
+          <div className={"flex flex-col gap-10"}>
             <div>
-              <h4 className={"flex items-center gap-2 "}>
-                congratulations!<MdCelebration />
-              </h4>
+              <h3 className={"flex items-center gap-2 "}>
+                congratulations!<GiFireworkRocket className={"fill-accent text-4xl"} />
+              </h3>
               <span>
                 subscription was successfully registered
               </span>
@@ -71,19 +72,18 @@ function C() {
               <small>
                 happy reading!
                 <br />
-                <em>
-                  {APP_INFO.name}
-                </em>
               </small>
             </div>
-            <div className={"flex gap-4 items-center justify-between"}>
+            <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
               <Link to={"/books/filter"} className={"flex gap-2 items-center underline"}>
                 <span>
                   explore books
                 </span>
-                <SiBookstack />
+                <SiBookstack className={"text-accent"} />
               </Link>
-              <Link to={__tempKey} className={"flex gap-2 items-center underline"}>
+              <Link
+
+                to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>
                 <span>
                   back from where i came
                 </span>

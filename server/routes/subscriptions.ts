@@ -14,11 +14,14 @@ export const subscriptions = new Hono()
 
     const { _id, email } = c.get("jwtPayload")
 
-    const id = await payPal.createSubscription({ _id, email, plan_id })
+    const subscription = await payPal.createSubscription({ _id, email, plan_id })
+
+    db.subscription.update({
+      ...subscription,
+    })
 
 
-    console.log('id', id)
-    return c.json({ id }, 201)
+    return c.json({ id: subscription.payPal_subscription_id }, 201)
     // await next()
   })
 
@@ -31,7 +34,7 @@ export const subscriptions = new Hono()
     const { _id, email } = c.get("jwtPayload")
 
     // const results = await payPal.subscriptionDetails(subscription_id)
-    const results = await db.subscription.find(_id)
+    const results = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
 
     return c.json(results)

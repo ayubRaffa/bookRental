@@ -15,7 +15,7 @@ export const VerifyUserMutationFn = (newUser: USER["verifyMutation"]) =>
     form: newUser
   }))
 export const ResendUserMutationFn = (email: string) =>
-  fetch(async () => await client.api.user["resendEmail"].$post({
+  fetch(async () => await client.api.user["resendValidationEmail"].$post({
     form: { email }
   }))
 

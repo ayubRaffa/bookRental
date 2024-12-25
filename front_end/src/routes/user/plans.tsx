@@ -7,7 +7,7 @@ import { Features } from '@/ui/ServiceFeatures'
 import { faq } from '@/utils/FAQ'
 import { plans, plansInfo, type plans as P } from '@/utils/plans'
 import { PayPalButtons } from '@paypal/react-paypal-js'
-import { createFileRoute, Link, useRouteContext } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate, useRouteContext } from '@tanstack/react-router'
 import { useState } from 'react'
 import { FaCheck, FaFire } from 'react-icons/fa'
 import { FiUnlock } from 'react-icons/fi'
@@ -15,7 +15,13 @@ import { IoIosRadioButtonOn, IoIosRadioButtonOff } from 'react-icons/io'
 import { TfiAngleRight } from 'react-icons/tfi'
 
 export const Route = createFileRoute('/user/plans')({
+  // beforeLoad({context:{userState}}) {
+  //   if(userState[0].info?.subscription?.status === "ACTIVE")
+  //     throw
+  // },
   component: C,
+
+
 })
 
 function C() {
@@ -181,6 +187,7 @@ function Faq() {
 
 
 function PayPal({ plan_id }: { plan_id: string }) {
+  const navigate = useNavigate()
   const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState
@@ -225,17 +232,14 @@ function PayPal({ plan_id }: { plan_id: string }) {
           }
         }}
         onApprove={async (subscription) => {
-
-          // if (dispatch)
-          //   dispatch(old => updateUser(old).info(
-          //     "subscription",
-          //     {
-          //       status: "active",
-          //       subscription_id: subscription.subscriptionID,
-          //       subscription_end_date: "lkdsfj",
-          //       subscription_plan_id: plan_id,
-          //       subscription_start_date: "ds"
-          //     }))
+          console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
+          navigate({ to: "/user/billing/success/$sub_id", params: { sub_id: subscription.subscriptionID! } })
+          // navigate({to:"/user/billing/success/$sub_id"})
+        }}
+        onError={(err) => {
+          console.log("🚀 ~ onApprove={ ~ err:", err)
+          return {
+          }
         }}
         className={"z-0"}
         style={{

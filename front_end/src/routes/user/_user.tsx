@@ -26,7 +26,11 @@ function C() {
   const { __tempKey } = useLocation().state
 
   if (user.status === 'loggedIn') {
-    return __tempKey ? <Navigate to={__tempKey} replace /> : <Outlet />
+    return __tempKey
+      ? <Navigate to={__tempKey} replace />
+      : <div className={"xl:max-w-screen-md"}>
+        <Outlet />
+      </div>
   }
   return (
     <div className={"md:max-w-md mx-auto "}>

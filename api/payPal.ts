@@ -1,14 +1,16 @@
 import axios from "axios";
-
+import { HTTPException } from 'hono/http-exception'
+import { ObjectId } from "mongodb";
+import { SUBSCRIPTION } from "../types";
 const PayPalClientId = Bun.env.PAYPAL_CLIENT_ID!
 const PayPalSecret = Bun.env.PAYPAL_SECRET!
-const payPalBaseUrl = "https://sandbox.paypal.com"
+const payPalBaseUrl = "https://api-m.sandbox.paypal.com"
 const brand_name = "chapiterWahd"
 
+const auth = Buffer.from(PayPalClientId + ":" + PayPalSecret).toString("base64")
 let access_token: string
 
 async function generateAccessToken() {
-  const auth = Buffer.from(PayPalClientId + ":" + PayPalSecret).toString("base64")
   const myHeaders = new Headers();
   myHeaders.append("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0");
   myHeaders.append("Accept", "*/*");
@@ -39,7 +41,8 @@ async function generateAccessToken() {
   })
     .then((response) => response.json())
     .then((result) => result.access_token)
-    .catch((error) => console.error(error));
+    .catch((error) => console.error(error.response));
+  console.log("🚀 ~ generateAccessToken ~ access_token:", access_token)
   return access_token
 
 }
@@ -57,10 +60,10 @@ interface subscription {
 }
 
 export default {
-  async createSubscription({ plan_id, _id, email }: { plan_id: string, _id: string, email: string }) {
+  async createSubscription({ plan_id, _id, email }: { plan_id: string, _id: string, email: string }): Promise<SUBSCRIPTION["storedData"]> {
     access_token ||= await generateAccessToken()
     console.log("🚀 ~ .post ~ access_token:", access_token)
-    return await axios.post('https://api-m.sandbox.paypal.com/v1/billing/subscriptions',
+    return await axios.post(`${payPalBaseUrl}/v1/billing/subscriptions`,
       {
         "plan_id": plan_id,
         "custom_id": _id,
@@ -68,21 +71,10 @@ export default {
           "currency_code": "USD",
           "value": "0.00"
         },
-        "subscriber": {
-          "name": { "given_name": "John", "surname": "Doe" },// !
-          "email_address": email,
-          // "shipping_address": {
-          //   "name": { "full_name": "John Doe" },
-          //   "address": {
-          //     "address_line_1": "2211 N First Street",
-          //     "address_line_2": "Building 17",
-          //     "admin_area_2": "San Jose",
-          //     "admin_area_1": "CA",
-          //     "postal_code": "95131",
-          //     "country_code": "US"
-          //   }
-          // }
-        },
+        // "subscriber": {
+        //   "name": { "given_name": "John", "surname": "Doe" },
+        //   "email_address": email,
+        // },
         "application_context": {
           brand_name,
           "locale": "en-US",
@@ -107,12 +99,22 @@ export default {
       })
       .then(response => {
         console.log('Subscription created successfully:', response.data);
-        return response.data.id as string
+        const data = response.data
+        return {
+          status: data.status as SUBSCRIPTION["storedData"]["status"],
+          payPal_subscription_id: data.id as string,
+          plan_id: data.plan_id as string,
+          create_time: data.create_time as string,
+          start_time: data.start_time,
+          user_id: new ObjectId(data.custom_id as string),
+          next_billing_time: null,
+
+        }
       })
   },
   async subscriptionDetails(subscription_id: string): Promise<subscription> {
     access_token ||= await generateAccessToken()
-    return await axios.get(`https://api-m.paypal.com/v1/billing/subscriptions/${subscription_id}`,
+    return await axios.get(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}`,
       {
         params: {
           // fields:
@@ -126,8 +128,8 @@ export default {
         }
       },
     ).then(res => {
-      console.log('e', res)
       const d = res.data
+      console.log("🚀x ~ subscriptionDetails ~ res.data:", res.data)
       return {
         custom_id: d.start_time,
         next_billing_time: d.next_billing_time,
@@ -135,9 +137,42 @@ export default {
         status: d.status,
         plan_id: d.plan_id,
         start_time: d.start_time,
-        full_name: d.shipping_address.name.full_namen
+        // full_name: d.shipping_address.name.full_nameaccess_token
       }
+    }).catch((err) => {
+      console.log("🚀 ~ subscriptionDetails ~ err:", err)
+
+      throw new HTTPException(500)
     })
+
+  },
+  async reviseSubscription(subscription_id: string, plan_id: string) {
+    access_token ||= await generateAccessToken()
+    return await axios.post(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/revise`,
+
+      {
+        plan_id,
+        "application_context": {
+
+          "brand_name": "wahd",
+          "shipping_preference": "NO_SHIPPING",
+          "return_url": "https://example.com/returnUrl",
+          "cancel_url": "https://example.com/cancelUrl"
+
+        }
+
+      },
+      {
+        headers: {
+          'Authorization': `Bearer ${access_token}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+          'Prefer': 'return=representation'
+        }
+      }
+    ).then(e => e.data)
+      .catch(err => err.response)
 
   }
 }
