@@ -2,15 +2,21 @@ import Pending from '@/components/pending'
 import { updateUser } from '@/lib/user'
 import { SubscriptionQueryFn } from '@/lib/userQueries/paymentsOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter } from '@tanstack/react-router'
+import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter, useSearch } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { SiBookstack, SiProcesswire } from 'react-icons/si'
 import { GrPowerReset } from 'react-icons/gr'
 import { GiFireworkRocket } from 'react-icons/gi'
 import { MdCelebration } from 'react-icons/md'
+import { z } from 'zod'
+import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 
 export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
   component: C,
+  validateSearch: zodSearchValidator(z.object({
+    operation: z.enum(["create", "revise"])
+  })),
+
   loaderDeps({ search }) {
     return { search }
   },
@@ -34,6 +40,9 @@ export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
 
 function C() {
   const navigate = useNavigate()
+  const { operation } = useSearch({
+    from: "/user/_user/billing/success/$sub_id",
+  })
   const router = useRouter()
   const [user, dispatch] = useRouteContext({
     from: '__root__', select(search) {
@@ -63,20 +72,29 @@ function C() {
               <span>
                 subscription was successfully registered
               </span>
-              <p className={"py-6"}>
-                thank you for Subscribing to our plan!
-                we're thrilled to have you onboard. Enjoy exploring our collection of books.
-                if you have any question, feel free to reach out to us.
-              </p>
+              {operation === "create"
+                ? <p className={"py-6"}>
+                  thank you for Subscribing to our {/* //todo */}[plan]!
+                  we're thrilled to have you onboard. Enjoy exploring our collection of books.
+                  if you have any question, feel free to reach out to us.
+                </p>
+                : <p className={"py-6"}>
+                  your subscription has been successfullly upgraded/downgraded to the {/* //todo */}[plan]!
+                  you can now enjoy all the features of this plan
+                </p>}
+
               <small>
                 happy reading!
                 <br />
               </small>
             </div>
             <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
-              <Link to={"/books/filter"} className={"flex gap-2 items-center underline"}>
+              <Link
+                params={{ plan_id: user.info?.subscription.plan_id }}
+                to={"/user/plans/$plan_id"}
+                className={"flex gap-2 items-center underline"}>
                 <span>
-                  explore books
+                  explore benefits
                 </span>
                 <SiBookstack className={"text-accent"} />
               </Link>

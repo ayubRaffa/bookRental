@@ -2,9 +2,20 @@ import { queryOptions } from "@tanstack/react-query";
 import { client, fetch } from "../hcClient";
 
 
-export const UserSubscriptionMutationFn = ({ plan_id, token }: { plan_id: string, token: string }) =>
+export const UserPlanSubscriptionFn = ({ plan_id, token }: { plan_id: string, token: string }) =>
   fetch(async () => await client.api.auth.subscriptions.create.$post({
     json: { plan_id },
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+
+export const UserPlanReviseFn = ({ new_plan_id, subscription_id, token }: { subscription_id: string, new_plan_id: string, token: string }) =>
+  fetch(async () => await client.api.auth.subscriptions.revise.$post({
+    json: { new_plan_id, subscription_id },
   },
     {
       headers: {

@@ -2,10 +2,10 @@ import axios from "axios";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { SUBSCRIPTION } from "../types";
+import { APP_INFO } from "../utils/constants";
 const PayPalClientId = Bun.env.PAYPAL_CLIENT_ID!
 const PayPalSecret = Bun.env.PAYPAL_SECRET!
 const payPalBaseUrl = "https://api-m.sandbox.paypal.com"
-const brand_name = "chapiterWahd"
 
 const auth = Buffer.from(PayPalClientId + ":" + PayPalSecret).toString("base64")
 let access_token: string
@@ -58,12 +58,104 @@ interface subscription {
   plan_overridden?: boolean
   start_time: string
 }
+interface createSubscription {
+  "id": string//"I-BW452GLLEP1G",
+  custom_id: string,
+  "status": "APPROVAL_PENDING",
+  "status_update_time": "2018-12-10T21:20:49Z",
+  "plan_id": "P-5ML4271244454362WXNWU5NQ",
+  "plan_overridden": false,
+  "start_time": "2018-11-01T00:00:00Z",
+  "quantity": "20",
+  "shipping_amount": {
+    "currency_code": "USD",
+    "value": "10.00"
+  },
+  "subscriber": {
+    "name": {
+      "given_name": "John",
+      "surname": "Doe"
+    },
+    "email_address": "customer@example.com",
+    "payer_id": "2BBBB8YJQSCCC",
+    "shipping_address": {
+      "name": {
+        "full_name": "John Doe"
+      },
+      "address": {
+        "address_line_1": "2211 N First Street",
+        "address_line_2": "Building 17",
+        "admin_area_2": "San Jose",
+        "admin_area_1": "CA",
+        "postal_code": "95131",
+        "country_code": "US"
+      }
+    }
+  },
+  "create_time": "2018-12-10T21:20:49Z",
+  "links": [
+    {
+      "href": "https://www.paypal.com/webapps/billing/subscriptions?ba_token=BA-2M539689T3856352J",
+      "rel": "approve",
+      "method": "GET"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+      "rel": "edit",
+      "method": "PATCH"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+      "rel": "self",
+      "method": "GET"
+    }
+  ]
+}
+interface revise {
+
+  plan_id: string//"P-5ML4271244454362WXNWU5NQ",
+  "plan_overridden": boolean,
+
+  "links": [
+    {
+      "href": "https://www.paypal.com/webapps/billing/subscriptions/update?ba_token=BA-2M539689T3856352J",
+      "rel": "approve",
+      "method": "GET"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+      "rel": "edit",
+      "method": "PATCH"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+      "rel": "self",
+      "method": "GET"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G/cancel",
+      "rel": "cancel",
+      "method": "POST"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G/suspend",
+      "rel": "suspend",
+      "method": "POST"
+    },
+    {
+      "href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G/capture",
+      "rel": "capture",
+      "method": "POST"
+    }
+  ]
+
+}
 
 export default {
   async createSubscription({ plan_id, _id, email }: { plan_id: string, _id: string, email: string }): Promise<SUBSCRIPTION["storedData"]> {
     access_token ||= await generateAccessToken()
     console.log("🚀 ~ .post ~ access_token:", access_token)
-    return await axios.post(`${payPalBaseUrl}/v1/billing/subscriptions`,
+    return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
       {
         "plan_id": plan_id,
         "custom_id": _id,
@@ -71,19 +163,15 @@ export default {
           "currency_code": "USD",
           "value": "0.00"
         },
-        // "subscriber": {
-        //   "name": { "given_name": "John", "surname": "Doe" },
-        //   "email_address": email,
-        // },
+        "subscriber": {
+          // "name": { "given_name": "John", "surname": "Doe" },
+          "email_address": email,
+        },
         "application_context": {
-          brand_name,
+          "brand_name": APP_INFO.name,
           "locale": "en-US",
           "shipping_preference": "NO_SHIPPING",
           "user_action": "SUBSCRIBE_NOW",
-          "payment_method": {
-            "payer_selected": "PAYPAL",
-            "payee_preferred": "IMMEDIATE_PAYMENT_REQUIRED"
-          },
           "return_url": "http://localhost:5173/returnUrl",
           "cancel_url": "http://localhost:5173/cancelUrl"
         }
@@ -146,32 +234,33 @@ export default {
     })
 
   },
-  async reviseSubscription(subscription_id: string, plan_id: string) {
+  async reviseSubscription(subscription_id: string, new_plan_id: string): Promise<revise> {
     access_token ||= await generateAccessToken()
-    return await axios.post(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/revise`,
+    return await axios
+      .post<revise>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/revise`,
 
-      {
-        plan_id,
-        "application_context": {
+        {
+          plan_id: new_plan_id,
+          "application_context": {
 
-          "brand_name": "wahd",
-          "shipping_preference": "NO_SHIPPING",
-          "return_url": "https://example.com/returnUrl",
-          "cancel_url": "https://example.com/cancelUrl"
+            "brand_name": APP_INFO.name,
+            "shipping_preference": "NO_SHIPPING",
+            "return_url": "https://example.com/returnUrl",
+            "cancel_url": "https://example.com/cancelUrl"
 
+          }
+
+        },
+        {
+          headers: {
+            'Authorization': `Bearer ${access_token}`,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+            'Prefer': 'return=representation'
+          }
         }
-
-      },
-      {
-        headers: {
-          'Authorization': `Bearer ${access_token}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
-          'Prefer': 'return=representation'
-        }
-      }
-    ).then(e => e.data)
+      ).then(e => e.data)
       .catch(err => err.response)
 
   }

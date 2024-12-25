@@ -60,20 +60,29 @@ export const user: user = returnUserData() || {
   },
 }
 
-interface user {
-  status: 'loggedIn' | 'loggedOut' | 'verifying' | 'visiter'
+interface user  {
   stayedIn: boolean
+  status: 'loggedIn' | 'loggedOut' | 'verifying' | 'visiter'
   info: USER["client"] | undefined,
-  // login: (userInfo: userInfo, stayedIn: boolean) => user,
-  // logout: () => user,
-  // visitor: () => user,
-  // verifying: (userInfo: userInfo) => user
   preferences: {
     primaryGenres: BOOK["details"]["primaryGenres"]
   },
-  // updatePreferences: (t: keyof user["preferences"], p: user["preferences"][typeof t][0]) => user
-  // updatePreferences: (preferences: Preferences) => {
-  // }
 }
 
+// interface loggedInUser {
+//   stayedIn: boolean
+//   status: 'loggedIn' | 'verifying'
+//   info: USER["client"],
+//   preferences: {
+//     primaryGenres: BOOK["details"]["primaryGenres"]
+//   },
+// }
+// interface loggedOutUser {
+//   stayedIn: boolean
+//   status: 'loggedOut' | 'visiter'
+//   info: undefined,
+//   preferences: {
+//     primaryGenres: BOOK["details"]["primaryGenres"]
+//   },
+// }
 
