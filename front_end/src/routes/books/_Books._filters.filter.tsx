@@ -56,6 +56,7 @@ function Component() {
   return (
     <Section
       noWrap
+      background
       title={primaryGenres?.length ? primaryGenres[0] : 'books'}
       icon={
         // <FaBookOpen className='opacity-50' />

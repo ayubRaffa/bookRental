@@ -4,11 +4,10 @@ import { SubscriptionQueryFn } from '@/lib/userQueries/paymentsOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { MdCelebration, MdOutlineCelebration } from 'react-icons/md'
-import { APP_INFO } from '../../../../utils/constants'
 import { SiBookstack, SiProcesswire } from 'react-icons/si'
 import { GrPowerReset } from 'react-icons/gr'
-import { GiFireworkRocket, GiGlassCelebration } from 'react-icons/gi'
+import { GiFireworkRocket } from 'react-icons/gi'
+import { MdCelebration } from 'react-icons/md'
 
 export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
   component: C,
@@ -41,6 +40,7 @@ function C() {
       return search.userState
     },
   })
+  console.log("🚀 ~ C ~ user:", user)
   const { __tempKey } = useLocation().state
   const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
   const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id, token: user.info!.token! }))
@@ -48,7 +48,6 @@ function C() {
   useEffect(() => {
     if (data)
       dispatch!(old => updateUser(old).info("subscription", data))
-    // navigate({ replace: true, to: __tempKey || "/user/account", })
   }, [__tempKey, data, dispatch, navigate, sub_id])
 
 
@@ -59,7 +58,7 @@ function C() {
           <div className={"flex flex-col gap-10"}>
             <div>
               <h3 className={"flex items-center gap-2 "}>
-                congratulations!<GiFireworkRocket className={"fill-accent text-4xl"} />
+                congratulations!<MdCelebration className={"fill-accent text-4xl"} />
               </h3>
               <span>
                 subscription was successfully registered
@@ -81,14 +80,15 @@ function C() {
                 </span>
                 <SiBookstack className={"text-accent"} />
               </Link>
-              <Link
-
-                to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>
-                <span>
-                  back from where i came
-                </span>
-                <GrPowerReset />
-              </Link>
+              {__tempKey ? (
+                <Link
+                  to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>
+                  <span>
+                    back from where i came
+                  </span>
+                  <GrPowerReset />
+                </Link>
+              ) : <></>}
             </div>
           </div>
         )

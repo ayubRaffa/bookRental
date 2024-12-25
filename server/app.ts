@@ -48,10 +48,10 @@ app.use(async (c, next) => {
       }
     )
 
-    await next()
-    console.count("first")
+    return await next()
   } catch (error) {
     if (error instanceof HTTPException) {
+      console.log('error', error)
       return c.text(
         `${error.message}::${error.cause || ""}`
         , error.status
@@ -80,15 +80,15 @@ const apiRoutes = app.basePath("/api")
   .route("/subscriptions", subscriptions)
 
 
-// app.onError((error, c) => {
-//   if (error instanceof HTTPException) {
-//     throw new HTTPException(error.status, { message: `${error.message}::${error.cause || ""}` })
+app.onError((error, c) => {
+  console.log("🚀 ~ app.onError ~ error:", error)
+  if (error instanceof HTTPException) {
+    // throw new HTTPException(error.status, { message: `${error.message}::${error.cause || ""}` })
+    return c.text(`${error.message}::${error.cause || ""}`, error.status)
+  }
+  throw new HTTPException(500, { message: `server error` })
 
-//   }
-//   console.log("🚀 ~ app.onError ~ error:", error)
-//   throw new HTTPException(500, { message: `server error` })
-
-// })
+})
 
 export type ApiRoutes = typeof apiRoutes
 export default app

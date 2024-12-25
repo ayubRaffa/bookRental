@@ -1,9 +1,9 @@
 import { useForm } from "@tanstack/react-form"
-import { useRouteContext, useRouter } from "@tanstack/react-router"
-import { userMutationSchema, verifyUserMutationSchema } from "../../../../schema/user"
+import { useRouteContext } from "@tanstack/react-router"
+import { verifyUserMutationSchema } from "../../../../schema/user"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiUser } from "react-icons/bi"
-import { ResendUserMutationFn, useReactMutation, VerifyUserMutationFn } from "@/lib/userQueries/userMutateOptions"
+import { ResendUserMutationFn, VerifyUserMutationFn } from "@/lib/userQueries/userMutateOptions"
 import { Section } from "@/components/Section"
 import { TfiEmail } from "react-icons/tfi"
 import { FaThumbsUp } from "react-icons/fa"
@@ -15,6 +15,7 @@ import LoaderCercle from "@/components/loadersMaterials/LoaderCercle"
 import { RememberMe } from "./SignIn"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { updateUser } from "@/lib/user"
+import { useMutation } from "@tanstack/react-query"
 
 const Verify = () => {
   const [user, dispatch] = useRouteContext({
@@ -24,7 +25,7 @@ const Verify = () => {
   })
   const StayInState = useState(false)
 
-  const verifyUserMutation = useReactMutation({
+  const verifyUserMutation = useMutation({
     mutationFn: VerifyUserMutationFn,
     onSuccess: (newUser) => {
       if (dispatch)
@@ -188,7 +189,7 @@ function ResendEmail() {
 
 
   const [SentAt, setSentAt] = useState(new Date())
-  const ResendUserMutation = useReactMutation({
+  const ResendUserMutation = useMutation({
     mutationFn: ResendUserMutationFn,
     onSuccess: (user) => {
       setSentAt(new Date(user.sentAt))

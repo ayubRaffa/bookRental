@@ -8,7 +8,7 @@ import { userMutationSchema } from "../../../../schema/user"
 import { useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
-import { SignUpMutationFn, useReactMutation } from "@/lib/userQueries/userMutateOptions"
+import { SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
 import { Section } from "@/components/Section"
@@ -16,6 +16,7 @@ import { Features } from "../ServiceFeatures"
 import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { updateUser } from "@/lib/user"
+import { useMutation } from "@tanstack/react-query"
 
 const SignUp = () => {
   // const navigate = useNavigate()
@@ -29,7 +30,7 @@ const SignUp = () => {
     },
   })
 
-  const saveUserMutation = useReactMutation({
+  const saveUserMutation = useMutation({
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
       if (data) {

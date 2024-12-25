@@ -24,9 +24,3 @@ export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
     form: user
   }))
 
-export const useReactMutation = <T, D>(options: UseMutationOptions<T, SERVER_ERROR, D, unknown> = {}) => {
-
-  return useMutation<T, SERVER_ERROR, D>({
-    ...options,
-  })
-}

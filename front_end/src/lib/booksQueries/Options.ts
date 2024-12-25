@@ -1,19 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { infiniteQueryOptions, keepPreviousData, QueryKey, queryOptions, useQuery, UseQueryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, keepPreviousData, NoInfer, QueryKey, queryOptions, useQuery, UseQueryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
 import { client, fetch } from '../hcClient.js'
-import { PARAMS } from '../../../../types.js'
+import { PARAMS, SERVER_ERROR } from '../../../../types.js'
 
 
-// export const UserDataFn = (t: string) =>
-//   queryKey: ['book', _id],
 
-// export const UserDataFn = (t: string) => queryOptions({
-//   queryKey: ['user', t],
-//   queryFn: () => fetch(async () => await client.api.auth. $post({
-//     Headers: { Authorization: `Bearer ${t}` }
-//   }))
-// })
 
 export const BookDetailsOptions = (_id: string) => queryOptions({
   queryKey: ['book', _id],

@@ -7,7 +7,7 @@ import { ObjectId } from "mongodb";
 import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
 import { BOOK, CONTRIBUTOR, PARAMS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
-import { userClientSchema } from "../../schema/user";
+import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
 import { collections as c } from "../app";
 
@@ -463,11 +463,12 @@ export default {
     getVerificationInfo: async ({ email }: { email: string }) => {
       const results = await c.Users
         .find({ email })
-        .project<USER["storedData"]["validation"]>({
+        .project<Pick<USER["storedData"], "validation">>({
           validation: 1
         })
         .toArray()
       if (!results?.length) throw new HTTPException(404, { message: "no such user" })
+      console.log("🚀 ~ getVerificationInfo: ~ results:", results)
       return results[0]
     },
     // password: async ({ email }: { email: string }) => {
@@ -501,6 +502,13 @@ export default {
           },
         },
         {
+          $unwind:
+          {
+            path: "$subscription",
+            preserveNullAndEmptyArrays: true
+          }
+        },
+        {
           $project: {
             hashedPassword: 0,
             validation: 0,
@@ -512,12 +520,15 @@ export default {
 
       if (!results?.length) throw new HTTPException(404, { message: "no such user" })
       console.log('parsing userClient')
-      userClientSchema.array().parse(results)
+      userResults.array().parse(results)
       console.log('parsing end')
       return results[0]
     },
     Exists: async ({ email }: { email: string }) => {
-      const [user] = await c.Users.find({ email }).project<{ hashedPassword: string, _id: string }>({ _id: 1, hashedPassword: 1 }).toArray()
+      const [user] = await c.Users
+        .find({ email })
+        .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
+        .toArray()
       return { exist: !!user, user }
     },
     add: async (newUser: USER["storedData"]) => {
@@ -583,7 +594,7 @@ export default {
         // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
         return { upsertedId }
       }
-      const data = async (v: SUBSCRIPTION["storedData"]) => updateFn({ $set: v })
+      const data = async (v: Partial<SUBSCRIPTION["storedData"]>) => updateFn({ $set: v })
 
 
       return {

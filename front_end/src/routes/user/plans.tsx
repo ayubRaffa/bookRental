@@ -1,13 +1,11 @@
 import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
 import { UserSubscriptionMutationFn } from '@/lib/userQueries/paymentsOptions'
-import { updateUser } from '@/lib/user'
-import { useReactMutation } from '@/lib/userQueries/userMutateOptions'
 import { Features } from '@/ui/ServiceFeatures'
 import { faq } from '@/utils/FAQ'
 import { plans, plansInfo, type plans as P } from '@/utils/plans'
 import { PayPalButtons } from '@paypal/react-paypal-js'
-import { createFileRoute, Link, useNavigate, useRouteContext } from '@tanstack/react-router'
+import { createFileRoute, Link, useLocation, useNavigate, useRouteContext } from '@tanstack/react-router'
 import { useState } from 'react'
 import { FaCheck, FaFire } from 'react-icons/fa'
 import { FiUnlock } from 'react-icons/fi'
@@ -27,6 +25,7 @@ export const Route = createFileRoute('/user/plans')({
 function C() {
   const [YearlyFee, setYearlyFee] = useState(true)
   const [Plan, setPlan] = useState<P>(plans[0])
+
 
   return (
     <Section noWrap title={'subscription plan'} noBorder icon={<FiUnlock />}>
@@ -188,17 +187,15 @@ function Faq() {
 
 function PayPal({ plan_id }: { plan_id: string }) {
   const navigate = useNavigate()
-  const [user, dispatch] = useRouteContext({
+
+  const location = useLocation()
+
+  const [user] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState
     },
   })
-  // const mutation = useReactMutation({
-  //   mutationFn: UserSubscriptionMutationFn,
-  //   onSuccess(data, variables, context) {
-  //     console.log('data', data)
-  //   },
-  // })
+
 
   const [error, setError] = useState<Error>()
   if (!user?.info) return (
@@ -213,13 +210,6 @@ function PayPal({ plan_id }: { plan_id: string }) {
   )
   return (
     <div className={"max-w-md mx-auto my-4"}>
-      {/* <button className={"py-5"} onClick={async (e) => {
-        await mutation.mutateAsync({ plan_id, token: userInfo.token! })
-        console.log("mutation", mutation.data?.id || "")
-
-      }}>
-        sqdfsqdfsdfsfd
-      </button> */}
       <PayPalButtons
         createSubscription={async () => {
           try {
@@ -232,14 +222,11 @@ function PayPal({ plan_id }: { plan_id: string }) {
           }
         }}
         onApprove={async (subscription) => {
-          console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
-          navigate({ to: "/user/billing/success/$sub_id", params: { sub_id: subscription.subscriptionID! } })
-          // navigate({to:"/user/billing/success/$sub_id"})
-        }}
-        onError={(err) => {
-          console.log("🚀 ~ onApprove={ ~ err:", err)
-          return {
-          }
+          navigate({
+            to: "/user/billing/success/$sub_id",
+            params: { sub_id: subscription.subscriptionID! },
+            state: { __tempKey: location.pathname }
+          })
         }}
         className={"z-0"}
         style={{

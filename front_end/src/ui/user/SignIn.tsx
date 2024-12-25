@@ -1,23 +1,23 @@
-import { useReactMutation, UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
-import { Field, useForm } from "@tanstack/react-form";
-import { useRouteContext, useRouter } from "@tanstack/react-router";
+import { UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
+import { useForm } from "@tanstack/react-form";
+import { useRouteContext } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
 import { UserSigninMutationSchema } from "../../../../schema/user";
-import { MdEmail, MdPassword } from "react-icons/md";
+import { MdPassword } from "react-icons/md";
 import { FaTimes } from "react-icons/fa";
-import { BiCheck, BiRegistered, BiShow } from "react-icons/bi";
-import { GiArchiveRegister, GiCogLock } from "react-icons/gi";
+import { BiCheck, BiShow } from "react-icons/bi";
+import { GiArchiveRegister } from "react-icons/gi";
 import { TfiEmail } from "react-icons/tfi";
 import { useTranslation } from "react-i18next";
 import Checkbox from "@/components/CheckBox";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Section } from "@/components/Section";
-import { TbRegistered } from "react-icons/tb";
-import { BsEyeSlash, BsSignIntersection } from "react-icons/bs";
+import { BsEyeSlash } from "react-icons/bs";
 import { Features } from "../ServiceFeatures";
 import LoaderDots from "@/components/loadersMaterials/LoaderDots";
 import { ErrorC } from "@/components/errs/ErrorC";
 import { updateUser } from "@/lib/user";
+import { useMutation } from "@tanstack/react-query";
 
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
@@ -25,21 +25,23 @@ const SignIn = () => {
   const StayInState = useState(false)
 
 
-  const dispatch = useRouteContext({
+  const [user, dispatch] = useRouteContext({
     from: "/user/_user", select(search) {
-      return search.userState![1]!
+      return search.userState
     },
   })
-  const UserSigninMutation = useReactMutation({
+  const UserSigninMutation = useMutation({
     mutationFn: UserSigninMutationFn,
     onSuccess: (userInfo) => {
-      dispatch(old => updateUser(old).login(userInfo, StayInState[0]))
+      dispatch!(old => updateUser(old).login(userInfo, StayInState[0]))
     },
     onError(error, variables) {
+      console.log("🚀 ~ onError ~ error:", error)
       if (error?.cause === "unverified")
-        dispatch(old => updateUser(old).verify({ email: variables.email, token: null }))
+        dispatch!(old => updateUser(old).verify({ email: variables.email, token: "" }))
     },
   })
+  console.log('user', user)
 
   const form = useForm({
     defaultValues: {

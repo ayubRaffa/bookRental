@@ -70,10 +70,7 @@ export interface SUBSCRIPTION {
 }
 
 export interface SERVER_ERROR {
-
-  message: string;
-  name: string;
-  stack?: string | undefined;
+  message: string
   cause?: string;
-  status: number
+  status?: number
 }

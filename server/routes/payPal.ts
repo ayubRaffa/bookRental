@@ -63,7 +63,7 @@ export const payPal = new Hono()
         await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
           status: "CANCELLED",
           create_time: resource.create_time,
-          payPal_subscription_id: resource.id,
+          payPal_subscription_id: resource.billing_agreement_id,
           user_id: new ObjectId(resource.custom_id as string),
           cancel_time: new Date().toISOString(),
           start_time: resource.start_time,
@@ -75,7 +75,7 @@ export const payPal = new Hono()
         const { next_billing_time, start_time, id } = await p.subscriptionDetails(resource.billing_agreement_id)
         await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
           status: "ACTIVE",
-          payPal_subscription_id: resource.id,
+          payPal_subscription_id: resource.billing_agreement_id,
           user_id: new ObjectId(resource.custom_id as string),
           start_time,
           next_billing_time,

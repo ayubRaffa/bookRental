@@ -1,5 +1,6 @@
 import { ClientResponse, hc } from "hono/client";
 import { type ApiRoutes } from '../../../server/app'
+import { SERVER_ERROR } from "../../../types";
 
 
 export const client = hc<ApiRoutes>("/")
@@ -12,11 +13,13 @@ export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, n
     const error = await res.text()
     const [message, cause] = error.split("::")
 
-    throw {
+    const Err: SERVER_ERROR = {
       message: message || res.statusText || "server_error",
       status: res.status || 500,
-      cause
+      cause,
     }
+    throw Err
+    
   }
   const data = await res.json();
   return data

@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router';
-import { bookArticle } from '../../../types'
 import { FaShareAlt, FaStar } from 'react-icons/fa';
 import { formatDistance } from 'date-fns';
 import { IoBookmark } from 'react-icons/io5';
 import { ReadNow } from '@/components/CTA';
 import { baseUrls } from '../../../utils/constants';
+import { BOOK } from '../../../types';
 
 
-export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: bookArticle }) {
+export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: BOOK["article"] }) {
 
   return (
     <>
@@ -21,16 +21,19 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
         ) : <></>}
 
         <Link
-          className='article flex flex-col sm :flex-row bg-primary px-4 py-2 rounded-lg  justify-between gap-2 h-full'
+          className='sh adow -2xl shadow-accent article flex flex-col sm :flex-row bg-primar y px-4 py-2 rounded-lg  justify-between gap-2 h-full'
           to='/book/$book_id' params={{
             book_id: book._id
           }}
         >
           {/* <div className="absolute  bottom-0 inset-x-0 top-1/2 rounded-2xl -z-10 bg-accent" /> */}
-          <div className='relative flex flex-col self-center'>
+          <div className='relative flex flex-col self-center '>
 
             <div className='flex items-center justify-between gap-4'>
-              <small className='max-w-24'>{book.details.title}</small>
+              <small className='max-w-24'>
+                {/* {book.details.title} */}
+
+              </small>
               <div className='flex gap-2 items-center'>
                 <FaStar className='fill-accent' />
                 <span>{book.details.work.statsRating?.averageRating}</span>
@@ -39,7 +42,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
             <div className="h-60  w-40 relative">
               <div className="absolute right-full  top-0 p-2 rounded-full">
                 {/* //todo share and bookmarks */}
-                <div className="h-full flex flex-col gap-3 items-center justify-center">
+                {/* <div className="h-full flex flex-col gap-3 items-center justify-center">
                   <button>
                     <IoBookmark className='' />
                   </button>
@@ -47,10 +50,10 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                     <FaShareAlt className='' />
                   </button>
 
-                </div>
+                </div> */}
               </div>
               <img
-                className="rounded-l rounded-r-lg  w-full h-full shadow-lg shadow-accent-light"
+                className="rounded-l rounded-r-lg  w-full h-full shadow-2xl shadow-accent-light "
                 src={`${baseUrls.imageUrl}${book.details.imageUrl}`}
                 alt={book.details.title}
                 loading="lazy"
@@ -59,12 +62,12 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
               <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
             </div>
           </div>
-          <div className=" flex flex-col gap-2 justify-between self-stretch basis-full">
+          <div className="my-4 flex flex-col gap-2 justify-between self-stretch basis-full">
             {/* <div className="flex gap-2 items-center justify-between text-accent">
 
               <span>{book.details.inLanguage}</span>
             </div> */}
-            <div className='p-2 grid grid-cols-2 gap-y-1 gap-x-2 rounded'>
+            {/* <div className=' p-2 grid grid-cols-2 gap-y-1 gap-x-2 rounded'>
               {book.details.inLanguage ?
                 <>
                   <small>language: </small>
@@ -109,7 +112,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                   </>
                 )
                 : <></>}
-            </div>
+            </div> */}
             <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
           </div>
 

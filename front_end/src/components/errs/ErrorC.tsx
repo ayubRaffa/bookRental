@@ -1,20 +1,29 @@
 import * as React from 'react'
 
 import { useQueryErrorResetBoundary } from '@tanstack/react-query'
-import { ErrorComponentProps, Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
+import { Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
 import { updateUser } from '../../lib/user'
 import Dialog from '../Dialog';
 import { SERVER_ERROR, USER } from '../../../../types';
-export function ErrorC({ error, user }: { user?: USER["client"], error: ErrorComponentProps["error"] | SERVER_ERROR }) {
+export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER_ERROR }) {
   const router = useRouter()
 
-  if (!error?.status) {
+  if (error instanceof Error) {
     return (
-      <strong className={"err"}>
-        {typeof error.message === "string" ? error.message : "an error occurred"}
-      </strong>
+      <div className={"flex gap-4 items-center"}>
+        <strong className={"err"}>
+          {typeof error.message === "string" ? error.message : "an error occurred"}
+        </strong>
+        <button onClick={() => {
+          window.location.reload()
+        }}>
+          <span className={"underline "}>
+            refresh Page
+          </span>
+        </button>
+      </div>
     )
   }
   const queryErrorResetBoundary = useQueryErrorResetBoundary()
@@ -79,26 +88,37 @@ export function ErrorC({ error, user }: { user?: USER["client"], error: ErrorCom
                           <BiUser />
                         </button>
                       )
-                      : error.cause.toString().startsWith('JwtTokenExpired') ? <>
-                        <Dialog show  >
-                          <div className={"flex gap-3 flex-col "}>
-                            <BiError />
-                            <p className={"err font-extrabold"}>
-                              session expired sign in again
-                            </p>
-                            <button onClick={() => {
-                              dispatch(old => updateUser(old).logout())
-                              navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
-                            }}
-                              className={"flex gap-2 items-center underline "}>
-                              <small>sign in</small>
-                              <BiUser />
-                            </button>
-                          </div>
-                        </Dialog>
-                      </> :
+                      : error.cause === "unverified"
+                        ? (
+                          <button onClick={() => {
+                            dispatch(old => updateUser(old).verify(old.info!))
+                            navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                          }}
+                            className={"flex gap-2 items-center underline "}>
+                            <small>sign up</small>
+                            <BiUser />
+                          </button>
+                        )
+                        : error.cause.toString().startsWith('JwtTokenExpired') ? <>
+                          <Dialog show  >
+                            <div className={"flex gap-3 flex-col "}>
+                              <BiError />
+                              <p className={"err font-extrabold"}>
+                                session expired sign in again
+                              </p>
+                              <button onClick={() => {
+                                dispatch(old => updateUser(old).logout())
+                                navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                              }}
+                                className={"flex gap-2 items-center underline "}>
+                                <small>sign in</small>
+                                <BiUser />
+                              </button>
+                            </div>
+                          </Dialog>
+                        </> :
 
-                        <></>}
+                          <></>}
                 </div>
               )
               : <></>}

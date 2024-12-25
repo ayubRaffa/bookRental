@@ -1,21 +1,31 @@
-import { ErrorComponent, Link, RouterProvider, createRouter, useRouter } from '@tanstack/react-router'
+import "./index.css"
+import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-/* // * initiate react query and localStorage Persistor */
-import "./index.css"
 import { saveUserData, user, useUser } from './lib/user'
 import Pending from './components/pending'
 import { CACHES } from '../../utils/constants'
 import { useEffect } from 'react'
 import { ErrorC } from './components/errs/ErrorC'
-import { RxReset } from "react-icons/rx";
-import { BiHome } from 'react-icons/bi'
 import NotFoundC from './components/errs/NotFoundC'
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import { SERVER_ERROR } from '../../types'
+// import '@tanstack/react-query'
 
+declare module '@tanstack/react-query' {
+  interface Register {
+    defaultError: SERVER_ERROR
+  }
+}
+// Register things for type safety
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
 // * initiate i18next
 // i18next
 //   .use(HttpApi)
@@ -86,12 +96,7 @@ const router = createRouter({
   defaultPreloadStaleTime: 0,
 })
 
-// Register things for type safety
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
+
 
 const rootElement = document.getElementById('app')!
 

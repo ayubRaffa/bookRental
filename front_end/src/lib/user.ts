@@ -34,7 +34,9 @@ export const updateUser = (oldData: user) => ({
     return { ...user, status: "visiter", info: undefined }
   },
   preference(key: keyof user["preferences"], value: user["preferences"][typeof key][0]): user {
-    oldData.preferences[key].push(value)
+    if (oldData.preferences[key].includes(value))
+      oldData.preferences[key] = oldData.preferences[key].filter(e => e !== value);
+    else oldData.preferences[key].push(value)
     return { ...oldData }
   },
   info(key: keyof USER["client"], value: USER["client"][typeof key]): user {

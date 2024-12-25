@@ -65,16 +65,16 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-    const userVerification = await db.user.getVerificationInfo({ email })
+    const { validation } = await db.user.getVerificationInfo({ email })
 
-    if (userVerification.isValid)
+    if (validation.isValid)
       throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: "sign_in" })
 
-    if (verificationCode !== userVerification.verificationCode)
+    if (verificationCode !== validation.verificationCode)
       throw new HTTPException(401, { message: "verification code is not correct" })
 
 
-    if (!userVerification.expirationDate || new Date().toISOString() > userVerification.expirationDate)
+    if (!validation.expirationDate || new Date().toISOString() > userVerification.expirationDate)
       throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: "resend_verification_mail" })
 
 
@@ -102,7 +102,7 @@ export const user = new Hono()
 
     const { email } = c.req.valid('form')
 
-    const { isValid } = await db.user.getVerificationInfo({ email })
+    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
     if (isValid)
       throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: "sign_in" })
 
@@ -132,7 +132,7 @@ export const user = new Hono()
       throw new HTTPException(401, { message: "password incorrect" })
 
 
-    const { isValid } = await db.user.getVerificationInfo({ email })
+    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
 
     if (!isValid)
       throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })

@@ -13,7 +13,6 @@ import {
 import { Outlet } from '@tanstack/react-router'
 import { TfiAngleDown } from 'react-icons/tfi'
 import Checkbox from '@/components/CheckBox'
-import { searchParamsObject } from '../../../../types'
 import { PrimaryGenresData, sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
@@ -24,6 +23,7 @@ import { TbCategory2 } from 'react-icons/tb'
 import { MdOutlineCategory } from 'react-icons/md'
 import { FaSortAmountDownAlt } from 'react-icons/fa'
 import { updateUser } from '@/lib/user'
+import { PARAMS } from '../../../../types'
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,
@@ -87,7 +87,7 @@ function C() {
       </section>
       <Section
         title="sort and Filter"
-        background="bg-primary"
+        wrapped
         icon={<FiSliders className="opacity-50" />}
       >
         <div className="flex flex-col gap-6 px-2">
@@ -225,9 +225,9 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
 function InLangSelecting({
   inLang,
 }: {
-  inLang: searchParamsObject['inLang'] | undefined
+  inLang: PARAMS["filtersQuery"]['inLang'] | undefined
 }) {
-  const data: searchParamsObject['inLang'] = [
+  const data: typeof inLang = [
     'Arabic',
     'English',
     'French',
@@ -262,9 +262,9 @@ function InLangSelecting({
 function CCSelecting({
   copyCondition,
 }: {
-  copyCondition: searchParamsObject['copyCondition'] | undefined
+  copyCondition: PARAMS["filtersQuery"]['copyCondition'] | undefined
 }) {
-  const data: searchParamsObject['copyCondition'] = [
+  const data: typeof copyCondition = [
     'like-new',
     'new',
     'ok',
@@ -300,7 +300,7 @@ function CCSelecting({
 function PageNumSelecting({
   numPages,
 }: {
-  numPages: searchParamsObject['numPages'] | undefined
+  numPages: PARAMS["filtersQuery"]['numPages'] | undefined
 }) {
   const data = [
     [25, 'less than 25 pages'],
