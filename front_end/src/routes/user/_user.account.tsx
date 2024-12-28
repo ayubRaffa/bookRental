@@ -1,4 +1,7 @@
+import { Section } from '@/components/Section'
+import { updateUser } from '@/lib/user'
 import { createFileRoute, useRouteContext } from '@tanstack/react-router'
+import { MdAccountCircle } from 'react-icons/md'
 
 export const Route = createFileRoute('/user/_user/account')({
   component: C,
@@ -6,16 +9,24 @@ export const Route = createFileRoute('/user/_user/account')({
 
 
 function C() {
-  const userInfo = useRouteContext({
+  const [user, dispatch] = useRouteContext({
     from: '__root__', select(search) {
-      return search.userState[0]!.info
+      return search.userState
     },
   })
 
   return (
-    <div>
-      lkdsfjs
-    </div>
+    <Section title={"user account"} icon={
+      <MdAccountCircle />
+    }>
+      <div className="">
+        <button onClick={() => {
+          dispatch!(old => updateUser(old).logout())
+        }} >
+          log out
+        </button>
+      </div>
+    </Section>
   )
 
 }

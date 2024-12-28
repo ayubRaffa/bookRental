@@ -1,3 +1,5 @@
+import { PLANS } from "../types"
+
 export const APP_INFO = {
   name: 'chapiterWahr',
   domain: 'gamingxdragon',
@@ -46,6 +48,116 @@ export const LANGUAGES = [
 
 
 
+export const plans: PLANS[] = [
+  {
+    id: "basic_monthly",
+    name: "basic",
+    label: "story seeker",
+    description: "for those exploring the joy of reading",
+    monthFee: 59,
+    period: "month",
+    plan_id: "P-7RE48708XD153420FM5YDTDA",
+    features: [
+      "Rent up to <strong>3</strong> books per month",
+      "access to most collections",
+      "standard support",
+      "one book at a time"
+    ],
+    max_books_per_month: 3,
+    max_concurrent_books: 1,
+    // additional_benefits: null
+  },
+  {
+    id: "basic_yearly",
+    name: "basic",
+    label: "story seeker",
+    description: "for those exploring the joy of reading",
+    monthFee: 59,
+    period: "year",
+    plan_id: "P-5GW95530GB353650NM5YDSPI",
+    features: [
+      "Rent up to <strong>3</strong> books per month",
+      "access to most collections",
+      "standard support",
+      "one book at a time"
+    ],
+    max_books_per_month: 3,
+    max_concurrent_books: 1,
+    // additional_benefits: null
+  },
+  {
+    id: "pro_monthly",
+    name: "pro",
+    label: "tale traveler",
+    description: "for readers journeying through various genres",
+    monthFee: 69,
+    plan_id: "P-9LE32094RA3834546M5YDTRY",
+    period: "month",
+    features: [
+      "Rent up to <strong>5</strong> books per month",
+      "access to all collections",
+      "priority support",
+      "one book at a time"
+    ],
+    max_books_per_month: 5,
+    max_concurrent_books: 1,
+    // additional_benefits: null
+  },
+  {
+    id: "pro_yearly",
+    name: "pro",
+    label: "tale traveler",
+    description: "for readers journeying through various genres",
+    monthFee: 59,
+    plan_id: "P-0M002936CV5198153M5YDT5Q",
+    period: "year",
+    features: [
+      "Rent up to <strong>5</strong> books per month",
+      "access to all collections",
+      "priority support",
+      "one book at a time"
+    ],
+    max_books_per_month: 5,
+    max_concurrent_books: 1,
+    // additional_benefits: null
+  },
+  {
+    id: "",
+    name: "family",
+    label: "generations plan",
+    description: "for book lovers of all ages under one roof",
+    monthFee: 99,
+    period: "month",
+    plan_id: "fqsdf",
+    features: [
+      "Rent up to <strong>6</strong> books per month",
+      "access to all collections",
+      "premium support",
+      "three books at a time"
+    ],
+    max_books_per_month: 6,
+    max_concurrent_books: 3,
+    // additional_benefits: null
+  },
+  {
+    id: "",
+    name: "family",
+    label: "generations plan",
+    description: "for book lovers of all ages under one roof",
+    monthFee: 89,
+    period: "year",
+    plan_id: "gsfdg",
+    features: [
+      "Rent up to <strong>6</strong> books per month",
+      "access to all collections",
+      "premium support",
+      "three books at a time"
+    ],
+    max_books_per_month: 6,
+    max_concurrent_books: 3,
+    // additional_benefits: null
+  }
+]
 
 
 export const baseUrls = {

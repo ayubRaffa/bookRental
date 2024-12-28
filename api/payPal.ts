@@ -261,7 +261,10 @@ export default {
           }
         }
       ).then(e => e.data)
-      .catch(err => err.response)
+      .catch(err => {
+        console.log('err.response', err.response)
+        throw new HTTPException(500, { message: "could not upgrade" })
+      })
 
   }
 }

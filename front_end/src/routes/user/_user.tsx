@@ -28,12 +28,12 @@ function C() {
   if (user.status === 'loggedIn') {
     return __tempKey
       ? <Navigate to={__tempKey} replace />
-      : <div className={"xl:max-w-screen-md"}>
+      : <div className={"md:max-w-screen-md"}>
         <Outlet />
       </div>
   }
   return (
-    <div className={"md:max-w-md mx-auto "}>
+    <div className={"sm:max-w-screen-sm mx-auto "}>
       {user.status === 'verifying'
         ? <Verify />
         : user.status === 'visiter'

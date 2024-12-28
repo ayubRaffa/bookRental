@@ -12,9 +12,9 @@ import { BOOK } from "../../../types";
 export function NavBar({ setActive }:
   { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
 ) {
-  const userStatus = useRouteContext({
+  const user = useRouteContext({
     from: "__root__", select(search) {
-      return search.userState[0]!.status
+      return search.userState[0]
     },
   })
   return (
@@ -71,7 +71,7 @@ export function NavBar({ setActive }:
           className={"flex gap-4 items-center px-1"}
         >
           <div className={"relative"}>
-            <div className={`${userStatus === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
+            <div className={`${user.status === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
             <BiUser className={"size-5 text-accent"} />
           </div>
           <strong>
@@ -91,11 +91,21 @@ export function NavBar({ setActive }:
         </Link>
       </nav>
       <SearchHistory />
-      <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
-        <strong className={" underline  uppercase"}>
-          sign in
-        </strong>
-      </Link>
+      {user.info?.subscription
+        ? <></>
+        : user.status === "loggedIn"
+          ? <Link to={"/user/plans"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+            <strong className={" underline  uppercase"}>
+              subscribe
+            </strong>
+          </Link>
+          : (
+            <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+              <strong className={" underline  uppercase"}>
+                sign in
+              </strong>
+            </Link>
+          )}
       <button
         type="button"
         onClick={() => {

@@ -7,14 +7,14 @@ export const useUser = () => useState(user)
 
 export const saveUserData = (user: user) => {
   const string = JSON.stringify(user)
-  if (user.stayedIn) localStorage.setItem("user", string);
-  else sessionStorage.setItem("user", string)
+  if (user.stayedIn) localStorage.setItem("USER", string);
+  else sessionStorage.setItem("USER", string)
 }
 
 const returnUserData = () => {
-  const inLocalStorage = localStorage.getItem('user')
+  const inLocalStorage = localStorage.getItem('USER')
   if (inLocalStorage) return JSON.parse(inLocalStorage) as user;
-  const inSessionStorage = sessionStorage.getItem('user')
+  const inSessionStorage = sessionStorage.getItem('USER')
   if (inSessionStorage) return JSON.parse(inSessionStorage) as user;
   return null
 

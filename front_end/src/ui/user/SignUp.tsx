@@ -5,7 +5,7 @@ import { FaTimes } from "react-icons/fa"
 import { GiArchiveRegister } from "react-icons/gi"
 import { userMutationSchema } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
-import { useRouteContext } from "@tanstack/react-router"
+import { Link, useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
 import { SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
@@ -17,6 +17,8 @@ import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { updateUser } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
+import { APP_INFO } from "../../../../utils/constants"
+import { DefaultDialog } from "@/components/DefaultDialog"
 
 const SignUp = () => {
   // const navigate = useNavigate()
@@ -96,6 +98,7 @@ const SignUp = () => {
                     <input
                       type="email"
                       placeholder='email...'
+                      autoComplete={"email"}
                       id={"email"}
                       name={field.name}
                       value={field.state.value}
@@ -135,6 +138,7 @@ const SignUp = () => {
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
+                      autoComplete={"new-password"}
                       id={"password"}
                       name={field.name}
                       value={field.state.value}
@@ -216,6 +220,13 @@ const SignUp = () => {
           />
           {/*  /* //todo terms & policies  */}
         </div>
+        <em className={"text-xs px-8 py-4"}>
+          {APP_INFO.name} users your personal information to create your account, communicate with you, process your transactions with us,
+          and provide you with our products and services. by continuing, you agree to our
+          <DefaultDialog name={"Terms of use"} />
+          and
+          <DefaultDialog name={"Privacy policy"} />
+        </em>
         <div className={"flex flex-col items-center gap-2"}>
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}

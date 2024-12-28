@@ -74,7 +74,7 @@ export const user = new Hono()
       throw new HTTPException(401, { message: "verification code is not correct" })
 
 
-    if (!validation.expirationDate || new Date().toISOString() > userVerification.expirationDate)
+    if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
       throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: "resend_verification_mail" })
 
 

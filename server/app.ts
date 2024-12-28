@@ -15,7 +15,6 @@ import { user } from "./routes/user"
 import { zValidator } from "@hono/zod-validator"
 import { z } from "zod"
 import { subscriptions } from "./routes/subscriptions"
-import { payPal } from "./routes/payPal"
 // import ngrok = require('ngrok')
 import { connectReturnType } from "./mongo/connexions";
 
@@ -68,7 +67,6 @@ const apiRoutes = app.basePath("/api")
   .route("/contributor", contributor)
   .route("/series", series)
   .route("/user", user)
-  .route("/payPal", payPal)
   .basePath("/auth")
   .use(async (c, next) => {
     const jwtMiddleware = jwt({

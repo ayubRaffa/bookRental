@@ -98,6 +98,7 @@ const SignIn = () => {
                     </div>
                     <input
                       type="email"
+                      autoComplete="email"
                       placeholder='email...'
                       id={"email"}
                       name={field.name}
@@ -137,6 +138,7 @@ const SignIn = () => {
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
+                      autoComplete={"current-password"}
                       id={"password"}
                       name={field.name}
                       value={field.state.value}
@@ -238,9 +240,14 @@ export function RememberMe({ StayInState, reverse }: { reverse?: boolean, StayIn
       active={StayInState[0]}
       styles={reverse ? "flex-row-reverse" : "flex-row"}
     >
-      <small>
-        remember me on this device
-      </small>
+      <div className={"flex flex-col"}>
+        <span className={"text-sm"}>
+          keep me logged in.
+        </span>
+        <small>
+          check only if using a personal device.
+        </small>
+      </div>
     </Checkbox>
   )
 }

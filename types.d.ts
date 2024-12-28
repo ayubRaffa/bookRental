@@ -74,3 +74,21 @@ export interface SERVER_ERROR {
   cause?: string;
   status?: number
 }
+
+export interface PLANS {
+  id: string
+  name: "basic" | "pro" | "family"
+  label: string,
+  description: string,
+
+  plan_id: string,
+  monthFee: number,
+  period: "month" | "year",
+
+  features: string[]
+  max_books_per_month: number,
+  max_concurrent_books: number,
+
+  // additional_benefits: null
+
+}
