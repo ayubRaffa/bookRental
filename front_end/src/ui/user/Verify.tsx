@@ -10,12 +10,11 @@ import { FaThumbsUp } from "react-icons/fa"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { differenceInSeconds } from "date-fns"
 import { addTime } from "../../../../utils/utils"
-import LoaderDots from "@/components/loadersMaterials/LoaderDots"
-import LoaderCercle from "@/components/loadersMaterials/LoaderDiv"
 import { RememberMe } from "./SignIn"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { updateUser } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
+import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 
 const Verify = () => {
   const [user, dispatch] = useRouteContext({
@@ -132,7 +131,7 @@ const Verify = () => {
                 <>
                   <button type="submit" disabled={!canSubmit}>
                     {(verifyUserMutation.isPending) ? (
-                      <LoaderCercle />
+                      <LoaderDiv loader={"dots"} />
                     ) : (
                       <small className='rounded p-0.5'>send</small>
                     )}
@@ -219,7 +218,7 @@ function ResendEmail() {
     <>
       {/* //todo (new Date().toTimeString() - ResendUserMutation.data.sentAt < 10) */}
       {ResendUserMutation.isPending
-        ? <small><LoaderDots /></small>
+        ? <small><LoaderDiv loader={"dots"} /></small>
         : !CanResend
           ? (
             <div className={"flex gap-2 justify-between"}>

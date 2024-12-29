@@ -10,7 +10,7 @@ import { FastSearchOptions } from '@/lib/booksQueries/Options';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls } from '../../../utils/constants';
-import LoaderCercle from '@/components/loadersMaterials/LoaderDiv';
+import LoaderDiv from '@/components/loadersMaterials/LoaderDiv';
 
 const TopBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
@@ -212,7 +212,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
             children={([canSubmit, isSubmitting]) => (
               <button type="submit" disabled={!canSubmit}>
                 {isSubmitting ? (
-                  <LoaderCercle styles={"w-5 "} accent />
+                  <LoaderDiv loader={"bars"} className={"w-5 "} accent />
                 ) : (
                   <small className='rounded p-0.5'>search</small>
                 )}

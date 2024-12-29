@@ -12,11 +12,11 @@ import { BiCheck, BiShow, BiUser } from "react-icons/bi"
 import { FaTimes } from "react-icons/fa"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
-import LoaderDots from "@/components/loadersMaterials/LoaderDots"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { RiLockPasswordFill } from "react-icons/ri"
 import { Features } from '@/ui/ServiceFeatures'
 import { useNavigate } from '@tanstack/react-router'
+import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
 
 export const Route = createFileRoute('/user/resetPassword')({
   beforeLoad({ context: { userState } }) {
@@ -242,7 +242,7 @@ function C() {
                 className={"self-center mt-6 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                 type="submit" disabled={!canSubmit}>
                 {isSubmitting ? (
-                  <LoaderDots />
+                  <LoaderDiv loader={"dots"} />
                 ) : (
                   <strong className='rounded p-0.5 underline'>send</strong>
                 )}

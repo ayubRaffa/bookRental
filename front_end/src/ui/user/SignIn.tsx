@@ -14,10 +14,10 @@ import { useState } from "react";
 import { Section } from "@/components/Section";
 import { BsEyeSlash } from "react-icons/bs";
 import { Features } from "../ServiceFeatures";
-import LoaderDots from "@/components/loadersMaterials/LoaderDots";
 import { ErrorC } from "@/components/errs/ErrorC";
 import { updateUser } from "@/lib/user";
 import { useMutation } from "@tanstack/react-query";
+import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
 
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
@@ -187,7 +187,7 @@ const SignIn = () => {
                   className={"self-center mt-6 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                   type="submit" disabled={!canSubmit}>
                   {isSubmitting ? (
-                    <LoaderDots />
+                    <LoaderDiv loader={"dots"} />
                   ) : (
                     <strong className='rounded p-0.5 underline'>
                       sign in

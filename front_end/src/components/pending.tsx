@@ -1,4 +1,4 @@
-import LoaderCercle from "./loadersMaterials/LoaderDiv"
+import LoaderDiv from "./loadersMaterials/LoaderDiv"
 
 const Pending = ({ page, label }: { page?: boolean, label?: string }) => {
   return (
@@ -6,7 +6,7 @@ const Pending = ({ page, label }: { page?: boolean, label?: string }) => {
       <strong>
         {label || "loading components"}
       </strong>
-      <LoaderCercle accent />
+      <LoaderDiv loader={"bars"} accent />
     </div>
   )
 }
