@@ -15,6 +15,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as IndexImport } from './routes/index'
 import { Route as HowToIndexImport } from './routes/how-to/index'
+import { Route as UserResetPasswordImport } from './routes/user/resetPassword'
 import { Route as UserPlansImport } from './routes/user/plans'
 import { Route as UserUserImport } from './routes/user/_user'
 import { Route as SeriesSeriesImport } from './routes/series/_series'
@@ -85,6 +86,12 @@ const HowToIndexRoute = HowToIndexImport.update({
   id: '/how-to/',
   path: '/how-to/',
   getParentRoute: () => rootRoute,
+} as any)
+
+const UserResetPasswordRoute = UserResetPasswordImport.update({
+  id: '/resetPassword',
+  path: '/resetPassword',
+  getParentRoute: () => UserRoute,
 } as any)
 
 const UserPlansRoute = UserPlansImport.update({
@@ -284,6 +291,13 @@ declare module '@tanstack/react-router' {
       path: '/plans'
       fullPath: '/user/plans'
       preLoaderRoute: typeof UserPlansImport
+      parentRoute: typeof UserImport
+    }
+    '/user/resetPassword': {
+      id: '/user/resetPassword'
+      path: '/resetPassword'
+      fullPath: '/user/resetPassword'
+      preLoaderRoute: typeof UserResetPasswordImport
       parentRoute: typeof UserImport
     }
     '/how-to/': {
@@ -532,11 +546,13 @@ const UserUserRouteWithChildren = UserUserRoute._addFileChildren(
 interface UserRouteChildren {
   UserUserRoute: typeof UserUserRouteWithChildren
   UserPlansRoute: typeof UserPlansRoute
+  UserResetPasswordRoute: typeof UserResetPasswordRoute
 }
 
 const UserRouteChildren: UserRouteChildren = {
   UserUserRoute: UserUserRouteWithChildren,
   UserPlansRoute: UserPlansRoute,
+  UserResetPasswordRoute: UserResetPasswordRoute,
 }
 
 const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
@@ -549,6 +565,7 @@ export interface FileRoutesByFullPath {
   '/series': typeof SeriesSeriesRouteWithChildren
   '/user': typeof UserUserRouteWithChildren
   '/user/plans': typeof UserPlansRoute
+  '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/book/$book_id': typeof BookBookBookidRouteWithChildren
@@ -572,6 +589,7 @@ export interface FileRoutesByTo {
   '/series': typeof SeriesSeriesRouteWithChildren
   '/user': typeof UserUserRouteWithChildren
   '/user/plans': typeof UserPlansRoute
+  '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/books/search': typeof BooksBooksSearchRoute
@@ -600,6 +618,7 @@ export interface FileRoutesById {
   '/user': typeof UserRouteWithChildren
   '/user/_user': typeof UserUserRouteWithChildren
   '/user/plans': typeof UserPlansRoute
+  '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to/': typeof HowToIndexRoute
   '/Contributor/_contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/book/_book/$book_id': typeof BookBookBookidRouteWithChildren
@@ -626,6 +645,7 @@ export interface FileRouteTypes {
     | '/series'
     | '/user'
     | '/user/plans'
+    | '/user/resetPassword'
     | '/how-to'
     | '/Contributor/$Cont_id'
     | '/book/$book_id'
@@ -648,6 +668,7 @@ export interface FileRouteTypes {
     | '/series'
     | '/user'
     | '/user/plans'
+    | '/user/resetPassword'
     | '/how-to'
     | '/Contributor/$Cont_id'
     | '/books/search'
@@ -674,6 +695,7 @@ export interface FileRouteTypes {
     | '/user'
     | '/user/_user'
     | '/user/plans'
+    | '/user/resetPassword'
     | '/how-to/'
     | '/Contributor/_contributor/$Cont_id'
     | '/book/_book/$book_id'
@@ -792,7 +814,8 @@ export const routeTree = rootRoute
       "filePath": "user",
       "children": [
         "/user/_user",
-        "/user/plans"
+        "/user/plans",
+        "/user/resetPassword"
       ]
     },
     "/user/_user": {
@@ -807,6 +830,10 @@ export const routeTree = rootRoute
     },
     "/user/plans": {
       "filePath": "user/plans.tsx",
+      "parent": "/user"
+    },
+    "/user/resetPassword": {
+      "filePath": "user/resetPassword.tsx",
       "parent": "/user"
     },
     "/how-to/": {

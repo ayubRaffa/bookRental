@@ -467,14 +467,10 @@ export default {
           validation: 1
         })
         .toArray()
-      if (!results?.length) throw new HTTPException(404, { message: "no such user" })
+      if (!results?.length) throw new HTTPException(404, { message: "user not found" })
       console.log("🚀 ~ getVerificationInfo: ~ results:", results)
       return results[0]
     },
-    // password: async ({ email }: { email: string }) => {
-    //   const [user] = await c.Users.find({ email }).project<{ hashedPassword: string }>({ hashedPassword: 1 }).toArray()
-    //   return user
-    // },
     find: async ({ _id, email }: { _id?: string, email?: string }) => {
       const results = await c.Users.aggregate<USER["results"]>([
         {
@@ -518,7 +514,7 @@ export default {
       ]).toArray()
 
 
-      if (!results?.length) throw new HTTPException(404, { message: "no such user" })
+      if (!results?.length) throw new HTTPException(404, { message: "user not found" })
       console.log('parsing userClient')
       userResults.array().parse(results)
       console.log('parsing end')
@@ -536,8 +532,9 @@ export default {
       if (!insertedId) throw new HTTPException(500)
       return insertedId
     },
-    update: (id: string) => {
-      const filter = InputRegex('mongodb_Id').test(id) ? { _id: new ObjectId(id) } : { email: id }
+    update: ({ email, _id }: { email?: string, _id?: string }) => {
+
+      const filter = _id ? { _id: new ObjectId(_id) } : { email }
       const updateFn = async (update: object) => {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
           filter,
@@ -551,17 +548,19 @@ export default {
         if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
         return { upsertedId, modified: !upsertedId }
       }
-      const Validate = async (v: USER["storedData"]["validation"]) => updateFn({ $set: { validation: v } })
-      // const subscription = {
-      //   handlePaymentCompleted: async (v: userStoredData["subscriptions"]) => updateFn({ $set: { subscription: v } })
-      // }
+      // const Validate = async (v: USER["storedData"]["validation"]) => updateFn({ $set: { validation: v } })
+      const set = async (
+        v: USER["update"]) => updateFn({ $set: v })
+
 
       return {
-        Validate,
+        // Validate,
+        set
         // subscription
       }
     },
   },
+
 
   subscription: {
     find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {

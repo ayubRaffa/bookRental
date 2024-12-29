@@ -152,13 +152,13 @@ interface revise {
 }
 
 export default {
-  async createSubscription({ plan_id, _id, email }: { plan_id: string, _id: string, email: string }): Promise<SUBSCRIPTION["storedData"]> {
+  async createSubscription({ plan_id, email }: { plan_id: string, email: string }) {
     access_token ||= await generateAccessToken()
     console.log("🚀 ~ .post ~ access_token:", access_token)
     return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
       {
         "plan_id": plan_id,
-        "custom_id": _id,
+        "custom_id": "subscriptionPayment",
         "shipping_amount": {
           "currency_code": "USD",
           "value": "0.00"
@@ -169,11 +169,11 @@ export default {
         },
         "application_context": {
           "brand_name": APP_INFO.name,
-          "locale": "en-US",
+          // "locale": "en-US",
           "shipping_preference": "NO_SHIPPING",
           "user_action": "SUBSCRIBE_NOW",
-          "return_url": "http://localhost:5173/returnUrl",
-          "cancel_url": "http://localhost:5173/cancelUrl"
+          "return_url": "#",
+          "cancel_url": "#"
         }
       },
       {
@@ -188,16 +188,7 @@ export default {
       .then(response => {
         console.log('Subscription created successfully:', response.data);
         const data = response.data
-        return {
-          status: data.status as SUBSCRIPTION["storedData"]["status"],
-          payPal_subscription_id: data.id as string,
-          plan_id: data.plan_id as string,
-          create_time: data.create_time as string,
-          start_time: data.start_time,
-          user_id: new ObjectId(data.custom_id as string),
-          next_billing_time: null,
-
-        }
+        return data
       })
   },
   async subscriptionDetails(subscription_id: string): Promise<subscription> {

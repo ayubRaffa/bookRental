@@ -1,6 +1,6 @@
 import { UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
 import { useForm } from "@tanstack/react-form";
-import { useRouteContext } from "@tanstack/react-router";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
 import { UserSigninMutationSchema } from "../../../../schema/user";
 import { MdPassword } from "react-icons/md";
@@ -26,7 +26,7 @@ const SignIn = () => {
 
 
   const [user, dispatch] = useRouteContext({
-    from: "/user/_user", select(search) {
+    from: "__root__", select(search) {
       return search.userState
     },
   })
@@ -169,12 +169,11 @@ const SignIn = () => {
           />
           <div className="flex items-center justify-between py-2">
             <RememberMe StayInState={StayInState} reverse />
-            {/* //todo * forgot password */}
-            {/* <Link to={`../${PATHS.user.passwordReset}`}>
-        <small className="text-[12px] block underline underline-offset-2">
-          <Trans ns="user" i18nKey="forgotPassword">forgot passWord</Trans>
-        </small>
-      </Link> */}
+            <Link to={"/user/resetPassword"} className={"text-accent underline"}>
+              <small>
+                forgot password
+              </small>
+            </Link>
           </div>
 
 

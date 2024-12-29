@@ -1,6 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
-import { userClientSchema, userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
+import { UpdateUserMutationSchema, userClientSchema, userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
 import { HTTPException } from 'hono/http-exception'
 
 import { sign } from 'hono/jwt'
@@ -60,8 +60,6 @@ export const user = new Hono()
 
     return c.json({ status: "code_sent", email })
   })
-
-
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
@@ -79,7 +77,7 @@ export const user = new Hono()
 
 
     const [_, user] = await Promise.all([
-      db.user.update(email).Validate({ isValid: true }),
+      db.user.update({ email }).set({ validation: { isValid: true } }),
       db.user.find({ email })
 
     ])
@@ -107,16 +105,17 @@ export const user = new Hono()
       throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: "sign_in" })
 
     const verificationCode = generateRandomDigits(6)
-    db.user.update(email).Validate({
-      isValid: false,
-      expirationDate: addTime(3 * 60 * 1000).toISOString(),
-      verificationCode,
+    db.user.update({ email }).set({
+      validation: {
+        isValid: false,
+        expirationDate: addTime(3 * 60 * 1000).toISOString(),
+        verificationCode,
+      }
     })
 
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
   })
-
   .post("/signin", zValidator("form", UserSigninMutationSchema), async (c) => {
 
     const { email, password } = c.req.valid('form')
@@ -150,6 +149,34 @@ export const user = new Hono()
       token,
       ...userResults,
     })
+  })
+  .post("/ResetPassword", zValidator("form", UserSigninMutationSchema), async (c) => {
+
+    const { email, password } = c.req.valid('form')
+
+    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
+    if (!isValid)
+      throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })
+
+
+    const hashedPassword = await Bun.password.hash(password, {
+      algorithm: "bcrypt",
+      cost: 8, // number between 4-31
+    });
+
+    //todo send email
+
+    await db.user.update({ email }).set({
+      hashedPassword,
+      validation: {
+        isValid: true,
+        expirationDate: addTime(verificationCode._age).toISOString(),
+        verificationCode: generateRandomDigits(verificationCode._length)
+      }
+    })
+
+
+    return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
   })
 
 

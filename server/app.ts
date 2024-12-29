@@ -17,6 +17,7 @@ import { z } from "zod"
 import { subscriptions } from "./routes/subscriptions"
 // import ngrok = require('ngrok')
 import { connectReturnType } from "./mongo/connexions";
+import updateUser from "./routes/updateUser"
 
 const app = new Hono<Context>()
 
@@ -75,6 +76,7 @@ const apiRoutes = app.basePath("/api")
     })
     return jwtMiddleware(c, next)
   })
+  .route("/updateUser", updateUser)
   .route("/subscriptions", subscriptions)
 
 

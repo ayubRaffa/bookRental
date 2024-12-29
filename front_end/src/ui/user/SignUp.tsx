@@ -26,7 +26,7 @@ const SignUp = () => {
   const { i18n: { language } } = useTranslation()
 
   const dispatch = useRouteContext({
-    from: '/user/_user',
+    from: '__root__',
     select(search) {
       return search.userState[1]!
     },
@@ -48,10 +48,9 @@ const SignUp = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      userLang: language || "fr"
     },
-    onSubmit: async ({ value: { email, password, userLang } }) => {
-      await saveUserMutation.mutateAsync({ email, password, userLang })
+    onSubmit: async ({ value: { email, password } }) => {
+      await saveUserMutation.mutateAsync({ email, password, userLang: language || "fr" })
     },
     validatorAdapter: zodValidator()
   })
@@ -190,7 +189,7 @@ const SignUp = () => {
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
-                        confirmPassword:
+                        confirm Password:
                       </small>
                     </div>
                     <input

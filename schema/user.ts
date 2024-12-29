@@ -14,8 +14,8 @@ const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfi
 export const userStoredDataSchema = z.object({
   _id: z.any(),
   email: z.string().email(),
+  nickname: z.string().optional(),
   hashedPassword: password,
-  // confirmPassword: password,
   userLang: z.string().optional(),
   readingLanguages: z.string().array().optional(),
   FavBooks: z.string().array().optional(),
@@ -28,7 +28,7 @@ export const userStoredDataSchema = z.object({
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
   }),
-  // memberShipStatus,
+  subscription_id: z.any(),
   rental_history: z.array(z.any()).optional(),
   addresses: z.object({
     addresses_list: z.object({
@@ -48,14 +48,31 @@ export const userStoredDataSchema = z.object({
 
 export const userResults = userStoredDataSchema
   .merge(z.object({
-    subscription: subscriptionsStoredData.omit({ cancel_time: true, user_id: true, create_time: true, }).optional(),
+    subscription: subscriptionsStoredData.omit({ cancel_time: true, create_time: true, }).optional(),
   }))
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
 export const userClientSchema = userResults.merge(z.object({
   token: z.string(),
 }))
 
+export const UpdateUserMutationSchema = userStoredDataSchema.pick(
+  {
+    nickname: true,
+    subscription_id: true,
+    email: true,
+    hashedPassword: true,
+    validation: true,
+    profile_picture_url: true,
+    userLang: true,
+    phoneNum: true
+  }).partial()
+export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
+  email: true,
+  hashedPassword: true,
+  validation: true,
+  subscription_id: true,
 
+})
 
 export const userMutationSchema = z.object({
   email: z.string().email({

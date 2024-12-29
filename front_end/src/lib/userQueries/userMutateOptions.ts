@@ -24,3 +24,19 @@ export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
     form: user
   }))
 
+
+export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
+  fetch(async () => await client.api.user["ResetPassword"].$post({
+    form: user
+  }))
+
+export const UserDataUpdateMutationFn = ({ token, user }: { user: Omit<USER["update"], "validation">, token: string }) =>
+  fetch(async () => await client.api.auth.updateUser.updateInfo.$post({
+    form: user
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))

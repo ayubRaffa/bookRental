@@ -1,4 +1,5 @@
 
+import { TFunction } from 'i18next'
 import { BOOK } from '../../../types'
 
 // import { RefObject } from 'react'
@@ -106,4 +107,19 @@ export const dataset = (data: BOOK["details"]["work"]["statsRating"]) => {
       percent: (e / data.ratingsCount * 100).toFixed(2)
     }
   })
+}
+
+
+export function formatBytes({ Bytes, GBytes, t, decimals = 0 }: { Bytes?: number | undefined, GBytes?: number | undefined, t: TFunction, decimals?: number }) {
+  if ((!GBytes || !+GBytes) && (!Bytes || !+Bytes)) return [' ', '']
+
+  const bytes = Bytes || (GBytes as number) * 1_000_000_000 // 1_073_741_824
+
+  const k = 1024
+  const dm = decimals < 0 ? 0 : decimals
+  const sizes = ['Bytes', 'kb', 'mb', 'gb', 'tb', 'pb', 'eb', 'zb', 'yb']
+
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+
+  return [parseFloat((bytes / k ** i).toFixed(dm)).toString(), t(`translation:specs.${sizes[i]}`, sizes[i])]
 }

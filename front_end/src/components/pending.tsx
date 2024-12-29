@@ -1,4 +1,4 @@
-import LoaderCercle from "./loadersMaterials/LoaderCercle"
+import LoaderCercle from "./loadersMaterials/LoaderDiv"
 
 const Pending = ({ page, label }: { page?: boolean, label?: string }) => {
   return (

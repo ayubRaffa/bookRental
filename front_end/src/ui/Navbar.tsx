@@ -10,7 +10,7 @@ import { FastSearchOptions } from '@/lib/booksQueries/Options';
 import { Fragment, memo, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls } from '../../../utils/constants';
-import LoaderCercle from '@/components/loadersMaterials/LoaderCercle';
+import LoaderCercle from '@/components/loadersMaterials/LoaderDiv';
 
 const TopBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
