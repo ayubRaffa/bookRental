@@ -14,7 +14,6 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
   children: JSX.Element | JSX.Element[] | string
   dark?: boolean
 }) {
-  console.log("🚀 ~ show:", show)
   const [darkMode, setDarkMode] = useState(dark || !!localStorage.getItem('darkMode'))
   useEffect(() => {
     localStorage.setItem('darkMode', darkMode ? ' ' : '')
@@ -73,20 +72,22 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
           ? '[&_a]:text-cyan-400 bg-background [&_.unitSvg]:fill-white [&_.bgColor]:bg-background [&_.textColor]:text-background'
           : '[&_a]:text-cyan-700 bg-foreground text-background [&_.unitSvg]:fill-black [&_.bgColor]:bg-text [&_.textColor]:text-foreground'}
         ${noPadding ? '' : 'p-4'} rounded-lg
-  			[&_button]:p-2 [&_button]:px-5 [&_button]:rounded-lg
+  			[&_button]:p-2 [&_button]:rounded-lg
   			[&_a]:underline [&_a]:underline-offset-2
         max-w-6xl overflow-scroll max-h-[80svh]
         `}
         >
           <span className='inline-block py-3'> {title} </span>
           {children}
-          <button onClick={() => {
-            closeFn()
-          }} className='float-end underline'>
-            <span>
-              close
-            </span>
-          </button>
+          <div className={"border-t mt-4"}>
+            <button onClick={() => {
+              closeFn()
+            }} className='block float-end underline'>
+              <span>
+                close
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,8 +1,8 @@
 import { z } from "zod"
 import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./schema/dataStored"
-import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, FastSearchSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
+import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
-import { clientUpdateUserMutationSchema, UpdateUserMutationSchema, userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "./schema/user"
+import { clientGeolocation, clientUpdateUserMutationSchema, UpdateUserMutationSchema, userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "./schema/user"
 import { subscriptionsResults, subscriptionsStoredData } from "./schema/subscription"
 
 
@@ -58,8 +58,9 @@ export interface USER {
   verifyMutation: z.infer<typeof verifyUserMutationSchema>
   signUpMutation: z.infer<typeof userMutationSchema>
   signInMutation: z.infer<typeof UserSigninMutationSchema>
-  update:z.infer<typeof UpdateUserMutationSchema>
-  clientUpdate:z.infer<typeof clientUpdateUserMutationSchema>
+  update: z.infer<typeof UpdateUserMutationSchema>
+  clientUpdate: z.infer<typeof clientUpdateUserMutationSchema>
+  // userClientAdresses: z.infer<typeof userClientAdresses>
 }
 
 

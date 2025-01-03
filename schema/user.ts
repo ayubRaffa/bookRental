@@ -31,20 +31,32 @@ export const userStoredDataSchema = z.object({
   subscription_id: z.any(),
   rental_history: z.array(z.any()).optional(),
   addresses: z.object({
-    addresses_list: z.object({
-      street1: z.string(), //"street adresses, company name",
-      street2: z.string().optional(), //"apartment, suite , unit, building, floor ets",
+    list: z.object({
+      // compound_code: z.string().optional(),
+      // formatted_address: z.string().optional(),
+      id: z.string(),
+      street1: z.string().min(5).max(200), //"street adresses, company name",
+      street2: z.string().optional().nullable(), //"apartment, suite , unit, building, floor ets",
       city: z.string(),
-      region: z.string(),
-      postal_code: z.string()
-    })
-    ,
-    active_address_index: z.number(),
-  }).optional(),
+      state: z.string(),
+      unit: z.string().min(5).max(200),
+    }).array(),
+    active_address: z.string().optional(),
+  }),
   preferred_genres_ids: z.string().array().optional(),
   profile_picture_url: z.string().optional(),
   trust_Level
 })
+export const clientGeolocation = z.object({
+  accuracy: z.number(),
+  latitude: z.number(),
+  longitude: z.number(),
+})
+// export const userClientAdresses = userStoredDataSchema.shape.addresses.shape.list.element
+//   .omit({ city: true, compound_code: true, formatted_address: true })
+//   .merge(clientGeolocation)
+// .merge(z.object({active:z.}))
+
 
 export const userResults = userStoredDataSchema
   .merge(z.object({
@@ -101,3 +113,5 @@ export const UserSigninMutationSchema = z.object({
   }),
   password
 })
+
+

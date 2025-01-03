@@ -195,8 +195,8 @@ const SignIn = () => {
                   )}
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
-                  Reset
-                </button> */}
+                    Reset
+                  </button> */}
               </>
             )}
           />

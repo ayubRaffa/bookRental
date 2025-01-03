@@ -525,16 +525,19 @@ export default {
         .find({ email })
         .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
         .toArray()
-      return { exist: !!user, user }
+      return user
     },
     add: async (newUser: USER["storedData"]) => {
       const { acknowledged, insertedId } = await c.Users.insertOne(newUser)
       if (!insertedId) throw new HTTPException(500)
       return insertedId
     },
-    update: ({ email, _id }: { email?: string, _id?: string }) => {
+    update: ({ email, _id, address_id }: { email?: string, _id?: string, address_id?: string }) => {
 
-      const filter = _id ? { _id: new ObjectId(_id) } : { email }
+      let filter: any = _id
+        ? { _id: new ObjectId(_id) }
+        : { email }
+      if (address_id) filter = { ...filter, "addresses.list.id": address_id }
       const updateFn = async (update: object) => {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
           filter,
@@ -549,13 +552,42 @@ export default {
         return { upsertedId, modified: !upsertedId }
       }
       // const Validate = async (v: USER["storedData"]["validation"]) => updateFn({ $set: { validation: v } })
-      const set = async (
-        v: USER["update"]) => updateFn({ $set: v })
+      const set = async (v: USER["update"]) => updateFn({ $set: v })
+      const address = {
+        async add(v: USER["storedData"]["addresses"]["list"][number], active: boolean) {
+          const [user] = await c.Users.find(filter).project<{ size: number }>({
+            "size": { $size: "$addresses.list" },
+          }).toArray()
+          if (user.size > 5)
+            throw new HTTPException(400, { message: "max addresses reached, delete and addresses of update one", cause: "adresses" })
+          updateFn({ $addToSet: { "addresses.list": v } })
+          if (active)
+            updateFn({ $set: { "addresses.active_address": v.id } })
+        },
+        async update(v: Partial<USER["storedData"]["addresses"]["list"][number]>, active_Address_id?: string) {
+          if (v.unit)
+            updateFn({ $set: { "addresses.list.$.unit": v.unit } });
+          else if (v.street1)
+            updateFn({ $set: { "addresses.list.$.street1": v.street1 } });
+
+          if (active_Address_id)
+            updateFn({ $set: { "addresses.active_address": active_Address_id } })
+        },
+        async delete(id: string) {
+          updateFn({
+            $pull: {
+              "addresses.list": { id },
+            }
+          })
+        }
+
+      }
 
 
       return {
         // Validate,
         set
+        , address
         // subscription
       }
     },

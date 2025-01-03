@@ -48,6 +48,9 @@ export const user = new Hono()
       trust_Level: "pathfinder",
       role: "user",
       userLang,
+      addresses: {
+        list: [],
+      },
       validation: {
         isValid: false,
         expirationDate: addTime(verificationCode._age).toISOString(),
@@ -120,10 +123,12 @@ export const user = new Hono()
 
     const { email, password } = c.req.valid('form')
 
-    const { exist, user: { _id, hashedPassword } } = await db.user.Exists({ email })
+    const user = await db.user.Exists({ email })
 
-    if (!exist)
+    if (!user)
       throw new HTTPException(400, { message: "account does not exist", cause: "sign_up" })
+
+    const { _id, hashedPassword } = user
 
     const isMatch = await Bun.password.verify(password, hashedPassword);
 

@@ -54,7 +54,7 @@ function C() {
         ''
       )}
 
-      <Section background="bg-primary" icon={<FiInfo />} title="details">
+      <Section background icon={<FiInfo />} title="details">
         <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
           <div className="col-span-1">
             <small>language</small>
@@ -128,7 +128,7 @@ function C() {
       ) : (
         ''
       )}
-      <Section wrapped background="bg-primary" title="ratings" icon={<FiBarChart />}>
+      <Section wrapped background title="ratings" icon={<FiBarChart />}>
         <BookStats ratings={book.details.work.statsRating} />
       </Section>
       {/* //todo quotes count > 0 */}

@@ -17,7 +17,7 @@ import { z } from "zod"
 import { subscriptions } from "./routes/subscriptions"
 // import ngrok = require('ngrok')
 import { connectReturnType } from "./mongo/connexions";
-import updateUser from "./routes/updateUser"
+import updateUser from "./routes/userController/updateUser"
 
 const app = new Hono<Context>()
 

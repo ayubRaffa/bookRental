@@ -1,10 +1,16 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
-import db from "../mongo/db";
-import { UpdateUserMutationSchema } from "../../schema/user";
-import { USER } from "../../types";
+import db from "../../mongo/db";
+import { clientGeolocation, UpdateUserMutationSchema, userStoredDataSchema } from "../../../schema/user";
+import { USER } from "../../../types";
+import { z } from "zod";
+import { HTTPException } from 'hono/http-exception'
+import googleAPIs from "../../../api/googleAPIs";
+import userAdresses from "./addresses";
 
 const updateUser = new Hono()
+
+
   .post("/updateInfo", zValidator("form", UpdateUserMutationSchema), async (c) => {
 
     const { email: newEmail, nickname, phoneNum, profile_picture_url, userLang } = c.req.valid('form')
@@ -28,4 +34,7 @@ const updateUser = new Hono()
     return c.json({ newData })
   })
 
+  .route("/Adresses", userAdresses)
+
 export default updateUser
+

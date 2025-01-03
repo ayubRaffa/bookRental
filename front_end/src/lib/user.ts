@@ -48,6 +48,33 @@ export const updateUser = (oldData: user) => ({
         [key]: value
       }
     }
+  },
+  addAdresse(coords: USER["storedData"]["addresses"]["list"][number], active_address: string | undefined) {
+    if (oldData.info?.addresses?.list)
+      oldData.info?.addresses.list.push(coords);
+    else oldData.info!.addresses = { list: [coords] }
+    if (active_address)
+      oldData.info!.addresses.active_address = active_address
+    return { ...oldData }
+  },
+  updateAdresse(coords: Partial<USER["storedData"]["addresses"]["list"][number]>, active_address: string | undefined): user {
+    oldData.info!.addresses.list.map((a) => {
+      return {
+        ...a,
+        ...(coords.unit && { unit: coords.unit }),
+        ...(coords.street1 && { unit: coords.street1 }),
+      }
+    })
+    if (active_address)
+      oldData.info!.addresses.active_address = active_address
+    return { ...oldData }
+  },
+  deleteAdresse(id: string): user {
+    const newAdresse = oldData.info!.addresses.list.filter(e => {
+      return e.id !== id
+    })
+    oldData.info!.addresses.list = newAdresse
+    return { ...oldData }
   }
 })
 
@@ -60,7 +87,7 @@ export const user: user = returnUserData() || {
   },
 }
 
-interface user  {
+interface user {
   stayedIn: boolean
   status: 'loggedIn' | 'loggedOut' | 'verifying' | 'visiter'
   info: USER["client"] | undefined,

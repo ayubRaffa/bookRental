@@ -40,3 +40,41 @@ export const UserDataUpdateMutationFn = ({ token, user }: { user: Omit<USER["upd
       }
     }
   ))
+export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id'>, token: string, isActive: boolean }) =>
+  fetch(async () => await client.api.auth.updateUser.Adresses.add.$put({
+    json: {
+      address: coords,
+      isActive
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id' | 'city' | 'state'>, token: string, active_Address_id?: string }) =>
+  fetch(async () => await client.api.auth.updateUser.Adresses.update.$post({
+    json: {
+      coords,
+      active_Address_id
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token: string }) =>
+  fetch(async () => await client.api.auth.updateUser.Adresses.delete.$delete({
+    json: {
+      id
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))

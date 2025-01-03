@@ -18,15 +18,15 @@ export const DefaultDialog = ({ name }: { name: "Terms of use" | "Privacy policy
 
   return (
     <>
-      <button onClick={()=>{
-        setShow(e=>!e)
+      <button onClick={() => {
+        setShow(e => !e)
       }} className={"text-accent px-2"}>
         {name}
       </button>
       <Dialog show={Show} setShow={setShow}>
         <div>
-          {children?.map((e) => (
-            <p>
+          {children?.map((e, i) => (
+            <p key={`DefaultDialog.children.${i}`}>
               {e}
             </p>
           ))}

@@ -63,7 +63,7 @@
     /* --popover: 0 0% 100%; */
     /* --popover-foreground: 240 10% 3.9%; */
     --primary: hsl(135, 5%, 84%);
-    --primary-foreground: hsl(132, 6%, 83%);
+    --primary-foreground: hsl(120, 4%, 86%);
     --secondary: hsl(213, 18%, 22%);
     /* --secondary-foreground: 30, 2%, 16%; */
     --valid: hsl(137, 100%, 23%);
@@ -195,7 +195,7 @@
   }
   input,
   select {
-    @apply appearance-none border-none outline-none bg-transparent lg:max-w-36;
+    @apply appearance-none border-none outline-none bg-transparent lg:max-w-36 min-w-20;
   }
   em {
     @apply font-mono;
