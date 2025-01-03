@@ -152,12 +152,12 @@ interface revise {
 }
 
 export default {
-  async createSubscription({ plan_id, email }: { plan_id: string, email: string }) {
+  async createSubscription({ payPal_plan_id, email }: { payPal_plan_id: string, email: string }) {
     access_token ||= await generateAccessToken()
     console.log("🚀 ~ .post ~ access_token:", access_token)
     return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
       {
-        "plan_id": plan_id,
+        "plan_id": payPal_plan_id,
         "custom_id": "subscriptionPayment",
         "shipping_amount": {
           "currency_code": "USD",

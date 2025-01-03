@@ -56,7 +56,7 @@ export const plans: PLANS[] = [
     description: "for those exploring the joy of reading",
     monthFee: 59,
     period: "month",
-    plan_id: "P-7RE48708XD153420FM5YDTDA",
+    payPal_plan_id: "P-7RE48708XD153420FM5YDTDA",
     features: [
       "Rent up to <strong>3</strong> books per month",
       "access to most collections",
@@ -74,7 +74,7 @@ export const plans: PLANS[] = [
     description: "for those exploring the joy of reading",
     monthFee: 59,
     period: "year",
-    plan_id: "P-5GW95530GB353650NM5YDSPI",
+    payPal_plan_id: "P-5GW95530GB353650NM5YDSPI",
     features: [
       "Rent up to <strong>3</strong> books per month",
       "access to most collections",
@@ -91,7 +91,7 @@ export const plans: PLANS[] = [
     label: "tale traveler",
     description: "for readers journeying through various genres",
     monthFee: 69,
-    plan_id: "P-9LE32094RA3834546M5YDTRY",
+    payPal_plan_id: "P-9LE32094RA3834546M5YDTRY",
     period: "month",
     features: [
       "Rent up to <strong>5</strong> books per month",
@@ -109,7 +109,7 @@ export const plans: PLANS[] = [
     label: "tale traveler",
     description: "for readers journeying through various genres",
     monthFee: 59,
-    plan_id: "P-0M002936CV5198153M5YDT5Q",
+    payPal_plan_id: "P-0M002936CV5198153M5YDT5Q",
     period: "year",
     features: [
       "Rent up to <strong>5</strong> books per month",
@@ -128,7 +128,7 @@ export const plans: PLANS[] = [
     description: "for book lovers of all ages under one roof",
     monthFee: 99,
     period: "month",
-    plan_id: "fqsdf",
+    payPal_plan_id: "fqsdf",
     features: [
       "Rent up to <strong>6</strong> books per month",
       "access to all collections",
@@ -146,7 +146,7 @@ export const plans: PLANS[] = [
     description: "for book lovers of all ages under one roof",
     monthFee: 89,
     period: "year",
-    plan_id: "gsfdg",
+    payPal_plan_id: "gsfdg",
     features: [
       "Rent up to <strong>6</strong> books per month",
       "access to all collections",

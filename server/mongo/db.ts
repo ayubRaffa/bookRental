@@ -538,6 +538,7 @@ export default {
         ? { _id: new ObjectId(_id) }
         : { email }
       if (address_id) filter = { ...filter, "addresses.list.id": address_id }
+
       const updateFn = async (update: object) => {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
           filter,
@@ -551,7 +552,7 @@ export default {
         if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
         return { upsertedId, modified: !upsertedId }
       }
-      // const Validate = async (v: USER["storedData"]["validation"]) => updateFn({ $set: { validation: v } })
+
       const set = async (v: USER["update"]) => updateFn({ $set: v })
       const address = {
         async add(v: USER["storedData"]["addresses"]["list"][number], active: boolean) {
@@ -585,10 +586,8 @@ export default {
 
 
       return {
-        // Validate,
-        set
-        , address
-        // subscription
+        set,
+        address
       }
     },
   },

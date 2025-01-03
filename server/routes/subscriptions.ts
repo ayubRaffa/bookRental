@@ -23,22 +23,22 @@ export const subscriptions = new Hono()
     // await next()
   })
 
-  .post("/create", zValidator("json", z.object({ plan_id: z.string() })), async (c, next) => {
-    const { plan_id } = c.req.valid("json")
+  .post("/create", zValidator("json", z.object({ payPal_plan_id: z.string() })), async (c, next) => {
+    const { payPal_plan_id } = c.req.valid("json")
 
     const { email, _id } = c.get("jwtPayload")
 
-    const { create_time, id: payPal_subscription_id, status, subscriber: { name } } = await payPal.createSubscription({ email, plan_id })
+    const { create_time, id: payPal_subscription_id, status } = await payPal.createSubscription({ email, payPal_plan_id })
 
     const { upsertedId } = await db.subscription.update({
       payPal_subscription_id,
     }).data({
       create_time,
       payPal_subscription_id,
-      plan_id,
+      payPal_plan_id,
       status,
     })
-    await db.user.update(_id).set({ nickname: name.surname, subscription_id: upsertedId })
+    await db.user.update(_id).set({ subscription_id: upsertedId })
 
 
     return c.json({ id: payPal_subscription_id }, 201)
@@ -50,9 +50,9 @@ export const subscriptions = new Hono()
 
     // const { _id, email } = c.get("jwtPayload")
 
-    const { plan_id } = await db.subscription.find({ payPal_subscription_id: subscription_id })
+    const { payPal_plan_id } = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
-    if (plan_id === new_plan_id)
+    if (payPal_plan_id === new_plan_id)
       throw new HTTPException(400, { message: "you are already subscriber to this plan! choose another plan " })
 
     const reviseSubscription = await payPal.reviseSubscription(subscription_id, new_plan_id)

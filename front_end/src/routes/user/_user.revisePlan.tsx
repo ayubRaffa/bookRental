@@ -50,9 +50,9 @@ function C() {
               current plan:
             </small>
             {plans.map((p) => {
-              if (subscription?.plan_id === p.plan_id)
+              if (subscription?.payPal_plan_id === p.payPal_plan_id)
                 return (
-                  <div key={`$plans.${p.plan_id}`}
+                  <div key={`$plans.${p.payPal_plan_id}`}
                     className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
                     <div className={'flex gap-2 items-center'}>
                       <IoIosRadioButtonOn className={'fill-white'} />

@@ -67,20 +67,20 @@ const Plans = () => {
               return (
                 <button
 
-                  key={`plans.${e.plan_id}`}
+                  key={`plans.${e.payPal_plan_id}`}
                   onClick={() => {
                     return setPlan(e)
                   }}
                   className={`
-                    ${subscription?.plan_id === e.plan_id
+                    ${subscription?.payPal_plan_id === e.payPal_plan_id
                       ? "opacity-50 pointer-events-none cursor-none"
-                      : e.plan_id === Plan?.plan_id
+                      : e.payPal_plan_id === Plan?.payPal_plan_id
                         ? 'border-2 border-accent'
                         : 'border'}
                      p-2 flex justify-between items-center rounded-2xl`}
                 >
                   <div className={'flex  gap-2 items-center'}>
-                    {e.plan_id === Plan?.plan_id ? (
+                    {e.payPal_plan_id === Plan?.payPal_plan_id ? (
                       <IoIosRadioButtonOn className={'fill-accent'} />
                     ) : (
                       <IoIosRadioButtonOff />
@@ -88,7 +88,7 @@ const Plans = () => {
                     <div className={'flex gap-2 items-center'}>
                       <strong
                         className={
-                          e.plan_id === Plan?.plan_id ? 'text-accent text-lg' : ''
+                          e.payPal_plan_id === Plan?.payPal_plan_id ? 'text-accent text-lg' : ''
                         }
                       >
                         {e.label}
@@ -103,7 +103,7 @@ const Plans = () => {
                           {e.monthFee}
                         </small>{' '}
                         <strong
-                          className={`text-xl ${e.plan_id === Plan?.plan_id ? 'text-accent' : ''} inline-flex gap-1`}
+                          className={`text-xl ${e.payPal_plan_id === Plan?.payPal_plan_id ? 'text-accent' : ''} inline-flex gap-1`}
                         >
                           {e.monthFee}
                           <>.د.م </>
@@ -113,7 +113,7 @@ const Plans = () => {
                     ) : (
                       <>
                         <strong
-                          className={`text-xl ${e.plan_id === Plan?.plan_id ? 'text-accent' : ''} inline-flex gap-1`}
+                          className={`text-xl ${e.payPal_plan_id === Plan?.payPal_plan_id ? 'text-accent' : ''} inline-flex gap-1`}
                         >
                           {e.monthFee}
                           <>.د.م </>
@@ -147,7 +147,7 @@ const Plans = () => {
           })}
         </div>
 
-        <PayPal plan_id={Plan.plan_id} />
+        <PayPal plan_id={Plan.payPal_plan_id} />
       </div>
 
     </>

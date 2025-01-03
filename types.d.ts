@@ -84,7 +84,7 @@ export interface PLANS {
   label: string,
   description: string,
 
-  plan_id: string,
+  payPal_plan_id: string,
   monthFee: number,
   period: "month" | "year",
 
