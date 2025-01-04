@@ -1,7 +1,7 @@
 import { Section } from '@/components/Section'
 import { formatBytes } from '@/utils/utils'
 import { useQueryClient } from '@tanstack/react-query'
-import { createFileRoute, useRouteContext, useRouter } from '@tanstack/react-router'
+import { createFileRoute, Link, useRouteContext, useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { CiPickerEmpty } from 'react-icons/ci'
@@ -9,7 +9,10 @@ import { MdAccountCircle, MdArrowBackIos } from 'react-icons/md'
 import { LogOut } from '@/components/LogOut'
 import { AddUserAdresses, AddUserInfo, DeleteAddress, UpdateAddress } from '@/components/userAddress'
 import { plans } from '../../../../utils/constants'
-import { IoIosRadioButtonOn } from 'react-icons/io'
+import { IoIosRadioButtonOff, IoIosRadioButtonOn } from 'react-icons/io'
+import { BiEdit } from 'react-icons/bi'
+import { formatDistanceToNow } from 'date-fns'
+import { RiContractLine } from 'react-icons/ri'
 
 export const Route = createFileRoute('/user/_user/account')({
   component: C,
@@ -33,13 +36,16 @@ function C() {
 
 
   return (
-    <Section title={"user account"} icon={
+    <Section noWrap title={"user account"} icon={
       <MdAccountCircle />
     }>
       <div className="">
 
-        <div className="relative h-fit flex flex-col gap-6 px-2">
-          <span>{user?.info?.nickname || user.info?.email.replace(/@.+/, '')}</span>
+        <div className="relative h-fit flex flex-col gap-8 px-2">
+          <div className={"flex justify-items-center justify-between"}>
+            <span>{user?.info?.nickname || user.info?.email.replace(/@.+/, '')}</span>
+            logo
+          </div>
           <div className={`flex flex-col gap-6 overflow-hidden`}>
             <div className="flex flex-col gap-3 px-2 [&_em]:text-accent  [&_em]:text-base [&_.null]:text-gray-600">
               {/* // * user info */}
@@ -50,7 +56,7 @@ function C() {
                 <button>
                 </button>
               </div>
-              <div className="pb-2 px-4">
+              <div className="pb-2 px-4 flex flex-col items-stretch gap-3">
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
                     <Trans ns="user" i18nKey="name">name </Trans>
@@ -82,7 +88,7 @@ function C() {
                   </div>
                   <small className={"text-xs mx-6"}>may be used to assist delivery</small>
                 </div>
-                <div className="flex items-center gap-2 px-0.5 pt-6 pb-1">
+                <div className="flex items-center gap-2 px-0.5">
                   <small>
                     <Trans ns="user" i18nKey="adresses">adresses </Trans>
                   </small>
@@ -95,17 +101,9 @@ function C() {
                     <>
                       <div className={`${user.info?.addresses.active_address === e.id
                         ? "shadow-md "
-                        : "bg-primary"
+                        : ""
                         } flex flex-col justify-between  gap-2  p-1 rounded-md relative`}>
-                        <div className={"self-end flex gap-4 items-center"}>
-                          {user.info?.addresses.active_address === e.id && (
-                            <strong className={"text-accent "}>
-                              default
-                            </strong>
-                          )}
-                          <UpdateAddress id={e.id} street1={e.street1} unit={e.unit} />
-                          <DeleteAddress id={e.id} />
-                        </div>
+
                         <div className={"p-2"}>
                           <div key={`addresses.list.${e.street1}.${i}`} className="flex items-start flex-wrap  items- center gap-2 p-0.5">
                             <small>
@@ -126,27 +124,95 @@ function C() {
                             </em>
                           </div>
                         </div>
-
+                        <div className={"self-end flex gap-4 items-center"}>
+                          {user.info?.addresses.active_address === e.id && (
+                            <strong className={"text-accent "}>
+                              default
+                            </strong>
+                          )}
+                          <UpdateAddress id={e.id} street1={e.street1} unit={e.unit} />
+                          <DeleteAddress id={e.id} />
+                        </div>
                       </div>
                     </>
                   ))}
                 </div>
-                <div className="flex items-center gap-2 px-0.5 pt-6 pb-1">
+                <div className="flex flex-wrap items-center gap-2 px-0.5 pt-6 pb-1">
                   <small>
                     subscription
                   </small>
                   <span>:</span>
-                  {user.info?.subscription && plans.map((p) => {
-                    if (user.info?.subscription?.payPal_plan_id === p.payPal_plan_id)
-                      return (
-                        <div key={`$plans.${p.payPal_plan_id}`}
-                          className={""} >
-                          {/* //todo */}
+                  {user.info?.subscription ? (
+                    <Link to={"/user/revisePlan"}>
+                      <em className={"underline"}>
+                        edit
+                        <BiEdit className={"inline mx-1"} />
+                      </em>
+                    </Link>
+                  ) : (
+                    <Link to={"/user/plans"}>
+                      <em className={"underline"}>
+                        choose plan
+                        <RiContractLine className={"inline mx-1"} />
+                      </em>
+                    </Link>
+                  )}
 
-                        </div>
-                      )
-                  })}
                 </div>
+                {user.info?.subscription && plans.map((e) => {
+                  if (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id)
+                    return (
+                      <div className={"px-4"}>
+                        <div key={`$plans.${e.payPal_plan_id}`}
+                          className={`w-full flex  gap-4 items-center shadow-md rounded-md p-2
+                           ${user.info.subscription.status === "ACTIVE" ? "[&_strong]:text-accent" : "[&_strong]:text-gray-500"}`} >
+                          {user.info.subscription.status === "ACTIVE" ? (
+                            <IoIosRadioButtonOn className={'fill-accent self-start my-2'} />
+                          ) : (
+                            <IoIosRadioButtonOff className={"self-start my-2"} />
+                          )}
+                          <div className={"flex basis-full justify-between flex-col gap-2 md:flex-row md:items-center"}>
+                            <div className={'flex  gap-4 items-center '}>
+                              <div className={'flex gap-2 items-center'}>
+                                <strong
+                                  className={' text-lg'}
+                                >
+                                  {e.label}
+                                </strong>
+                                {/* <small>({e.name})</small> */}
+                              </div>
+                              <small>
+                                {e.period}
+                              </small>
+                            </div>
+                            <div className={"self-e nd"}>
+                              <strong
+                                className={`items-center flex-nowrap text-xl  inline-flex gap-1 `}
+                              >
+                                {e.monthFee}
+                                <>.د.م </>
+                              </strong>
+                              <small>/ month</small>
+                            </div>
+                          </div>
+                        </div>
+                        <div className={"flex flex-wrap items-center gap-2 px-5 pt-4 pb-1"}>
+                          <small>
+                            next billing cycle
+                          </small>
+                          <span>:</span>
+                          {user.info.subscription.next_billing_time
+                            ? <>
+                              <em>
+                                {formatDistanceToNow(user.info.subscription.next_billing_time, { addSuffix: true })}
+                              </em>
+                            </>
+                            : ""}
+                        </div>
+                      </div>
+
+                    )
+                })}
               </div>
 
 

@@ -19,9 +19,9 @@ const Plans = () => {
   })
   const [Plan, setPlan] = useState<typeof plans[number]>(plans[3])
 
-  const [period, setPeriod] = useState<typeof plans[number]["period"]>("year")
+  const [period, setPeriod] = useState<typeof plans[number]["period"]>("yearly")
   useEffect(() => {
-    setPlan(plans[period === "month" ? 2 : 3])
+    setPlan(plans[period === "monthly" ? 2 : 3])
   }, [period])
 
   return (
@@ -34,17 +34,17 @@ const Plans = () => {
             }
           >
             <button
-              className={`px-4 py-2 basis-1/2 shrink-0 grow-0  ${period === "month" ? 'text-primary' : ''}`}
+              className={`px-4 py-2 basis-1/2 shrink-0 grow-0  ${period === "monthly" ? 'text-primary' : ''}`}
               onClick={() => {
-                return setPeriod("month")
+                return setPeriod("monthly")
               }}
             >
               <span>pay monthly</span>
             </button>
             <button
-              className={`${period === "year" ? 'text-primary' : ''}  px-4 py-2 basis-1/2 shrink-0 grow-0  flex gap-1 items-center `}
+              className={`${period === "yearly" ? 'text-primary' : ''}  px-4 py-2 basis-1/2 shrink-0 grow-0  flex gap-1 items-center `}
               onClick={() => {
-                return setPeriod("year")
+                return setPeriod("yearly")
               }}
             >
               <span>pay yearly</span>
@@ -54,7 +54,7 @@ const Plans = () => {
             </button>
           </div>
           <div
-            className={`-z-0 pointer-events-none absolute ${period === "month" ? 'left-0' : 'left-1/2'} w-1/2 inset-y-0 rounded-xl bg-gradient-to-r from-accent to-secondary`}
+            className={`-z-0 pointer-events-none absolute ${period === "monthly" ? 'left-0' : 'left-1/2'} w-1/2 inset-y-0 rounded-xl bg-gradient-to-r from-accent to-secondary`}
           />
         </div>
 
@@ -97,7 +97,7 @@ const Plans = () => {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    {period === "year" ? (
+                    {period === "yearly" ? (
                       <>
                         <small className={'line-through'}>
                           {e.monthFee}

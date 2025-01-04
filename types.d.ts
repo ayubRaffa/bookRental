@@ -86,7 +86,7 @@ export interface PLANS {
 
   payPal_plan_id: string,
   monthFee: number,
-  period: "month" | "year",
+  period: "monthly" | "yearly",
 
   features: string[]
   max_books_per_month: number,

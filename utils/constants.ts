@@ -55,7 +55,7 @@ export const plans: PLANS[] = [
     label: "story seeker",
     description: "for those exploring the joy of reading",
     monthFee: 59,
-    period: "month",
+    period: "monthly",
     payPal_plan_id: "P-7RE48708XD153420FM5YDTDA",
     features: [
       "Rent up to <strong>3</strong> books per month",
@@ -73,7 +73,7 @@ export const plans: PLANS[] = [
     label: "story seeker",
     description: "for those exploring the joy of reading",
     monthFee: 59,
-    period: "year",
+    period: "yearly",
     payPal_plan_id: "P-5GW95530GB353650NM5YDSPI",
     features: [
       "Rent up to <strong>3</strong> books per month",
@@ -92,7 +92,7 @@ export const plans: PLANS[] = [
     description: "for readers journeying through various genres",
     monthFee: 69,
     payPal_plan_id: "P-9LE32094RA3834546M5YDTRY",
-    period: "month",
+    period: "monthly",
     features: [
       "Rent up to <strong>5</strong> books per month",
       "access to all collections",
@@ -110,7 +110,7 @@ export const plans: PLANS[] = [
     description: "for readers journeying through various genres",
     monthFee: 59,
     payPal_plan_id: "P-0M002936CV5198153M5YDT5Q",
-    period: "year",
+    period: "yearly",
     features: [
       "Rent up to <strong>5</strong> books per month",
       "access to all collections",
@@ -127,7 +127,7 @@ export const plans: PLANS[] = [
     label: "generations plan",
     description: "for book lovers of all ages under one roof",
     monthFee: 99,
-    period: "month",
+    period: "monthly",
     payPal_plan_id: "fqsdf",
     features: [
       "Rent up to <strong>6</strong> books per month",
@@ -145,7 +145,7 @@ export const plans: PLANS[] = [
     label: "generations plan",
     description: "for book lovers of all ages under one roof",
     monthFee: 89,
-    period: "year",
+    period: "yearly",
     payPal_plan_id: "gsfdg",
     features: [
       "Rent up to <strong>6</strong> books per month",

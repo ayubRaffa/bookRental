@@ -19,6 +19,7 @@ import { collections as c } from "../app";
 //   maxVariable: 'punct',
 // }
 
+//todo
 const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
 const projects = {
   BookArticle: {

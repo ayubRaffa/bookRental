@@ -225,7 +225,7 @@ export function DeleteAddress({ id }: { id: string }) {
             <span>delete address</span>
             {user.info?.addresses.list.map(e => {
               return e.id === id && (
-                <div className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
+                <div key={`user.info.addresses.${e.id}`} className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
                   <label htmlFor="street" className="flex gap-3 items-center p-2 " >
                     <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
                     <div className={"flex flex-col grow"}>

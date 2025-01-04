@@ -36,11 +36,11 @@ export const Route = createFileRoute('/user/plans')({
 
 function C() {
 
-  const [user, dispatch] = useRouteContext({
-    from: '__root__', select(search) {
-      return search.userState
-    },
-  })
+  // const [user, dispatch] = useRouteContext({
+  //   from: '__root__', select(search) {
+  //     return search.userState
+  //   },
+  // })
 
 
   return (
