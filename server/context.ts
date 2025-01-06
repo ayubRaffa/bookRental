@@ -1,11 +1,11 @@
 import type { Env } from "hono";
+import { SUBSCRIPTION } from "../types";
 
 // import type { Session, User } from "lucia";
 
 export default interface Context extends Env {
   Variables: {
-    user_id: string | null;
-    token: string | null;
+    subscription:SUBSCRIPTION["results"]
   },
 }
 // type Bindings = {

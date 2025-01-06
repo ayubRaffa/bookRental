@@ -18,6 +18,8 @@ import { subscriptions } from "./routes/subscriptions"
 // import ngrok = require('ngrok')
 import { connectReturnType } from "./mongo/connexions";
 import updateUser from "./routes/userController/updateUser"
+import rentals from "./routes/rentals"
+import { causes } from "../utils/constants"
 
 const app = new Hono<Context>()
 
@@ -63,11 +65,14 @@ app.use(async (c, next) => {
 
 })
 
-const apiRoutes = app.basePath("/api")
+const apiRoutes = app
+  // ! visiter
+  .basePath("/api")
   .route("/books", books)
   .route("/contributor", contributor)
   .route("/series", series)
   .route("/user", user)
+  // ! user
   .basePath("/auth")
   .use(async (c, next) => {
     const jwtMiddleware = jwt({
@@ -78,6 +83,32 @@ const apiRoutes = app.basePath("/api")
   })
   .route("/updateUser", updateUser)
   .route("/subscriptions", subscriptions)
+  // ! subscriber
+  .basePath("/subscriber")
+  .use(async (c, next) => {
+    // check if user subscription active
+    const { _id } = c.get("jwtPayload")
+
+    const subscription = await db.subscription.find({ user_id: _id })
+    if (subscription.status === "ACTIVE") {
+      const user = await db.user.getUserInfo({ _id }, { addresses: 1, phoneNum: 1 })
+      if (!user.addresses?.list?.length)
+        throw new HTTPException(400, { message: "no address provided", cause: causes.adresses });
+      if (!user.phoneNum)
+        throw new HTTPException(400, { message: "add phone number provided", cause: causes.adresses });
+
+
+      c.set("subscription", subscription)
+      return await next();
+    }
+
+    // if (subscription.status === "CANCELLED")
+    // throw new HTTPException(403, { message: "subscription CANCELLED" });
+
+    throw new HTTPException(403, { message: "no active subscription", cause: causes.subscription_inactive });
+
+  })
+  .route("/rentals", rentals)
 
 
 app.onError((error, c) => {

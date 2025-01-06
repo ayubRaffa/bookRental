@@ -36,14 +36,10 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
   useEffect(() => {
     if (!dialogRef.current) return
     if (show) {
-
       dialogRef.current.addEventListener('click', clickOutsideToClose)
-      // dialogRef.current.showModal()
     } else {
       dialogRef.current.removeEventListener('click', clickOutsideToClose)
-      // dialogRef.current.close()
     }
-    // closeFn()
   }, [show])
   return (
     <div

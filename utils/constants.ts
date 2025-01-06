@@ -158,6 +158,7 @@ export const plans: PLANS[] = [
     // additional_benefits: null
   }
 ]
+export const minPlanFee = 55
 
 
 export const baseUrls = {
@@ -172,3 +173,13 @@ export const verificationCode = {
   _age: 1000 * 60 * 60 * 24 // 1 day
 
 } as const
+
+export const causes = {
+  not_signed_in: "not_signed_in",
+  not_sign_up: "not_sign_up",
+  not_subscriber: "not_subscriber",
+  subscription_inactive: "subscription_inactive",
+  resend_verification_mail: "resend_verification_mail",
+  unverified: "unverified",
+  adresses: "adresses"
+}

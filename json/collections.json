@@ -109,7 +109,6 @@
     "book_id": "ObjectId",
     "copy_id": "ObjectId",
     "rented_on": "Date",
-    "due_date": "Date",
     "returned_on": "Date",
     "status": "returned, reading, canceled, pending",
     "subscription_period": "eg october 2024, to track usage within a month"

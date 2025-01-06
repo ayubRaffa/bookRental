@@ -1,18 +1,21 @@
 import { FaTimes } from 'react-icons/fa'
-import { CiSearch, CiUser } from "react-icons/ci";
-import { TfiAlignLeft } from 'react-icons/tfi';
-import { useForm } from '@tanstack/react-form';
-import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
-import { zodValidator } from '@tanstack/zod-form-adapter';
-import { z } from 'zod';
+import { CiUser } from "react-icons/ci";
+import { TfiAlignLeft, TfiAngleDoubleDown, TfiAngleDoubleUp, TfiClose } from 'react-icons/tfi';
+import { Link, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FastSearchOptions } from '@/lib/booksQueries/Options';
-import { Fragment, memo, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
-import { baseUrls } from '../../../utils/constants';
-import LoaderDiv from '@/components/loadersMaterials/LoaderDiv';
+import { baseUrls, plans } from '../../../utils/constants';
+import Searchbox from './Searchbox';
+import { GiBookshelf } from 'react-icons/gi';
+import { BiHome, BiUser } from 'react-icons/bi';
+import { FiUnlock } from 'react-icons/fi';
+import { BOOK } from '../../../types';
+import { MdOutlineDeleteSweep } from 'react-icons/md';
+import { useMemo } from 'react';
 
-const TopBar = ({ active, setActive }: {
+export const TopNavBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) => {
   const queryClient = useQueryClient()
@@ -141,87 +144,279 @@ const TopBar = ({ active, setActive }: {
   )
 }
 
-export default TopBar
-
-
-
-const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStateAction<string>> }) => {
-  const navigate = useNavigate()
-  const form = useForm({
-    defaultValues: {
-      string: ""
+export function RightNavBar({ setActive }:
+  { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
+) {
+  const user = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState[0]
     },
-    onSubmit: async ({ value }) => {
-      navigate({
-        to: "/books/search", search: (s) => {
-          return {
-            ...s,
-            string: value.string
-          }
-        }
-      })
-    },
-
-    validators: {
-      onChange: z.object({
-        string: z.string().min(3).max(50)
-      }),
-      onChangeAsync: async ({ value }) => {
-        setString(value.string)
-        return undefined
-
-      },
-      onChangeAsyncDebounceMs: 500,
-    },
-    asyncDebounceMs: 500,
-    validatorAdapter: zodValidator()
   })
 
-  return (
-    <div className='basis-full'>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          form.handleSubmit()
-        }}
-      >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
-          <CiSearch className='size-5' />
-          <form.Field
-            name="string"
-            children={(field) => {
-              return (
-                <label htmlFor="Fast_Search"  >
-                  <input
-                    type="text"
-                    placeholder='search books, authors and series'
-                    id={"Fast_Search"}
-                    name={field.name}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    className='bg-transparent w-full text-start md:min-w-60 lg:min-w-80 '
-                  />
-                </label>
-              )
-            }}
-          />
-          <form.Subscribe
-            selector={(state) => [state.canSubmit, state.isSubmitting]}
-            children={([canSubmit, isSubmitting]) => (
-              <button type="submit" disabled={!canSubmit}>
-                {isSubmitting ? (
-                  <LoaderDiv loader={"bars"} className={"w-5 "} accent />
-                ) : (
-                  <small className='rounded p-0.5'>search</small>
-                )}
-              </button>
-            )}
-          />
-        </div>
+  const userPlan = useMemo(() => {
+    if (user.info?.subscription)
+      return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
+  }, [user.info])
 
-      </form>
+  return (
+    <div className="relative  bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
+      <div className="flex lg:flex-col justify-between py-4 lg:hidden">
+        <div className="">
+          <small>
+            max_concurrent_books
+          </small>
+          <small>:</small>
+          <span>
+            {userPlan?.max_concurrent_books}
+          </span>
+        </div>
+        <div className="">
+          <small>
+            max_books_per_month
+          </small>
+          <small>:</small>
+          <span>
+            {userPlan?.max_books_per_month}
+          </span>
+        </div>
+      </div>
+
+      <div className="border-b-2 lg:hidden" />
+
+      <nav className="flex flex-col items-end flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
+      >
+        <Link
+          to="/rentals"
+          inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+
+        >
+          <strong>
+            rentals
+          </strong>
+          <GiBookshelf className={"size-5 text-accent"} />
+        </Link>
+        <Link
+          to="/user/account"
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <strong>
+            history
+          </strong>
+          <div className={"relative"}>
+            <div className={`${user.status === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
+            <BiUser className={"size-5 text-accent"} />
+          </div>
+        </Link>
+        <Link
+          to="/user/plans"
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <strong>
+            subscriptions
+          </strong>
+          <FiUnlock className={"size-5 text-accent stroke"} />
+        </Link>
+      </nav>
+      <SearchHistory />
+      <button
+        type="button"
+        onClick={() => {
+          if (setActive)
+            setActive(e => !e)
+        }}
+        className="lg:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
+      >
+        <TfiAngleDoubleDown className="size-7 fill-background" />
+      </button>
+
+    </div >
+  )
+}
+export function LeftNavBar({ setActive }:
+  { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
+) {
+  const user = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState[0]
+    },
+  })
+  return (
+    <div className="relative bor der from-accent bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
+      <div className="flex lg:flex-col justify-between py-4 lg:hidden">
+        <button
+          onClick={() => {
+            if (setActive)
+              setActive(e => !e)
+          }}
+          className=" flex gap-3 items-center">
+          <TfiClose className="size-6" />
+          <span>close</span>
+        </button>
+        {/* //* logo */}
+        <div className="">
+          logo
+        </div>
+      </div>
+
+      <div className="border-b-2 lg:hidden" />
+
+      <nav className="flex flex-col flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
+      >
+
+        <Link
+          to="/"
+          activeOptions={{ exact: true }}
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <BiHome className={"size-5 text-accent"} />
+          <strong>
+            Home
+          </strong>
+        </Link>
+        <Link
+          to="/books/filter"
+          inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+
+        >
+          <GiBookshelf className={"size-5 text-accent"} />
+          <strong>
+            books
+          </strong>
+        </Link>
+        <Link
+          to="/user/account"
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <div className={"relative"}>
+            <div className={`${user.status === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
+            <BiUser className={"size-5 text-accent"} />
+          </div>
+          <strong>
+            account
+          </strong>
+        </Link>
+        <Link
+          to="/user/plans"
+          inactiveProps={{ className: "opacity-75" }}
+          activeProps={{ className: "bg-primary rounded " }}
+          className={"flex gap-4 items-center px-1"}
+        >
+          <FiUnlock className={"size-5 text-accent stroke"} />
+          <strong>
+            subscriptions
+          </strong>
+        </Link>
+      </nav>
+      <SearchHistory />
+      {user.info?.subscription
+        ? <></>
+        : user.status === "loggedIn"
+          ? <Link to={"/user/plans"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+            <strong className={" underline  uppercase"}>
+              subscribe
+            </strong>
+          </Link>
+          : (
+            <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+              <strong className={" underline  uppercase"}>
+                sign in
+              </strong>
+            </Link>
+          )}
+      <button
+        type="button"
+        onClick={() => {
+          if (setActive)
+            setActive(e => !e)
+        }}
+        className="lg:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
+      >
+        <TfiAngleDoubleUp className="size-7 fill-background" />
+      </button>
+
+    </div >
+  )
+}
+
+
+function SearchHistory() {
+  const queryClient = useQueryClient()
+  const history = queryClient.getQueriesData<BOOK["fullDetails"]>({ queryKey: ["book"] })
+  const [, setReRender] = useState(false)
+
+  if (!history.length) return <></>
+
+  return (
+    <div>
+      <div className={"flex gap-2 justify-between"}>
+        <small>
+          history
+        </small>
+        <button
+          className={'flex items-center gap-2 opacity-50 hover:opacity-100 '}
+          onClick={() => {
+            queryClient.removeQueries({ queryKey: ['book'], exact: false, type: 'inactive' })
+            setReRender((e) => !e)
+          }}
+        >
+          <small>
+            clear all
+          </small>
+          <MdOutlineDeleteSweep className="" />
+        </button>
+      </div>
+      <div className="shadow-sm shadow-slate-500 lg:shadow-none   rounded-xl my-2 max-h-[35vh] no-scrollBar overflow-y-scroll overflow-x-scroll">
+        {history.reverse().map((book) => (
+          <Link
+            key={`history.${book[0][1]}`}
+            to={"/book/$book_id"}
+            params={{ book_id: book[0][1] as string }}
+            className="w-full overflow-hidden [&>div]:hover:opacity-100"
+          >
+            <div
+              style={{ backgroundImage: `url(${baseUrls.imageUrl + book[1]?.book.details.imageUrl})` }}
+              className="relative h-20 opacity-60 w-full bg-no-repeat bg-cover bg-origin-border bg-[50%_50%] flex justify-center items-center overflow-hidden
+                    [&>.invisible]:hover:visible"
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundPositionY = '50%' }}
+              onMouseMove={(e) => {
+                /* //! */// @ts-expect-error stuff
+                const a = parseInt(e.currentTarget?.style?.backgroundPositionY?.match(/\d+/)[0], 10) + e.movementX
+                e.currentTarget.style.backgroundPositionY = a > 100 ? '100%' : `${Math.abs(a) || 1}%`
+              }}
+            >
+              <div className="justify-between absolute z-10 inset-y-0 flex right-0 [&>*]:hover:scale-110 mix-blend-difference">
+                {/* // * clear */}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    queryClient.removeQueries({ queryKey: book[0], exact: true, type: 'inactive' })
+                    setReRender((r) => !r)
+                  }}
+                  className={"py-2 px-4 "}
+                >
+                  <MdOutlineDeleteSweep className="fill-white size-5" />
+                </button>
+              </div>
+              <strong className={`text-white mix-blend-difference`}>{/*    ${id === book[0][1] ? 'visible' : 'invisible'} */}
+                {book[1]?.book.details.title}
+              </strong>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   )
-})
+}

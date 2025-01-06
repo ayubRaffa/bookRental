@@ -7,7 +7,7 @@ import { sign } from 'hono/jwt'
 import { z } from "zod";
 import db from "../mongo/db";
 import { addTime, generateRandomDigits } from "../../utils/utils";
-import { verificationCode } from "../../utils/constants";
+import { causes, verificationCode } from "../../utils/constants";
 import { USER } from "../../types";
 
 type payload = {
@@ -69,14 +69,14 @@ export const user = new Hono()
     const { validation } = await db.user.getVerificationInfo({ email })
 
     if (validation.isValid)
-      throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: "sign_in" })
+      throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: causes.not_signed_in })
 
     if (verificationCode !== validation.verificationCode)
       throw new HTTPException(401, { message: "verification code is not correct" })
 
 
     if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
-      throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: "resend_verification_mail" })
+      throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: causes.resend_verification_mail })
 
 
     const [_, user] = await Promise.all([
@@ -105,7 +105,7 @@ export const user = new Hono()
 
     const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
     if (isValid)
-      throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: "sign_in" })
+      throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: causes.not_signed_in })
 
     const verificationCode = generateRandomDigits(6)
     db.user.update({ email }).set({
@@ -126,7 +126,7 @@ export const user = new Hono()
     const user = await db.user.Exists({ email })
 
     if (!user)
-      throw new HTTPException(400, { message: "account does not exist", cause: "sign_up" })
+      throw new HTTPException(400, { message: "account does not exist", cause: causes.not_sign_up })
 
     const { _id, hashedPassword } = user
 
@@ -139,7 +139,7 @@ export const user = new Hono()
     const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
 
     if (!isValid)
-      throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })
+      throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
 
 
     const userResults = await db.user.find({ _id })
@@ -161,7 +161,7 @@ export const user = new Hono()
 
     const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
     if (!isValid)
-      throw new HTTPException(401, { message: "you need to verify you account first", cause: "unverified" })
+      throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
 
 
     const hashedPassword = await Bun.password.hash(password, {

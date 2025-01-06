@@ -9,7 +9,7 @@ import { ObjectId } from "mongodb";
 
 
 export const subscriptions = new Hono()
-  .get("/subscription/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c, next) => {
+  .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c, next) => {
 
     const { subscription_id } = c.req.valid("param")
 
@@ -34,11 +34,12 @@ export const subscriptions = new Hono()
       payPal_subscription_id,
     }).data({
       create_time,
+      user_id: new ObjectId(_id as string),
       payPal_subscription_id,
       payPal_plan_id,
       status,
     })
-    await db.user.update(_id).set({ subscription_id: upsertedId })
+    // await db.user.update(_id).set({ subscription_id: upsertedId })
 
 
     return c.json({ id: payPal_subscription_id }, 201)
@@ -91,7 +92,7 @@ export const subscriptions = new Hono()
         if (custom_id === "subscriptionPayment")
           await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
             status,
-            payPal_subscription_id: id,
+            monthly_period: new Date().toLocaleString('default', { month: "long", year: "numeric" }),
             start_time,
             next_billing_time,
           });

@@ -7,6 +7,9 @@ import { BiError, BiUser } from 'react-icons/bi';
 import { updateUser } from '../../lib/user'
 import Dialog from '../Dialog';
 import { SERVER_ERROR, USER } from '../../../../types';
+import { minPlanFee } from '../../../../utils/constants';
+import { IoPower } from 'react-icons/io5';
+import { TiUserAddOutline } from "react-icons/ti";
 export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER_ERROR }) {
   const router = useRouter()
 
@@ -69,7 +72,7 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
             {error?.cause
               ? (
                 <div>
-                  {error.cause === "sign_in"
+                  {error.cause === "not_signed_in"
                     ? (
                       <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
                         className={"flex gap-2 items-center underline "}>
@@ -77,7 +80,7 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
                         <BiUser />
                       </Link>
                     )
-                    : error.cause === "sign_up"
+                    : error.cause === "not_sign_up"
                       ? (
                         <button onClick={() => {
                           dispatch(old => updateUser(old).visitor())
@@ -116,9 +119,22 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
                               </button>
                             </div>
                           </Dialog>
-                        </> :
-
-                          <></>}
+                        </> : error.cause === "not_subscriber"
+                          ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                            className={"flex gap-2 items-center underline "}>
+                            <small>
+                              subscribe for only {minPlanFee}
+                              <>.د.م </>
+                            </small>
+                            <TiUserAddOutline />
+                          </Link>
+                          : error.cause === "subscription_inactive"
+                            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                              className={"flex gap-2 items-center underline "}>
+                              <small>re-activate subscription</small>
+                              <IoPower />
+                            </Link>
+                            : <></>}
                 </div>
               )
               : <></>}

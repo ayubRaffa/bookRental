@@ -10,7 +10,8 @@ function C() {
   <Section title={"rentals"} icon={
     <PiHandshake />
   }>
-
-
+    <div>
+      (rentals)/rentals
+    </div>
   </Section>
 }

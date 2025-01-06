@@ -79,11 +79,14 @@ export function FiltersApplied() {
         </div>
       ) : ''}
       {search.isCopyAvailable ? (
-        <button className='flex gap-x-2 flex-wrap items-center gap-y-1 p-1 my-1'>
+        <Link
+          to={"/books/filter"}
+          search={(s) => ({ ...s, isCopyAvailable: false })}
+          className={"flex gap-x-2 flex-wrap items-center gap-y-1 p-1 my-1"}>
           <IoCheckmarkDone />
           <small>available</small>
           <TfiClose className='size-2' />
-        </button>
+        </Link>
       ) : ''}
 
     </div>

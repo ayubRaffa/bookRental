@@ -28,7 +28,7 @@ export const userStoredDataSchema = z.object({
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
   }),
-  subscription_id: z.any(),
+  // subscription_id: z.any(),
   rental_history: z.array(z.any()).optional(),
   addresses: z.object({
     list: z.object({
@@ -70,7 +70,6 @@ export const userClientSchema = userResults.merge(z.object({
 export const UpdateUserMutationSchema = userStoredDataSchema.pick(
   {
     nickname: true,
-    subscription_id: true,
     email: true,
     hashedPassword: true,
     validation: true,
@@ -82,7 +81,6 @@ export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
   email: true,
   hashedPassword: true,
   validation: true,
-  subscription_id: true,
 
 })
 

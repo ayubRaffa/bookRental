@@ -2,9 +2,9 @@ import { queryOptions } from "@tanstack/react-query";
 import { client, fetch } from "../hcClient";
 
 
-export const UserPlanSubscriptionFn = ({ plan_id, token }: { plan_id: string, token: string }) =>
+export const UserPlanSubscriptionFn = ({ payPal_plan_id, token }: { payPal_plan_id: string, token: string }) =>
   fetch(async () => await client.api.auth.subscriptions.create.$post({
-    json: { plan_id },
+    json: { payPal_plan_id },
   },
     {
       headers: {
@@ -27,7 +27,7 @@ export const UserPlanReviseFn = ({ new_plan_id, subscription_id, token }: { subs
 export const SubscriptionQueryFn = ({ subscription_id, token }: { subscription_id: string, token: string }) =>
   queryOptions({
     queryKey: ['Subscription', subscription_id],
-    queryFn: () => fetch(async () => await client.api.auth.subscriptions.subscription[":subscription_id"].$get({
+    queryFn: () => fetch(async () => await client.api.auth.subscriptions[":subscription_id"].$get({
       param: { subscription_id },
     },
       {

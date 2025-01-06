@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { object, z } from "zod";
 import { connect, mongoDbClient, connectReturnType } from "./connexions";
 
 
@@ -6,10 +6,11 @@ import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
-import { BOOK, CONTRIBUTOR, PARAMS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
+import { BOOK, CONTRIBUTOR, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
 import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
 import { collections as c } from "../app";
+import { causes } from "../../utils/constants";
 
 // let c: connectReturnType
 // const collation = {
@@ -152,6 +153,9 @@ export default {
             }),
             ...(numberOfPages && {
               "details.numPages": numberOfPages
+            }),
+            ...(isCopyAvailable && {
+              "copies_Id": { $exists: true, $not: { $size: 0 } }
             })
           }
         },
@@ -472,6 +476,13 @@ export default {
       console.log("🚀 ~ getVerificationInfo: ~ results:", results)
       return results[0]
     },
+    getUserInfo: async <T>({ _id, email }: { _id?: string, email?: string }, project: Partial<Record<keyof USER["storedData"], 1>>) => {
+      const [result] = await c.Users.find(
+        _id ? { "_id": new ObjectId(_id) } : { email }
+      ).project<USER["storedData"]>(project).toArray()
+      return result
+
+    },
     find: async ({ _id, email }: { _id?: string, email?: string }) => {
       const results = await c.Users.aggregate<USER["results"]>([
         {
@@ -492,7 +503,6 @@ export default {
                 $project: {
                   cancel_time: 0,
                   create_time: 0,
-                  user_id: 0
                 }
               },
             ],
@@ -503,6 +513,33 @@ export default {
           {
             path: "$subscription",
             preserveNullAndEmptyArrays: true
+          }
+        },
+        {
+          $lookup: {
+            from: c.Rentals.collectionName,
+            localField: "_id",
+            foreignField: "user_id",
+            as: "rentals",
+            let: { monthly_period: "$subscription.monthly_period" },
+            //todo
+            pipeline: [
+              {
+                $match: {
+                  $expr: {
+                    $and: [
+                      { $eq: ["$subscription_period", "$monthly_period"] },
+                      // { $gte: ["$stockQty", "$orderQty"] }
+                    ]
+                  }
+                }
+              },
+              {
+                $project: {
+                  user_id: 0,
+                }
+              },
+            ],
           }
         },
         {
@@ -529,7 +566,7 @@ export default {
       return user
     },
     add: async (newUser: USER["storedData"]) => {
-      const { acknowledged, insertedId } = await c.Users.insertOne(newUser)
+      const { insertedId } = await c.Users.insertOne(newUser)
       if (!insertedId) throw new HTTPException(500)
       return insertedId
     },
@@ -561,7 +598,7 @@ export default {
             "size": { $size: "$addresses.list" },
           }).toArray()
           if (user.size > 5)
-            throw new HTTPException(400, { message: "max addresses reached, delete and addresses of update one", cause: "adresses" })
+            throw new HTTPException(400, { message: "max addresses reached, delete invalid address or update it ", cause: causes.adresses })
           updateFn({ $addToSet: { "addresses.list": v } })
           if (active)
             updateFn({ $set: { "addresses.active_address": v.id } })
@@ -604,7 +641,7 @@ export default {
           user_id: 0
         })
         .toArray()
-      if (!results?.length) throw new HTTPException(404, { message: "no such subscription" })
+      if (!results?.length) throw new HTTPException(404, { message: "no subscription found", cause: causes.not_subscriber })
       return results[0]
     },
     update: ({ _id, payPal_subscription_id, user_id }: { user_id?: string, _id?: string, payPal_subscription_id?: string }) => {
@@ -631,6 +668,67 @@ export default {
       return {
         data,
       }
+    },
+  },
+
+
+  Copies: {
+    find: async (book_id: string) => {
+      //todo copie location
+      const [result] = await c.BookCopies.find({ book_id: new ObjectId(book_id) }).project<{ _id: string }>({}).toArray()
+      return result._id
+    }
+  },
+
+
+  rentals: {
+    add: async (newRent: Partial<RENTALS["coll"]>) => {
+      const { insertedId } = await c.Rentals.insertOne(newRent)
+      if (!insertedId) throw new HTTPException(500)
+      return insertedId.toString()
+    },
+    update: ({ _id, }: { _id?: string, }) => {
+      let filter = { _id: new ObjectId(_id) }
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
+          filter,
+          update,
+        )
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        return upsertedId?.toString()
+      }
+      const data = async (v: Partial<RENTALS["coll"]>) => updateFn({ $set: v })
+      return {
+        data,
+      }
+    },
+    unReturnedRents: async (user_id: string) => {
+      const [result] = await c.Rentals.aggregate<{ Total: number }>([
+        {
+          $match: {
+            user_id: new ObjectId(user_id),
+            status: { $ne: "returned" }
+          }
+        },
+
+        { $count: "Total" }
+      ]).toArray()
+      return result.Total
+    },
+    rentsInPeriod: async (user_id: string, period: string) => {
+      const [result] = await c.Rentals.aggregate<{ Total: number }>([
+        {
+          $match: {
+            user_id: new ObjectId(user_id),
+            subscription_period: period
+          }
+        },
+
+        { $count: "Total" }
+      ]).toArray()
+      return result.Total
     },
   }
 

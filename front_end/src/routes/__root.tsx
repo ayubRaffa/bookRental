@@ -12,10 +12,11 @@ import { LuLoader } from "react-icons/lu";
 // import { Aside } from '@/ui/Aside';
 import { useEffect, useState } from 'react';
 // import { useUser } from '../lib/user';
-import { Aside } from '../ui/Aside';
-import TopBar from '../ui/Navbar';
+import { RightAside, LeftAside } from '../ui/Aside';
+import { TopNavBar } from '../ui/Navbar';
 import { user, useUser } from '@/lib/user';
 import { Page } from '@/components/Page';
+import { CiAlignRight } from 'react-icons/ci';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
@@ -36,31 +37,40 @@ export const Route = createRootRouteWithContext<Context>()({
 function RootComponent() {
 
   const { status } = useRouterState()
-  const [active, setActive] = useState(false)
+  const [LeftActive, setLeftActive] = useState(false)
+  const [RightActive, setRightActive] = useState(false)
 
   useEffect(() => {
-    setActive(false)
+    setLeftActive(false)
+    setRightActive(false)
   }, [status])
 
   return (
     <div className='max-w-[100vw] overscroll-none '>
-      <TopBar active={active} setActive={setActive} />
+      <TopNavBar active={LeftActive} setActive={setLeftActive} />
 
       <div className="relative max-w-5xl mx-auto p-4 md:p-6 lg:p-10">
-        <Aside active={active} setActive={setActive} />
+        <LeftAside active={LeftActive} setActive={setLeftActive} />
+        <RightAside active={RightActive} setActive={setRightActive} />
 
+        {/* //! aside */}
         <div className="hidden lg:block basis-48 shrink-0">
-          <Aside lg />
-
+          <LeftAside lg />
+          <RightAside lg />
         </div>
-        {/* <div className="border-r border-accent basis-0 grow-0"></div> */}
+
         <Page>
           <Outlet />
         </Page>
 
       </div>
+      <button onClick={() => {
+        setRightActive(true)
+      }} className={"lg:hidden fixed z-[140] bottom-5 right-5 rounded-full bg-white p-2"}>
+        <CiAlignRight className={"size-8 fill-accent"} />
+      </button>
       {/* <ReactQueryDevtools /> */}
-      <TanStackRouterDevtools position="bottom-right" />
+      {/* <TanStackRouterDevtools position="bottom-right" /> */}
     </div>
   )
 }

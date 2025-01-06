@@ -78,8 +78,22 @@ function C() {
             </div>
           </div>
           <Plans />
+          <CancelSub />
         </div>
       </div>
     </Section >
+  )
+}
+
+
+//todo
+
+function CancelSub() {
+  return (
+    <button className={"underline self-center mx-auto"}>
+      <small>
+        Cancel Subscription
+      </small>
+    </button>
   )
 }
