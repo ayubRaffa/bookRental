@@ -4,7 +4,7 @@ import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, Book
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
 import { clientGeolocation, clientUpdateUserMutationSchema, UpdateUserMutationSchema, userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "./schema/user"
 import { subscriptionsResults, subscriptionsStoredData } from "./schema/subscription"
-import { rentalsColl } from "./schema/rentals"
+import { rentalsColl, rentalsHistoryClient } from "./schema/rentals"
 
 
 export interface BOOK {
@@ -100,4 +100,5 @@ export interface PLANS {
 
 export interface RENTALS {
   coll: z.infer<typeof rentalsColl>
+  client: z.infer<typeof rentalsHistoryClient>
 }

@@ -6,6 +6,8 @@ import { AuthorRole, book_Value_level, bookFormat, copyCondition, inLanguage, pr
 import { ArticleBooksSchema } from "./dbResults";
 
 
+export const copyStatus = z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")])
+
 export const bookSeriesSchema = z.object({
   series_id: z.any(),
   position: z.string()
@@ -101,9 +103,9 @@ export const CopiesSchema = z.object({
   copy_number: z.number(),
   condition: copyCondition,
   imgs: z.string().array(),
-  status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
+  status: copyStatus,
   last_rented_on: z.string().nullable(),
-  maintenance_notes: z.string(),
+  maintenance_notes: z.string().array(),
   book_Value_level,
   location: z.string()
 });
@@ -118,7 +120,7 @@ export const bookSchema = z.object({
   _id: z.any(),
   addedDate: z.string().datetime(),
   details: bookDetailsSchema,
-  copies_Id: z.array(z.any()),
+  // copies_Id: z.array(z.any()),
   numTimeRented: z.number().default(0)
 });
 

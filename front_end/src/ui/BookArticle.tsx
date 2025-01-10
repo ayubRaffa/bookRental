@@ -121,7 +121,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
               </>
             ) : (
               <>
-                <ReadNow _id={'sdf'} bookAvailable={book.isCopyAvailable} />
+                <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
 
                 {/* <span className="text-destructive">currently unavailable</span>
                 <LuXCircle className="text-destructive  size-5" /> */}

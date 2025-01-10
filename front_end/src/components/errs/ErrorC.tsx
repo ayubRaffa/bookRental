@@ -11,7 +11,7 @@ import { causes, minPlanFee } from '../../../../utils/constants';
 import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
-export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER_ERROR }) {
+export function ErrorC({ error, reset }: { user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
 
   if (error instanceof Error) {
@@ -63,6 +63,7 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
               className='underline flex gap-2 items-center'
               onClick={() => {
                 router.invalidate()
+                if (reset) reset()
               }}
             >
               <small>

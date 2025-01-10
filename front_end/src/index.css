@@ -63,7 +63,7 @@
     /* --popover: 0 0% 100%; */
     /* --popover-foreground: 240 10% 3.9%; */
     --primary: hsl(135, 5%, 84%);
-    --primary-foreground: hsl(120, 4%, 86%);
+    --primary-light: hsl(120, 4%, 86%);
     --secondary: hsl(213, 18%, 22%);
     /* --secondary-foreground: 30, 2%, 16%; */
     --valid: hsl(137, 100%, 23%);
@@ -94,30 +94,27 @@
     letter-spacing: 0.02em;
   } */
   .dark {
-    --background: hsl(240 10% 3.9%);
-    --foreground: hsl(0 0% 98%);
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: hsl(30, 100%, 10%);
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --foreground: hsl(144, 8%, 88%);
+    --background: hsl(202, 20%, 16%);
+    --primary: hsl(134, 59%, 10%);
+    --primary-light: hsl(120, 4%, 86%);
+    --secondary: hsl(213, 18%, 22%);
+    --valid: hsl(137, 100%, 23%);
+    --accent: hsl(198, 69%, 36%);
+    --accent-light: hsl(192, 12%, 51%);
+    --teint: rgb(93, 73, 43);
+    --teint-light: rgb(184, 133, 60);
+    --destructive: hsl(0, 63%, 25%);
+    --destructive-foreground: hsl(8, 75%, 29%);
+    --border: hsla(198, 69%, 23%, 0.337);
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
   }
   * {
     transition: 0.3s ease-out;

@@ -100,9 +100,9 @@ function C() {
                   {user.info?.addresses.list.map((e, i) => (
                     <>
                       <div key={`addresses.list.map.${e.id}`} className={`${user.info?.addresses.active_address === e.id
-                        ? "shadow-md "
+                        ? " "
                         : ""
-                        } flex flex-col justify-between  gap-2  p-1 rounded-md relative`}>
+                        } bg-primary-light flex flex-col justify-between  gap-2  p-1 rounded-md relative`}>
 
                         <div className={"p-2"}>
                           <div className="flex items-start flex-wrap  items- center gap-2 p-0.5">
@@ -164,7 +164,7 @@ function C() {
                     return (
                       <div className={"px-4"}>
                         <div key={`$plans.${e.payPal_plan_id}`}
-                          className={`w-full flex  gap-4 items-center shadow-md rounded-md p-2
+                          className={`w-full flex  gap-4 items-center dark bg-background text-foreground shadow-md rounded-lg p-2
                            ${user.info.subscription.status === "ACTIVE" ? "[&_strong]:text-accent" : "[&_strong]:text-gray-500"}`} >
                           {user.info.subscription.status === "ACTIVE" ? (
                             <IoIosRadioButtonOn className={'fill-accent self-start my-2'} />

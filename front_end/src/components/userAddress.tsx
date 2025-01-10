@@ -334,7 +334,7 @@ export function AddUserAdresses() {
   })
   return (
     <>
-      <button className={"underline "} onClick={() => {
+      <button className={"underline grow text-end"} onClick={() => {
         // userLocation((coords) => {
         //   localStorage.setItem("coords", JSON.stringify(coords))
         // })
@@ -342,7 +342,9 @@ export function AddUserAdresses() {
           setShow(true)
       }}>
         <em className={"text-accent"}>
-          add+
+          <small>
+            add+
+          </small>
         </em>
       </button>
       <Dialog show={show} setShow={setShow}>

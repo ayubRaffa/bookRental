@@ -2,20 +2,14 @@ import axios from "axios";
 import { ObjectId } from 'mongodb'
 import { connect, mongoDbClient } from "../server/mongo/connexions";
 import { decodeHtmlNumeric, later, readLine, scrape } from "../utils/utils";
-import {
-  type book,
-  type contributor,
-  type series,
-  type copies,
-  type work,
-  type bookSeries
-} from "../types";
+
 
 import readlineSync from "readline-sync"
 
 import { object, type z } from "zod";
 import { bookSchema, contributors_Ids, ContributorSchema, seriesSchema } from "../schema/dataStored";
 import { getSeriesInfo } from "./authr";
+import type { BOOK, CONTRIBUTOR, SERIES, WORK } from "../types";
 
 const c = await connect(mongoDbClient)
 const BookColl = c.Books
@@ -69,7 +63,7 @@ async function BookData(webUrl: string) {
     secondaryContributorEdges
   } = bookRawData
 
-  let bookSeries: bookSeries = null
+  let bookSeries: BOOK["Series"] = null;
 
   let bookGenres = bookRawData.bookGenres.map((e: any) => e.genre.name)
 
@@ -85,7 +79,7 @@ async function BookData(webUrl: string) {
   const awardsWon = apolloState[workId].details.awardsWon.map((e: any) => ({ category: e.category, designation: e.designation, name: e.name, awardedAt: e.awardedAt }))
   const { averageRating, ratingsCount, ratingsCountDist } = apolloState[workId].stats
 
-  const work: work = {
+  const work: WORK["storedData"] = {
     originalTitle,
     publicationTime: pt ? new Date(pt).toISOString() : undefined,
     awardsWon,
@@ -115,7 +109,7 @@ async function BookData(webUrl: string) {
 
     const seriesWebUrl = apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].webUrl.replace("https://www.goodreads.com", ""),
       SeriesWork = await getSeriesInfo("https://www.goodreads.com/" + seriesWebUrl)
-    const series: series = {
+    const series: SERIES["storedData"] = {
       title: apolloState[bookRawData.bookSeries[seriesIndex].series.__ref].title,
       // allworks: SeriesWork,
       works: SeriesWork.article,
@@ -152,7 +146,7 @@ async function BookData(webUrl: string) {
   // ! contributor 1
   const { name, profileImageUrl, legacyId: ContributorsLegacyId, webUrl: ContributorWebUrl, works: { totalCount } } = apolloState[__ref]
 
-  const primaryContributorData: contributor = {
+  const primaryContributorData: CONTRIBUTOR["storedData"] = {
     _id: new ObjectId(),
     name,
     profileImageUrl: profileImageUrl.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
@@ -185,10 +179,10 @@ async function BookData(webUrl: string) {
   // ! contributor 2
   if (secondaryContributorEdges.length > 0) {
 
-    const secondaryContributorsData: (contributor & { role: any })[] = secondaryContributorEdges.map((e: any) => {
+    const secondaryContributorsData: (CONTRIBUTOR["storedData"] & { role: any })[] = secondaryContributorEdges.map((e: any) => {
       const { node: { __ref }, role: secondaryContributorRole } = e
       const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId, webUrl: SContributorWebUrl, works: { totalCount } } = apolloState[__ref]
-      const returns: contributor & { role: any } = {
+      const returns: CONTRIBUTOR["storedData"] & { role: any } = {
         _id: new ObjectId(),
         // legacyId: secondaryContributorsLegacyId?.toString(),
         name,
@@ -234,7 +228,7 @@ async function BookData(webUrl: string) {
 
   // ! primary genres
   const primaryGenresFn = async () => {
-    let pg: book['details']['primaryGenres'] = []
+    let pg: BOOK['details']['primaryGenres'] = []
     const g = bookGenres.join()
 
     if ((/non.+fiction/i).test(g)) pg.push("Non-Fiction")
@@ -273,7 +267,7 @@ async function BookData(webUrl: string) {
     language.name = readlineSync.question("lang : ")
   }
 
-  const bookData: book = {
+  const bookData: BOOK["storedData"] = {
     _id: newBook_id,
     details: {
       legacyId,
@@ -298,7 +292,7 @@ async function BookData(webUrl: string) {
       // secondaryContributors
     },
     addedDate: new Date().toISOString(),
-    copies_Id: [],
+    // copies_Id: [],
     numTimeRented: 0
   }
 

@@ -323,7 +323,7 @@ function PageNumSelecting({
           }}
           to="/books/filter"
         >
-          <small className={numPages === g[0] ? 'activeFilter' : 'qsdfs'}>
+          <small className={numPages === g[0] ? 'activeFilter' : ''}>
             {g[1]}
           </small>
         </Link>

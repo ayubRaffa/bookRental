@@ -39,7 +39,7 @@ const copy: copy & { _id: ObjectId } = {
   copy_number: CopiesRes.length + 1,
   condition: "like-new",
   last_rented_on: null,
-  maintenance_notes: "",
+  maintenance_notes: [],
   book_Value_level: 1,
   status: "available",
   location: "home:location_1",
@@ -49,7 +49,7 @@ const { acknowledged } = await copyColl.insertOne(copy)
 console.log("🚀 ~ acknowledged:", acknowledged)
 
 
-BookColl.updateOne({ _id: new ObjectId(BookRes[i]._id) }, { $addToSet: { copies_Id: copy._id.toString() } })
+// BookColl.updateOne({ _id: new ObjectId(BookRes[i]._id) }, { $addToSet: { copies_Id: copy._id.toString() } })
 
 
 

@@ -6,6 +6,7 @@ import Context from "../context";
 import { causes, plans } from "../../utils/constants";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
+import { RENTALS } from "../../types";
 
 const rentals = new Hono<Context>()
   .get("reader_stats", async (c) => {
@@ -52,24 +53,32 @@ const rentals = new Hono<Context>()
     //todo return copies base on its location
     const copy_id = await db.Copies.findAvailableCopy(book_id)
 
-    // rent
+
     const rent_id = await db.rentals.add({
-      requested_on: new Date().toISOString(),
-      book_id,
-      copy_id,
-      subscription_period: monthly_period,
       status: "pending",
+      requested_on: new Date().toISOString(),
+      book_id: new ObjectId(book_id),
+      copy_id: new ObjectId(copy_id),
+      subscription_period: monthly_period,
       reader_id: new ObjectId(_id as string)
     })
+
+
 
 
     await db.Copies.update({ _id: copy_id }).data({
       status: "reserved",
       reader_id: new ObjectId(_id as string)
-
     })
 
-    return c.json({ rent_id })
+    const json: RENTALS["client"] = {
+      _id: rent_id,
+      status: "pending",
+      book_id,
+      copy_id
+    }
+
+    return c.json(json)
 
   })
 

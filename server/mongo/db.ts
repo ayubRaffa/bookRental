@@ -4,7 +4,7 @@ import { connect, mongoDbClient, connectReturnType } from "./connexions";
 
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
+import { ArticleBooksSchema, BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
 import { BOOK, CONTRIBUTOR, COPIES, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
 import { userClientSchema, userResults } from "../../schema/user";
@@ -21,7 +21,7 @@ import { causes } from "../../utils/constants";
 // }
 
 //todo
-const isCopyAvailable = { $cond: [{ $eq: ["$copies_Id", []] }, false, true] }
+const isCopyAvailable = { $cond: [{ $eq: ["$AvailableCopies", []] }, false, true] }
 const projects = {
   BookArticle: {
     isCopyAvailable,
@@ -135,6 +135,28 @@ export default {
             }),
         },
         {
+          $lookup: {
+            from: c.BookCopies.collectionName,
+            localField: "_id",
+            foreignField: "book_id",
+            as: "AvailableCopies",
+            pipeline: [
+              {
+                $match: {
+                  status: "available"
+                }
+              },
+              {
+                $project: {
+                  _id: 1
+                  // isCopyAvailable: { $cond: [{ AvailableCopies: { $ne: null } }, true, false] }
+                }
+              }
+
+            ],
+          },
+        },
+        {
           $match: {
             ...(format?.length && {
               "details.format": { $all: format }
@@ -155,7 +177,7 @@ export default {
               "details.numPages": numberOfPages
             }),
             ...(isCopyAvailable && {
-              "copies_Id": { $exists: true, $not: { $size: 0 } }
+              AvailableCopies: { $ne: [] }
             })
           }
         },
@@ -173,7 +195,7 @@ export default {
         }
       ]).toArray()
 
-
+      ArticleBooksSchema.array().parse(results)
       if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
 
       const remains = !!(results.length > limit)
@@ -188,9 +210,24 @@ export default {
           $match: { _id: new ObjectId(id) }
         },
         {
-          $addFields: {
-            isCopyAvailable,
+          $lookup: {
+            from: c.BookCopies.collectionName,
+            localField: "_id",
+            foreignField: "book_id",
+            as: "AvailableCopies",
+            pipeline: [
+              {
+                $match: {
+                  status: "available"
+                }
+              },
+            ],
           },
+        },
+        {
+          $addFields: {
+            "isCopyAvailable": { $cond: [{ $eq: ["$AvailableCopies", []] }, false, true] }
+          }
         },
         {
           $lookup: {
@@ -231,12 +268,14 @@ export default {
         {
           $project: {
             "book.details.contributors": 0,
+            "book.AvailableCopies": 0,
             "book.con": 0,
           }
         }
       ]).toArray()
 
       if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
+      console.log("🚀 ~ getBookDetails: ~ result:", result)
 
       console.log("parsing BookFullDetailsSchema.array().parse(result)")
       BookFullDetailsSchema.array().parse(result)
@@ -399,7 +438,8 @@ export default {
         { $addFields: { searchType: "book" } },
         {
           $project: {
-            isCopyAvailable,
+            //todo
+            // isCopyAvailable,
             details: {
               title: 1,
               imageUrl: 1,
@@ -523,24 +563,27 @@ export default {
           $lookup: {
             from: c.Rentals.collectionName,
             localField: "_id",
-            foreignField: "user_id",
-            as: "rentals",
-            let: { monthly_period: "$subscription.monthly_period" },
-            //todo
+            foreignField: "reader_id",
+            as: "rental_history",
+            // let: { monthly_period: "$subscription.monthly_period" },
+
             pipeline: [
-              {
-                $match: {
-                  $expr: {
-                    $and: [
-                      { $eq: ["$subscription_period", "$monthly_period"] },
-                      // { $gte: ["$stockQty", "$orderQty"] }
-                    ]
-                  }
-                }
-              },
+              // {
+              //   $match: {
+              //     $expr: {
+              //       $and: [
+              //         { $eq: ["$subscription_period", "$monthly_period"] },
+              //         // { $gte: ["$stockQty", "$orderQty"] }
+              //       ]
+              //     }
+              //   }
+              // },
               {
                 $project: {
-                  user_id: 0,
+                  _id: 1,
+                  status: 1,
+                  book_id: 1,
+                  copy_id: 1,
                 }
               },
             ],
@@ -574,13 +617,14 @@ export default {
       if (!insertedId) throw new HTTPException(500)
       return insertedId
     },
-    update: ({ email, _id, address_id }: { email?: string, _id?: string, address_id?: string }) => {
+    update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
       console.log("🚀 ~ address_id:", address_id)
 
       let filter: any = _id
         ? { _id: new ObjectId(_id) }
         : { email }
       if (address_id) filter = { ...filter, "addresses.list.id": address_id }
+      if (rental_book_id) filter = { ...filter, "rental_history": rental_book_id }
 
       const updateFn = async (update: object) => {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
@@ -611,7 +655,7 @@ export default {
         async update(v: Partial<USER["storedData"]["addresses"]["list"][number]>, active_Address_id?: string) {
           if (v.unit)
             updateFn({ $set: { "addresses.list.$.unit": v.unit } });
-          else if (v.street1)
+          if (v.street1)
             updateFn({ $set: { "addresses.list.$.street1": v.street1 } });
 
           if (active_Address_id)
@@ -626,11 +670,24 @@ export default {
         }
 
       }
+      const rentalHistory = {
+        async add(v: USER["storedData"]["rental_history"][number]) {
+          updateFn({ $addToSet: { "rental_history": v } })
+        },
+        async update(v: Partial<USER["storedData"]["rental_history"][number]>) {
+          if (v.status)
+            updateFn({ $set: { "rental_history.$.status": v.status } });
+          if (v.copy_id)
+            updateFn({ $set: { "rental_history.$.copy_id": v.copy_id } });
+
+        },
+      }
 
 
       return {
         set,
-        address
+        address,
+        rentalHistory
       }
     },
   },

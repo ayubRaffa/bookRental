@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BOOK, USER } from '../../../types'
+import { BOOK, RENTALS, USER } from '../../../types'
 
 
 
@@ -49,17 +49,14 @@ export const updateUser = (oldData: user) => ({
       }
     }
   },
-  booksReads(value: string): user {
-    if (oldData.info?.rental_history.booksRead.includes(value))
-      oldData.info.rental_history.booksRead = oldData.info.rental_history.booksRead.filter(e => e !== value);
-    else oldData.info?.rental_history.booksRead?.push(value)
+  rentalsHistory(rental: RENTALS["client"]) {
+    if (oldData.info?.rental_history.find((e) => e._id === rental._id))
+      oldData.info.rental_history = oldData.info.rental_history.map(e => {
+        return e._id === rental._id ? rental : e
+      });
+    else oldData.info?.rental_history.push(rental)
     return { ...oldData }
-  },
-  booksReading(value: string): user {
-    if (oldData.info?.rental_history.booksReading?.includes(value))
-      oldData.info.rental_history.booksReading = oldData.info.rental_history.booksReading.filter(e => e !== value);
-    else oldData.info?.rental_history.booksReading?.push(value)
-    return { ...oldData }
+
   },
   addAdresse(coords: USER["storedData"]["addresses"]["list"][number], active_address: string | undefined) {
     if (oldData.info?.addresses?.list)

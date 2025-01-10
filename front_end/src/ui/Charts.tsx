@@ -66,7 +66,7 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
 
 
   ) : (
-    <div>qsdf</div>
+    <div></div>
   )
 }
 

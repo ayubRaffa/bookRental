@@ -2,13 +2,14 @@ import { z } from "zod";
 import { InputRegex } from "../utils/utils";
 import { verificationCode } from "../utils/constants";
 import { subscriptionsStoredData } from "./subscription";
+import { rentalsHistoryClient } from "./rentals";
 
 export const password = z.string().regex(InputRegex("password"), {
   message: "password"
 })
 const memberShipStatus = z.enum(["active", "inactive", "suspended", "pending"])
 const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfinder")
-
+const readerStatus = z.enum(["read", "reading", "waiting"])
 
 
 export const userStoredDataSchema = z.object({
@@ -27,10 +28,7 @@ export const userStoredDataSchema = z.object({
     expirationDate: z.string().optional()
   }),
   // subscription_id: z.any(),
-  rental_history: z.object({
-    booksRead: z.string().array(),
-    booksReading: z.string().array(),
-  }),
+  rental_history: rentalsHistoryClient.array(),
   addresses: z.object({
     list: z.object({
       // compound_code: z.string().optional(),

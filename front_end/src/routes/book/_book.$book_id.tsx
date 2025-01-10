@@ -134,7 +134,9 @@ function C() {
           <Outlet />
         </div>
         <div className={"pt-12"}></div>
+        <div className="md:hidden">
         <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
+        </div>
 
       </div>
     </>

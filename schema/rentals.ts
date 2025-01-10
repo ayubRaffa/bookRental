@@ -15,3 +15,10 @@ export const rentalsColl = z.object({
   status,
   subscription_period: z.string()
 })
+
+export const rentalsHistoryClient = rentalsColl.pick({
+  _id: true,
+  status: true,
+  book_id: true,
+  copy_id: true,
+})

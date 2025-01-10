@@ -51,10 +51,7 @@ export const user = new Hono()
       addresses: {
         list: [],
       },
-      rental_history: {
-        booksRead: [],
-        booksReading: []
-      },
+      rental_history: [],
       validation: {
         isValid: false,
         expirationDate: addTime(verificationCode._age).toISOString(),
