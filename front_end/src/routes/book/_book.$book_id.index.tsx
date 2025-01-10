@@ -1,4 +1,4 @@
-import Dialog from '@/components/Dialog'
+import Dialog from '@/components/dialogs/Dialog'
 import { Section } from '@/components/Section'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
@@ -9,7 +9,7 @@ import BookStats from '@/ui/Charts'
 import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
 import { ErrorC } from '@/components/errs/ErrorC'
-import { BookDetailsOptions } from '@/lib/booksQueries/Options'
+import { BookDetailsOptions } from '@/lib/Queries/booksQueries'
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,

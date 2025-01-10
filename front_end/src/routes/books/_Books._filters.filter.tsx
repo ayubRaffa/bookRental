@@ -1,4 +1,4 @@
-import { FilteredBooksOptions } from '@/lib/booksQueries/Options'
+import { FilteredBooksOptions } from '@/lib/Queries/booksQueries'
 import { BookArticle } from '@/ui/BookArticle'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { createFileRoute, useRouteContext } from '@tanstack/react-router'

@@ -35,6 +35,7 @@ console.log("🚀 ~ CopiesRes:", CopiesRes)
 const copy: copy & { _id: ObjectId } = {
   _id: new ObjectId(),
   book_id: book_id,
+  imgs: [],
   copy_number: CopiesRes.length + 1,
   condition: "like-new",
   last_rented_on: null,

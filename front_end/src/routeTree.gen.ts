@@ -31,6 +31,7 @@ import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
 import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
 import { Route as ContributorContributorContidImport } from './routes/Contributor/_contributor.$Cont_id'
+import { Route as rentalsRentalsBookidImport } from './routes/(rentals)/rentals.$book_id'
 import { Route as BookBookBookidIndexImport } from './routes/book/_book.$book_id.index'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_books._filters.filter'
 import { Route as UserUserBillingSuccessSubidImport } from './routes/user/_user.billing.success.$sub_id'
@@ -180,6 +181,12 @@ const ContributorContributorContidRoute =
     getParentRoute: () => ContributorContributorRoute,
   } as any)
 
+const rentalsRentalsBookidRoute = rentalsRentalsBookidImport.update({
+  id: '/$book_id',
+  path: '/$book_id',
+  getParentRoute: () => rentalsRentalsRoute,
+} as any)
+
 const BookBookBookidIndexRoute = BookBookBookidIndexImport.update({
   id: '/',
   path: '/',
@@ -321,6 +328,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowToIndexImport
       parentRoute: typeof rootRoute
     }
+    '/(rentals)/rentals/$book_id': {
+      id: '/(rentals)/rentals/$book_id'
+      path: '/$book_id'
+      fullPath: '/rentals/$book_id'
+      preLoaderRoute: typeof rentalsRentalsBookidImport
+      parentRoute: typeof rentalsRentalsImport
+    }
     '/Contributor/_contributor/$Cont_id': {
       id: '/Contributor/_contributor/$Cont_id'
       path: '/$Cont_id'
@@ -416,6 +430,18 @@ declare module '@tanstack/react-router' {
 }
 
 // Create and export the route tree
+
+interface rentalsRentalsRouteChildren {
+  rentalsRentalsBookidRoute: typeof rentalsRentalsBookidRoute
+}
+
+const rentalsRentalsRouteChildren: rentalsRentalsRouteChildren = {
+  rentalsRentalsBookidRoute: rentalsRentalsBookidRoute,
+}
+
+const rentalsRentalsRouteWithChildren = rentalsRentalsRoute._addFileChildren(
+  rentalsRentalsRouteChildren,
+)
 
 interface ContributorContributorRouteChildren {
   ContributorContributorContidRoute: typeof ContributorContributorContidRoute
@@ -573,7 +599,7 @@ const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/rentals': typeof rentalsRentalsRoute
+  '/rentals': typeof rentalsRentalsRouteWithChildren
   '/Contributor': typeof ContributorContributorRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
@@ -582,6 +608,7 @@ export interface FileRoutesByFullPath {
   '/user/plans': typeof UserPlansRoute
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
+  '/rentals/$book_id': typeof rentalsRentalsBookidRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/search': typeof BooksBooksSearchRoute
@@ -598,7 +625,7 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/rentals': typeof rentalsRentalsRoute
+  '/rentals': typeof rentalsRentalsRouteWithChildren
   '/Contributor': typeof ContributorContributorRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
@@ -607,6 +634,7 @@ export interface FileRoutesByTo {
   '/user/plans': typeof UserPlansRoute
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
+  '/rentals/$book_id': typeof rentalsRentalsBookidRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
@@ -623,7 +651,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/(rentals)/rentals': typeof rentalsRentalsRoute
+  '/(rentals)/rentals': typeof rentalsRentalsRouteWithChildren
   '/Contributor': typeof ContributorRouteWithChildren
   '/Contributor/_contributor': typeof ContributorContributorRouteWithChildren
   '/book': typeof BookRouteWithChildren
@@ -637,6 +665,7 @@ export interface FileRoutesById {
   '/user/plans': typeof UserPlansRoute
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to/': typeof HowToIndexRoute
+  '/(rentals)/rentals/$book_id': typeof rentalsRentalsBookidRoute
   '/Contributor/_contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/book/_book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/_books/_filters': typeof BooksBooksFiltersRouteWithChildren
@@ -665,6 +694,7 @@ export interface FileRouteTypes {
     | '/user/plans'
     | '/user/resetPassword'
     | '/how-to'
+    | '/rentals/$book_id'
     | '/Contributor/$Cont_id'
     | '/book/$book_id'
     | '/books/search'
@@ -689,6 +719,7 @@ export interface FileRouteTypes {
     | '/user/plans'
     | '/user/resetPassword'
     | '/how-to'
+    | '/rentals/$book_id'
     | '/Contributor/$Cont_id'
     | '/books/search'
     | '/series/$series_id'
@@ -717,6 +748,7 @@ export interface FileRouteTypes {
     | '/user/plans'
     | '/user/resetPassword'
     | '/how-to/'
+    | '/(rentals)/rentals/$book_id'
     | '/Contributor/_contributor/$Cont_id'
     | '/book/_book/$book_id'
     | '/books/_books/_filters'
@@ -735,7 +767,7 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  rentalsRentalsRoute: typeof rentalsRentalsRoute
+  rentalsRentalsRoute: typeof rentalsRentalsRouteWithChildren
   ContributorRoute: typeof ContributorRouteWithChildren
   BookRoute: typeof BookRouteWithChildren
   BooksRoute: typeof BooksRouteWithChildren
@@ -746,7 +778,7 @@ export interface RootRouteChildren {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  rentalsRentalsRoute: rentalsRentalsRoute,
+  rentalsRentalsRoute: rentalsRentalsRouteWithChildren,
   ContributorRoute: ContributorRouteWithChildren,
   BookRoute: BookRouteWithChildren,
   BooksRoute: BooksRouteWithChildren,
@@ -781,7 +813,10 @@ export const routeTree = rootRoute
       "filePath": "index.tsx"
     },
     "/(rentals)/rentals": {
-      "filePath": "(rentals)/rentals.tsx"
+      "filePath": "(rentals)/rentals.tsx",
+      "children": [
+        "/(rentals)/rentals/$book_id"
+      ]
     },
     "/Contributor": {
       "filePath": "Contributor",
@@ -864,6 +899,10 @@ export const routeTree = rootRoute
     },
     "/how-to/": {
       "filePath": "how-to/index.tsx"
+    },
+    "/(rentals)/rentals/$book_id": {
+      "filePath": "(rentals)/rentals.$book_id.tsx",
+      "parent": "/(rentals)/rentals"
     },
     "/Contributor/_contributor/$Cont_id": {
       "filePath": "Contributor/_contributor.$Cont_id.tsx",

@@ -17,8 +17,8 @@ import { ErrorC } from "@/components/errs/ErrorC"
 import { updateUser } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
 import { APP_INFO } from "../../../../utils/constants"
-import { DefaultDialog } from "@/components/DefaultDialog"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
+import { DefaultDialog } from "@/components/dialogs/DefaultDialog"
 
 const SignUp = () => {
   // const navigate = useNavigate()
@@ -37,7 +37,17 @@ const SignUp = () => {
     onSuccess: (data) => {
       if (data) {
         dispatch(old => updateUser(old).verify({
-          email: data.email, token: "",
+          email: data.email,
+          rental_history: {
+            booksRead: [],
+            booksReading: []
+          },
+          rentingStats: {
+            concurrentRentes: 0,
+            rentsInPeriod: 0
+          },
+          addresses: { list: [] },
+          token: ""
         }))
       }
     },
@@ -219,7 +229,7 @@ const SignUp = () => {
           />
           {/*  /* //todo terms & policies  */}
         </div>
-        <em className={"text-xs px-8 py-4"}>
+        <em className={"text-xs px-8 py-4 text-current"}>
           {APP_INFO.name} users your personal information to create your account, communicate with you, process your transactions with us,
           and provide you with our products and services. by continuing, you agree to our
           <DefaultDialog name={"Terms of use"} />
@@ -232,7 +242,8 @@ const SignUp = () => {
             children={([canSubmit, isSubmitting]) => (
               <button
                 className={"self-center mt-6 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-                type="submit" disabled={!canSubmit}>
+                type="submit"
+                disabled={!canSubmit}>
                 {isSubmitting ? (
                   <LoaderDiv loader={"dots"} />
                 ) : (

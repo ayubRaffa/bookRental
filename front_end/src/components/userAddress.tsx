@@ -6,7 +6,7 @@ import { UserAddAddressMutationFn, UserDataUpdateMutationFn, UserDeleteAdressesM
 import { updateUser } from "@/lib/user"
 import { useForm } from "@tanstack/react-form"
 import { zodValidator } from "@tanstack/zod-form-adapter"
-import Dialog from "./Dialog"
+import Dialog from "./dialogs/Dialog"
 import { BiBuilding, BiCheck, BiStreetView } from "react-icons/bi"
 import { z } from "zod"
 import { FaTimes } from "react-icons/fa"
@@ -24,7 +24,8 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
   const mutation = useMutation({
     mutationFn: UserUpdateAdressesMutationFn,
     onSuccess(data, variables, context) {
-      dispatch!(old => updateUser(old).updateAdresse({ ...variables.coords, id }, active ? variables.active_Address_id : undefined))
+      console.log("🚀 ~ onSuccess ~ variables:", variables)
+      dispatch!(old => updateUser(old).updateAdresse({ coords: { ...variables.coords, id }, active_address: active ? variables.active_Address_id : undefined }))
       setShow(false)
     },
   })
@@ -38,6 +39,7 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
       await mutation.mutateAsync({
         active_Address_id: active ? id : undefined,
         coords: {
+          id,
           street1: value.street1,
           unit: value.unit
         },
@@ -53,7 +55,8 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
         // userLocation((coords) => {
         //   localStorage.setItem("coords", JSON.stringify(coords))
         // })
-        setShow(true)
+        if (user.status === "loggedIn")
+          setShow(true)
       }}>
         <em className={"text-accent"}>
           <small>
@@ -211,7 +214,8 @@ export function DeleteAddress({ id }: { id: string }) {
         // userLocation((coords) => {
         //   localStorage.setItem("coords", JSON.stringify(coords))
         // })
-        setShow(true)
+        if (user.status === "loggedIn")
+          setShow(true)
       }}>
         <em className={"text-accent"}>
           <small>delete</small>
@@ -334,7 +338,8 @@ export function AddUserAdresses() {
         // userLocation((coords) => {
         //   localStorage.setItem("coords", JSON.stringify(coords))
         // })
-        setShow(true)
+        if (user.status === "loggedIn")
+          setShow(true)
       }}>
         <em className={"text-accent"}>
           add+
@@ -498,7 +503,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
       // profile_picture_url: user.info?.profile_picture_url || "",
       // nickname: user.info?.nickname || "",
       // userLang: "",
-      [fields]: user.info![fields] || ""
+      [fields]: user?.info ? user?.info[fields] : ""
 
     },
     onSubmit: async ({ value }) => {
@@ -513,13 +518,14 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
 
   if (!show) return (
     <>
-      {user.info![fields] ? (
-        <div className={"flex gap-14 justify-between grow"}>
+      {user?.info && user.info![fields] ? (
+        <div className={"flex items-center gap-14 justify-between grow"}>
           <em>&quot;
             {user.info![fields]}
             &quot;</em>
           <button className={"underline "} onClick={() => {
-            setShow(true)
+            if (user.status === "loggedIn")
+              setShow(true)
           }}>
             <em className={"text-accent"}>
               <small>
@@ -530,7 +536,8 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
         </div>
       ) : (
         <button className={"underline "} onClick={() => {
-          setShow(true)
+          if (user.status === "loggedIn")
+            setShow(true)
         }}>
           <em className={"text-accent"}>
             add+
@@ -620,6 +627,111 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
           />
         </div>
       </form>
+    </>
+  )
+}
+
+export function ReplaceAdresse() {
+  const [show, setShow] = useState(false)
+  const [user, dispatch] = useRouteContext({
+    from: '__root__', select(search) {
+      return search.userState
+    },
+  })
+  const mutation = useMutation({
+    mutationFn: UserUpdateAdressesMutationFn,
+    onSuccess(data, variables, context) {
+      dispatch!(old => updateUser(old).updateAdresse({ active_address: variables.active_Address_id ?? undefined }))
+      setShow(false)
+    },
+  })
+  return (
+    <>
+      <button className={"underline "} onClick={() => {
+        // userLocation((coords) => {
+        //   localStorage.setItem("coords", JSON.stringify(coords))
+        // })
+        if (user.status === "loggedIn")
+          setShow(true)
+      }}>
+        <em className={"text-accent"}>
+          <small>replace</small>
+        </em>
+      </button>
+      <Dialog show={show} setShow={setShow}>
+        <div className={"flex flex-col gap-2"}>
+          <div
+            className={"flex flex-col items-stretch gap-4"}
+          >
+            <span>delete address</span>
+            {user.info?.addresses.list.map(e => {
+              return (
+                <button onClick={() => {
+                  mutation.mutate({ active_Address_id: e.id, token: user.info!.token })
+                }}
+                  key={`user.info.addresses.${e.id}`}
+                  className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
+                  <label htmlFor="street" className="flex gap-3 items-center p-2 " >
+                    <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
+                    <div className={"flex flex-col grow"}>
+                      <div className="flex justify-between items-baseline">
+                        <small>
+                          street address:
+                        </small>
+                      </div>
+                      <p className={"max-w-96"}>
+                        {e.street1}
+                      </p>
+                    </div>
+
+                  </label>
+                  <label htmlFor="unit" className="flex gap-3 items-center p-2" >
+                    <BiBuilding className="text-2xl md:text-3xl shrink-0 " />
+                    <div className={"flex flex-col grow relative"}>
+                      <small>
+                        unit:
+                      </small>
+                      <p className={"max-w-96"}>
+                        {e.unit}
+                      </p>
+                    </div>
+
+                  </label>
+                  <div className="flex items-center justify-between py-2">
+                    {mutation.isPending ? <LoaderDiv loader={"dots"} /> : user.info?.addresses.active_address === e.id ? (
+                      <strong className={"text-accent"}>
+                        active address
+                      </strong>
+                    ) : ""}
+                  </div>
+                </button>
+              )
+            })}
+          </div >
+          {/* <button
+            disabled={mutation.isPending}
+            onClick={() => {
+              // mutation.mutate({ id, token: user.info!.token })
+            }}
+            className={"self-center mt-6 px-10 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+            type="submit" >
+            <strong className='rounded p-0.5 underline'>
+              {mutation.isPending ? (
+                <>
+                  <LoaderDiv loader={"dots"} />
+                </>
+              ) :
+                <>
+                  delete adresse
+                </>}
+            </strong>
+
+          </button> */}
+        </div>
+
+
+      </Dialog >
+
     </>
   )
 }

@@ -6,7 +6,7 @@ import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
-import { BOOK, CONTRIBUTOR, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
+import { BOOK, CONTRIBUTOR, COPIES, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
 import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
 import { collections as c } from "../app";
@@ -465,21 +465,25 @@ export default {
   },
 
   user: {
-    getVerificationInfo: async ({ email }: { email: string }) => {
-      const results = await c.Users
-        .find({ email })
-        .project<Pick<USER["storedData"], "validation">>({
-          validation: 1
-        })
-        .toArray()
-      if (!results?.length) throw new HTTPException(404, { message: "user not found" })
-      console.log("🚀 ~ getVerificationInfo: ~ results:", results)
-      return results[0]
-    },
-    getUserInfo: async <T>({ _id, email }: { _id?: string, email?: string }, project: Partial<Record<keyof USER["storedData"], 1>>) => {
+    // getVerificationInfo: async ({ email }: { email: string }) => {
+    //   const results = await c.Users
+    //     .find({ email })
+    //     .project<Pick<USER["storedData"], "validation">>({
+    //       validation: 1
+    //     })
+    //     .toArray()
+    //   if (!results?.length) throw new HTTPException(404, { message: "user not found" })
+    //   console.log("🚀 ~ getVerificationInfo: ~ results:", results)
+    //   return results[0]
+    // },
+    getUserInfo: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D) => {
+      const projectValue: Partial<Record<T, 1>> = {}
+      project.forEach(e => { projectValue[e] = 1 })
       const [result] = await c.Users.find(
         _id ? { "_id": new ObjectId(_id) } : { email }
-      ).project<USER["storedData"]>(project).toArray()
+      ).project<USER["storedData"]>(projectValue).toArray()
+      if (!result) throw new HTTPException(404, { message: "user not found" })
+      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
       return result
 
     },
@@ -571,6 +575,7 @@ export default {
       return insertedId
     },
     update: ({ email, _id, address_id }: { email?: string, _id?: string, address_id?: string }) => {
+      console.log("🚀 ~ address_id:", address_id)
 
       let filter: any = _id
         ? { _id: new ObjectId(_id) }
@@ -675,9 +680,35 @@ export default {
   Copies: {
     find: async (book_id: string) => {
       //todo copie location
-      const [result] = await c.BookCopies.find({ book_id: new ObjectId(book_id) }).project<{ _id: string }>({}).toArray()
+      const [result] = await c.BookCopies.find({ book_id: new ObjectId(book_id) }).project<{ _id: string }>({ _id: 1 }).toArray()
       return result._id
-    }
+    },
+    findAvailableCopy: async (book_id: string) => {
+      //todo copie location
+      const [result] = await c.BookCopies
+        .find({ book_id: new ObjectId(book_id), status: "available" })
+        .project<{ _id: string }>({ _id: 1 })
+        .toArray()
+      if (!result) throw new HTTPException(404, { message: "there is no copy available", cause: causes.no_resource })
+      return result._id
+    },
+    update: ({ _id, }: { _id?: string, }) => {
+      let filter = { _id: new ObjectId(_id) }
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.BookCopies.updateOne(
+          filter,
+          update,
+        )
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        return upsertedId?.toString()
+      }
+      const data = async (v: Partial<COPIES["storedData"]>) => updateFn({ $set: v })
+      return {
+        data,
+      }
+    },
   },
 
 
@@ -715,7 +746,7 @@ export default {
 
         { $count: "Total" }
       ]).toArray()
-      return result.Total
+      return result?.Total || 0
     },
     rentsInPeriod: async (user_id: string, period: string) => {
       const [result] = await c.Rentals.aggregate<{ Total: number }>([
@@ -728,7 +759,7 @@ export default {
 
         { $count: "Total" }
       ]).toArray()
-      return result.Total
+      return result?.Total || 0
     },
   }
 

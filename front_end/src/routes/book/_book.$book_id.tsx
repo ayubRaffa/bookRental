@@ -1,5 +1,5 @@
 import { ReadNow } from '@/components/CTA'
-import { BookDetailsOptions } from '@/lib/booksQueries/Options'
+import { BookDetailsOptions } from '@/lib/Queries/booksQueries'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { ErrorC } from '@/components/errs/ErrorC'
@@ -15,16 +15,7 @@ export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
   loader({ params, context: { queryClient } }) {
     return queryClient.ensureQueryData(BookDetailsOptions(params.book_id))
-  },
-  onError(err) {
-    console.log('🚀 ~ onError ~ err:', err)
-  },
-  pendingComponent: () => {
-    return <div>loading</div>
-  },
-  // errorComponent({ error }) {
-  //   return <ErrorC error={error} />
-  // },
+  }
 })
 
 function C() {
@@ -53,19 +44,7 @@ function C() {
         </div> */}
         <div className={"basis-1/2 grow "}>
           <div className="flex gap-1 items-center justify-center">
-            {book.isCopyAvailable ? (
-              <>
-                <span className="text-accent">available</span>
-                <LuCheckCircle className="text-accent  size-5" />
-              </>
-            ) : (
-              <>
-                <ReadNow _id={'sdf'} bookAvailable={book.isCopyAvailable} />
-
-                {/* <span className="text-destructive">currently unavailable</span>
-                <LuXCircle className="text-destructive  size-5" /> */}
-              </>
-            )}
+            <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
           </div>
           <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
             <img
@@ -86,6 +65,7 @@ function C() {
               </div>
             </div>
           </div>
+
           <div className="flex flex-col gap-10 items-center  px-4">
             <div className="flex flex-col gap-4 items-center  px-4">
               <div className="text-center">
@@ -147,13 +127,15 @@ function C() {
                 </div>
               ))}
             </div>
-            {/* // ! awards */}
             <Awards awards={book.details.work.awardsWon} />
           </div>
         </div>
         <div className=" basis-1/2 grow-0 shrink">
           <Outlet />
         </div>
+        <div className={"pt-12"}></div>
+        <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
+
       </div>
     </>
   )

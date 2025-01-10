@@ -49,6 +49,18 @@ export const updateUser = (oldData: user) => ({
       }
     }
   },
+  booksReads(value: string): user {
+    if (oldData.info?.rental_history.booksRead.includes(value))
+      oldData.info.rental_history.booksRead = oldData.info.rental_history.booksRead.filter(e => e !== value);
+    else oldData.info?.rental_history.booksRead?.push(value)
+    return { ...oldData }
+  },
+  booksReading(value: string): user {
+    if (oldData.info?.rental_history.booksReading?.includes(value))
+      oldData.info.rental_history.booksReading = oldData.info.rental_history.booksReading.filter(e => e !== value);
+    else oldData.info?.rental_history.booksReading?.push(value)
+    return { ...oldData }
+  },
   addAdresse(coords: USER["storedData"]["addresses"]["list"][number], active_address: string | undefined) {
     if (oldData.info?.addresses?.list)
       oldData.info?.addresses.list.push(coords);
@@ -57,14 +69,16 @@ export const updateUser = (oldData: user) => ({
       oldData.info!.addresses.active_address = active_address
     return { ...oldData }
   },
-  updateAdresse(coords: Partial<USER["storedData"]["addresses"]["list"][number]>, active_address: string | undefined): user {
-    oldData.info!.addresses.list.map((a) => {
-      return {
-        ...a,
-        ...(coords.unit && { unit: coords.unit }),
-        ...(coords.street1 && { unit: coords.street1 }),
-      }
-    })
+  updateAdresse({ active_address, coords }: { coords?: Partial<USER["storedData"]["addresses"]["list"][number]>, active_address: string | undefined }): user {
+    if (coords)
+      oldData.info!.addresses.list = oldData.info!.addresses.list.map((a) => {
+        return a.id === coords.id ? {
+          ...a,
+          ...(coords.unit && { unit: coords.unit }),
+          ...(coords.street1 && { street1: coords.street1 }),
+        } : a
+      })
+    console.log("🚀 ~ oldData.info!.addresses.list=oldData.info!.addresses.list.map ~ oldData.info!.addresses.list:", oldData.info!.addresses.list)
     if (active_address)
       oldData.info!.addresses.active_address = active_address
     return { ...oldData }

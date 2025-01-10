@@ -6,7 +6,7 @@
 use("bookRentalDb")
 
 // Search for documents in the current collection.
-db.getCollection("Users").updateOne(
+db.getCollection("b").updateOne(
   { "addresses.list.id": "6777131b89745be31c82f154" },
   {
     $pull: {

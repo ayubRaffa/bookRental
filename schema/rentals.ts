@@ -5,7 +5,7 @@ const status = z.enum(["pending", "canceled", "reading", "returned"])
 
 export const rentalsColl = z.object({
   _id: z.any(),
-  user_id: z.any(),
+  reader_id: z.any(),
   book_id: z.any(),
   copy_id: z.any(),
   rented_on: z.string(),

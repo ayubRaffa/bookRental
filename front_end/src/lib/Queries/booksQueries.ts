@@ -95,10 +95,9 @@ export const BookQuotesOptions = (quotesId: string) =>
   })
 
 
-// export const useReactQuery = <T>(options: Omit<UseQueryOptions<T, RequestsError, T, QueryKey>, 'initialData'>) => {
-//   // const { user, dispatch } = useContext(AuthContext)
-//   // const { t } = useTranslation()
-//   return useQuery<T, RequestsError>({
-//     ...options,
-//   })
-// }
+  // export const BookCopiesOptions = (_id: string) => queryOptions({
+  //   queryKey: ['book', _id],
+  //   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
+  //     param: { _id }
+  //   })),
+  // })

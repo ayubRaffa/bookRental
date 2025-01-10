@@ -1,7 +1,9 @@
 import { Link, useRouteContext } from "@tanstack/react-router"
+import { useState } from "react"
 import { FaCheckDouble } from "react-icons/fa"
 import { LuXCircle } from "react-icons/lu"
 import { MdOutlinePinDrop } from "react-icons/md"
+import { BookRentingDialog } from "./dialogs/RentingDialog"
 
 export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: string }) => {
   const user = useRouteContext({
@@ -9,6 +11,8 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
       return search.userState[0]!
     },
   })
+
+  const [show, setShow] = useState(false)
   const status = !bookAvailable
     ? "unavailable"
     : user.info?.booksRead?.includes(_id)
@@ -17,12 +21,16 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
         ? "reading"
         : "available"
   return (
-    <Link to={"/user/account"} params={{ _id }} >
+    <>
       {status === "available" ? (
-        <div className='link hover:bg-primary hover:text-accent flex gap-2 items-center px-3 py-0.5 rounded-md bg-secondary text-background'>
-          <MdOutlinePinDrop />
-          <b className=' uppercase'>send to address</b>
-        </div>
+        <button onClick={() => {
+          setShow(e => !e)
+        }} >
+          <div className='link hover:bg-primary hover:text-accent flex gap-2 items-center px-3 py-0.5 rounded-md bg-secondary text-background'>
+            <MdOutlinePinDrop />
+            <b className=' uppercase'>send to address</b>
+          </div>
+        </button>
       ) : status === "wasRead" ? (
         <div className='flex gap-2 items-center px-3 py-0.5 rounded-md hover:text-accent text-primary-foreground fill-teint'>
           <FaCheckDouble className='fill-teint' />
@@ -41,6 +49,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
           <span className='text-teint  underline underline-offset-2'>join list</span>
         </div>
       )}
-    </Link>
+      <BookRentingDialog book_id={_id} setShow={setShow} show={show} />
+    </>
   )
 }

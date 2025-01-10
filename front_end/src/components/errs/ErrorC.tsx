@@ -5,11 +5,12 @@ import { Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } 
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
 import { updateUser } from '../../lib/user'
-import Dialog from '../Dialog';
+import Dialog from '../dialogs/Dialog';
 import { SERVER_ERROR, USER } from '../../../../types';
-import { minPlanFee } from '../../../../utils/constants';
+import { causes, minPlanFee } from '../../../../utils/constants';
 import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
+import { MdOutlineCollectionsBookmark } from 'react-icons/md';
 export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER_ERROR }) {
   const router = useRouter()
 
@@ -48,7 +49,7 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
     <div className={"mx-auto"}>
 
       {/* <ErrorComponent error={error} /> */}
-      <div className={"flex gap-2 items-stretch py-8"}>
+      <div className={"flex gap-2 items-stretch py-6"}>
         <em className={"err"}>
           {error?.status}
         </em>
@@ -119,7 +120,7 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
                               </button>
                             </div>
                           </Dialog>
-                        </> : error.cause === "not_subscriber"
+                        </> : error.cause === causes.not_subscriber
                           ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
                             className={"flex gap-2 items-center underline "}>
                             <small>
@@ -128,13 +129,19 @@ export function ErrorC({ error }: { user?: USER["client"], error: Error | SERVER
                             </small>
                             <TiUserAddOutline />
                           </Link>
-                          : error.cause === "subscription_inactive"
+                          : error.cause === causes.subscription_inactive
                             ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
                               className={"flex gap-2 items-center underline "}>
                               <small>re-activate subscription</small>
                               <IoPower />
                             </Link>
-                            : <></>}
+                            : error.cause === causes.no_resource
+                              ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
+                                className={"flex gap-2 items-center underline "}>
+                                <small>browse collection</small>
+                                <MdOutlineCollectionsBookmark />
+                              </Link>
+                              : <></>}
                 </div>
               )
               : <></>}

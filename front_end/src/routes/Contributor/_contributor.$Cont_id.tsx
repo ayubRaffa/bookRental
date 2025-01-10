@@ -1,7 +1,7 @@
 // import { ContributorDetailsOptions } from '@/lib/queriesOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { ContributorDetailsOptions } from '../../lib/booksQueries/Options'
+import { ContributorDetailsOptions } from '../../lib/Queries/booksQueries'
 import { zodSearchValidator } from '@tanstack/router-zod-adapter'
 import { z } from 'zod'
 import { Section } from '@/components/Section'

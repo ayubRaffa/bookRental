@@ -38,7 +38,18 @@ const SignIn = () => {
     onError(error, variables) {
       console.log("🚀 ~ onError ~ error:", error)
       if (error?.cause === "unverified")
-        dispatch!(old => updateUser(old).verify({ email: variables.email, token: "" }))
+        dispatch!(old => updateUser(old).verify({
+          rental_history: {
+            booksRead: [],
+            booksReading: []
+          },
+          rentingStats: {
+            concurrentRentes: 0,
+            rentsInPeriod: 0
+          },
+          email: variables.email, token: "",
+          addresses: { list: [] }
+        }))
     },
   })
   console.log('user', user)

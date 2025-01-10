@@ -1,7 +1,7 @@
 import axios from "axios";
-import { bookReviews, bookQuote, ContributorScrapedInfo } from "../types"
 import { scrape } from "../utils/utils";
 import { HTTPException } from 'hono/http-exception'
+import { BOOK, CONTRIBUTOR } from "../types";
 
 
 export default {
@@ -18,7 +18,7 @@ export default {
       })
       // console.log("🚀 ~ keys:", keys)
 
-      let r: bookReviews[] = []
+      let r: BOOK["Reviews"][] = []
       keys.forEach(k => {
         r.push({
           likeCount: apolloState[k].likeCount,
@@ -76,7 +76,7 @@ export default {
 
     }
   },
-  async ScrapeContributorData(workLegacyId: string | undefined): Promise<ContributorScrapedInfo | null> {
+  async ScrapeContributorData(workLegacyId: string | undefined): Promise<CONTRIBUTOR["ScrapedInfo"] | null> {
     if (!workLegacyId) return null
     try {
       let data = await scrape(`https://www.goodreads.com/author/show/${workLegacyId}`)

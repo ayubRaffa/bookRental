@@ -18,8 +18,8 @@ export const DefaultDialog = ({ name }: { name: "Terms of use" | "Privacy policy
 
   return (
     <>
-      <button onClick={() => {
-        setShow(e => !e)
+      <button type={"button"} onClick={() => {
+        setShow(true)
       }} className={"text-accent px-2"}>
         {name}
       </button>

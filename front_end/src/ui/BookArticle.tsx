@@ -5,6 +5,7 @@ import { IoBookmark } from 'react-icons/io5';
 import { ReadNow } from '@/components/CTA';
 import { baseUrls } from '../../../utils/constants';
 import { BOOK } from '../../../types';
+import { LuCheckCircle } from 'react-icons/lu';
 
 
 export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: BOOK["article"] }) {
@@ -62,7 +63,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
               <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
             </div>
           </div>
-          <div className="my-4 flex flex-col gap-2 justify-between self-stretch basis-full">
+          <div className="my-4 flex flex-col items-center gap-2 justify-between self-stretch basis-full">
             {/* <div className="flex gap-2 items-center justify-between text-accent">
 
               <span>{book.details.inLanguage}</span>
@@ -113,7 +114,20 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                 )
                 : <></>}
             </div> */}
-            <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
+            {book.isCopyAvailable ? (
+              <>
+                <span className="text-accent">available</span>
+                <LuCheckCircle className="text-accent  size-5" />
+              </>
+            ) : (
+              <>
+                <ReadNow _id={'sdf'} bookAvailable={book.isCopyAvailable} />
+
+                {/* <span className="text-destructive">currently unavailable</span>
+                <LuXCircle className="text-destructive  size-5" /> */}
+              </>
+            )}
+            {/* <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} /> */}
           </div>
 
         </Link>

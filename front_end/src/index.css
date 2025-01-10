@@ -198,7 +198,7 @@
     @apply appearance-none border-none outline-none bg-transparent lg:max-w-36 min-w-20;
   }
   em {
-    @apply font-mono;
+    @apply font-mono text-accent;
   }
 }
 @layer components {
@@ -250,7 +250,7 @@
   }
   .articlesContainer {
     /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */
-    @apply grid gap-8 md:gap-14 grid-cols-1  sm:grid-cols-2 md:grid-cols-3  justify-center content-center items-stretch justify-items-stretch mx-5 self-stretch;
+    @apply grid gap-8 md:gap-14 grid-cols-2   md:grid-cols-3  justify-center content-center items-stretch justify-items-stretch mx-5 self-stretch;
   }
   .articlesContainer2 {
     /* @apply grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-4 m-1; */

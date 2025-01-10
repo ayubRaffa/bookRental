@@ -8,7 +8,3 @@ export default interface Context extends Env {
     subscription:SUBSCRIPTION["results"]
   },
 }
-// type Bindings = {
-//   MY_KV: KVNamespace
-
-// }

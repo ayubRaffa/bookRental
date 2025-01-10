@@ -56,7 +56,7 @@ function C() {
                 <button>
                 </button>
               </div>
-              <div className="pb-2 px-4 flex flex-col items-stretch gap-3">
+              <div className="pb-2 px-4 flex flex-col items-stretch gap-2">
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
                     <Trans ns="user" i18nKey="name">name </Trans>
@@ -86,7 +86,7 @@ function C() {
                     <span>:</span>
                     <AddUserInfo fields={"phoneNum"} />
                   </div>
-                  <small className={"text-xs mx-6"}>may be used to assist delivery</small>
+                  {/* <small className={"text-xs mx-6"}>may be used to assist delivery</small> */}
                 </div>
                 <div className="flex items-center gap-2 px-0.5">
                   <small>
@@ -99,13 +99,13 @@ function C() {
                 <div className="px-5  flex flex-col justify-between items-stretch gap-2">
                   {user.info?.addresses.list.map((e, i) => (
                     <>
-                      <div className={`${user.info?.addresses.active_address === e.id
+                      <div key={`addresses.list.map.${e.id}`} className={`${user.info?.addresses.active_address === e.id
                         ? "shadow-md "
                         : ""
                         } flex flex-col justify-between  gap-2  p-1 rounded-md relative`}>
 
                         <div className={"p-2"}>
-                          <div key={`addresses.list.${e.street1}.${i}`} className="flex items-start flex-wrap  items- center gap-2 p-0.5">
+                          <div className="flex items-start flex-wrap  items- center gap-2 p-0.5">
                             <small>
                               street
                             </small>
@@ -114,7 +114,7 @@ function C() {
                               {e.street1}
                             </em>
                           </div>
-                          <div key={`addresses.list.${e.unit}.${i}`} className="flex flex-wrap items-center gap-2 p-0.5">
+                          <div className="flex flex-wrap items-center gap-2 p-0.5">
                             <small>
                               unit
                             </small>

@@ -38,14 +38,15 @@ const userAdresses = new Hono()
 
     return c.json({ id: addressNewId }, 200)
   })
-  .post("/update", zValidator("json", z.object({ active_Address_id: z.string().optional(), coords: userStoredDataSchema.shape.addresses.shape.list.element.partial() })), async (c) => {
+  .post("/update", zValidator("json", z.object({ active_Address_id: z.string().optional(), coords: userStoredDataSchema.shape.addresses.shape.list.element.partial().optional() })), async (c) => {
 
     const { coords, active_Address_id } = c.req.valid('json')
+    console.log("🚀 ~ .post ~ coords:", coords)
 
     const { _id } = c.get("jwtPayload")
 
 
-    await db.user.update({ _id, address_id: coords.id }).address.update({
+    await db.user.update({ _id, address_id: coords?.id }).address.update({
       ...(coords && coords)
     }, active_Address_id)
 

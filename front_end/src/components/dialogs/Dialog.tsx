@@ -65,8 +65,8 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
           ) : ''}
         </div>
         <div className={`${darkMode
-          ? '[&_a]:text-cyan-400 bg-background [&_.unitSvg]:fill-white [&_.bgColor]:bg-background [&_.textColor]:text-background'
-          : '[&_a]:text-cyan-700 bg-foreground text-background [&_.unitSvg]:fill-black [&_.bgColor]:bg-text [&_.textColor]:text-foreground'}
+          ? ' bg-background '
+          : ' bg-foreground text-background '}
         ${noPadding ? '' : 'p-4'} rounded-lg
   			[&_button]:p-2 [&_button]:rounded-lg
   			[&_a]:underline [&_a]:underline-offset-2

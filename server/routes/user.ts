@@ -51,6 +51,10 @@ export const user = new Hono()
       addresses: {
         list: [],
       },
+      rental_history: {
+        booksRead: [],
+        booksReading: []
+      },
       validation: {
         isValid: false,
         expirationDate: addTime(verificationCode._age).toISOString(),
@@ -66,7 +70,7 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-    const { validation } = await db.user.getVerificationInfo({ email })
+    const { validation } = await db.user.getUserInfo({ email }, ["validation"])
 
     if (validation.isValid)
       throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: causes.not_signed_in })
@@ -103,7 +107,7 @@ export const user = new Hono()
 
     const { email } = c.req.valid('form')
 
-    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
+    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
     if (isValid)
       throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: causes.not_signed_in })
 
@@ -136,7 +140,7 @@ export const user = new Hono()
       throw new HTTPException(401, { message: "password incorrect" })
 
 
-    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
+    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
 
     if (!isValid)
       throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
@@ -159,7 +163,7 @@ export const user = new Hono()
 
     const { email, password } = c.req.valid('form')
 
-    const { validation: { isValid } } = await db.user.getVerificationInfo({ email })
+    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
     if (!isValid)
       throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
 

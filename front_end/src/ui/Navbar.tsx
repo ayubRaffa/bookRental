@@ -3,7 +3,7 @@ import { CiUser } from "react-icons/ci";
 import { TfiAlignLeft, TfiAngleDoubleDown, TfiAngleDoubleUp, TfiClose } from 'react-icons/tfi';
 import { Link, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FastSearchOptions } from '@/lib/booksQueries/Options';
+import { FastSearchOptions } from '@/lib/Queries/booksQueries';
 import { Fragment, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls, plans } from '../../../utils/constants';

@@ -19,9 +19,7 @@ export const userStoredDataSchema = z.object({
   userLang: z.string().optional(),
   readingLanguages: z.string().array().optional(),
   FavBooks: z.string().array().optional(),
-  booksRead: z.string().array().optional(),
   phoneNum: z.string().optional(),
-  booksReading: z.string().array().optional(),
   role: z.enum(["user", "admin"]).optional(),
   validation: z.object({
     isValid: z.boolean(),
@@ -29,7 +27,10 @@ export const userStoredDataSchema = z.object({
     expirationDate: z.string().optional()
   }),
   // subscription_id: z.any(),
-  rental_history: z.array(z.any()).optional(),
+  rental_history: z.object({
+    booksRead: z.string().array(),
+    booksReading: z.string().array(),
+  }),
   addresses: z.object({
     list: z.object({
       // compound_code: z.string().optional(),
@@ -45,7 +46,7 @@ export const userStoredDataSchema = z.object({
   }),
   preferred_genres_ids: z.string().array().optional(),
   profile_picture_url: z.string().optional(),
-  trust_Level
+  trust_Level,
 })
 export const clientGeolocation = z.object({
   accuracy: z.number(),
@@ -65,6 +66,10 @@ export const userResults = userStoredDataSchema
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
 export const userClientSchema = userResults.merge(z.object({
   token: z.string(),
+  rentingStats: z.object({
+    concurrentRentes: z.number(),
+    rentsInPeriod: z.number()
+  }).optional()
 }))
 
 export const UpdateUserMutationSchema = userStoredDataSchema.pick(

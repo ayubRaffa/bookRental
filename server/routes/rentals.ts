@@ -5,8 +5,25 @@ import db from "../mongo/db";
 import Context from "../context";
 import { causes, plans } from "../../utils/constants";
 import { HTTPException } from 'hono/http-exception'
+import { ObjectId } from "mongodb";
 
 const rentals = new Hono<Context>()
+  .get("reader_stats", async (c) => {
+    const { _id } = c.get("jwtPayload")
+
+    const { monthly_period, payPal_plan_id } = c.get("subscription")
+
+    // const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
+
+
+    const [concurrentRentes, rentsInPeriod] = await Promise.all([
+      db.rentals.unReturnedRents(_id),
+      db.rentals.rentsInPeriod(_id, monthly_period)
+    ])
+
+    return c.json({ concurrentRentes, rentsInPeriod })
+
+  })
   .put("/rent", zValidator("json", z.object({ book_id: z.string(), swap: z.boolean() })), async (c) => {
     const { book_id, swap } = c.req.valid("json")
 
@@ -14,32 +31,44 @@ const rentals = new Hono<Context>()
 
     const { monthly_period, payPal_plan_id, } = c.get("subscription")
 
-    // check if user did not reach max concurrent books, else offer a SWAP operation
+    const [concurrentRentes, rentsInPeriod] = await Promise.all([
+      db.rentals.unReturnedRents(_id),
+      db.rentals.rentsInPeriod(_id, monthly_period)
+    ])
+
     const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
-    const concurrentRentes = await db.rentals.unReturnedRents(_id)
+
+    // check if user did not reach max concurrent books, else offer a SWAP operation
     if (concurrentRentes >= UserPlan?.max_concurrent_books)
       throw new HTTPException(401, { message: "max concurrent books reached" })
 
 
     // check if usr didnt reach max allowed books per subscription period
-    const rentsInPeriod = await db.rentals.rentsInPeriod(_id, monthly_period)
     if (rentsInPeriod >= UserPlan.max_books_per_month)
       throw new HTTPException(401, { message: "max books per month reached" })
 
 
 
-    //todo
-    // const copy_id = await db.Copies.find(book_id)
+    //todo return copies base on its location
+    const copy_id = await db.Copies.findAvailableCopy(book_id)
 
     // rent
     const rent_id = await db.rentals.add({
       requested_on: new Date().toISOString(),
       book_id,
-      // copy_id,
+      copy_id,
       subscription_period: monthly_period,
       status: "pending",
-      user_id: _id
+      reader_id: new ObjectId(_id as string)
     })
+
+
+    await db.Copies.update({ _id: copy_id }).data({
+      status: "reserved",
+      reader_id: new ObjectId(_id as string)
+
+    })
+
     return c.json({ rent_id })
 
   })

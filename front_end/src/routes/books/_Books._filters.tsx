@@ -1,5 +1,5 @@
 import { ErrorC } from '@/components/errs/ErrorC'
-import { GenresOptions } from '@/lib/booksQueries/Options'
+import { GenresOptions } from '@/lib/Queries/booksQueries'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import {
   createFileRoute,
@@ -13,7 +13,6 @@ import {
 import { Outlet } from '@tanstack/react-router'
 import { TfiAngleDown } from 'react-icons/tfi'
 import Checkbox from '@/components/CheckBox'
-import { PrimaryGenresData, sorting } from '@/lib/filters'
 import { FiFilter, FiSliders } from 'react-icons/fi'
 import { Fragment, useState } from 'react'
 import { FiltersApplied } from '@/ui/FiltersApplied'
@@ -24,6 +23,7 @@ import { MdOutlineCategory } from 'react-icons/md'
 import { FaSortAmountDownAlt } from 'react-icons/fa'
 import { updateUser } from '@/lib/user'
 import { PARAMS } from '../../../../types'
+import { PrimaryGenresData, sorting } from '../../../../utils/constants'
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,

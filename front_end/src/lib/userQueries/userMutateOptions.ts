@@ -1,6 +1,7 @@
 import { client, fetch } from "../hcClient";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { SERVER_ERROR, USER } from "../../../../types";
+import { useRouteContext } from "@tanstack/react-router";
 
 
 
@@ -53,8 +54,8 @@ export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: 
       }
     }
   ))
-export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id' | 'city' | 'state'>, token: string, active_Address_id?: string }) =>
-  fetch(async () => await client.api.auth.updateUser.Adresses.update.$post({
+export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords?: Omit<USER["storedData"]["addresses"]["list"][number], 'city' | 'state'>, token: string, active_Address_id?: string }) => {
+  return fetch(async () => await client.api.auth.updateUser.Adresses.update.$post({
     json: {
       coords,
       active_Address_id
@@ -66,6 +67,7 @@ export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id 
       }
     }
   ))
+}
 export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token: string }) =>
   fetch(async () => await client.api.auth.updateUser.Adresses.delete.$delete({
     json: {
@@ -78,3 +80,21 @@ export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token:
       }
     }
   ))
+
+
+
+export const bookRentFn = ({ token, book_id, swap = false }: { swap?: boolean, book_id: string, token: string }) =>
+  fetch(async () => await client.api.auth.subscriber.rentals.rent.$put({
+    json: {
+      book_id,
+      swap
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+
+

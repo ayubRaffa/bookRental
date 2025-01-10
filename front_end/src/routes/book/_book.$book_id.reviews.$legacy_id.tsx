@@ -1,7 +1,7 @@
-import Dialog from '@/components/Dialog'
+import Dialog from '@/components/dialogs/Dialog'
 import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
-import { BookReviewsOptions } from '@/lib/booksQueries/Options'
+import { BookReviewsOptions } from '@/lib/Queries/booksQueries'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useParams } from '@tanstack/react-router'
 /* //! */ // @ts-expect-error require

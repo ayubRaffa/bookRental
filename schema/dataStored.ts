@@ -97,9 +97,10 @@ export const ContributorSchema = z.object({
 export const CopiesSchema = z.object({
   _id: z.any(),
   book_id: z.any(),
+  reader_id: z.any(),
   copy_number: z.number(),
   condition: copyCondition,
-  imgs: z.string().array().optional(),
+  imgs: z.string().array(),
   status: z.union([z.literal("rented"), z.literal("reserved"), z.literal("available"), z.literal("unavailable")]),
   last_rented_on: z.string().nullable(),
   maintenance_notes: z.string(),
