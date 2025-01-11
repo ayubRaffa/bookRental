@@ -146,13 +146,6 @@ export default {
                   status: "available"
                 }
               },
-              {
-                $project: {
-                  _id: 1
-                  // isCopyAvailable: { $cond: [{ AvailableCopies: { $ne: null } }, true, false] }
-                }
-              }
-
             ],
           },
         },
@@ -775,8 +768,8 @@ export default {
       if (!insertedId) throw new HTTPException(500)
       return insertedId.toString()
     },
-    update: ({ _id, }: { _id?: string, }) => {
-      let filter = { _id: new ObjectId(_id) }
+    update: ({ _id, copy_id }: { _id?: string, copy_id?: string }) => {
+      let filter = copy_id ? { copy_id: new ObjectId(copy_id) } : { _id: new ObjectId(_id) }
       const updateFn = async (update: object) => {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
           filter,
@@ -787,7 +780,7 @@ export default {
         // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
         return upsertedId?.toString()
       }
-      const data = async (v: Partial<RENTALS["coll"]>) => updateFn({ $set: v })
+      const data = async (set: Partial<RENTALS["coll"]>) => updateFn({ $set: set })
       return {
         data,
       }

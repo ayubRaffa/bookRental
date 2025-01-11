@@ -81,5 +81,21 @@ const rentals = new Hono<Context>()
     return c.json(json)
 
   })
+  .post("/return", zValidator("json", z.object({ rent_id: z.string().optional(), copy_id: z.string().optional(), returnDate: z.string(), swap: z.boolean() })), async (c) => {
+    const { copy_id, rent_id, swap, returnDate } = c.req.valid("json")
+
+    // const { _id } = c.get("jwtPayload")
+
+    // const { monthly_period, payPal_plan_id, } = c.get("subscription")
+
+    await db.rentals.update({ copy_id, _id: rent_id }).data({
+      status: "returning",
+      requestReturn_on: new Date().toISOString(),
+      returnDate,
+    })
+
+    return c.json({})
+
+  })
 
 export default rentals

@@ -197,43 +197,7 @@ export function RightNavBar({ setActive }:
           </strong>
           <GiBookshelf className={"size-5 text-accent"} />
         </Link>
-        <Link
-          to="/user/account"
-          inactiveProps={{ className: "opacity-75" }}
-          activeProps={{ className: "bg-primary rounded " }}
-          className={"flex gap-4 items-center px-1"}
-        >
-          <strong>
-            history
-          </strong>
-          <div className={"relative"}>
-            <div className={`${user.status === "loggedIn" ? 'bg-green-700' : 'bg-red-700'} absolute right-0 bottom-0 rounded-full size-2  z-10`}></div>
-            <BiUser className={"size-5 text-accent"} />
-          </div>
-        </Link>
-        <Link
-          to="/user/plans"
-          inactiveProps={{ className: "opacity-75" }}
-          activeProps={{ className: "bg-primary rounded " }}
-          className={"flex gap-4 items-center px-1"}
-        >
-          <strong>
-            subscriptions
-          </strong>
-          <FiUnlock className={"size-5 text-accent stroke"} />
-        </Link>
       </nav>
-      <SearchHistory />
-      <button
-        type="button"
-        onClick={() => {
-          if (setActive)
-            setActive(e => !e)
-        }}
-        className="lg:hidden absolute bottom-0 flex justify-center inset-x-0 opacity-50 py-3 bg-accent from-secondary"
-      >
-        <TfiAngleDoubleDown className="size-7 fill-background" />
-      </button>
 
     </div >
   )

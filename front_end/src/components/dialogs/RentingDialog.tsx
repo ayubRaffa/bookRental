@@ -6,7 +6,7 @@ import { useMemo } from "react"
 import { BookDetailsOptions } from "@/lib/Queries/booksQueries"
 import { Link, useRouteContext } from "@tanstack/react-router"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { bookRentFn } from "@/lib/userQueries/userMutateOptions"
+import { bookRentFn, bookReturnFn } from "@/lib/userQueries/userMutateOptions"
 import { LiaShippingFastSolid } from "react-icons/lia";
 import { LuCheckCircle } from "react-icons/lu"
 import { ErrorC } from "../errs/ErrorC"
@@ -14,6 +14,7 @@ import { updateUser } from "@/lib/user"
 import { plans } from "../../../../utils/constants"
 import { UserRentingStatsOptions } from "@/lib/Queries/userQueries"
 import { FaShippingFast } from "react-icons/fa"
+import { TbTruckReturn } from "react-icons/tb"
 export function BookRentingDialog({ book_id, setShow, show }: {
   book_id: string,
   show: boolean
@@ -27,6 +28,20 @@ export function BookRentingDialog({ book_id, setShow, show }: {
     mutationFn: bookRentFn,
     onSuccess(data, variables) {
       dispatch!(old => updateUser(old).rentalsHistory(data))
+
+    },
+    onError(error) {
+      console.log("🚀 ~ onError ~ error:", error)
+
+    },
+  })
+  const bookReturnMutation = useMutation({
+    mutationFn: bookReturnFn,
+    onSuccess(data, variables) {
+      dispatch!(old => updateUser(old).rentalsHistory({
+        status: "returning",
+        returnDate: variables.returnDate
+      }))
 
     },
     onError(error) {
@@ -60,111 +75,133 @@ export function BookRentingDialog({ book_id, setShow, show }: {
           </div>
 
 
-          {bookInHistory
-            ? bookInHistory.status === "pending"
+          {
+            bookInHistory?.status === "pending"
               ? <>
                 {/* //todo */}
                 pending
-              </> : bookInHistory.status === "reading"
+              </> : bookInHistory?.status === "reading"
                 ? <>
                   {/* //todo */}
-                </> : <>
+                  reading
+                </> : bookInHistory?.status === "returned"
+                  ? <>
+                    read again
+                  </>
+                  : <>
+                  </>
+          }
 
-                </> : <>
-              <div className={""}>
-                <div className={"flex items-center gap-2 "}>
-                  <small>
-                    phone number
-                  </small>
-                  <span>:</span>
-                  <AddUserInfo fields={"phoneNum"} />
-                </div>
-                <div className="flex items-center gap-2 px-0.5">
-                  <small>
-                    dropping adresse
-                  </small>
-                  <span>:</span>
-                  <AddUserAdresses />
-                </div>
-                {activeAdresse ? (
-                  <div className="px-5  flex flex-col justify-between items-stretch gap-2">
-                    <div className={"border-r border-b flex flex-col justify-between  gap-2  p-1 rounded-md relative"}>
-                      <div className={"p-2"}>
-                        <div className="flex items-start flex-wrap  items- center gap-2 p-0.5">
-                          <small>
-                            street
-                          </small>
-                          <span>:</span>
-                          <em className={"max-w-96"}>
-                            {activeAdresse.street1}
-                          </em>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 p-0.5">
-                          <small>
-                            unit
-                          </small>
-                          <span>:</span>
-                          <em className={"max-w-96"}>
-                            {activeAdresse.unit}
-                          </em>
-                        </div>
-                      </div>
-                      <div className={"self-end flex gap-4 items-center"}>
-                        {user.info?.addresses.active_address === activeAdresse.id && (
-                          <strong className={"text-accent "}>
-                            default
-                          </strong>
-                        )}
-                        <UpdateAddress id={activeAdresse.id} street1={activeAdresse.street1} unit={activeAdresse.unit} />
-                        <DeleteAddress id={activeAdresse.id} />
-                      </div>
+          <div className={""}>
+            <div className={"flex items-center gap-2 "}>
+              <small>
+                phone number
+              </small>
+              <span>:</span>
+              <AddUserInfo fields={"phoneNum"} />
+            </div>
+            <div className="flex items-center gap-2 px-0.5">
+              <small>
+                dropping adresse
+              </small>
+              <span>:</span>
+              <AddUserAdresses />
+            </div>
+            {activeAdresse ? (
+              <div className="px-5  flex flex-col justify-between items-stretch gap-2">
+                <div className={"border-r border-b flex flex-col justify-between  gap-2  p-1 rounded-md relative"}>
+                  <div className={"p-2"}>
+                    <div className="flex items-start flex-wrap  items- center gap-2 p-0.5">
+                      <small>
+                        street
+                      </small>
+                      <span>:</span>
+                      <em className={"max-w-96"}>
+                        {activeAdresse.street1}
+                      </em>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 p-0.5">
+                      <small>
+                        unit
+                      </small>
+                      <span>:</span>
+                      <em className={"max-w-96"}>
+                        {activeAdresse.unit}
+                      </em>
                     </div>
                   </div>
-                ) : ""}
-
+                  <div className={"self-end flex gap-4 items-center"}>
+                    {user.info?.addresses.active_address === activeAdresse.id && (
+                      <strong className={"text-accent "}>
+                        default
+                      </strong>
+                    )}
+                    <UpdateAddress id={activeAdresse.id} street1={activeAdresse.street1} unit={activeAdresse.unit} />
+                    <DeleteAddress id={activeAdresse.id} />
+                  </div>
+                </div>
               </div>
-              <div className={"border-t self-center"}>
-                {user.info?.subscription
-                  ? (
-                    <>
-                      {bookRentMutation.isPending ? (
-                        <LoaderDiv loader={"dots"} accent />
-                      ) : (<>
-                        {
-                          bookRentMutation.isError ?
-                            <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
-                            : <button
-                              className={"flex gap-2 items-center pt-8 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-                              onClick={() => {
-                                bookRentMutation.mutate({ book_id, token: user.info!.token })
-                              }}>
-                              <FaShippingFast className={"size-5"} />
-                              <strong className={" underline  uppercase"}>
-                                send book
-                              </strong>
-                            </button>
-                        }
-                      </>
+            ) : ""}
 
-                      )}
+          </div>
+          {!bookInHistory &&
+            <div className={"border-t self-center"}>
+              {user.info?.subscription
+                ? (
+                  <>
+                    {bookRentMutation.isPending ? (
+                      <LoaderDiv loader={"dots"} accent />
+                    ) : (<>
+                      {
+                        bookRentMutation.isError ?
+                          <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
+                          : <button
+                            className={"flex gap-2 items-center pt-8 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                            onClick={() => {
+                              bookRentMutation.mutate({ book_id, token: user.info!.token })
+                            }}>
+                            <FaShippingFast className={"size-5"} />
+                            <strong className={" underline  uppercase"}>
+                              send book
+                            </strong>
+                          </button>
+                      }
                     </>
-                  )
-                  : user.status === "loggedIn"
-                    ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
+
+                    )}
+                  </>
+                )
+                : user.status === "loggedIn"
+                  ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
+                    <strong className={" underline  uppercase"}>
+                      subscribe
+                    </strong>
+                  </Link>
+                  : (
+                    <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
                       <strong className={" underline  uppercase"}>
-                        subscribe
+                        sign in
                       </strong>
                     </Link>
-                    : (
-                      <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
-                        <strong className={" underline  uppercase"}>
-                          sign in
-                        </strong>
-                      </Link>
-                    )}
-              </div>
+                  )}
+            </div>
+          }
+          {/* //todo return bk */}
+          {bookInHistory?.status === "reading" &&
+            <div className="">
+              <button
+                className={"flex gap-2 items-center pt-8 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                onClick={() => {
+                  bookReturnMutation.mutate({ rent_id: bookInHistory._id, returnDate: new Date(), token: user.info!.token })
+                }}>
+                <TbTruckReturn className={"size-5"} />
+                <strong className={" underline  uppercase"}>
+                  return book
+                </strong>
+              </button>
+            </div>
+          }
 
-            </>}
 
 
 

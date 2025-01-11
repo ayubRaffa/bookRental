@@ -52,7 +52,10 @@ export const updateUser = (oldData: user) => ({
   rentalsHistory(rental: RENTALS["client"]) {
     if (oldData.info?.rental_history.find((e) => e._id === rental._id))
       oldData.info.rental_history = oldData.info.rental_history.map(e => {
-        return e._id === rental._id ? rental : e
+        return e._id === rental._id ? {
+          ...e,
+          ...rental
+        } : e
       });
     else oldData.info?.rental_history.push(rental)
     return { ...oldData }

@@ -4,9 +4,12 @@ import { Link, useParams } from '@tanstack/react-router';
 import { BiLink } from 'react-icons/bi';
 // import { GenresApplied } from './FiltersApplied';
 
-export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, children, title = "", background }:
-  { noBorder?: boolean, back?: { book_id: string }, to?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: boolean, title?: string, children?: JSX.Element | JSX.Element[] }) {
-  const [Wrap, setWrap] = useState(!!window.sessionStorage.getItem(title) || wrapped)
+export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, children, title, background }:
+  { noBorder?: boolean, back?: { book_id: string }, to?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: boolean, title: string, children?: JSX.Element | JSX.Element[] }) {
+  const [Wrap, setWrap] = useState(() => {
+    const c = window.sessionStorage.getItem(title)
+    return c == undefined ? wrapped : !!c
+  })
   useEffect(() => {
     window.sessionStorage.setItem(title, Wrap ? " " : "")
   }, [Wrap, title])
@@ -39,14 +42,14 @@ export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, chi
             if (!noWrap) setWrap(true)
           }}
           className={` ${noWrap ? '' : 'underline'} titleBtn flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-0 translate-x-1/2 bg-inherit px-4 py-2`}>
-          <div className={`${title ? "[&>svg]:size-5" : "[&>svg]:size-14"}`}>{icon}</div>
+          <div className={"[&>svg]:size-5"}>{icon}</div>
           <small className='whitespace-pre capitalize'>{title}</small>
           <TfiAngleDown className={`size-3 ${noWrap ? 'hidden' : ''}`} />
         </button>
         : <Link
           className={` ${noWrap ? '' : 'underline'} titleBtn flex gap-2 items-center absolute rounded-md -translate-y-1/2 right-1/2 top-0 translate-x-1/2 bg-inherit px-4 py-2`}
           to={'/book/$book_id'} params={{ book_id: back.book_id }}>
-          <div className={`${title ? "[&>svg]:size-5" : "[&>svg]:size-14"}`}>{icon}</div>
+          <div className={"[&>svg]:size-5"}>{icon}</div>
           <small className='whitespace-pre capitalize'>{title}</small>
           <TfiAngleDown className={`size-3 ${noWrap ? 'hidden' : ''}`} />
         </Link>
