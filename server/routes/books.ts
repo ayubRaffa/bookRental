@@ -18,6 +18,8 @@ export const books = new Hono()
   .post("/filters", zValidator("json", searchParamsObjectSchema), async (c) => {
     const query = c.req.valid("json")
     const { results, remains } = await db.resources.filter(query)
+    const nextPage = remains ? ((query.PageNum || 1) + 1) : undefined
+    console.log("🚀 ~ .post ~ nextPage:", nextPage)
     return c.json({
       results,
       nextPage: remains ? ((query.PageNum || 1) + 1) : undefined

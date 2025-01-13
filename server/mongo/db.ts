@@ -90,7 +90,8 @@ export default {
     },
     filter: async (query: PARAMS["filtersQuery"], limit = 10) => {
       let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
-      const skip = (limit + 1) * (PageNum - 1)
+      const skip = (limit) * (PageNum - 1)
+      console.log("🚀 ~ filter: ~ skip:", skip)
 
       const sortBPipeline =
         sortBy === "most reviewed"
@@ -193,6 +194,7 @@ export default {
 
       const remains = !!(results.length > limit)
       if (remains) { results.length = limit; }
+      console.log("🚀 ~ filter: ~ remains:", remains)
       return { results, remains }
 
 
@@ -763,6 +765,17 @@ export default {
 
 
   rentals: {
+    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id }: { _id?: string }, project: D) => {
+      const projectValue: Partial<Record<T, 1>> = {}
+      project.forEach(e => { projectValue[e] = 1 })
+      const [result] = await c.Users.find(
+        { "_id": new ObjectId(_id) }
+      ).project<RENTALS["coll"]>(projectValue).toArray()
+      if (!result) throw new HTTPException(404, { message: "$collation not found" })
+      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
+      return result
+
+    },
     add: async (newRent: Partial<RENTALS["coll"]>) => {
       const { insertedId } = await c.Rentals.insertOne(newRent)
       if (!insertedId) throw new HTTPException(500)

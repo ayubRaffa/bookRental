@@ -2,6 +2,7 @@ import { client, fetch } from "../hcClient";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { SERVER_ERROR, USER } from "../../../../types";
 import { useRouteContext } from "@tanstack/react-router";
+import { t } from "i18next";
 
 
 
@@ -96,8 +97,9 @@ export const bookRentFn = ({ token, book_id, swap = false }: { swap?: boolean, b
       }
     }
   ))
-export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate: string, swap?: boolean, copy_id?: string, token: string }) =>
-  fetch(async () => await client.api.auth.subscriber.rentals.return.$post({
+export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, copy_id?: string, token: string }) => {
+  if (!returnDate) throw new Error(t("pick a return date"))
+  return fetch(async () => await client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,
       copy_id,
@@ -111,5 +113,6 @@ export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false
       }
     }
   ))
+}
 
 

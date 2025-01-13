@@ -66,7 +66,7 @@ export const bookDetailsSchema = z.object({
 })
 const quotesSchema = z.object({
   webUrl: z.string().optional(),
-  totalCount: z.number()
+  totalCount: z.number().nullable()
 }).nullable();
 
 
@@ -90,7 +90,7 @@ export const ContributorSchema = z.object({
   profileImageUrl: z.string().nullable().optional(),
   legacyId: z.string().optional().nullable(),
   webUrl: z.string().optional(),
-  totalCount: z.number().optional()
+  totalCount: z.number().optional().nullable()
   // booksWritten_id: z.array(z.string())
 });
 

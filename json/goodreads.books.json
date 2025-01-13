@@ -1778,5 +1778,2112 @@
       "yo",
       "za"
     ]
+  },
+  {
+    "props": {
+      "pageProps": {
+        "params": {
+          "book_id": "35917837"
+        },
+        "jwtToken": null,
+        "dataSource": null,
+        "apolloState": {
+          "ROOT_QUERY": {
+            "__typename": "Query",
+            "getAdsTargeting({\"getAdsTargetingInput\":{\"contextual\":{}}})": {
+              "__typename": "AdsTargeting",
+              "behavioral": null,
+              "contextual": null
+            },
+            "getSiteHeaderBanner": {
+              "__typename": "SiteHeaderBanner",
+              "altText": "Join the 2025 Goodreads Reading Challenge",
+              "clickthroughUrl": "https://www.goodreads.com/readingchallenges?ref=rc_jan_25_ss",
+              "desktop1xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1734122011i/485.jpg",
+              "desktop2xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1734122016i/486.jpg",
+              "mobile1xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1734122022i/487.jpg",
+              "mobile2xPhoto": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1734122027i/488.jpg",
+              "siteStripColor": "#23606E"
+            },
+            "getBookByLegacyId({\"legacyId\":\"35917837\"})": {
+              "__ref": "Book:kca://book/amzn1.gr.book.v1.q0NWqRenb9AYF3SduTyV4Q"
+            },
+            "getPageBanner({\"getPageBannerInput\":{\"id\":\"kca://book/amzn1.gr.book.v1.q0NWqRenb9AYF3SduTyV4Q\",\"pageName\":\"book_show\"}})": {
+              "__typename": "PageBanner",
+              "type": null,
+              "message": null
+            },
+            "getReviews": {
+              "__typename": "BookReviewsConnection",
+              "totalCount": 399,
+              "edges": [
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.3MNWTJAYxIvj73IAi7NiHw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.kl0dT2J6qlTzJWEHjRmgEw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Gt0ebZquo_bjC1Y27GrcyA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Yi2Ae9xg3EI2HS39GJfTYg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TOwyfLd_rxKTjwTq9u5OxA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.POdciFQX0SXpbXjMQVTF4g"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.cApxRDH93VcNUCT-8WNiJg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.fohn7HKHWI45hIpWZ-W5Vg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.ZQtn3ma9JV9H67RhcxQYuQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WJHKaC5ebConUPc5hqA0kw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.KGaQEC0c2Gq6P_DYYNRB1w"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.g2bwsKYKLDk4xHNWpSPiKg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.dCsArvITvb4bZ9IRU3TueQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.05qnz4DKNNiDTIVsBeP09Q"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.YxWwSDIN8aqp1zrouStdgQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.e6nziLCs2nvVDkhoyGusnA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.9GpHWNtR2FV4EUl1DGdVQQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.JDsO7x3lhK6jyy4_2woKEA"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.li-ZWHaLK9OGWq4mpfGpPw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TXoLy8uA9KeLf4k5oBQa9g"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.-CyYDfERms_EagCHoWh1Cw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.b8ED-lVuNiRd5XHf2H2TbQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.OdhE_c0QZBulhkTa32t53g"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.N0tBM7D7PNLQBEbpnAOPZQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.8gjcSH4uqbaul4J6FWSMCg"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.IQ-xvkVw_PgOF8d72aALcw"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.f0NcvGF4va8cjB80m8W89Q"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.MR-GGjjK_hNdUdnpNwZSjQ"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.xaitvWhzVaE0n2VTHwkj5Q"
+                  }
+                },
+                {
+                  "__typename": "BookReviewsEdge",
+                  "node": {
+                    "__ref": "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.GjYdrvSPdiXTOwU7M9hVbQ"
+                  }
+                }
+              ],
+              "pageInfo": {
+                "__typename": "PageInfo",
+                "prevPageToken": "MTA1MDEsMTUwMTk0NDU4MjY0OQ",
+                "nextPageToken": "NjAxLDE1MDc1ODU4NDA1ODY"
+              }
+            }
+          },
+          "User:30964850": {
+            "id": 30964850,
+            "__typename": "User",
+            "legacyId": 30964850,
+            "viewerRelationshipStatus": null,
+            "followersCount": 15632,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1556080037i/30964850._UY200_CR1,0,200,200_.jpg",
+            "isAuthor": true,
+            "textReviewsCount": 15,
+            "name": "Osamah Almuslim",
+            "webUrl": "https://www.goodreads.com/user/show/30964850-osamah-almuslim",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.RsEXh9qFpncM8DugcAoysw"
+            }
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.RsEXh9qFpncM8DugcAoysw": {
+            "id": "kca://author/amzn1.gr.author.v1.RsEXh9qFpncM8DugcAoysw",
+            "__typename": "Contributor",
+            "legacyId": 13277862,
+            "name": "Osamah M. Al Muslim - أسامة المسلم",
+            "description": "الاسم : أسامة بن محمد سعد المسلم\u003cbr /\u003e\u003cbr /\u003eمكان الميلاد : الأحساء ١٩٧٧م / ١٣٩٧هـ\u003cbr /\u003e\u003cbr /\u003eالحالة العلمية : بكالوريوس لغة إنجليزية عام ١٩٩٨هـ من جامعة الملك فيصل في الأحساء .\u003cbr /\u003e\u003cbr /\u003eالحالة المهنية : محاضر في اللغة الإنجليزية في الكلية التقنية بالأحساء .\u003cbr /\u003e.\u003cbr /\u003eالمسيرة الثقافية والنشاطات :\u003cbr /\u003eالمشاركة في عدد من المحافل الثقافية العربية والأجنبية ، فقد شارك في جميع معارض الكتاب في دول الخليج ومصر وبشكل دوري سنوي\u003cbr /\u003e•\tتمت استضافته في الأسبوع الثقافي العربي بمدرسة المعلمين العليا في باريس كأول مثقف سعودي يتم استضافته في هذا المحفل الثقافي\u003cbr /\u003e•\tوكذلك المشاركة في عدد من الندوات الثقافية في أبو ظبي والشارقة وجدة والنادي الأدبي في المنطقة الشرقية .\u003cbr /\u003e•\tالمشاركة في لقاءات تلفزيونية عدة على تلفزيون MBC وقناة الشارقة وقناة الوسطى وقناة الغد .\u003cbr /\u003e•\tإقامة عدة دورات تدريبية في مجال الرواية في المملكة العربية السعودية ودولة الإمارات العربية المتحدة .\u003cbr /\u003e•\tتمت الاستضافة من هيئة الصحة بدبي لإقامة ندوة ثقافية لعامين متتاليين .\u003cbr /\u003e•\tتمت الاستضافة من قبل السفارة السعودية في الكويت في عام ٢٠١٦\u003cbr /\u003e•\tتمت الاستضافة من قبل الملحقية الثقافية السعودية في دبي لإقامة محاضرة بعنوان ( الرواية والطابع الفنتازي التاريخي والخيال العلمي )ضمن فعاليات الملحقية في معرض الشارقة الدولي للكتاب ٢٠١٨\u003cbr /\u003e•\tتمت الاستضافة بشكل رسمي من قبل معرض الشارقة الدولي للكتاب ٢٠١٨ لإقامة ندوة مشتركة مع الكاتب المصري أحمد مراد والكاتب الكويتي عبد الوهاب الرفاعي بعنوان ( السحر والكتابة )\u003cbr /\u003e•\tإقامة حفلات توقيع لتدشين الروايات الجديدة في عدد من مدن المملكة والخليج (الأحساء - الدمام - الرياض - جدة - مكة المكرمة - المدينة المنورة - الطائف - أبو ظبي - دبي - الشارقة - المنامة - المحرق - الكويت - مسقط ) شهدت إقبالاً كبيراً من القراء\u003cbr /\u003e•\tالمشاركة في ملتقى أقرأ الإثرائي في مركز الملك عبدالله الثقافي العالمي بمحاضرة بعنوان \"أدب الفنتازيا\" عام 2020\u003cbr /\u003e\u003cbr /\u003eالمؤلفات : وقد بلغت حتى الأن ستة عشر كتاباً :\u003cbr /\u003e•\tرواية (خوف) الجزء الأول صدر في 2015 ، والجزء الثاني(خوف ٢) صدر في 2018\u003cbr /\u003e•\tسلسلة(بساتين عربستان) صدر الجزء الأول في 2015 ، والجزء الثاني (عصبه الشياطين) صدر في 2016 ، والجزء الثالث (رياح هجر) صدر في 2016 ، والجزء الرابع ( العرجاء ) صدر في 2018\u003cbr /\u003e•\tملحمة البحور السبعة صدر الجزء الأول ( لج ) في 2017 ، ثم الجزء الثاني (ملكة الغرانيق صدر أيضاً في 2017 ، وصدر الجزء الثالث (ثورة الحور) في 2018 الجزء الرابع ( صراع الملكات ) في 2019\u003cbr /\u003e•\t‏(صخب الخسيف) مجموعة قصصية صدر الجزء الأول منها في 2016 ، والجزء الثاني (صخب الخسيف ٢ ) صدر في 2017 ، والجزء الثالث ( صخب الخسيف 3 ) في 2019\u003cbr /\u003e•\t‏رواية وهج البنفسج صدر في ( 2017 )\u003cbr /\u003e•\tوهناك مجموعة قصصية مشتركة مع الكاتب عبد الوهاب الرفاعي بعنوان ( مخطوطات مدفونة ) صدر في عام 2017\u003cbr /\u003e•\t ( الدوائر الخمس ) رواية رعب فنتازيا تقع أحداثها في منتصف الثمانينات\u003cbr /\u003e•\t(الساحرة الهجينة) وهي الجز الخامس من بساتين عربستان وقد صدرت في الربع الأخير من 2019\u003cbr /\u003e\u003cbr /\u003e-------------------------------------\u003cbr /\u003eOsamah M Almuslim\u003cbr /\u003eBiography\u003cbr /\u003e\u003cbr /\u003eOsama bin Mohammed Muslim was born in Al-Ahsa, Saudi Arabia on 5th March 1977. He studied English literature at King Faisal University in Al-Ahsa and graduated in 1998 and is now a lecturer at the Technical College in Al-Ahsa.\u003cbr /\u003e\u003cbr /\u003eHis first novel (Fear) was published in 2015 by the Arab Literature Center. It was an instant best seller.\u003cbr /\u003e He then wrote a trilogy Arabistan orchard, where the first part bears the name of the series and the second part as The League of Devils followed by the third instalment as Wind Hager. This trilogy also made the best seller list selling over 500,000 copies combined.\u003cbr /\u003e\u003cbr /\u003eAfter that, the author published a collection of stories called “The Noise of Khasif” for the House of Nova Publishing and Distribution of Kuwait and is ready to be developed into a book for the House of the Centre for Arabic Literature.\u003cbr /\u003e\u003cbr /\u003eIn 2017, he finished writing \"Luj - The Epic of the Seven Seas\" which immediately upon release became a popular revolution in the Arabic literature. Luj was launched at the Abu Dhabi International Book Fair 2017. In addition, the author of the Kuwaiti publishing house of Nova Distribution and Publishing published a joint story series entitled \"Inscribed Manuscripts\".\u003cbr /\u003e\u003cbr /\u003eIn November 2018, the author also published the first part of a new trio series to complement the series \"Arabist",
+            "isGrAuthor": true,
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 34
+            },
+            "profileImageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/authors/1556080043i/13277862._UY200_CR1,0,200,200_.jpg",
+            "webUrl": "https://www.goodreads.com/author/show/13277862.Osamah_M_Al_Muslim_",
+            "user": {
+              "__ref": "User:30964850"
+            },
+            "viewerIsFollowing": null,
+            "followers": {
+              "__typename": "ContributorFollowersConnection",
+              "totalCount": 15632
+            }
+          },
+          "Series:kca://series/amzn1.gr.series.v1.iRyhTIZC2hxfeqLoS5Ty5Q": {
+            "id": "kca://series/amzn1.gr.series.v1.iRyhTIZC2hxfeqLoS5Ty5Q",
+            "__typename": "Series",
+            "title": "ملحمة البحور السبعة",
+            "webUrl": "https://www.goodreads.com/series/242070"
+          },
+          "Book:kca://book/amzn1.gr.book.v1.q0NWqRenb9AYF3SduTyV4Q": {
+            "id": "kca://book/amzn1.gr.book.v1.q0NWqRenb9AYF3SduTyV4Q",
+            "__typename": "Book",
+            "legacyId": 35917837,
+            "webUrl": "https://www.goodreads.com/book/show/35917837",
+            "title": "ملكة الغرانيق",
+            "titleComplete": "ملكة الغرانيق (ملحمة البحور السبعة، 2#)",
+            "description": "الشر بذرة تُبذَر في النفوس منذ الولادة، وتبقى كامنة حتى تُسقى بماء الكره والحقد، لتنمو شجرة قبيحة ثمارها مرة وأشواكها أذًى لكل من يحاول الاقتراب.",
+            "description({\"stripped\":true})": "الشر بذرة تُبذَر في النفوس منذ الولادة، وتبقى كامنة حتى تُسقى بماء الكره والحقد، لتنمو شجرة قبيحة ثمارها مرة وأشواكها أذًى لكل من يحاول الاقتراب.",
+            "primaryContributorEdge": {
+              "__typename": "BookContributorEdge",
+              "node": {
+                "__ref": "Contributor:kca://author/amzn1.gr.author.v1.RsEXh9qFpncM8DugcAoysw"
+              },
+              "role": "Author"
+            },
+            "secondaryContributorEdges": [],
+            "imageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1501944430i/35917837.jpg",
+            "bookSeries": [
+              {
+                "__typename": "BookSeries",
+                "userPosition": "2",
+                "series": {
+                  "__ref": "Series:kca://series/amzn1.gr.series.v1.iRyhTIZC2hxfeqLoS5Ty5Q"
+                }
+              }
+            ],
+            "bookGenres": [
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Fantasy",
+                  "webUrl": "https://www.goodreads.com/genres/fantasy"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Novels",
+                  "webUrl": "https://www.goodreads.com/genres/novels"
+                }
+              },
+              {
+                "__typename": "BookGenre",
+                "genre": {
+                  "__typename": "Genre",
+                  "name": "Fiction",
+                  "webUrl": "https://www.goodreads.com/genres/fiction"
+                }
+              }
+            ],
+            "details": {
+              "__typename": "BookDetails",
+              "asin": "6038218971",
+              "format": "Paperback",
+              "numPages": 512,
+              "publicationTime": 1514793600000,
+              "publisher": "مركز الأدب العربي",
+              "isbn": "6038218971",
+              "isbn13": "9786038218976",
+              "language": {
+                "__typename": "Language",
+                "name": "Arabic"
+              }
+            },
+            "work": {
+              "__ref": "Work:kca://work/amzn1.gr.work.v1.RCEZpXDmLqp4fgMH8md8eQ"
+            },
+            "reviewEditUrl": "https://www.goodreads.com/review/edit/35917837",
+            "featureFlags": {
+              "__typename": "FeatureFlags",
+              "hideAds": false,
+              "noIndex": false,
+              "noReviews": false,
+              "noNewRatings": false,
+              "noNewTextReviews": false
+            },
+            "viewerShelving": null,
+            "links({})": {
+              "__typename": "BookLinks",
+              "primaryAffiliateLink": {
+                "__typename": "BookLink",
+                "name": "Amazon",
+                "url": "http://www.amazon.com/gp/product/6038218971/ref=x_gr_bb_amazon?ie=UTF8\u0026tag=x_gr_bb_amazon-20\u0026linkCode=as2\u0026camp=1789\u0026creative=9325\u0026creativeASIN=6038218971\u0026SubscriptionId=1MGPYB6YW3HWK55XCGG2",
+                "ref": "x_gr_bb_amazon"
+              },
+              "secondaryAffiliateLinks": [
+                {
+                  "__typename": "BookLink",
+                  "name": "Audible",
+                  "url": "https://www.amazon.com/s?k=%D9%85%D9%84%D9%83%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A7%D9%86%D9%8A%D9%82\u0026i=audible\u0026ref=x_gr_w_bb_audible-20\u0026tag=x_gr_w_bb_audible-20",
+                  "ref": "x_gr_bb_amazon"
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Barnes \u0026 Noble",
+                  "url": "https://www.barnesandnoble.com/w/?ean=9786038218976",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "AbeBooks",
+                  "url": "http://affiliates.abebooks.com/c/64613/77416/2029?u=http%3A%2F%2Fwww.abebooks.com%2Fservlet%2FSearchResults%3Fisbn%3D6038218971",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Kobo",
+                  "url": "https://click.linksynergy.com/fs-bin/click?id=GwEz7vxblVU\u0026subid=\u0026offerid=361251.1\u0026type=10\u0026tmpid=9309\u0026u1=x_gr_w_bb\u0026RD_PARM1=https%3A%2F%2Fwww.kobo.com%2Fus%2Fen%2Fsearch%3FQuery%3D%D9%85%D9%84%D9%83%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A7%D9%86%D9%8A%D9%82",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Apple Books",
+                  "url": "https://geo.itunes.apple.com/us/book/isbn9786038218976?at=11lvdC\u0026mt=11\u0026ls=1",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Google Play",
+                  "url": "https://play.google.com/store/search?q=9786038218976\u0026c=books\u0026PCamrefID=bookpage\u0026PAffiliateID=10lHMS",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Alibris",
+                  "url": "http://click.linksynergy.com/fs-bin/click?id=GwEz7vxblVU\u0026subid=\u0026offerid=189673.1\u0026type=10\u0026tmpid=939\u0026\u0026u1=x_gr_w_bb\u0026RD_PARM1=http%3A%2F%2Fwww.alibris.com%2Fbooksearch%3Fkeyword%3D6038218971",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Indigo",
+                  "url": "https://www.chapters.indigo.ca/en-ca/home/search/?keywords=9786038218976",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Better World Books",
+                  "url": "http://www.tkqlhce.com/ob117vpyvpxCFFFKMHLCEDHLGHKECEFMIGDFFHJDDD?url=http%3A%2F%2Fwww.betterworldbooks.com%2F%D9%85%D9%84%D9%83%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A7%D9%86%D9%8A%D9%82-H0.aspx%3FSearchTerm%3D6038218971",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "IndieBound",
+                  "url": "https://www.indiebound.org/book/9786038218976",
+                  "ref": null
+                },
+                {
+                  "__typename": "BookLink",
+                  "name": "Thriftbooks",
+                  "url": "https://prf.hn/click/camref:1101ljNE7/pubref:6038218971/destination:https://www.thriftbooks.com/browse/?b.search=6038218971",
+                  "ref": null
+                }
+              ],
+              "libraryLinks": [
+                {
+                  "__typename": "BookLink",
+                  "name": "Libraries",
+                  "url": "http://www.worldcat.org/isbn/6038218971?loc=",
+                  "ref": null
+                }
+              ],
+              "overflowPageUrl": "https://www.goodreads.com/book/35917837/get_a_copy",
+              "seriesLink": null
+            }
+          },
+          "Work:kca://work/amzn1.gr.work.v1.RCEZpXDmLqp4fgMH8md8eQ": {
+            "id": "kca://work/amzn1.gr.work.v1.RCEZpXDmLqp4fgMH8md8eQ",
+            "__typename": "Work",
+            "legacyId": 57448170,
+            "bestBook": {
+              "__ref": "Book:kca://book/amzn1.gr.book.v1.q0NWqRenb9AYF3SduTyV4Q"
+            },
+            "choiceAwards": [],
+            "details": {
+              "__typename": "WorkDetails",
+              "webUrl": "https://www.goodreads.com/work/57448170-2",
+              "shelvesUrl": "https://www.goodreads.com/work/shelves/57448170-2",
+              "publicationTime": 1501916400000,
+              "originalTitle": "ملكة الغرانيق (ملحمة البحور السبعة، 2#)",
+              "awardsWon": [],
+              "places": [],
+              "characters": []
+            },
+            "stats": {
+              "__typename": "BookOrWorkStats",
+              "averageRating": 4.29,
+              "ratingsCount": 5519,
+              "ratingsCountDist": [
+                100,
+                205,
+                708,
+                1466,
+                3040
+              ],
+              "textReviewsCount": 399,
+              "textReviewsLanguageCounts": [
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 357,
+                  "isoLanguageCode": "ar"
+                },
+                {
+                  "__typename": "TextReviewLanguageCount",
+                  "count": 24,
+                  "isoLanguageCode": "en"
+                }
+              ]
+            },
+            "quotes({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceQuotesConnection",
+              "webUrl": "https://www.goodreads.com/work/quotes/57448170",
+              "totalCount": 1
+            },
+            "questions({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceQuestionsConnection",
+              "totalCount": 0,
+              "webUrl": "https://www.goodreads.com/book/35917837/questions"
+            },
+            "topics({\"pagination\":{\"limit\":1}})": {
+              "__typename": "ResourceTopicsConnection",
+              "webUrl": "https://www.goodreads.com/topic/list_book/35917837",
+              "totalCount": 0
+            },
+            "viewerShelvings": null,
+            "viewerShelvingsUrl": "/review/user_works/57448170",
+            "featuredKNH": {
+              "__typename": "FeaturedKNHCollectionConnection",
+              "totalCount": 0,
+              "edges": []
+            },
+            "giveaways": null,
+            "editions": {
+              "__typename": "BooksConnection",
+              "webUrl": "https://www.goodreads.com/work/editions/57448170"
+            }
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.3MNWTJAYxIvj73IAi7NiHw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.3MNWTJAYxIvj73IAi7NiHw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:30964850"
+            },
+            "recommendFor": null,
+            "updatedAt": 1736616703987,
+            "createdAt": 1501944582649,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1501944582649,
+            "text": "الجزء الثاني من ملحمة البحور السبعة .. ملكة الغرانيق",
+            "rating": 0,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/30964850?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "author-of",
+                    "webUrl": "https://www.goodreads.com/review/list/30964850?shelf=author-of"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2083133158"
+            },
+            "likeCount": 103,
+            "viewerHasLiked": null,
+            "commentCount": 26
+          },
+          "User:5911504": {
+            "id": 5911504,
+            "__typename": "User",
+            "legacyId": 5911504,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1714747316i/5911504._UY200_CR3,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 2280,
+            "viewerRelationshipStatus": null,
+            "name": "Dana Al-Basha |  دانة الباشا",
+            "webUrl": "https://www.goodreads.com/user/show/5911504-dana-al-basha",
+            "contributor": null,
+            "followersCount": 936
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.kl0dT2J6qlTzJWEHjRmgEw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.kl0dT2J6qlTzJWEHjRmgEw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:5911504"
+            },
+            "recommendFor": null,
+            "updatedAt": 1729944204914,
+            "createdAt": 1503917898000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1721053701235,
+            "text": "[December 12, 2017] الغلاف الأول أجمل بكتير من الغلاف الثاني وهذا الكتاب كتير سعره أغلى مع أنه نوعية الورق للكتاب الاول اجمل... على العموم تشوقي للكتاب ومعرفة أحداث القصة جعلاني أبتاع الكتاب بسرعة. لا أعرف كيف سأصبر للوصول إلى ثورة الحور!\u003cbr\u003e[January 31, 2018] الأحداث الأخيرة بالجزء الأول تصاعدت جداً وأوصلتنا للمشهد الأخير الذي بدأ فيه هذا الكتاب. بعض الكتب تأخذك بعيداً عن أرض الواقع على متن سفن قراصنة وجزر غير مأهولة وأعماق البحار وأسرار العروش... متشوقة لصدور كتاب ثورة الحور قريباً في الأسواق. أجاب الكتاب الثاني عن الكثير من تساؤلاتي من الكتاب الأول ولكن ليس جميعها... أحببت التطور في الاحداث والتغيير في مجرى القصة والشخصيات وكيف جمعت جميع القصص من بداية القصة للان لتندمج مع مجرى القصة المؤدي للكتاب الثالث.\u003cbr\u003e\u003cbr\u003e\u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1513756789i/24718306._SY540_.jpg\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e\u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1515079341i/24831053._SY540_.jpg\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e\u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1515079341i/24831052._SY540_.jpg\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e\u003cimg src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1515079341i/24831051._SY540_.jpg\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e\u003cbr\u003e[December 4, 2023] إعادة قراءة\u003cbr\u003e[January 4, 2024]\u003cbr\u003e\u003cb\u003eتلخيص كامل لملكة الغرانيق مع حرق\u003c/b\u003e\u003cbr\u003eتلخيص ملكة الغرانيق\u003cbr\u003eفتاة عارية اصطتدها ربان سفينة الماسة الزرقاء. تثير فضولهم. كوفان لا ينوي تركها وطيسل يصدقها بينما. وبينما هي نائمة في الغرفة وهم يتناقشون بمصيرها وقصتها الغريبة التي روتها لهم يغزوا القراصنة سفينتهم بقيادة القبطان خرمان الذي لا تهمه سفينة صيد أسماك. يقرر القراصنة اغتصاب لج عندما يكتشفون وجودها ولكنها تقتات عليهم وتقتلهم جميعهم ��تصعق الصيادين الأربعة بالذات كوفان الذي ليجدها مغطاة بدمائهم.\u003cbr\u003eنعود بالزمن الى الوراء لقصة الملك عقيق وكيف تزوج ام لج. تأتي اربع حوريات كعرائس للملك تختار طيمة لؤلؤان لانها تتصرف كملكة تكون برفقتها اختها الصغيرة درة التي يحبها الملك عقيق جدا لجرأتها فيقرر أن لؤلؤوان ستكون زوجته وسيسمح لاختها بالبقاء معها. تكون فترة الزواج سنة حتى تحمل الملكة. الملكة السابقة تطلقت عندما لم تحمل وأعلنت طيمة وزيرة الملك ذلك رغم حب الملك الشديد لها. كان قصره في جبل الجير وكان فخما جدا عكس حياة باقي شعب الحور البدائية. تحمل لؤلؤان ويتم إخفاء الحمل حتى تلد لان الغرانيق يطمعون بالحكم ولا يريدون للملك ان يحصل على وريث. يكتشف مارج ان الملكة السابقة كانت حامل وولدت ووريث وصار لها مملكة في البحر الأخضر. فتخاف ان خطأها سيقضي ليس عليها فقط بل على كل نسلها. فتقرر قتل مولود لؤلؤان ودعم ابن سلسبيل ضد الملك العقيق لتحفظ قومها من سخطه لو عرف الحقيقة. وبهذا يكون سايدن هو الوريث البكر لملك البحور السبعة.",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "كتب-عربية",
+                    "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=%D9%83%D8%AA%D8%A8-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "own",
+                    "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=own"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "favorites",
+                    "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=favorites"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "signed-copies",
+                    "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=signed-copies"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "kuwait",
+                    "webUrl": "https://www.goodreads.com/review/list/5911504?shelf=kuwait"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2106266468"
+            },
+            "likeCount": 82,
+            "viewerHasLiked": null,
+            "commentCount": 16
+          },
+          "User:33084081": {
+            "id": 33084081,
+            "__typename": "User",
+            "legacyId": 33084081,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1498723610i/33084081._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 51,
+            "viewerRelationshipStatus": null,
+            "name": "Sarah Bahowerth",
+            "webUrl": "https://www.goodreads.com/user/show/33084081-sarah-bahowerth",
+            "contributor": null,
+            "followersCount": 13
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Gt0ebZquo_bjC1Y27GrcyA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.Gt0ebZquo_bjC1Y27GrcyA",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:33084081"
+            },
+            "recommendFor": null,
+            "updatedAt": 1732682478890,
+            "createdAt": 1505395229052,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505395447373,
+            "text": "انتهيت منها بعد ١٠ ساعات تقريبا متواصلة في القراءة \u003cbr /\u003eاجلس مطولا في بعض الصفحات لأتمكن من الاستمتاع في كل لحظة وتخيل كل الاحداث اما الدموية او الحزينة\u003cbr /\u003eأن كنتم ستسألوني هل اعجبتك ؟\u003cbr /\u003eاجابتي :وهل من كتاب قد كتبه اسامة المسلم ولم اعجب به \u003cbr /\u003eواعتقد اغلب من قرأت الكثير من رواياته سيفهم شعوري\u003cbr /\u003e",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/33084081?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2122145155"
+            },
+            "likeCount": 53,
+            "viewerHasLiked": null,
+            "commentCount": 6
+          },
+          "User:56203546": {
+            "id": 56203546,
+            "__typename": "User",
+            "legacyId": 56203546,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1613156241i/56203546._UY200_CR50,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 515,
+            "viewerRelationshipStatus": null,
+            "name": "Nour Allam",
+            "webUrl": "https://www.goodreads.com/user/show/56203546-nour-allam",
+            "contributor": null,
+            "followersCount": 224
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.Yi2Ae9xg3EI2HS39GJfTYg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.Yi2Ae9xg3EI2HS39GJfTYg",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:56203546"
+            },
+            "recommendFor": null,
+            "updatedAt": 1630504511374,
+            "createdAt": 1525540816083,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1525540872098,
+            "text": "كتابي ال (55) لعام 2018.\u003cbr /\u003e\u003cbr /\u003e\"الشرّ بذرة تُبذر في النفوس منذ الولادة، وتبقى كامنة حتى تُسقى بماء الكره والحقد، لتنمو شجرة قبيحة ثمارها مُرّة وأشواكها أذى لكل من يحاول الاقتراب منها.\"\u003cbr /\u003e\u003cbr /\u003eفي هذا الجزء، تخرج \"لج\" إلى السطح لتلتقي بالبشريين، لكن طبيعتها الدمويّة تغلبها وتتحوّل إلى سفاحة وقاتلة... تعود \"لج\" إلى البحر بمظهر جديد وشرّ لا مثيل له، فما هو مستقبلها؟ وهل ستستطيع العودة إلى طبيعتها المسالمة؟\u003cbr /\u003e\u003cbr /\u003eالتقييم:\u003cbr /\u003e🌟🌟🌟 3نجوم.",
+            "rating": 3,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/56203546?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "2018",
+                    "webUrl": "https://www.goodreads.com/review/list/56203546?shelf=2018"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "pdf",
+                    "webUrl": "https://www.goodreads.com/review/list/56203546?shelf=pdf"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2382693596"
+            },
+            "likeCount": 25,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:22979218": {
+            "id": 22979218,
+            "__typename": "User",
+            "legacyId": 22979218,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1702445658i/22979218._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 494,
+            "viewerRelationshipStatus": null,
+            "name": "Hussain Hamadi",
+            "webUrl": "https://www.goodreads.com/user/show/22979218-hussain-hamadi",
+            "contributor": null,
+            "followersCount": 734
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TOwyfLd_rxKTjwTq9u5OxA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.TOwyfLd_rxKTjwTq9u5OxA",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:22979218"
+            },
+            "recommendFor": null,
+            "updatedAt": 1716060471926,
+            "createdAt": 1531664190883,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1531664241646,
+            "text": "مراجعة وتقييم كتاب 📕\u003cbr /\u003e•\u003cbr /\u003eاسم الكتاب : #ملكة_الغرانيق( ملحمة البحور السبعة #2)\u003cbr /\u003eاسم المؤلف : #أسامة_المسلم\u003cbr /\u003eدار النشر: #مركز_الأدب_العربي_للنشر_والتوزيع\u003cbr /\u003eنوع الكتاب : #رواية_خيال #مغامرة_وتشويق\u003cbr /\u003eعدد صفحات الكتاب : 512 صفحة \u003cbr /\u003eتقييم ال Goodreads : \u003cbr /\u003e4.49\u003cbr /\u003eنوع القراءة : ورقي 📖\u003cbr /\u003e•\u003cbr /\u003e📌 ملخص الكتاب :-..\u003cbr /\u003e•\u003cbr /\u003eفي رحلتها التي رحلتها مع القريدس \"ناسك\" للعنصر الرابع، تقع لُجّ في شباك صيد وبينما تُسحب للأعلى يخبرها ناسك بأن تتناول محتوى الزجاجة التي تحوي العناصر الثلاثة للمخلوط !! فيتم سحبها لمتن السفينة ولكنها لم تَعُد بهيئتها السابقة فقد أصبحت إنسانة ولها ساقين بدلاً من ذيلها !! \u003cbr /\u003e•\u003cbr /\u003eكيف استقبل طاقم السّفية لُجّ وكيف تعامل قبطان السفينة (كوفان) وبحارته مع لُجّ؟! هل وثقت بهم ووثقوا بها؟! وما الذي حصل لهم عندما اعترضهم قراصنة البحر وما الذي حدث بعد ذلك؟! \u003cbr /\u003e•\u003cbr /\u003e🤔 أسئلة عن الرواية👇🏻👇🏻.\u003cbr /\u003e•\u003cbr /\u003eهل ستتمكن لُجّ من استرجاع هيئتها السابقة؟! ما الذي حدث لـ ( طيسل) شقيق القبطان (كوفان)؟! هل ستعثر لُجّ على (ناسك) مجدداً وكيف؟! ما سر جزيرة (يوكاي) وما حكاية الفتاة (بشلون) وكيف سيجدها القبطان (كوفان)؟! هل ستتمسك لُجّ برغبة الإنتقام من (أمفرتيت)؟! ومن هو الحور (سايدن)؟! ولماذا يريد الاقتصاص من (أمفرتيت)؟! وكيف ستنتهي الرواية؟! هذا ما اتركه لك عزيزي / عزيزتي القارئة للتعرف عليه من خلال قراءة الرواية.\u003cbr /\u003e•\u003cbr /\u003e🖊 التقييم :-.\u003cbr /\u003e•\u003cbr /\u003eتعمدت في هذا الجزء عدم حرق الأحداث وإعطاء تلخيص يمكن قراءته سواء ممن قراء الجزء الاول والثاني وأتمنى أن أكون قد وفقت في ذلك.\u003cbr /\u003e•\u003cbr /\u003e أحداث الرواية تأخذ جانباً جديداً ومشوقاً وتكشف ايضاً أسراراً جديدة لم تكن كما كانت في الجزء الأول وتجعلك تنتظر بشغف كبيراً الجزء الأخير من هذه الثلاثية الرائعة. وحتماً وبكل سعادة ودون أدنى تردد أمنحها ⭐️⭐️⭐️⭐️⭐️ نجوم وبكل سعادة.\u003cbr /\u003e•\u003cbr /\u003e📊 سؤال للقراء : \u003cbr /\u003e•\u003cbr /\u003eهل قرأت هذا الكتاب من قبل؟! إن كنت قد قراته فهل اعجبك ام لا ولماذا؟! هل قرأت كتاب آخر مشابه له؟! شاركنا برأيك 😊.\u003cbr /\u003e•\u003cbr /\u003e⚠️ ملاحظة: تقييمي للكتاب هو رأئي الشخصي وليس ذم او إساءة تجاه [ الكاتب / دار النشر ] 😊. [ أقبل الاختلاف عنك ، ولكن اختلافي عنك لا يعني اختلافي معك ].\u003cbr /\u003e•\u003cbr /\u003e•\u003cbr /\u003e#مراجعة_وتقييم #تحدي_القراءة_للعام_2018 #الكتاب_رقم_66 #قناة_مع_كتاب .\u003cbr /\u003e.\u003cbr /\u003e\u003cbr /\u003eلمشاهدة الفيديو المصاحب للتقييم 👇🏻\u003cbr /\u003e\u003cbr /\u003e\u003ca target=\"_blank\" rel=\"noopener nofollow\" href=\"https://instagram.com/p/BlQU_TOHQxd/\"\u003ehttps://instagram.com/p/BlQU_TOHQxd/\u003c/a\u003e",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/22979218?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2119978359"
+            },
+            "likeCount": 24,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:71489667": {
+            "id": 71489667,
+            "__typename": "User",
+            "legacyId": 71489667,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1690576808i/71489667._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 37,
+            "viewerRelationshipStatus": null,
+            "name": "Latifa ✨",
+            "webUrl": "https://www.goodreads.com/user/show/71489667-latifa",
+            "contributor": null,
+            "followersCount": 48
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.POdciFQX0SXpbXjMQVTF4g": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.POdciFQX0SXpbXjMQVTF4g",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:71489667"
+            },
+            "recommendFor": null,
+            "updatedAt": 1637072954565,
+            "createdAt": 1513107832893,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1534419575308,
+            "text": "في انتظار الجزء الثالث 😢❤️\u003cbr /\u003e#ثورة_الحور 🌊",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/71489667?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2210312431"
+            },
+            "likeCount": 20,
+            "viewerHasLiked": null,
+            "commentCount": 1
+          },
+          "User:47868788": {
+            "id": 47868788,
+            "__typename": "User",
+            "legacyId": 47868788,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1516620218i/47868788._UY200_CR40,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 150,
+            "viewerRelationshipStatus": null,
+            "name": "Shaikhah",
+            "webUrl": "https://www.goodreads.com/user/show/47868788-shaikhah",
+            "contributor": null,
+            "followersCount": 38
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.cApxRDH93VcNUCT-8WNiJg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.cApxRDH93VcNUCT-8WNiJg",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:47868788"
+            },
+            "recommendFor": null,
+            "updatedAt": 1646500119110,
+            "createdAt": 1506425523800,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1506425699079,
+            "text": "انتهيت \u003cbr /\u003e\u003cbr /\u003eبس متى هينزل الجزء الثالث...ما عندي صبر :(\u003cbr /\u003e\u003cbr /\u003eالقصة جميلة جدا وروعة.. بس كيف درة فجاة وافقت على كلام الثعبان ....ما مستسيغة الموضوع",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/47868788?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2106180180"
+            },
+            "likeCount": 14,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:92311859": {
+            "id": 92311859,
+            "__typename": "User",
+            "legacyId": 92311859,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1702661487i/92311859._UY200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 77,
+            "viewerRelationshipStatus": null,
+            "name": "Alaa Jnied",
+            "webUrl": "https://www.goodreads.com/user/show/92311859-alaa-jnied",
+            "contributor": null,
+            "followersCount": 64
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.fohn7HKHWI45hIpWZ-W5Vg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.fohn7HKHWI45hIpWZ-W5Vg",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:92311859"
+            },
+            "recommendFor": null,
+            "updatedAt": 1724186204625,
+            "createdAt": 1565555723694,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1625679491270,
+            "text": "تستمر الإثارة والتشويق في الجزء الثاني من هذه الملحمة الأسطورية!\u003cbr /\u003e\u003cbr /\u003eالأسلوب جميل كسابقتها واللغة متمكنة والسرد والوصف والربط بين الأحداث متقن للغاية\u003cbr /\u003e\u003cbr /\u003eنهاية هذا الجزء مشوقة وتعد بالكثير.. وأتمنى من كل قلبي أن تستمر السلسلة على هذا النحو والمستوى 💙💙",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "2019-booklist",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=2019-booklist"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "book-series",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=book-series"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "favorite-books",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=favorite-books"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "my-library",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=my-library"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "2021-booklist",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=2021-booklist"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "re-read",
+                    "webUrl": "https://www.goodreads.com/review/list/92311859?shelf=re-read"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2900067760"
+            },
+            "likeCount": 15,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:56257862": {
+            "id": 56257862,
+            "__typename": "User",
+            "legacyId": 56257862,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1606424119i/56257862._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 1596,
+            "viewerRelationshipStatus": null,
+            "name": "الزهراء الصلاحي",
+            "webUrl": "https://www.goodreads.com/user/show/56257862",
+            "contributor": null,
+            "followersCount": 623
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.ZQtn3ma9JV9H67RhcxQYuQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.ZQtn3ma9JV9H67RhcxQYuQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:56257862"
+            },
+            "recommendFor": null,
+            "updatedAt": 1711188575846,
+            "createdAt": 1633469359176,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1633469501675,
+            "text": "نتعب ونكتئب وندور على حاجة تخرجنا من المود فنختار نكمل ملحمة البحور السبعة ونشوف لج وصلت لفين فنخلص الرواية في نفس اليوم بالرغم من كبر حجمها وعنينا اللي خلاص اتقتلت 😂\u003cbr /\u003e\u003cbr /\u003eأحب خيال أسامة المسلم وأستمتع كثيراً بتجاربي معه ❤\u003cbr /\u003e\u003cbr /\u003eتمت\u003cbr /\u003e٥ أكتوبر ٢٠٢١",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "مكتبتي-الإلكترونية",
+                    "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "أدب",
+                    "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=%D8%A3%D8%AF%D8%A8"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "روايات",
+                    "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "كتب-اليوم-الواحد",
+                    "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF"
+                  }
+                },
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "كتب-عربية",
+                    "webUrl": "https://www.goodreads.com/review/list/56257862?shelf=%D9%83%D8%AA%D8%A8-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/4273836106"
+            },
+            "likeCount": 14,
+            "viewerHasLiked": null,
+            "commentCount": 1
+          },
+          "User:57126037": {
+            "id": 57126037,
+            "__typename": "User",
+            "legacyId": 57126037,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1466941192i/57126037._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 19,
+            "viewerRelationshipStatus": null,
+            "name": "Zainab Alhubail",
+            "webUrl": "https://www.goodreads.com/user/show/57126037-zainab-alhubail",
+            "contributor": null,
+            "followersCount": 2
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.WJHKaC5ebConUPc5hqA0kw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.WJHKaC5ebConUPc5hqA0kw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:57126037"
+            },
+            "recommendFor": null,
+            "updatedAt": 1736780349358,
+            "createdAt": 1547129678632,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1547130033142,
+            "text": "” لم يصر الجميع على الانتقاص من قدرة السلطعونات \" 🦀 😂 ❤️\u003cbr /\u003e",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/57126037?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "five-stars",
+                    "webUrl": "https://www.goodreads.com/review/list/57126037?shelf=five-stars"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2396118878"
+            },
+            "likeCount": 14,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:55334362": {
+            "id": 55334362,
+            "__typename": "User",
+            "legacyId": 55334362,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1706171612i/55334362._UY200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 227,
+            "viewerRelationshipStatus": null,
+            "name": "Shaikha",
+            "webUrl": "https://www.goodreads.com/user/show/55334362-shaikha",
+            "contributor": null,
+            "followersCount": 148
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.KGaQEC0c2Gq6P_DYYNRB1w": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.KGaQEC0c2Gq6P_DYYNRB1w",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:55334362"
+            },
+            "recommendFor": null,
+            "updatedAt": 1568063050646,
+            "createdAt": 1510937699722,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1510937958518,
+            "text": "DAYUM, what a THRILLING journey that I didn’t want to end! 🖤\u003cbr\u003e\u003cbr\u003e\u003cimg src=\"https://images.gr-assets.com/hostedimages/1510937724ra/24470021.gif\" class=\"gr-hostedUserImg\" loading=\"lazy\"\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003eI never thought I’d enjoy anything more than I enjoyed “\u003cb\u003eلُج\u003c/b\u003e”, but boy was I wrong! 😍\u003cbr\u003eThings got darker and a lot more intense, everything was finally unfolding and making much more sense. \u003cbr\u003eDespite the fact that the ending is a MAJOR cliffhanger, I’m just SO, VERY GLAD that this series is not ending anytime soon and there will be a third book by 2018. 💃🏻\u003cbr\u003eOsamah is officially one of my favorite Arabic writers because his books are basically FLAWLESS, forever grateful for his existence. 🙏🏼",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/55334362?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2106264930"
+            },
+            "likeCount": 13,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:63850005": {
+            "id": 63850005,
+            "__typename": "User",
+            "legacyId": 63850005,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1484391046i/63850005._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 2,
+            "viewerRelationshipStatus": null,
+            "name": "Ghalia Alhallawi ",
+            "webUrl": "https://www.goodreads.com/user/show/63850005-ghalia-alhallawi",
+            "contributor": null,
+            "followersCount": 1
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.g2bwsKYKLDk4xHNWpSPiKg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.g2bwsKYKLDk4xHNWpSPiKg",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:63850005"
+            },
+            "recommendFor": null,
+            "updatedAt": 1626657898006,
+            "createdAt": 1506090099953,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1512409974074,
+            "text": "\"لن تجد الحكمة إلا في الماضي لأن المستقبل مهما كان جميلاً سيبقى طفل حديث الولادة..\" -كوفان\u003cbr /\u003e\"ليس من العيب أن نخطئ ونتعلم العيب كل العيب أن نستمر في الخطأ حتى نهلك..\" -ناسك\u003cbr /\u003e\"من يرى القبح في كل شيء فهو لا يرى سوى نفسه..\" -جريث\u003cbr /\u003e\"لا يظهر جمالنا إلا عندما نكون أنفسنا ونسلخ قشور التصنع والمجاملة..\" -أمفرتيت ",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/63850005?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2098737680"
+            },
+            "likeCount": 12,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:24594923": {
+            "id": 24594923,
+            "__typename": "User",
+            "legacyId": 24594923,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1479192617i/24594923._UY200_CR78,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 64,
+            "viewerRelationshipStatus": null,
+            "name": "Amal Al Tayeb",
+            "webUrl": "https://www.goodreads.com/user/show/24594923-amal-al-tayeb",
+            "contributor": null,
+            "followersCount": 3
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.dCsArvITvb4bZ9IRU3TueQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.dCsArvITvb4bZ9IRU3TueQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:24594923"
+            },
+            "recommendFor": null,
+            "updatedAt": 1655998520091,
+            "createdAt": 1506711112880,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1506711436589,
+            "text": "مسكت الروايه وخلصتها في جلسة وحدة انقطعت عن العالم مع روايتي وكاني اغوص في اعماق البحر طوال مده قرائتي للرواية وكأنها اسطوانة الاكسجين الخاصه بي في الغوص،،لدي تطفل عن نوعية القصصالتي كانت تسردها والدتك عليك استاذ اسامة وتمنيت لو أنني حصلت على توقيع هذه الرواية كما حصلت على توقيع وهج اللنفسج،،الرواية ممتعه خيال جميل وسفر بالعقل انصح الجميع بقرائتها والاستمتاع بها",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/24594923?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2138760147"
+            },
+            "likeCount": 12,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:48942659": {
+            "id": 48942659,
+            "__typename": "User",
+            "legacyId": 48942659,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1473001898i/48942659._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 41,
+            "viewerRelationshipStatus": null,
+            "name": "Bashayer ~ بشائر",
+            "webUrl": "https://www.goodreads.com/user/show/48942659-bashayer",
+            "contributor": null,
+            "followersCount": 10
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.05qnz4DKNNiDTIVsBeP09Q": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.05qnz4DKNNiDTIVsBeP09Q",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:48942659"
+            },
+            "recommendFor": null,
+            "updatedAt": 1707685023084,
+            "createdAt": 1507212550777,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1507213270326,
+            "text": "استمتعت في قراءة الجزء الثاني مثلما استمتعت بالجزء الأول و اكثر ..\u003cbr /\u003e\u003cbr /\u003eرحلة لج مثيرة حقًا و ما زادها إثارة هو القصص الإضافية التي اتضحت صلتها بلج لاحقًا مثل قصة بلشون و كوفان. \u003cbr /\u003eمالم يعجبني هو انقلاب درة المفاجئ في لحظة ونواياها لقتل شقيقتها وابنتها بالرغم من علاقتهما المقربة. \u003cbr /\u003eعلى أي حال الرواية حقًا جميلة و تستحق القراءة و أنصح بها لمحبي الفانتازيا و الخيال.\u003cbr /\u003eبإنتظار الجزء الثالث \"ثورة الحور\"",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/48942659?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2142113543"
+            },
+            "likeCount": 11,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:66126496": {
+            "id": 66126496,
+            "__typename": "User",
+            "legacyId": 66126496,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1490037509i/66126496._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 22,
+            "viewerRelationshipStatus": null,
+            "name": "Fatemah Almezel",
+            "webUrl": "https://www.goodreads.com/user/show/66126496-fatemah-almezel",
+            "contributor": null,
+            "followersCount": 1
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.YxWwSDIN8aqp1zrouStdgQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.YxWwSDIN8aqp1zrouStdgQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:66126496"
+            },
+            "recommendFor": null,
+            "updatedAt": 1600466304436,
+            "createdAt": 1511130981000,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1512777407000,
+            "text": "Wow! x5000 stars.\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eExceeded all my predictions and expectations!!\u003cbr /\u003eI really liked the first book ,but LOVED this second part.\u003cbr /\u003e\u003cbr /\u003e\u003cbr /\u003eCant wait for the third part enshala ynzel ASAP.\u003cbr /\u003e\u003cbr /\u003eThanks Osamah Almuslim for writing such a wonderful masterpiece.",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/66126496?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2189233425"
+            },
+            "likeCount": 12,
+            "viewerHasLiked": null,
+            "commentCount": 1
+          },
+          "User:45558497": {
+            "id": 45558497,
+            "__typename": "User",
+            "legacyId": 45558497,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1530708384i/45558497._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 3,
+            "viewerRelationshipStatus": null,
+            "name": "Lamoko",
+            "webUrl": "https://www.goodreads.com/user/show/45558497-lamoko",
+            "contributor": null,
+            "followersCount": 4
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.e6nziLCs2nvVDkhoyGusnA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.e6nziLCs2nvVDkhoyGusnA",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:45558497"
+            },
+            "recommendFor": null,
+            "updatedAt": 1655998543284,
+            "createdAt": 1509132086041,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1509132382983,
+            "text": "أريد أن أشرب من تلك القارورة مثل بلشون ومثل القبطان... نعم كم أريد ذلك...\u003cbr /\u003e\u003cbr /\u003eرائع دائماً في سردك وخيالك يا أسامة في انتظار الجزء الثالث من لج 🙏🏻🐋",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/45558497?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2094794092"
+            },
+            "likeCount": 12,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:48105631": {
+            "id": 48105631,
+            "__typename": "User",
+            "legacyId": 48105631,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1676118940i/48105631._UX200_CR0,109,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 61,
+            "viewerRelationshipStatus": null,
+            "name": "Sarah Sayed",
+            "webUrl": "https://www.goodreads.com/user/show/48105631-sarah-sayed",
+            "contributor": null,
+            "followersCount": 115
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.9GpHWNtR2FV4EUl1DGdVQQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.9GpHWNtR2FV4EUl1DGdVQQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:48105631"
+            },
+            "recommendFor": null,
+            "updatedAt": 1648133724997,
+            "createdAt": 1592776228770,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1593676177909,
+            "text": "#تحدي_2020 \u003cbr /\u003e#تحدي_100_كتاب \u003cbr /\u003eالكتاب رقم : 51\u003cbr /\u003eأسم الكتاب : ملكة الغرانيق \u003cbr /\u003eأسم الكاتب : أسامة المسلم \u003cbr /\u003eعدد الصفحات : 512\u003cbr /\u003eتقيم الكتاب : ⭐⭐⭐⭐⭐\u003cbr /\u003e\u003cbr /\u003eتستاهل اكتر من خمس نجوم، الجزء دا مبهر اكتر كمان من الاول كميه مفاجآت وتشويق وإحداث سريعه وكثيرة لا تخطر على البال . \u003cbr /\u003e\u003cbr /\u003eبحب جدا عالم الروايات اللي ميبقاش عندي اي توقع ل أحداثها ولا الكاتب رايح بينا فين.",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/48105631?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "مكتبتي-الورقيه",
+                    "webUrl": "https://www.goodreads.com/review/list/48105631?shelf=%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D9%87"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2986133178"
+            },
+            "likeCount": 12,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:45587531": {
+            "id": 45587531,
+            "__typename": "User",
+            "legacyId": 45587531,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1652053463i/45587531._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 12,
+            "viewerRelationshipStatus": null,
+            "name": "Maryam",
+            "webUrl": "https://www.goodreads.com/user/show/45587531-maryam",
+            "contributor": null,
+            "followersCount": 8
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.JDsO7x3lhK6jyy4_2woKEA": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.JDsO7x3lhK6jyy4_2woKEA",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:45587531"
+            },
+            "recommendFor": null,
+            "updatedAt": 1576266896389,
+            "createdAt": 1505099805575,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505102890991,
+            "text": "اسمتعت جدا بقراءه روايه ملكة الغرانيق بس فيه أحداث وايد تضايقت منها حسيت بشو ممكن الجشع والظلم والخيانه تسوي مع هذا فيه أشياء خلتني أضحك وابتسم.\u003cbr /\u003e\u003cbr /\u003eشكرا أسامة\u003cbr /\u003e-مريم",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/45587531?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2119499995"
+            },
+            "likeCount": 10,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:70115959": {
+            "id": 70115959,
+            "__typename": "User",
+            "legacyId": 70115959,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1546337761i/70115959._UY200_CR1,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 10,
+            "viewerRelationshipStatus": null,
+            "name": "Wasan Alshareef",
+            "webUrl": "https://www.goodreads.com/user/show/70115959-wasan-alshareef",
+            "contributor": null,
+            "followersCount": 2
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.li-ZWHaLK9OGWq4mpfGpPw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.li-ZWHaLK9OGWq4mpfGpPw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:70115959"
+            },
+            "recommendFor": null,
+            "updatedAt": 1549864191931,
+            "createdAt": 1505417125580,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505417781257,
+            "text": "رواية جداً جميلة واحداث مشوقة.. تستاهل الرواية تقييم اكثر من ٥👏🏼✨ مجهود رائع الله يعطيك العافية",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/70115959?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2083201727"
+            },
+            "likeCount": 10,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:74518917": {
+            "id": 74518917,
+            "__typename": "User",
+            "legacyId": 74518917,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1515060005i/74518917._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 107,
+            "viewerRelationshipStatus": null,
+            "name": "رحاب",
+            "webUrl": "https://www.goodreads.com/user/show/74518917",
+            "contributor": null,
+            "followersCount": 12
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.TXoLy8uA9KeLf4k5oBQa9g": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.TXoLy8uA9KeLf4k5oBQa9g",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:74518917"
+            },
+            "recommendFor": null,
+            "updatedAt": 1606042884968,
+            "createdAt": 1536296783448,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1536296828511,
+            "text": "بدأت قراءتها ولم أتوقف حتى تعديت الـ٢٠٠ صفحة\u003cbr /\u003eوأنهيت الروايه في أقل من يوم!\u003cbr /\u003eإذا لم تقرأها بعد فأنصحك بعدم قراءة مراجعتي الآن\u003cbr /\u003e.\u003cbr /\u003eعنصر المفاجأة حاضر وبقوة\u003cbr /\u003eبدايةً بطيسل مع لج على السفينه واللحظة التي اكتشفنا من خلالها أن لج ليست حورية او حتى سيرينا\u003cbr /\u003eثم وصول كوفان لجزيرة نائيه والتقاؤه بعجوز ماهي الا بوشون على جزيرة يوكاي التي حبست عليها مدة ٤٠ عام وهنا علمنا أن أحداث الرواية تدور في أكثر من خط زمني\u003cbr /\u003e.\u003cbr /\u003eانتهى الجزء بتحول بوشون وكوفان الى حور وهو ماسيعطي الجزء الثالث مغامرة مختلفة وربما انتقام \u003cbr /\u003e.\u003cbr /\u003eمتحمسة جداً وجداً\u003cbr /\u003e",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/74518917?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2519494925"
+            },
+            "likeCount": 8,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:36700903": {
+            "id": 36700903,
+            "__typename": "User",
+            "legacyId": 36700903,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1626259954i/36700903._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 7,
+            "viewerRelationshipStatus": null,
+            "name": "Manal",
+            "webUrl": "https://www.goodreads.com/user/show/36700903-manal",
+            "contributor": null,
+            "followersCount": 1
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.-CyYDfERms_EagCHoWh1Cw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.-CyYDfERms_EagCHoWh1Cw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:36700903"
+            },
+            "recommendFor": null,
+            "updatedAt": 1549864714567,
+            "createdAt": 1505182815612,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505182873759,
+            "text": "خلصتها في اقل من ٢٤ ساعة 💖💖💖💔💔💔💔\u003cbr /\u003eحماااس يقتلني للجزء الثالث (ثورة الحور) 😭😭😭",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/36700903?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2121041558"
+            },
+            "likeCount": 8,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:18484530": {
+            "id": 18484530,
+            "__typename": "User",
+            "legacyId": 18484530,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1542727340i/18484530._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 39,
+            "viewerRelationshipStatus": null,
+            "name": "Hoor Ga",
+            "webUrl": "https://www.goodreads.com/user/show/18484530-hoor-ga",
+            "contributor": null,
+            "followersCount": 2
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.b8ED-lVuNiRd5XHf2H2TbQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.b8ED-lVuNiRd5XHf2H2TbQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:18484530"
+            },
+            "recommendFor": null,
+            "updatedAt": 1549864731555,
+            "createdAt": 1530775278043,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1543987202874,
+            "text": "الجزء التاني من ملحمت البحور السبعه 👌🏻روايه رائعه وفِي انتظار الجزء التالت بكل حماس 👌🏻دائما كل كتابات اسامة المسلم رائعه وأسلوبها سلس ومشوق جدا",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/18484530?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2445081659"
+            },
+            "likeCount": 8,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:54004416": {
+            "id": 54004416,
+            "__typename": "User",
+            "legacyId": 54004416,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1565049588i/54004416._UY200_CR4,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 8,
+            "viewerRelationshipStatus": null,
+            "name": "Tahani",
+            "webUrl": "https://www.goodreads.com/user/show/54004416-tahani",
+            "contributor": null,
+            "followersCount": 25
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.OdhE_c0QZBulhkTa32t53g": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.OdhE_c0QZBulhkTa32t53g",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:54004416"
+            },
+            "recommendFor": null,
+            "updatedAt": 1595443125343,
+            "createdAt": 1507648912173,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1507649555574,
+            "text": "لما تخلص قرأة كتاب لاسامة المسلم ،تلقائيا تلاقي نفسك متشوق بلهفة لقرأة الكتاب الجاي.",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/54004416?shelf=read"
+              },
+              "taggings": [
+                {
+                  "__typename": "Tagging",
+                  "tag": {
+                    "__typename": "Tag",
+                    "name": "arabic",
+                    "webUrl": "https://www.goodreads.com/review/list/54004416?shelf=arabic"
+                  }
+                }
+              ],
+              "webUrl": "https://www.goodreads.com/review/show/2083613170"
+            },
+            "likeCount": 7,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:56458098": {
+            "id": 56458098,
+            "__typename": "User",
+            "legacyId": 56458098,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1464933451i/56458098.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 51,
+            "viewerRelationshipStatus": null,
+            "name": "Shamsa M Abdalla",
+            "webUrl": "https://www.goodreads.com/user/show/56458098-shamsa-m-abdalla",
+            "contributor": null,
+            "followersCount": 23
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.N0tBM7D7PNLQBEbpnAOPZQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.N0tBM7D7PNLQBEbpnAOPZQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:56458098"
+            },
+            "recommendFor": null,
+            "updatedAt": 1511460358963,
+            "createdAt": 1511342562941,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1511349294654,
+            "text": "رائعة جداً جداً ..\u003cbr /\u003eاستمتعت كثيراً وأنا اقرأ تلك الأحداث التي تدور في عمق البحار تارة وعلى الجزر الغريبة والمخيفة تارة أخرى\u003cbr /\u003e\u003cbr /\u003eشعرت بالأسى على التغيرات التي طرأت على حوريتنا الجميلة \"لج\" وثبوط همتها والتنازل عن حلمها في حكم البحور السبع\u003cbr /\u003eإلا أن ظهور أخ لها في هذا الجزء من الرواية كانت الصدمة المذهلة التي زرعت الحماس في نفسي لمعرفة ما سيحصل بعد ذلك 😍💙\u003cbr /\u003e\u003cbr /\u003eمتشوقة جداً لقراءة الجزء الثالث \u003cbr /\u003eوبانتظار نزوله على أحر من الجمر 🧜🏻‍♀️💙\u003cbr /\u003e\u003cbr /\u003eشكراً على هذا التشويق أستاذ أسامة المسلم 👍🏻",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/56458098?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2150200570"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:77141443": {
+            "id": 77141443,
+            "__typename": "User",
+            "legacyId": 77141443,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1640816024i/77141443._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 63,
+            "viewerRelationshipStatus": null,
+            "name": "Alya'a",
+            "webUrl": "https://www.goodreads.com/user/show/77141443-alya-a",
+            "contributor": null,
+            "followersCount": 25
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.8gjcSH4uqbaul4J6FWSMCg": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.8gjcSH4uqbaul4J6FWSMCg",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:77141443"
+            },
+            "recommendFor": null,
+            "updatedAt": 1533748127435,
+            "createdAt": 1533499023829,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1533499086078,
+            "text": "كيف لي أن اشتاق لك وأنت أمامي، أخبرني يانديمي ربما لأنك كنت ومازلت كالقنديل تضيء ظلمة أعماقي، أنت حبي الوحيد ونجومك سربي الذي أنتمي إليه..🌸\u003cbr /\u003e\u003cbr /\u003e- مناجاة مع القمر..💜",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/77141443?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2482782747"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:61146395": {
+            "id": 61146395,
+            "__typename": "User",
+            "legacyId": 61146395,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1478090876i/61146395._UY200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 23,
+            "viewerRelationshipStatus": null,
+            "name": "Bushra omani_b95",
+            "webUrl": "https://www.goodreads.com/user/show/61146395-bushra-omani-b95",
+            "contributor": null,
+            "followersCount": 2
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.IQ-xvkVw_PgOF8d72aALcw": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.IQ-xvkVw_PgOF8d72aALcw",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:61146395"
+            },
+            "recommendFor": null,
+            "updatedAt": 1505528531689,
+            "createdAt": 1505229427775,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505229604788,
+            "text": "رواية جميلة، مشوقه، باسلوب روائي ابداعي خيالي ومشوق. ❤🌹\"إذا كنت ترى القبح في كل شي فأنت ترى نفسك\"، بانتظار الجزء الثالث .",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/61146395?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2121724079"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:31875278": {
+            "id": 31875278,
+            "__typename": "User",
+            "legacyId": 31875278,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1407082689i/31875278._UY200_CR33,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 105,
+            "viewerRelationshipStatus": null,
+            "name": "Fatmaa11",
+            "webUrl": "https://www.goodreads.com/user/show/31875278-fatmaa11",
+            "contributor": null,
+            "followersCount": 12
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.f0NcvGF4va8cjB80m8W89Q": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.f0NcvGF4va8cjB80m8W89Q",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:31875278"
+            },
+            "recommendFor": null,
+            "updatedAt": 1516732872666,
+            "createdAt": 1516196033110,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1516196033110,
+            "text": "رائعة❤ بانتظار الجزء الثالث",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/31875278?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2175599309"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "Contributor:kca://author/amzn1.gr.author.v1.054Rg-jqdhUtuaOpOcSGrQ": {
+            "id": "kca://author/amzn1.gr.author.v1.054Rg-jqdhUtuaOpOcSGrQ",
+            "__typename": "Contributor",
+            "works": {
+              "__typename": "ContributorWorksConnection",
+              "totalCount": 3
+            }
+          },
+          "User:53524244": {
+            "id": 53524244,
+            "__typename": "User",
+            "legacyId": 53524244,
+            "imageUrlSquare": "",
+            "isAuthor": true,
+            "textReviewsCount": 32,
+            "viewerRelationshipStatus": null,
+            "name": "حصة الحواي",
+            "webUrl": "https://www.goodreads.com/user/show/53524244",
+            "contributor": {
+              "__ref": "Contributor:kca://author/amzn1.gr.author.v1.054Rg-jqdhUtuaOpOcSGrQ"
+            },
+            "followersCount": 18
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.MR-GGjjK_hNdUdnpNwZSjQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.MR-GGjjK_hNdUdnpNwZSjQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:53524244"
+            },
+            "recommendFor": null,
+            "updatedAt": 1536297358530,
+            "createdAt": 1506489839084,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1506515500724,
+            "text": "بلا شك...رواية رائعة و مشوقة تجذب القارئ ليستكملها دون ذرة ملل...\u003cbr /\u003eأعجبتني الأسماء رغم غرابتها...مميزة جداً و مناسبة للشخصيات...و أعجبتني الأحداث و ترابطها\u003cbr /\u003eلكن هناك بعض النقاط التي أظن بأن من الإمكان تحسينها لتصبح الرواية أكثر تماسكاً...\u003cbr /\u003e\u003cbr /\u003eمثلاً، كان من العسير علي أن أبتلع كيف صدقت لؤلؤان بأن أختها الصغيرة هي من قتلت جنينها...قوة الرابطة بين الشقيقتين في البداية رسخت مدى قربهما من بعضيهما فكيف يمكن أن تصدق لؤلؤان شيئاً كهذا؟ و كيف يمكن أن تنقلب شقيقتها عليها بهذا الشكل الغريب و المفاجئ؟\u003cbr /\u003eلابد من وجود بعض الدوافع على الأقل...لم أصدق هذه الانقلابات حتى صفحات متأخرة...استسلمت بعدها لهذه الحقيقة التي لم أجدها منطقية...\u003cbr /\u003e\u003cbr /\u003eأيضاً، شخصية كوفان كان بها بعض الغرابة...أعني الغرابة التي لا أجد لها دافعاً...فمثلاً، منذ البداية، كان كوفان بسيط التفكير و الخيال نوعاً ما (حين رفض تصديق لج) و أبدا خوفاً طبيعياً منها...لكن في رحلته للبحث عنها، تحول -دون أي دافع سوى الجوع- إلى آكل لحوم بشر ...\u003cbr /\u003eرفض رمي الجثة لأنه سيحتاجها للاكل ..من العسير أن يتخذ أي شخص مثل هذا القرار إن لم يكن قد وصل حقاً إلى مرحلة من الجوع المميت...\u003cbr /\u003eثم إني وجدت أن من الغرابة أن لا يكون قد أتى بعدة صيد و اعتمدوا على البحر في الأكل عوضاً عن أكل بعضهم البعض...\u003cbr /\u003e وبعد أن التهم بعض أصدقائه، أبدى حزناً غير منطقي حين لم يستطِع صديقه الآخر اللحاق به سباحة في البحر...\u003cbr /\u003e\u003cbr /\u003eأيضاً، هناك بعض الأمور التي لا أجد لها داعٍ (ربما كانت هناك أسباب و نتائج في الجزء الثالث...لا أستطيع الجزم) مثل تحميم كوفان و صديقه في النزل\u003cbr /\u003e\u003cbr /\u003eهذا هو أكثر ما أثار غرابتي...و ربما أكون مخطئة أو غافلة عن بعض الجوانب...في النهاية، هو مجرد رأي شخصي أتمنى أن يتقبله الكاتب برحابة صدر\u003cbr /\u003e\u003cbr /\u003e أكثر ما أعجبني كان أحداث بلشون...كنت أستشعر الرعب حقاً مع وحشَي الجزيرة...و كنت أتساءل دائماً عن الرابط بين بلشون و بين لج و كوفان حتى التقيا...و حين ابتلع الاثنان محتوى تلك الزجاجة في النهاية...التقت الخيوط الثلاثة ليشتعل الحماس و الفضول على أوجه...\u003cbr /\u003e\u003cbr /\u003eأحيي الكاتب على هذه الحركة الذكية وربط الأحداث الذي نجح فيه بجدارة\u003cbr /\u003e\u003cbr /\u003eفي النهاية ،الرواية رائعة...و الكاتب يملك خيالاً مميزاً لاشك فيه...\u003cbr /\u003eأحترم جداً أصحاب الخيالات الجامحة لندرتهم...و أشكر جهده الجبار و عطاؤه المستمر في الكتابة\u003cbr /\u003eو أتمنى أن تغرق مكتباتنا بمثل هذه الروايات النادرة و التي أثق بأنها ستلهم الكثيرين و ستسهم في رفع مستوى الوعي حيال الفانتازيا في عالمنا العربي\u003cbr /\u003e\u003cbr /\u003eجزيل التقدير أستاذ أسامة\u003cbr /\u003eو كل التوفيق في روايتك القادمة التي أنتظرها على أحر من الجمر",
+            "rating": 4,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/53524244?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2126291901"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 2
+          },
+          "User:59324087": {
+            "id": 59324087,
+            "__typename": "User",
+            "legacyId": 59324087,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1481203002i/59324087._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 209,
+            "viewerRelationshipStatus": null,
+            "name": "Eman",
+            "webUrl": "https://www.goodreads.com/user/show/59324087-eman",
+            "contributor": null,
+            "followersCount": 6
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.xaitvWhzVaE0n2VTHwkj5Q": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.xaitvWhzVaE0n2VTHwkj5Q",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:59324087"
+            },
+            "recommendFor": null,
+            "updatedAt": 1522051101815,
+            "createdAt": 1505681668507,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1505681737353,
+            "text": "رواية جدا جميلة و ممتعة، احداث و تطورات جديدة تحدث ل ( لج ) و كذلك للقبطان كوفان 🔥 \u003cbr /\u003eاتمنى الجزء الثالث ان يشفي غليلي من ناحية لج ",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/59324087?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2126327442"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          },
+          "User:59286755": {
+            "id": 59286755,
+            "__typename": "User",
+            "legacyId": 59286755,
+            "imageUrlSquare": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1473565081i/59286755._UX200_CR0,0,200,200_.jpg",
+            "isAuthor": false,
+            "textReviewsCount": 10,
+            "viewerRelationshipStatus": null,
+            "name": "Ghadah Hassan",
+            "webUrl": "https://www.goodreads.com/user/show/59286755-ghadah-hassan",
+            "contributor": null,
+            "followersCount": 0
+          },
+          "Review:kca://review:goodreads/amzn1.gr.review:goodreads.v1.GjYdrvSPdiXTOwU7M9hVbQ": {
+            "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.GjYdrvSPdiXTOwU7M9hVbQ",
+            "__typename": "Review",
+            "creator": {
+              "__ref": "User:59286755"
+            },
+            "recommendFor": null,
+            "updatedAt": 1541872632001,
+            "createdAt": 1507585840586,
+            "spoilerStatus": false,
+            "lastRevisionAt": 1507585944597,
+            "text": "الروااااية فظييييعة خلصتها بيومين 😻\u003cbr /\u003eبس ملاحظة بسيطة لو تعمل بداية كل جزء ملخص بسيط للجزء اللي قبله راح تكون اروع و اكمل 👍🏽\u003cbr /\u003eمن جد رواياتك تنفع تكون قصص افلام 😻😻😻\u003cbr /\u003eو استنى الجزء للتالت بفارغ الصبر",
+            "rating": 5,
+            "shelving": {
+              "__typename": "Shelving",
+              "shelf": {
+                "__typename": "Shelf",
+                "name": "read",
+                "webUrl": "https://www.goodreads.com/review/list/59286755?shelf=read"
+              },
+              "taggings": [],
+              "webUrl": "https://www.goodreads.com/review/show/2120490486"
+            },
+            "likeCount": 6,
+            "viewerHasLiked": null,
+            "commentCount": 0
+          }
+        },
+        "authContextParams": {
+          "signedIn": false,
+          "customerId": null,
+          "legacyCustomerId": null,
+          "role": "user"
+        },
+        "userAgentContextParams": {
+          "isWebView": null
+        },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      },
+      "__N_SSP": true
+    },
+    "page": "/book/show/[book_id]",
+    "query": {
+      "from_search": "true",
+      "from_srp": "true",
+      "qid": "Kg6I9EebCu",
+      "rank": "1",
+      "book_id": "35917837"
+    },
+    "buildId": "08wwXy1OZ3fVOX0Zzn6n7",
+    "runtimeConfig": {
+      "env": "Production"
+    },
+    "isFallback": false,
+    "gssp": true,
+    "customServer": true,
+    "locales": [
+      "en",
+      "ab",
+      "aa",
+      "af",
+      "ak",
+      "sq",
+      "am",
+      "ar",
+      "an",
+      "hy",
+      "as",
+      "av",
+      "ae",
+      "ay",
+      "az",
+      "bm",
+      "ba",
+      "eu",
+      "be",
+      "bn",
+      "bh",
+      "bi",
+      "bs",
+      "br",
+      "bg",
+      "my",
+      "ca",
+      "ch",
+      "ce",
+      "ceb",
+      "ny",
+      "zh",
+      "zh-TW",
+      "cv",
+      "kw",
+      "co",
+      "cr",
+      "hr",
+      "cs",
+      "da",
+      "dv",
+      "nl",
+      "eo",
+      "et",
+      "ee",
+      "fo",
+      "fj",
+      "fi",
+      "fr",
+      "ff",
+      "gl",
+      "ka",
+      "de",
+      "el",
+      "gn",
+      "gu",
+      "ht",
+      "ha",
+      "he",
+      "hz",
+      "hi",
+      "ho",
+      "hu",
+      "ia",
+      "id",
+      "ie",
+      "ilo",
+      "ga",
+      "ig",
+      "ik",
+      "io",
+      "is",
+      "it",
+      "iu",
+      "ja",
+      "jv",
+      "kl",
+      "kn",
+      "kr",
+      "ks",
+      "kk",
+      "km",
+      "ki",
+      "rw",
+      "ky",
+      "kv",
+      "kg",
+      "ko",
+      "ku",
+      "kj",
+      "la",
+      "lb",
+      "lg",
+      "li",
+      "ln",
+      "lo",
+      "lt",
+      "lu",
+      "lv",
+      "gv",
+      "mk",
+      "mg",
+      "ms",
+      "ml",
+      "mt",
+      "mi",
+      "mr",
+      "mh",
+      "mn",
+      "na",
+      "nv",
+      "nb",
+      "nd",
+      "ne",
+      "new",
+      "ng",
+      "nn",
+      "no",
+      "ii",
+      "nr",
+      "oc",
+      "oj",
+      "cu",
+      "om",
+      "or",
+      "os",
+      "pa",
+      "pi",
+      "fa",
+      "pl",
+      "ps",
+      "pt",
+      "qu",
+      "rm",
+      "rn",
+      "ro",
+      "ru",
+      "sa",
+      "sc",
+      "sd",
+      "se",
+      "sm",
+      "sg",
+      "sr",
+      "gd",
+      "sn",
+      "si",
+      "sk",
+      "sl",
+      "so",
+      "st",
+      "es",
+      "su",
+      "sw",
+      "ss",
+      "sv",
+      "ta",
+      "te",
+      "tg",
+      "th",
+      "ti",
+      "bo",
+      "tk",
+      "tl",
+      "tn",
+      "to",
+      "tr",
+      "ts",
+      "tt",
+      "tw",
+      "ty",
+      "ug",
+      "uk",
+      "ur",
+      "uz",
+      "ve",
+      "vi",
+      "vo",
+      "wa",
+      "cy",
+      "wo",
+      "fy",
+      "xh",
+      "yi",
+      "yo",
+      "za"
+    ]
   }
 ]

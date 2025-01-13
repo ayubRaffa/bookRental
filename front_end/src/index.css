@@ -55,9 +55,9 @@
     --font-span: BreatheFireIv;
     --font-q: Bad Script;
 
-    --background: hsl(144, 8%, 88%);
-    --foreground: hsl(202, 20%, 16%);
-    /* --foreground-light: hsla(203, 20%, 16%, 0.29); */
+    --background: hsl(210, 11%, 96%);
+    --foreground: hsl(234, 54%, 26%);
+    --background-light: hsla(0, 0%, 100%);
     /* --card: 0 0% 100%; */
     /* --card-foreground: 240 10% 3.9%; */
     /* --popover: 0 0% 100%; */
@@ -117,14 +117,15 @@
     --radius: 0.5rem;
   }
   * {
+    @apply border-border;
     transition: 0.3s ease-out;
-    transition-property: bottom color;
+    transition-property: color scale bottom;
   }
-  * {
-    transition: 0.2s ease-out;
-    transition-property: color scale;
+  body {
+    @apply bg-background text-foreground;
   }
   p {
+    @apply opacity-85;
     line-height: 1.5rem;
     word-spacing: 0.15rem;
     font-family: var(--font-p);
@@ -188,6 +189,8 @@
     font-weight: 400;
   }
   small {
+    @apply text-sm opacity-70 font-light;
+
     font-family: var(--font-span);
   }
   input,
@@ -213,8 +216,31 @@
   .err {
     @apply text-destructive-foreground;
   }
-  .link {
+  /* .link {
     @apply text-accent underline hover:scale-[1.03];
+  } */
+  .gold {
+    background-image: repeating-linear-gradient(
+      to right,
+      #a2682a 0%,
+      #be8c3c 8%,
+      #be8c3c 18%,
+      #d3b15f 27%,
+      #faf0a0 35%,
+      #ffffc2 40%,
+      #faf0a0 50%,
+      #d3b15f 58%,
+      #be8c3c 67%,
+      #b17b32 77%,
+      #bb8332 83%,
+      #d4a245 88%,
+      #e1b453 93%,
+      #a4692a 100%
+    );
+    background-size: 150%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 1px rgba(255, 200, 0, 0.3));
   }
   .article {
     @apply hover:scale-[1.03];
@@ -276,20 +302,6 @@
     }
   }
   /* ! https://css-loaders.com/circle/ */
-}
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  p {
-    @apply opacity-85;
-  }
-  small {
-    @apply text-sm opacity-70 font-light;
-  }
 }
 
 .loader_bars_primary {

@@ -97,5 +97,20 @@ const rentals = new Hono<Context>()
     return c.json({})
 
   })
+  .post("/cancel", zValidator("json", z.object({ rent_id: z.string().optional() })), async (c) => {
+    const { rent_id } = c.req.valid("json")
 
+    const { status } = await db.rentals.getInfo({ _id: rent_id }, ["status"])
+
+    if (status !== "pending")
+      throw new HTTPException(403, { message:"operation can not be canceled"})
+
+    await db.rentals.update({ _id: rent_id }).data({
+      status: "canceled",
+      canceled_on: new Date().toISOString(),
+
+    })
+
+    return c.json({})
+  })
 export default rentals

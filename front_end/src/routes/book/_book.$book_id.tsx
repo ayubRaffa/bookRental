@@ -45,6 +45,7 @@ function C() {
         <div className={"basis-1/2 grow "}>
           <div className="flex gap-1 items-center justify-center">
             <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
+
           </div>
           <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
             <img
@@ -132,10 +133,6 @@ function C() {
         </div>
         <div className=" basis-1/2 grow-0 shrink">
           <Outlet />
-        </div>
-        <div className={"pt-12"}></div>
-        <div className="md:hidden">
-        <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
         </div>
 
       </div>

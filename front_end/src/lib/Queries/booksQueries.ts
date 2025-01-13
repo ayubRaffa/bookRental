@@ -7,11 +7,12 @@ import { PARAMS, SERVER_ERROR } from '../../../../types.js'
 
 
 
-export const BookDetailsOptions = (_id: string) => queryOptions({
+export const BookDetailsOptions = (_id?: string) => queryOptions({
   queryKey: ['book', _id],
   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
-    param: { _id }
+    param: { _id: _id! }
   })),
+  enabled: !!_id
 })
 export const ContributorDetailsOptions = (_id: string, legacyId: string | undefined) => queryOptions({
   queryKey: ['contributor', _id],
@@ -95,9 +96,9 @@ export const BookQuotesOptions = (quotesId: string) =>
   })
 
 
-  // export const BookCopiesOptions = (_id: string) => queryOptions({
-  //   queryKey: ['book', _id],
-  //   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
-  //     param: { _id }
-  //   })),
-  // })
+// export const BookCopiesOptions = (_id: string) => queryOptions({
+//   queryKey: ['book', _id],
+//   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
+//     param: { _id }
+//   })),
+// })

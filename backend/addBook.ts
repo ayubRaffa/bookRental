@@ -180,8 +180,10 @@ async function BookData(webUrl: string) {
   if (secondaryContributorEdges.length > 0) {
 
     const secondaryContributorsData: (CONTRIBUTOR["storedData"] & { role: any })[] = secondaryContributorEdges.map((e: any) => {
+      console.log("🚀 ~ constsecondaryContributorsData: ~ e:", e)
       const { node: { __ref }, role: secondaryContributorRole } = e
-      const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId, webUrl: SContributorWebUrl, works: { totalCount } } = apolloState[__ref]
+      console.log("🚀 ~ constsecondaryContributorsData: ~ apolloState[__ref]:", apolloState[__ref])
+      const { name, profileImageUrl, webUrl, legacyId: secondaryContributorsLegacyId, webUrl: SContributorWebUrl, works } = apolloState[__ref]
       const returns: CONTRIBUTOR["storedData"] & { role: any } = {
         _id: new ObjectId(),
         // legacyId: secondaryContributorsLegacyId?.toString(),
@@ -189,8 +191,8 @@ async function BookData(webUrl: string) {
         profileImageUrl: profileImageUrl?.replace("https://i.gr-assets.com/images/S/compressed.photo.goodreads.com", ""),
         webUrl: webUrl.replace("https://www.goodreads.com", ""),
         role: secondaryContributorRole,
-        legacyId: secondaryContributorsLegacyId.toString() || SContributorWebUrl.replace("https://www.goodreads.com/author/show/", "").split(".")[0],
-        totalCount
+        legacyId: secondaryContributorsLegacyId?.toString() || SContributorWebUrl?.replace("https://www.goodreads.com/author/show/", "")?.split(".")[0],
+        totalCount: works?.totalCount
       }
       return returns
     })
@@ -318,7 +320,7 @@ async function BookData(webUrl: string) {
 //   // await later(5_000)
 // }
 
-// await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
+await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
 
 
 // async function ScrapeQuotes(quotesId: string) {

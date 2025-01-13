@@ -6,11 +6,13 @@
 use("bookRentalDb")
 
 // Search for documents in the current collection.
-db.getCollection("b").updateOne(
-  { "addresses.list.id": "6777131b89745be31c82f154" },
+db.getCollection("Books").aggregate([
   {
-    $pull: {
-      "addresses.list": { id: "6777131b89745be31c82f154" },
+    $match: {
+      $or: [
+        { $text: { $search: "عزازيل" } },
+        { primaryGenres: { $in: ["Fiction"] } },
+      ],
     },
-  }
-)
+  },
+])

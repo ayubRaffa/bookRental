@@ -14,6 +14,8 @@ import { FiUnlock } from 'react-icons/fi';
 import { BOOK } from '../../../types';
 import { MdOutlineDeleteSweep } from 'react-icons/md';
 import { useMemo } from 'react';
+import { BookRentingDialog } from '@/components/dialogs/RentingDialog';
+import { BsBookmarks } from 'react-icons/bs';
 
 export const TopNavBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
@@ -41,7 +43,7 @@ export const TopNavBar = ({ active, setActive }: {
   } = useQuery(FastSearchOptions(String))
 
   return (
-    <div className=" text-background z-[110] sticky top-0 py-3 px-6  bg-foreground min-h-full">
+    <div className=" text-background z-[110] sticky top-0 py-3 px-6  bg-secondary min-h-full">
       <div className='max-w-5xl mx-auto flex flex-col gap-3'>
         <div className='flex justify-between items-center gap-6 px-2'>
           <div className='flex gap-3 items-center'>
@@ -144,8 +146,12 @@ export const TopNavBar = ({ active, setActive }: {
   )
 }
 
-export function RightNavBar({ setActive }:
-  { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
+export function RightNavBar({ setActive, book_id, className }:
+  {
+    className?: string
+    setActive?: React.Dispatch<React.SetStateAction<boolean>>
+    book_id?: string
+  }
 ) {
   const user = useRouteContext({
     from: "__root__", select(search) {
@@ -159,46 +165,63 @@ export function RightNavBar({ setActive }:
   }, [user.info])
 
   return (
-    <div className="relative  bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
-      <div className="flex lg:flex-col justify-between py-4 lg:hidden">
-        <div className="">
-          <small>
-            max_concurrent_books
-          </small>
-          <small>:</small>
-          <span>
-            {userPlan?.max_concurrent_books}
-          </span>
+    <div className={`${className} h-[90vh]  da rk text-foreground relative border-2 lg:border-none bg-background lg:bg-transparent flex flex-col justify-between`}>
+      <div className={"lg:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch"}>
+        <div className="flex lg:flex-col justify-between py-4 lg:hidden">
+          <button
+            onClick={() => {
+              if (setActive)
+                setActive(e => !e)
+            }}
+            className=" flex gap-3 items-center">
+            <TfiClose className="size-6" />
+            <span>close</span>
+          </button>
+          {/* //* logo */}
+          <div className="">
+            logo
+          </div>
         </div>
-        <div className="">
-          <small>
-            max_books_per_month
-          </small>
-          <small>:</small>
-          <span>
-            {userPlan?.max_books_per_month}
-          </span>
-        </div>
-      </div>
+        <div className="border-b-2 lg:hidden" />
 
-      <div className="border-b-2 lg:hidden" />
-
-      <nav className="flex flex-col items-end flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
-      >
-        <Link
-          to="/rentals"
-          inactiveProps={{ className: "opacity-75" }}
-          className={"flex gap-4 items-center px-1"}
-          activeProps={{ className: "bg-primary rounded " }}
-
+        <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
         >
-          <strong>
-            rentals
-          </strong>
-          <GiBookshelf className={"size-5 text-accent"} />
-        </Link>
-      </nav>
+          <Link
+            to="/rentals"
+            inactiveProps={{ className: "opacity-75" }}
+            className={"flex gap-4 items-center px-1"}
+            activeProps={{ className: "bg-primary rounded " }}
+          >
+            <strong>
+              rentals
+            </strong>
+            <GiBookshelf className={"size-5 text-accent"} />
+          </Link>
+          <Link
+            to="/rentals"
+            inactiveProps={{ className: "opacity-75" }}
+            className={"flex gap-4 items-center px-1"}
+            activeProps={{ className: "bg-primary rounded " }}
+          >
+            <strong>
+              bookmarks
+            </strong>
+            <BsBookmarks className={"size-5 text-accent"} />
+          </Link>
+        </nav>
+        <BookRentingDialog book_id={book_id} />
 
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          if (setActive)
+            setActive(e => !e)
+        }}
+        className="lg:hidden w-full bottom-0 flex  justify-center  opacity-50 py-3 bg-teint"
+      >
+        <TfiAngleDoubleDown className="size-7 fill-background" />
+      </button>
     </div >
   )
 }
@@ -375,7 +398,7 @@ function SearchHistory() {
                 </button>
               </div>
               <strong className={`text-white mix-blend-difference`}>{/*    ${id === book[0][1] ? 'visible' : 'invisible'} */}
-                {book[1]?.book.details.title}
+                {book[1]?.book.details.title.substring(0, 10)}
               </strong>
             </div>
           </Link>

@@ -5,7 +5,7 @@ import { IoBookmark } from 'react-icons/io5';
 import { ReadNow } from '@/components/CTA';
 import { baseUrls } from '../../../utils/constants';
 import { BOOK } from '../../../types';
-import { LuCheckCircle } from 'react-icons/lu';
+import { LuCheckCircle, LuXCircle } from 'react-icons/lu';
 
 
 export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: BOOK["article"] }) {
@@ -120,12 +120,13 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                 <LuCheckCircle className="text-accent  size-5" />
               </>
             ) : (
-              <>
-                <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
-
-                {/* <span className="text-destructive">currently unavailable</span>
-                <LuXCircle className="text-destructive  size-5" /> */}
-              </>
+              <div className={"flex flex-col gap-2 justify-center items-center"}>
+                <div className={"flex gap-2 items-center"}>
+                  <LuXCircle className='stroke-teint' />
+                  <span className={"text-teint"}>unavailable</span>
+                </div>
+                <span className='text-teint  underline underline-offset-2'>join list</span>
+              </div>
             )}
             {/* <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} /> */}
           </div>

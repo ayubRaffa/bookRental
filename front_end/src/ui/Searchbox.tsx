@@ -47,7 +47,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
           form.handleSubmit()
         }}
       >
-        <div className=' bg-secondary flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
+        <div className=' bg-background text-foreground flex justify-between gap-2 items-center py-1 px-2 rounded-lg'>
           <CiSearch className='size-5' />
           <form.Field
             name="string"
