@@ -12,9 +12,35 @@ import { getSeriesInfo } from "./authr";
 import type { BOOK, CONTRIBUTOR, SERIES, WORK } from "../types";
 
 const c = await connect(mongoDbClient)
-const BookColl = c.Books
-const SeriesColl = c.Series
-const ContributorColl = c.Contributors
+
+
+async function UpdateGenres() {
+
+  const results = await c.Books.aggregate([
+    { $unwind: "$details.subGenres" },
+    {
+      $group: {
+        _id: "$details.subGenres",
+        cunt: { $sum: 1 }
+      }
+    },
+    {
+      $sort: { cunt: -1 }
+    },
+    { $limit: 20 }
+  ]).toArray()
+  console.log("🚀 ~ Updategenres ~ results:", results)
+
+
+  const genres = results.map((g) => g._id)
+
+  const { matchedCount, upsertedCount, modifiedCount } = await c.genres.updateMany({}, {
+    $set: {
+      genres
+    }
+  }, { upsert: true })
+  console.log("🚀 ~ UpdateGenres ~ matchedCount, upsertedCount, modifiedCount:", matchedCount, upsertedCount, modifiedCount)
+}
 
 
 async function topArabBooks(webUrl: string) {
@@ -41,7 +67,7 @@ async function BookData(webUrl: string) {
   const apolloState = d.props.pageProps.apolloState
   const legacyId = d.props.pageProps.params.book_id
 
-  const res = await BookColl.findOne({ "details.legacyId": legacyId })
+  const res = await c.Books.findOne({ "details.legacyId": legacyId })
   if (res?._id) {
     console.error(`book already exist _id: ${res._id}`)
     return null
@@ -66,6 +92,9 @@ async function BookData(webUrl: string) {
   let bookSeries: BOOK["Series"] = null;
 
   let bookGenres = bookRawData.bookGenres.map((e: any) => e.genre.name)
+
+
+
 
 
   const { originalTitle,
@@ -124,7 +153,7 @@ async function BookData(webUrl: string) {
     console.log("parsing series")
     seriesSchema.parse(series)
 
-    const res = await SeriesColl.findOne({ title: { $regex: new RegExp(series.title), $options: 'i' } })
+    const res = await c.Series.findOne({ title: { $regex: new RegExp(series.title), $options: 'i' } })
     let series_id: string;
     if (res?._id) {
       series_id = res._id.toString()
@@ -133,7 +162,7 @@ async function BookData(webUrl: string) {
       //   { $addToSet: { books_ids: newBook_id } },
       // )
     } else {
-      const { insertedId } = await SeriesColl.insertOne(series)
+      const { insertedId } = await c.Series.insertOne(series)
       series_id = insertedId.toString()
     }
 
@@ -159,7 +188,7 @@ async function BookData(webUrl: string) {
   console.log('parsing contributor')
   ContributorSchema.parse(primaryContributorData)
 
-  const ContributorRes = await ContributorColl.findOne({ legacyId: primaryContributorData.legacyId })
+  const ContributorRes = await c.Contributors.findOne({ legacyId: primaryContributorData.legacyId })
   if (ContributorRes?._id) {
     primaryContributor = {
       _id: ContributorRes._id,
@@ -167,7 +196,7 @@ async function BookData(webUrl: string) {
       primary: true
     }
   } else {
-    const { insertedId } = await ContributorColl.insertOne(primaryContributorData)
+    const { insertedId } = await c.Contributors.insertOne(primaryContributorData)
     primaryContributor = {
       _id: insertedId,
       role: role,
@@ -201,26 +230,26 @@ async function BookData(webUrl: string) {
     // throw " "
 
 
-    for await (const c of secondaryContributorsData) {
+    for await (const cont of secondaryContributorsData) {
       console.log('parsing secondaryContributors', c)
 
       // ContributorSchema.parse(c)
       // throw "jkdsj"
-      const CRes = await ContributorColl.findOne(c?.legacyId ? { legacyId: c.legacyId.toString() } : { name: c.name })
+      const CRes = await c.Contributors.findOne(cont?.legacyId ? { legacyId: cont.legacyId.toString() } : { name: cont.name })
       if (CRes?._id) {
         secondaryContributors.push({
           _id: CRes?._id,
-          role: c.role
+          role: cont.role
         })
 
       } else {
-        const { insertedId } = await ContributorColl.insertOne(c)
+        const { insertedId } = await c.Contributors.insertOne(cont)
         secondaryContributors.push({
           _id: insertedId,
-          role: c.role
+          role: cont.role
         })
       }
-      c.role = undefined
+      cont.role = undefined
       contributors.push(...secondaryContributors)
 
     }
@@ -258,9 +287,9 @@ async function BookData(webUrl: string) {
   console.log("🚀 ~ primaryGenres:", primaryGenres)
 
 
-  console.log("🚀 ~ bookGenres: 1", bookGenres)
-  bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
-  console.log("🚀 ~ bookGenres: 2", bookGenres)
+  // console.log("🚀 ~ bookGenres: 1", bookGenres)
+  // bookGenres = bookGenres.filter((e: any) => !(/non.+fiction|fiction|children|classic|drama|crime|Audiobook/i).test(e))
+  // console.log("🚀 ~ bookGenres: 2", bookGenres)
 
 
   if (!(/Arabic|French/).test(language.name)) {
@@ -303,8 +332,11 @@ async function BookData(webUrl: string) {
 
   console.log("🚀 ~ bookData:", bookData)
 
-  const { insertedId } = await BookColl.insertOne(bookData)
+  const { insertedId } = await c.Books.insertOne(bookData)
   console.log('insertedId', insertedId)
+
+  await UpdateGenres()
+
 
 
 }
@@ -320,7 +352,9 @@ async function BookData(webUrl: string) {
 //   // await later(5_000)
 // }
 
-await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
+// await BookData(`https://www.goodreads.com/book/show/${await readLine("legacyId")}`)
+
+
 
 
 // async function ScrapeQuotes(quotesId: string) {

@@ -1,15 +1,17 @@
 import { ReadNow } from '@/components/CTA'
-import { BookDetailsOptions } from '@/lib/Queries/booksQueries'
+import { BookDetailsOptions, SimilarBookOptions } from '@/lib/Queries/booksQueries'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { ErrorC } from '@/components/errs/ErrorC'
-import { useSuspenseQuery } from '@tanstack/react-query'
+import { useQueries, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
 import { IoBookmark } from 'react-icons/io5'
 import { LuCheckCircle } from 'react-icons/lu'
 import { TbBooks } from 'react-icons/tb'
 import { baseUrls } from '../../../../utils/constants'
+import { useQuery } from '@tanstack/react-query'
+import { SimilarBooks } from '@/ui/SimilarBooks'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
@@ -135,7 +137,10 @@ function C() {
           <Outlet />
         </div>
 
+        <SimilarBooks Genres={book.details.subGenres} id={book_id} />
+
       </div>
     </>
   )
 }
+

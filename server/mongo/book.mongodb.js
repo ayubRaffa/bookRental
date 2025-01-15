@@ -9,9 +9,30 @@ use("bookRentalDb")
 db.getCollection("Books").aggregate([
   {
     $match: {
-      $or: [
-        { $text: { $search: "عزازيل" } },
-        { primaryGenres: { $in: ["Fiction"] } },
+      _id: new ObjectId("674b5c766c23cd39b495ff2c"),
+    },
+  },
+  {
+    $project: {
+      "details.subGenres": 1,
+    },
+  },
+  {
+    $lookup: {
+      from: "Books",
+      let: { sub: "$details.subGenres" },
+      as: "similarBooks",
+      pipeline: [
+        {
+          $match: {
+            $expr: { $setIsSubset: ["$details.subGenres", "$sub"] },
+          },
+        },
+        {
+          $project: {
+            "details.subGenres": 1,
+          },
+        },
       ],
     },
   },

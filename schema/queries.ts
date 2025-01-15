@@ -8,6 +8,7 @@ export const AuthorRole = z.union([z.literal("Translator"), z.literal("Translati
 export const book_Value_level = z.union([z.literal(1), z.literal(2), z.literal(3)])
 export const copyCondition = z.enum(["new", "like-new", "ok", "worn"])
 export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young-readers", "Drama", "Children's-literatures", "Crime & Mystery"]).array()
+
 export const bookFormat = z.union([z.literal("paperback"), /* z.literal("kindle edition"), */ z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]).nullable()
 export const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
 export const sortBy = z.enum(["rating", "most reviewed", "most read", "recently added", "book pages"])

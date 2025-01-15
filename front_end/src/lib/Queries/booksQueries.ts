@@ -94,6 +94,16 @@ export const BookQuotesOptions = (quotesId: string) =>
     })),
     // enabled: !!string,
   })
+export const SimilarBookOptions = (genres: string[]) => {
+  console.log("🚀 ~ genres:", genres)
+  return queryOptions({
+    queryKey: ['SimilarBook', genres],
+    queryFn: () => fetch(async () => await client.api.books.similarBooks.$get({
+      query: { genres }
+    })),
+    enabled: !!genres,
+  })
+}
 
 
 // export const BookCopiesOptions = (_id: string) => queryOptions({
