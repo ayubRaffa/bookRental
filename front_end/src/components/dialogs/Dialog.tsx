@@ -5,10 +5,11 @@ import { FiMoon } from 'react-icons/fi'
 // import { FaTimesCircle, MdLightMode, MdDarkMode } from 'react-icons/all.js'
 
 
-function Dialog({ title, show, setShow, setShowIndex, dark = false, children, noPadding = false }: {
+function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, children, noPadding = false }: {
   noPadding?: boolean
   show: boolean
-  title?: string
+  title?: string,
+  onClose?: () => unknown,
   setShow?: React.Dispatch<React.SetStateAction<boolean>>,
   setShowIndex?: React.Dispatch<React.SetStateAction<number>>,
   children: JSX.Element | JSX.Element[] | string
@@ -28,6 +29,7 @@ function Dialog({ title, show, setShow, setShowIndex, dark = false, children, no
     }
   }
   function closeFn() {
+    if (onClose) onClose();
     if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0); else dialogRef.current!.hidden = true
 
   }

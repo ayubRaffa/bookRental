@@ -2,7 +2,7 @@ import { Section } from '@/components/Section'
 import { formatBytes } from '@/utils/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, Link, useRouteContext, useRouter } from '@tanstack/react-router'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { CiPickerEmpty } from 'react-icons/ci'
 import { MdAccountCircle, MdArrowBackIos } from 'react-icons/md'
@@ -13,6 +13,7 @@ import { IoIosRadioButtonOff, IoIosRadioButtonOn } from 'react-icons/io'
 import { BiEdit } from 'react-icons/bi'
 import { formatDistanceToNow } from 'date-fns'
 import { RiContractLine } from 'react-icons/ri'
+import { Adresse } from '@/components/Adresse'
 
 export const Route = createFileRoute('/user/_user/account')({
   component: C,
@@ -97,44 +98,10 @@ function C() {
                 </div>
                 {/*   //todo adresses */}
                 <div className="px-5  flex flex-col justify-between items-stretch gap-2">
-                  {user.info?.addresses.list.map((e, i) => (
-                    <>
-                      <div key={`addresses.list.map.${e.id}`} className={`${user.info?.addresses.active_address === e.id
-                        ? " "
-                        : ""
-                        } bg-primary-light flex flex-col justify-between  gap-2  p-1 rounded-md relative`}>
-
-                        <div className={"p-2"}>
-                          <div className="flex items-start flex-wrap  items- center gap-2 p-0.5">
-                            <small>
-                              street
-                            </small>
-                            <span>:</span>
-                            <em className={"max-w-96"}>
-                              {e.street1}
-                            </em>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2 p-0.5">
-                            <small>
-                              unit
-                            </small>
-                            <span>:</span>
-                            <em className={"max-w-96"}>
-                              {e.unit}
-                            </em>
-                          </div>
-                        </div>
-                        <div className={"self-end flex gap-4 items-center"}>
-                          {user.info?.addresses.active_address === e.id && (
-                            <strong className={"text-accent "}>
-                              default
-                            </strong>
-                          )}
-                          <UpdateAddress id={e.id} street1={e.street1} unit={e.unit} />
-                          <DeleteAddress id={e.id} />
-                        </div>
-                      </div>
-                    </>
+                  {user.info?.addresses.list.map((e) => (
+                    <Fragment key={`addresses.list.map.${e.id}`}>
+                      <Adresse active_address_id={user.info?.addresses.active_address} adresse={e} />
+                    </Fragment>
                   ))}
                 </div>
                 <div className="flex flex-wrap items-center gap-2 px-0.5 pt-6 pb-1">

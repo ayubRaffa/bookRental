@@ -41,7 +41,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
             <LuXCircle className='stroke-teint' />
             <span className={"text-teint"}>unavailable</span>
           </div>
-          <span className='text-teint  underline underline-offset-2'>join list</span>
+          {/* <span className='text-teint  underline underline-offset-2'>join list</span> */}
         </div>
       ) : status === "pending" ? (
         <button onClick={() => {
@@ -72,16 +72,16 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
       ) : <>
 
         <button
-          className='border-2 flex flex-col  gap-x-2 items-center px-4 py-0.5 rounded-md '
+          className='border2 flex flex-col  gap-x-2 items-center px-4 py-0.5 rounded-md '
           type={"button"} onClick={() => {
             setShow(true)
           }} >
           <div className={"flex "}>
-            <strong className="text-accen t-light">available</strong>
-            <LuCheckCircle className="text-acc ent  size-5" />
+            <strong className="text-accent-light underline capitalize">available</strong>
+            <LuCheckCircle className="text-accent  size-5" />
           </div>
           {/* <PiBookOpenText className={"size-6"} /> */}
-          <small className=''>request a copy</small>
+          <small className=''>borrow a copy</small>
         </button>
 
 

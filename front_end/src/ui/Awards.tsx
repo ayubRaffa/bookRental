@@ -14,7 +14,7 @@ export function Awards({ awards }: { awards: WORK["storedData"]["awardsWon"] }) 
   })
 
   return (
-    <div className="flex items-stretch gap-x-12 gap-y-4 flex-wrap px-2 ">
+    <div className="flex lg:flex-col items-stretch lg:items-center gap-x-12 gap-y-4 flex-wrap lg:flex-none px-2 ">
       {sortedAwards.map((e, i) => {
         if (!Sh && i > 4) return (<></>); else return (
           <div

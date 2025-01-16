@@ -78,17 +78,18 @@ export const updateUser = (oldData: user) => ({
           ...(coords.street1 && { street1: coords.street1 }),
         } : a
       })
-    console.log("🚀 ~ oldData.info!.addresses.list=oldData.info!.addresses.list.map ~ oldData.info!.addresses.list:", oldData.info!.addresses.list)
     if (active_address)
       oldData.info!.addresses.active_address = active_address
     return { ...oldData }
   },
   deleteAdresse(id: string): user {
-    const newAdresse = oldData.info!.addresses.list.filter(e => {
+    const newAdresseList = oldData.info!.addresses.list.filter(e => {
       return e.id !== id
     })
-    oldData.info!.addresses.list = newAdresse
-    return { ...oldData }
+    oldData.info!.addresses.list = newAdresseList
+    if (oldData.info?.addresses.active_address === id)
+      oldData.info!.addresses.active_address = newAdresseList.length ? newAdresseList[0].id : ""
+      return { ...oldData }
   }
 })
 

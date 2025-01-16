@@ -40,22 +40,24 @@ export function RightAside({ active, setActive, book_id }: {
   return (
     <div className={"[&>.lg]:hidden lg:[&>.lg]:block [&>.sm]:block lg:[&>.sm]:hidden"}>
       <aside
-        className="lg bottom-0 ml-6 xl:mr-12 fixed right-0  min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150]  shadow-top"
+        // style={{ translate: active ? "0 0" : "100% 0" }}
+        className={`${active ? "shadow-right" : "translate-x-full"} lg flex fixed bottom-0  top-0 right-0 min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150] `}
       >
-        <RightNavBar book_id={book_id} />
+        {/* <div className={"h-full w-full backdrop-blur-sm bg-black bg-opacity-50  grow "} /> */}
+        <RightNavBar setActive={setActive} className={"px-2 h-full shadow-top border min-w-72 max-w-md"} book_id={book_id} />
       </aside>
       <aside
         style={{ top: active ? "0%" : "100%" }}
         className="sm lg:hidden fixed right-0 left-0 bottom-0 no-scrollBar  overflow-hidden z-[150]  "
       >
-        <div className={"h-[10vh] backdrop-blur-sm"} />
-        <RightNavBar className={" rounded-b-lg shadow-top md:shadow-none border md:border-none rounded-3xl"} setActive={setActive} book_id={book_id} />
+        <div className={"h-[10vh] backdrop-blur-sm "} />
+        <RightNavBar className={" rounded-b-lg shadow-top border rounded-3xl"} setActive={setActive} book_id={book_id} />
       </aside>
       <button type={"button"} onClick={() => {
         setActive(true)
-      }} className={"lg:hidden fixed z-[140] bottom-5 right-5 rounded-full bg-primary p-3"}>
+      }} className={"flex gap-2 items-center fixed z-[140] bottom-5 right-5 rounded-full bg-primary p-3 border border-white"}>
+        <strong className={"text-teint capitalize"}>borrow</strong>
         <FaShippingFast className={"size-8 fill-teint"} />
-
       </button>
     </div>
 

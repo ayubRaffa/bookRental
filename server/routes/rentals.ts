@@ -1,12 +1,13 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { z } from "zod";
-import db from "../mongo/db";
+// import db from "../mongo/db";
 import Context from "../context";
 import { causes, plans } from "../../utils/constants";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { RENTALS } from "../../types";
+import db from "../mongo/db";
 
 const rentals = new Hono<Context>()
   .get("reader_stats", async (c) => {
@@ -25,8 +26,8 @@ const rentals = new Hono<Context>()
     return c.json({ concurrentRentes, rentsInPeriod })
 
   })
-  .put("/rent", zValidator("json", z.object({ book_id: z.string(), swap: z.boolean() })), async (c) => {
-    const { book_id, swap } = c.req.valid("json")
+  .put("/rent", zValidator("json", z.object({ book_id: z.string(), swap: z.boolean(), deliveryNote: z.string() })), async (c) => {
+    const { book_id, swap, deliveryNote } = c.req.valid("json")
 
     const { _id } = c.get("jwtPayload")
 
@@ -60,7 +61,8 @@ const rentals = new Hono<Context>()
       book_id: new ObjectId(book_id),
       copy_id: new ObjectId(copy_id),
       subscription_period: monthly_period,
-      reader_id: new ObjectId(_id as string)
+      reader_id: new ObjectId(_id as string),
+      deliveryNote
     })
 
 
@@ -103,7 +105,7 @@ const rentals = new Hono<Context>()
     const { status } = await db.rentals.getInfo({ _id: rent_id }, ["status"])
 
     if (status !== "pending")
-      throw new HTTPException(403, { message:"operation can not be canceled"})
+      throw new HTTPException(403, { message: "operation can not be canceled" })
 
     await db.rentals.update({ _id: rent_id }).data({
       status: "canceled",

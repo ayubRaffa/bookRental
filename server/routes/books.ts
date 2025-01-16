@@ -72,9 +72,9 @@ export const books = new Hono()
     const results = await db.resources.getGenres()
     return c.json(results)
   })
-  .get("/similarBooks", zValidator("query", z.object({ genres: z.string().array() })), async (c) => {
-    const { genres } = c.req.valid("query")
-    const results = await db.resources.similarBooks(genres)
+  .get("/similarBooks/:_id", zValidator("param", z.object({ _id: z.string() })), /* zValidator("query", z.object({ genres: z.string().array() })) ,*/ async (c) => {
+    const { _id } = c.req.valid("param")
+    const results = await db.resources.similarBooks({ _id })
     return c.json(results)
   })
 

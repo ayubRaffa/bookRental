@@ -33,7 +33,7 @@ function C() {
 
   return (
     <>
-      <div className="relative  flex flex-col lg:flex-row lg:items-start items-center gap-x-4 mb-20 pt-6">
+      <div className="relative  flex flex-col lg:flex- row flex-wrap lg:items-start items-center gap-x-4 mb-20 pt-6">
         {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
         {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
         {/* <div className="border-2 border-background rounded-2xl overflow-hidden">
@@ -44,27 +44,28 @@ function C() {
           />
 
         </div> */}
-        <div className={"basis-1/2 grow "}>
-          <div className="flex gap-1 items-center justify-center">
-            <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
-
-          </div>
-          <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
-            <img
-              className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
-              src={`${baseUrls.imageUrl}${book.details?.imageUrl}`}
-              alt={book.details.title}
-            // sizes="(max-width:680px) 90vw, 33vw"
-            />
-            <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
-            <div className="absolute right-full  bottom-1 px-2 rounded-full">
-              <div className="h-full flex flex-col gap-4 items-center justify-center">
-                <button>
-                  <IoBookmark className="text-accent-light size-5" />
-                </button>
-                <button>
-                  <FaShareAlt className="text-accent-light size-5" />
-                </button>
+        <div className={"basis-1/2 grow flex flex-col lg:flex-row self-center"}>
+          <div>
+            <div className="flex gap-1 items-center justify-center">
+              <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} />
+            </div>
+            <div className="relative my-4 mx-auto w-40 md:w-52 lg:w-64">
+              <img
+                className=" max-h-96  w-full rounded-r-lg h-full shadow-lg shadow-secondary "
+                src={`${baseUrls.imageUrl}${book.details?.imageUrl}`}
+                alt={book.details.title}
+              // sizes="(max-width:680px) 90vw, 33vw"
+              />
+              <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
+              <div className="absolute right-full  bottom-1 px-2 rounded-full">
+                <div className="h-full flex flex-col gap-4 items-center justify-center">
+                  <button>
+                    <IoBookmark className="text-accent-light size-5" />
+                  </button>
+                  <button>
+                    <FaShareAlt className="text-accent-light size-5" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -137,7 +138,7 @@ function C() {
           <Outlet />
         </div>
 
-        <SimilarBooks Genres={book.details.subGenres} id={book_id} />
+        <SimilarBooks id={book_id} />
 
       </div>
     </>

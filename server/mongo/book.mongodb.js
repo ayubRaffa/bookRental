@@ -2,6 +2,8 @@
 // MongoDB Playground
 // Use Ctrl+Space inside a snippet or a string literal to trigger completions.
 
+// const { ObjectId } = require("mongodb")
+
 // The current database to use.
 use("bookRentalDb")
 
@@ -9,31 +11,56 @@ use("bookRentalDb")
 db.getCollection("Books").aggregate([
   {
     $match: {
-      _id: new ObjectId("674b5c766c23cd39b495ff2c"),
-    },
-  },
-  {
-    $project: {
-      "details.subGenres": 1,
+      _id: new ObjectId("674ce1695712c161bbba139c"),
     },
   },
   {
     $lookup: {
       from: "Books",
-      let: { sub: "$details.subGenres" },
+      let: {
+        subGenres: "$details.subGenres",
+        contributors_id: "$details.contributors._id",
+        series: "$details.bookSeries.series_id",
+      },
       as: "similarBooks",
       pipeline: [
         {
           $match: {
-            $expr: { $setIsSubset: ["$details.subGenres", "$sub"] },
+            $expr: {
+              $or: [
+                { $setIsSubset: ["$details.subGenres", "$$subGenres"] },
+                {
+                  $and: [
+                    { $ne: ["$details.bookSeries", null] },
+                    { $eq: ["$details.bookSeries.series_id", "$$series"] },
+                ],
+                },
+
+                {
+                  $setIsSubset: [
+                    "$details.contributors._id",
+                    "$$contributors_id",
+                  ],
+                },
+              ],
+            },
+            _id: { $ne: new ObjectId("674ce1695712c161bbba139c") },
           },
         },
         {
           $project: {
-            "details.subGenres": 1,
+            _id: 1,
           },
         },
       ],
+    },
+  },
+  {
+    $unwind: "$similarBooks",
+  },
+  {
+    $replaceRoot: {
+      newRoot: "$similarBooks",
     },
   },
 ])

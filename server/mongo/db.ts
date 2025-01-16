@@ -499,343 +499,394 @@ export default {
       return results
 
     },
-    similarBooks: async (genres: string[]) => {
-      console.log("🚀 ~ similarBooks: ~ genres:", genres)
-      const results = await c.Books.find({ "details.subGenres": { $all: genres } }).project<BOOK["article"]>(projects.BookArticle).toArray()
+    similarBooks: async ({ _id, genres }: { genres?: string[], _id?: string }) => {
+      // const results = await c.Books
+      //   .find({ "details.subGenres": { $all: genres } })
+      //   .project<BOOK["article"]>(projects.BookArticle)
+      //   .toArray()
+
+
+
+      const results = await c.Books.aggregate<BOOK["article"]>([
+        {
+          $match: {
+            _id: new ObjectId(_id),
+          },
+        },
+        {
+          $lookup: {
+            from: c.Books.collectionName,
+            let: {
+              subGenres: "$details.subGenres",
+              contributors_id: "$details.contributors._id",
+              series: "$details.bookSeries.series_id",
+            },
+            as: "similarBooks",
+            pipeline: [
+              {
+                $match: {
+                  $expr: {
+                    $or: [
+                      { $setIsSubset: ["$details.subGenres", "$$subGenres"] },
+                      {
+                        $and: [
+                          { $ne: ["$details.bookSeries", null] },
+                          { $eq: ["$details.bookSeries.series_id", "$$series"] },
+                        ],
+                      },
+
+                      {
+                        $setIsSubset: [
+                          "$details.contributors._id",
+                          "$$contributors_id",
+                        ],
+                      },
+                    ],
+                  },
+                  _id: { $ne: new ObjectId(_id) },
+                },
+              },
+              {
+                $project: projects.BookArticle
+              },
+            ],
+          },
+        },
+        {
+          $unwind: "$similarBooks",
+        },
+        {
+          $replaceRoot: {
+            newRoot: "$similarBooks",
+          },
+        },
+      ]).toArray()
 
       if (!results.length) throw new HTTPException(404, { message: "no similar books", cause: causes.no_resource })
       return results
     },
+  },
+  user: {
+    // getVerificationInfo: async ({ email }: { email: string }) => {
+    //   const results = await c.Users
+    //     .find({ email })
+    //     .project<Pick<USER["storedData"], "validation">>({
+    //       validation: 1
+    //     })
+    //     .toArray()
+    //   if (!results?.length) throw new HTTPException(404, { message: "user not found" })
+    //   console.log("🚀 ~ getVerificationInfo: ~ results:", results)
+    //   return results[0]
+    // },
+    getUserInfo: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D) => {
+      const projectValue: Partial<Record<T, 1>> = {}
+      project.forEach(e => { projectValue[e] = 1 })
+      const [result] = await c.Users.find(
+        _id ? { "_id": new ObjectId(_id) } : { email }
+      ).project<USER["storedData"]>(projectValue).toArray()
+      if (!result) throw new HTTPException(404, { message: "user not found" })
+      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
+      return result
 
-    user: {
-      // getVerificationInfo: async ({ email }: { email: string }) => {
-      //   const results = await c.Users
-      //     .find({ email })
-      //     .project<Pick<USER["storedData"], "validation">>({
-      //       validation: 1
-      //     })
-      //     .toArray()
-      //   if (!results?.length) throw new HTTPException(404, { message: "user not found" })
-      //   console.log("🚀 ~ getVerificationInfo: ~ results:", results)
-      //   return results[0]
-      // },
-      getUserInfo: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D) => {
-        const projectValue: Partial<Record<T, 1>> = {}
-        project.forEach(e => { projectValue[e] = 1 })
-        const [result] = await c.Users.find(
-          _id ? { "_id": new ObjectId(_id) } : { email }
-        ).project<USER["storedData"]>(projectValue).toArray()
-        if (!result) throw new HTTPException(404, { message: "user not found" })
-        console.log("🚀 ~ getVerificationInfo: ~ results:", result)
-        return result
-
-      },
-      find: async ({ _id, email }: { _id?: string, email?: string }) => {
-        const results = await c.Users.aggregate<USER["results"]>([
-          {
-            $match: _id ? {
-              "_id": new ObjectId(_id)
-            } : {
-              email
-            }
-          },
-          {
-            $lookup: {
-              from: c.subscriptions.collectionName,
-              localField: "_id",
-              foreignField: "user_id",
-              as: "subscription",
-              pipeline: [
-                {
-                  $project: {
-                    cancel_time: 0,
-                    create_time: 0,
-                  }
-                },
-              ],
-            },
-          },
-          {
-            $unwind:
-            {
-              path: "$subscription",
-              preserveNullAndEmptyArrays: true
-            }
-          },
-          {
-            $lookup: {
-              from: c.Rentals.collectionName,
-              localField: "_id",
-              foreignField: "reader_id",
-              as: "rental_history",
-              // let: { monthly_period: "$subscription.monthly_period" },
-
-              pipeline: [
-                // {
-                //   $match: {
-                //     $expr: {
-                //       $and: [
-                //         { $eq: ["$subscription_period", "$monthly_period"] },
-                //         // { $gte: ["$stockQty", "$orderQty"] }
-                //       ]
-                //     }
-                //   }
-                // },
-                {
-                  $project: {
-                    _id: 1,
-                    status: 1,
-                    book_id: 1,
-                    copy_id: 1,
-                  }
-                },
-              ],
-            }
-          },
-          {
-            $project: {
-              hashedPassword: 0,
-              validation: 0,
-              trust_Level: 0
-            }
-          }
-        ]).toArray()
-
-
-        if (!results?.length) throw new HTTPException(404, { message: "user not found" })
-        console.log('parsing userClient')
-        userResults.array().parse(results)
-        console.log('parsing end')
-        return results[0]
-      },
-      Exists: async ({ email }: { email: string }) => {
-        const [user] = await c.Users
-          .find({ email })
-          .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
-          .toArray()
-        return user
-      },
-      add: async (newUser: USER["storedData"]) => {
-        const { insertedId } = await c.Users.insertOne(newUser)
-        if (!insertedId) throw new HTTPException(500)
-        return insertedId
-      },
-      update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
-        console.log("🚀 ~ address_id:", address_id)
-
-        let filter: any = _id
-          ? { _id: new ObjectId(_id) }
-          : { email }
-        if (address_id) filter = { ...filter, "addresses.list.id": address_id }
-        if (rental_book_id) filter = { ...filter, "rental_history": rental_book_id }
-
-        const updateFn = async (update: object) => {
-          const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
-            filter,
-            update,
-          )
-          if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-          if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
-          if (!modifiedCount) {
-            return { modified: false }
-          }
-          if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-          return { upsertedId, modified: !upsertedId }
-        }
-
-        const set = async (v: USER["update"]) => updateFn({ $set: v })
-        const address = {
-          async add(v: USER["storedData"]["addresses"]["list"][number], active: boolean) {
-            const [user] = await c.Users.find(filter).project<{ size: number }>({
-              "size": { $size: "$addresses.list" },
-            }).toArray()
-            if (user.size > 5)
-              throw new HTTPException(400, { message: "max addresses reached, delete invalid address or update it ", cause: causes.adresses })
-            updateFn({ $addToSet: { "addresses.list": v } })
-            if (active)
-              updateFn({ $set: { "addresses.active_address": v.id } })
-          },
-          async update(v: Partial<USER["storedData"]["addresses"]["list"][number]>, active_Address_id?: string) {
-            if (v.unit)
-              updateFn({ $set: { "addresses.list.$.unit": v.unit } });
-            if (v.street1)
-              updateFn({ $set: { "addresses.list.$.street1": v.street1 } });
-
-            if (active_Address_id)
-              updateFn({ $set: { "addresses.active_address": active_Address_id } })
-          },
-          async delete(id: string) {
-            updateFn({
-              $pull: {
-                "addresses.list": { id },
-              }
-            })
-          }
-
-        }
-        const rentalHistory = {
-          async add(v: USER["storedData"]["rental_history"][number]) {
-            updateFn({ $addToSet: { "rental_history": v } })
-          },
-          async update(v: Partial<USER["storedData"]["rental_history"][number]>) {
-            if (v.status)
-              updateFn({ $set: { "rental_history.$.status": v.status } });
-            if (v.copy_id)
-              updateFn({ $set: { "rental_history.$.copy_id": v.copy_id } });
-
-          },
-        }
-
-
-        return {
-          set,
-          address,
-          rentalHistory
-        }
-      },
     },
+    find: async ({ _id, email }: { _id?: string, email?: string }) => {
+      const results = await c.Users.aggregate<USER["results"]>([
+        {
+          $match: _id ? {
+            "_id": new ObjectId(_id)
+          } : {
+            email
+          }
+        },
+        {
+          $lookup: {
+            from: c.subscriptions.collectionName,
+            localField: "_id",
+            foreignField: "user_id",
+            as: "subscription",
+            pipeline: [
+              {
+                $project: {
+                  cancel_time: 0,
+                  create_time: 0,
+                }
+              },
+            ],
+          },
+        },
+        {
+          $unwind:
+          {
+            path: "$subscription",
+            preserveNullAndEmptyArrays: true
+          }
+        },
+        {
+          $lookup: {
+            from: c.Rentals.collectionName,
+            localField: "_id",
+            foreignField: "reader_id",
+            as: "rental_history",
+            pipeline: [
+              {
+                $project: {
+                  _id: 1,
+                  status: 1,
+                  book_id: 1,
+                  copy_id: 1,
+                }
+              },
+            ],
+          }
+        },
+        {
+          $project: {
+            hashedPassword: 0,
+            validation: 0,
+            trust_Level: 0
+          }
+        }
+      ]).toArray()
 
 
-    subscription: {
-      find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {
-        const results = await c.subscriptions
-          .find(payPal_subscription_id ? { payPal_subscription_id } : { user_id: new ObjectId(user_id) })
-          .project<SUBSCRIPTION["results"]>({
-            cancel_time: 0,
-            create_time: 0,
-            user_id: 0
+      if (!results?.length) throw new HTTPException(404, { message: "user not found" })
+      console.log('parsing userClient')
+      userResults.array().parse(results)
+      console.log('parsing end')
+      return results[0]
+    },
+    Exists: async ({ email }: { email: string }) => {
+      const [user] = await c.Users
+        .find({ email })
+        .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
+        .toArray()
+      return user
+    },
+    add: async (newUser: USER["storedData"]) => {
+      const { insertedId } = await c.Users.insertOne(newUser)
+      if (!insertedId) throw new HTTPException(500)
+      return insertedId
+    },
+    update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
+      console.log("🚀 ~ address_id:", address_id)
+
+      let filter: any = _id
+        ? { _id: new ObjectId(_id) }
+        : { email }
+      if (address_id) filter = { ...filter, "addresses.list.id": address_id }
+      if (rental_book_id) filter = { ...filter, "rental_history": rental_book_id }
+
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Users.updateOne(
+          filter,
+          update,
+        )
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        if (!modifiedCount) {
+          return { modified: false }
+        }
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        return { upsertedId, modified: !upsertedId }
+      }
+
+      const set = async (v: USER["update"]) => updateFn({ $set: v })
+      const address = {
+        async add(v: USER["storedData"]["addresses"]["list"][number], active: boolean) {
+          const [user] = await c.Users.find(filter).project<{ size: number }>({
+            "size": { $size: "$addresses.list" },
+          }).toArray()
+          if (user.size > 5)
+            throw new HTTPException(400, { message: "max addresses reached, delete invalid address or update it ", cause: causes.adresses })
+          updateFn({ $addToSet: { "addresses.list": v } })
+          if (active)
+            updateFn({ $set: { "addresses.active_address": v.id } })
+        },
+        async update(v: Partial<USER["storedData"]["addresses"]["list"][number]>, active_Address_id?: string) {
+          if (v.unit)
+            updateFn({ $set: { "addresses.list.$.unit": v.unit } });
+          if (v.street1)
+            updateFn({ $set: { "addresses.list.$.street1": v.street1 } });
+
+          if (active_Address_id)
+            updateFn({ $set: { "addresses.active_address": active_Address_id } })
+        },
+        async delete(id: string, active?: boolean) {
+          updateFn({
+            $pull: {
+              "addresses.list": { id },
+            }
           })
-          .toArray()
-        if (!results?.length) throw new HTTPException(404, { message: "no subscription found", cause: causes.not_subscriber })
-        return results[0]
-      },
-      update: ({ _id, payPal_subscription_id, user_id }: { user_id?: string, _id?: string, payPal_subscription_id?: string }) => {
-        let filter = _id
-          ? { _id: new ObjectId(_id) }
-          : user_id
-            ? { user_id: new ObjectId(user_id) }
-            : { payPal_subscription_id }
+          // if (active)
+          //   updateFn({ $set: { "addresses.active_address": active_Address_id } })
 
-        const updateFn = async (update: object) => {
-          const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
-            filter,
-            update,
-            { upsert: true }
-          )
-          if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-          if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-          // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
-          return { upsertedId }
         }
-        const data = async (v: Partial<SUBSCRIPTION["storedData"]>) => updateFn({ $set: v })
+
+      }
+      const rentalHistory = {
+        async add(v: USER["storedData"]["rental_history"][number]) {
+          updateFn({ $addToSet: { "rental_history": v } })
+        },
+        async update(v: Partial<USER["storedData"]["rental_history"][number]>) {
+          if (v.status)
+            updateFn({ $set: { "rental_history.$.status": v.status } });
+          if (v.copy_id)
+            updateFn({ $set: { "rental_history.$.copy_id": v.copy_id } });
+
+        },
+      }
 
 
-        return {
-          data,
-        }
-      },
+      return {
+        set,
+        address,
+        rentalHistory
+      }
     },
+  },
 
 
-    Copies: {
-      find: async (book_id: string) => {
-        //todo copie location
-        const [result] = await c.BookCopies.find({ book_id: new ObjectId(book_id) }).project<{ _id: string }>({ _id: 1 }).toArray()
-        return result._id
-      },
-      findAvailableCopy: async (book_id: string) => {
-        //todo copie location
-        const [result] = await c.BookCopies
-          .find({ book_id: new ObjectId(book_id), status: "available" })
-          .project<{ _id: string }>({ _id: 1 })
-          .toArray()
-        if (!result) throw new HTTPException(404, { message: "there is no copy available", cause: causes.no_resource })
-        return result._id
-      },
-      update: ({ _id, }: { _id?: string, }) => {
-        let filter = { _id: new ObjectId(_id) }
-        const updateFn = async (update: object) => {
-          const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.BookCopies.updateOne(
-            filter,
-            update,
-          )
-          if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-          if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-          // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
-          return upsertedId?.toString()
-        }
-        const data = async (v: Partial<COPIES["storedData"]>) => updateFn({ $set: v })
-        return {
-          data,
-        }
-      },
+  subscription: {
+    find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {
+      const results = await c.subscriptions
+        .find(payPal_subscription_id ? { payPal_subscription_id } : { user_id: new ObjectId(user_id) })
+        .project<SUBSCRIPTION["results"]>({
+          cancel_time: 0,
+          create_time: 0,
+          user_id: 0
+        })
+        .toArray()
+      if (!results?.length) throw new HTTPException(404, { message: "no subscription found", cause: causes.not_subscriber })
+      return results[0]
     },
+    update: ({ _id, payPal_subscription_id, user_id }: { user_id?: string, _id?: string, payPal_subscription_id?: string }) => {
+      let filter = _id
+        ? { _id: new ObjectId(_id) }
+        : user_id
+          ? { user_id: new ObjectId(user_id) }
+          : { payPal_subscription_id }
+
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
+          filter,
+          update,
+          { upsert: true }
+        )
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        return { upsertedId }
+      }
+      const data = async (v: Partial<SUBSCRIPTION["storedData"]>) => updateFn({ $set: v })
 
 
-    rentals: {
-      getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id }: { _id?: string }, project: D) => {
-        const projectValue: Partial<Record<T, 1>> = {}
-        project.forEach(e => { projectValue[e] = 1 })
-        const [result] = await c.Users.find(
-          { "_id": new ObjectId(_id) }
-        ).project<RENTALS["coll"]>(projectValue).toArray()
-        if (!result) throw new HTTPException(404, { message: "$collation not found" })
-        console.log("🚀 ~ getVerificationInfo: ~ results:", result)
-        return result
-
-      },
-      add: async (newRent: Partial<RENTALS["coll"]>) => {
-        const { insertedId } = await c.Rentals.insertOne(newRent)
-        if (!insertedId) throw new HTTPException(500)
-        return insertedId.toString()
-      },
-      update: ({ _id, copy_id }: { _id?: string, copy_id?: string }) => {
-        let filter = copy_id ? { copy_id: new ObjectId(copy_id) } : { _id: new ObjectId(_id) }
-        const updateFn = async (update: object) => {
-          const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
-            filter,
-            update,
-          )
-          if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-          if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-          // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
-          return upsertedId?.toString()
-        }
-        const data = async (set: Partial<RENTALS["coll"]>) => updateFn({ $set: set })
-        return {
-          data,
-        }
-      },
-      unReturnedRents: async (user_id: string) => {
-        const [result] = await c.Rentals.aggregate<{ Total: number }>([
-          {
-            $match: {
-              user_id: new ObjectId(user_id),
-              status: { $ne: "returned" }
-            }
-          },
-
-          { $count: "Total" }
-        ]).toArray()
-        return result?.Total || 0
-      },
-      rentsInPeriod: async (user_id: string, period: string) => {
-        const [result] = await c.Rentals.aggregate<{ Total: number }>([
-          {
-            $match: {
-              user_id: new ObjectId(user_id),
-              subscription_period: period
-            }
-          },
-
-          { $count: "Total" }
-        ]).toArray()
-        return result?.Total || 0
-      },
-    }
+      return {
+        data,
+      }
+    },
+  },
 
 
+  Copies: {
+    find: async (book_id: string) => {
+      //todo copie location
+      const [result] = await c.BookCopies.find({ book_id: new ObjectId(book_id) }).project<{ _id: string }>({ _id: 1 }).toArray()
+      return result._id
+    },
+    findAvailableCopy: async (book_id: string) => {
+      //todo copie location
+      const [result] = await c.BookCopies
+        .find({ book_id: new ObjectId(book_id), status: "available" })
+        .project<{ _id: string }>({ _id: 1 })
+        .toArray()
+      if (!result) throw new HTTPException(404, { message: "there is no copy available", cause: causes.no_resource })
+      return result._id
+    },
+    update: ({ _id, }: { _id?: string, }) => {
+      let filter = { _id: new ObjectId(_id) }
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.BookCopies.updateOne(
+          filter,
+          update,
+        )
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        return upsertedId?.toString()
+      }
+      const data = async (v: Partial<COPIES["storedData"]>) => updateFn({ $set: v })
+      return {
+        data,
+      }
+    },
+  },
 
 
+  rentals: {
+    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id }: { _id?: string }, project: D) => {
+      console.log("🚀 ~ getInfo:<Textends ~ _id:", _id)
+      const projectValue: Partial<Record<T, 1>> = {}
+      project.forEach(e => { projectValue[e] = 1 })
+      const [result] = await c.Rentals.find(
+        { "_id": new ObjectId(_id) }
+      ).project<RENTALS["coll"]>(projectValue).toArray()
+      if (!result) throw new HTTPException(404, { message: "$collation not found" })
+      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
+      return result
+
+    },
+    add: async (newRent: Partial<RENTALS["coll"]>) => {
+      const { insertedId } = await c.Rentals.insertOne(newRent)
+      if (!insertedId) throw new HTTPException(500)
+      return insertedId.toString()
+    },
+    update: ({ _id, copy_id }: { _id?: string, copy_id?: string }) => {
+      let filter = copy_id ? { copy_id: new ObjectId(copy_id) } : { _id: new ObjectId(_id) }
+      const updateFn = async (update: object) => {
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
+          filter,
+          update,
+        )
+        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
+        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        return upsertedId?.toString()
+      }
+      const data = async (set: Partial<RENTALS["coll"]>) => updateFn({ $set: set })
+      return {
+        data,
+      }
+    },
+    unReturnedRents: async (user_id: string) => {
+      const [result] = await c.Rentals.aggregate<{ Total: number }>([
+        {
+          $match: {
+            user_id: new ObjectId(user_id),
+            status: { $ne: "returned" }
+          }
+        },
+
+        { $count: "Total" }
+      ]).toArray()
+      return result?.Total || 0
+    },
+    rentsInPeriod: async (user_id: string, period: string) => {
+      const [result] = await c.Rentals.aggregate<{ Total: number }>([
+        {
+          $match: {
+            user_id: new ObjectId(user_id),
+            subscription_period: period
+          }
+        },
+
+        { $count: "Total" }
+      ]).toArray()
+      return result?.Total || 0
+    },
   }
+
+
+
+
+
 }

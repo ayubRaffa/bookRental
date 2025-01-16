@@ -125,7 +125,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                   <LuXCircle className='stroke-teint' />
                   <span className={"text-teint"}>unavailable</span>
                 </div>
-                <span className='text-teint  underline underline-offset-2'>join list</span>
+                {/* <span className='text-teint  underline underline-offset-2'>join list</span> */}
               </div>
             )}
             {/* <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} /> */}

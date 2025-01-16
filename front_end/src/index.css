@@ -209,6 +209,11 @@
       -moz-box-shadow: 0px -11px 20px -20px var(--accent);
     }
   }
+  .shadow-right {
+    box-shadow: -30px -5px 400px -64px var(--secondary);
+    -webkit-box-shadow: -30px -5px 400px -64px var(--secondary);
+    -moz-box-shadow: -30px -5px 400px -64px var(--secondary);
+  }
 
   .glow-text {
     text-shadow: 2px 1px 0px #e9eaee;

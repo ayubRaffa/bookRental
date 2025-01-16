@@ -159,15 +159,15 @@ export function RightNavBar({ setActive, book_id, className }:
     },
   })
 
-  const userPlan = useMemo(() => {
-    if (user.info?.subscription)
-      return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
-  }, [user.info])
+  // const userPlan = useMemo(() => {
+  //   if (user.info?.subscription)
+  //     return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
+  // }, [user.info])
 
   return (
-    <div className={`${className} h-[90vh]  da rk text-foreground relative border-2 lg:border-none bg-background lg:bg-transparent flex flex-col justify-between`}>
-      <div className={"lg:px-0 px-8 z-20 flex flex-col gap-2 justify-start items-stretch"}>
-        <div className="flex lg:flex-col justify-between py-4 lg:hidden">
+    <div className={`${className} h-[90vh]  da rk text-foreground relative  bg-background mx-auto  flex flex-col justify-stretch`}>
+      <div className={"lg:px-0 px-8 z-20 flex flex-col gap-2 justify-between items-stretch grow"}>
+        <div className="flex justify-between py-4">
           <button
             onClick={() => {
               if (setActive)
@@ -209,7 +209,10 @@ export function RightNavBar({ setActive, book_id, className }:
             <BsBookmarks className={"size-5 text-accent"} />
           </Link>
         </nav>
-        <BookRentingDialog book_id={book_id} />
+        {
+          book_id && <BookRentingDialog book_id={book_id} />
+        }
+
 
       </div>
       <button
