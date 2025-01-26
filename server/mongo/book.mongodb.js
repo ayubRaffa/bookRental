@@ -11,7 +11,7 @@ use("bookRentalDb")
 db.getCollection("Books").aggregate([
   {
     $match: {
-      _id: new ObjectId("674ce1695712c161bbba139c"),
+      _id: new ObjectId("674b5c766c23cd39b495ff2c"),
     },
   },
   {
@@ -28,12 +28,21 @@ db.getCollection("Books").aggregate([
           $match: {
             $expr: {
               $or: [
-                { $setIsSubset: ["$details.subGenres", "$$subGenres"] },
+                {
+                  $gt: [
+                    {
+                      $size: {
+                        $setIntersection: ["$details.subGenres", "$$subGenres"],
+                      },
+                    },
+                    3,
+                  ],
+                },
                 {
                   $and: [
                     { $ne: ["$details.bookSeries", null] },
                     { $eq: ["$details.bookSeries.series_id", "$$series"] },
-                ],
+                  ],
                 },
 
                 {
@@ -44,7 +53,7 @@ db.getCollection("Books").aggregate([
                 },
               ],
             },
-            _id: { $ne: new ObjectId("674ce1695712c161bbba139c") },
+            _id: { $ne: new ObjectId("674b5c766c23cd39b495ff2c") },
           },
         },
         {
@@ -61,6 +70,19 @@ db.getCollection("Books").aggregate([
   {
     $replaceRoot: {
       newRoot: "$similarBooks",
+    },
+  },
+  {
+    $group: {
+      _id: { id: "$_id" },
+      document: {
+        $first: "$$ROOT",
+      },
+    },
+  },
+  {
+    $replaceRoot: {
+      newRoot: "$document",
     },
   },
 ])

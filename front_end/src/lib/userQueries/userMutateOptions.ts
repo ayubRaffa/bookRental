@@ -84,10 +84,13 @@ export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token:
 
 
 
-export const bookRentFn = ({ token, book_id, swap = false, deliveryNote }: { deliveryNote: string, swap?: boolean, book_id: string, token: string }) =>
-  fetch(async () => await client.api.auth.subscriber.rentals.rent.$put({
+export const bookRentFn = ({ token, book_id, swap = false, deliveryNote, droppingDate }: { droppingDate: string, deliveryNote: string, swap?: boolean, book_id: string, token: string }) => {
+  if (!droppingDate) throw new Error("pick a return date")
+
+  return fetch(async () => await client.api.auth.subscriber.rentals.borrow.$put({
     json: {
       book_id,
+      droppingDate,
       deliveryNote,
       swap
     }
@@ -98,6 +101,7 @@ export const bookRentFn = ({ token, book_id, swap = false, deliveryNote }: { del
       }
     }
   ))
+}
 export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, copy_id?: string, token: string }) => {
   //todo
   if (!returnDate) throw new Error(t("pick a return date"))

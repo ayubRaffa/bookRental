@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { useQueryErrorResetBoundary } from '@tanstack/react-query'
+import { useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
@@ -11,22 +11,56 @@ import { causes, minPlanFee } from '../../../../utils/constants';
 import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
+import { FiAlertOctagon, FiAlertTriangle } from 'react-icons/fi';
 export function ErrorC({ error, reset }: { user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
+  const queryClient = useQueryClient()
 
   if (error instanceof Error) {
     return (
-      <div className={"flex gap-4 items-center"}>
-        <strong className={"err"}>
-          {typeof error.message === "string" ? error.message : "an error occurred"}
-        </strong>
-        <button onClick={() => {
-          window.location.reload()
-        }}>
-          <span className={"underline "}>
-            refresh Page
-          </span>
-        </button>
+      <div className={"flex flex-col gap-4 items-center relative"}>
+        <div className={"flex gap-2 items-center"}>
+          <strong className={"err"}>
+            {typeof error.message === "string" ? error.message : "an error occurred"}
+          </strong>
+          <button
+            className='underline flex gap-2 items-center'
+            onClick={() => {
+              router.invalidate()
+              if (reset) reset()
+            }}
+          >
+            <small>
+              retry again
+            </small>
+            <GrPowerReset />
+          </button>
+        </div>
+        {/* //todo */}
+        <div className="absolute -bottom-14 flex flex-col [&_.btn]:focus-within:opacity-0 [&_.clairCache]:focus-within:flex [&.MdArrowBackIos]:focus-within:-rotate-90">
+          <button className="btn flex items-center gap-3">
+            <small>
+              issue persist ?
+            </small>
+            {/* <small>:</small> */}
+            {/* <small className="Chip">{formatBytes(localStorageSize)}</small> */}
+            {/* <small><MdArrowBackIos className="inline MdArrowBackIos" /></small> */}
+          </button>
+          <button
+            className="clairCache hidden underline underline-offset-4 items-center gap-2"
+            onClick={async () => {
+              queryClient.clear()
+              localStorage.clear()
+              sessionStorage.clear()
+              window.location.reload()
+            }}
+          >
+            <FiAlertTriangle className="stroke-red-600 size-7" />
+            <span>
+              clear all data and reload (as a last resort)
+            </span>
+          </button>
+        </div>
       </div>
     )
   }

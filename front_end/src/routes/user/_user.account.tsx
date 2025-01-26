@@ -7,13 +7,13 @@ import { Trans, useTranslation } from 'react-i18next'
 import { CiPickerEmpty } from 'react-icons/ci'
 import { MdAccountCircle, MdArrowBackIos } from 'react-icons/md'
 import { LogOut } from '@/components/LogOut'
-import { AddUserAdresses, AddUserInfo, DeleteAddress, UpdateAddress } from '@/components/userAddress'
+import { AddUserAdresses, AddUserInfo } from '@/components/userAddress'
 import { plans } from '../../../../utils/constants'
 import { IoIosRadioButtonOff, IoIosRadioButtonOn } from 'react-icons/io'
 import { BiEdit } from 'react-icons/bi'
 import { formatDistanceToNow } from 'date-fns'
 import { RiContractLine } from 'react-icons/ri'
-import { Adresse } from '@/components/Adresse'
+import { Address } from '@/components/address/Adresse'
 
 export const Route = createFileRoute('/user/_user/account')({
   component: C,
@@ -100,7 +100,7 @@ function C() {
                 <div className="px-5  flex flex-col justify-between items-stretch gap-2">
                   {user.info?.addresses.list.map((e) => (
                     <Fragment key={`addresses.list.map.${e.id}`}>
-                      <Adresse active_address_id={user.info?.addresses.active_address} adresse={e} />
+                      <Address active_address_id={user.info?.addresses.active_address} address={e} />
                     </Fragment>
                   ))}
                 </div>

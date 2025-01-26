@@ -63,7 +63,7 @@ export const updateUser = (oldData: user) => ({
   },
   addAdresse(coords: USER["storedData"]["addresses"]["list"][number], active_address: string | undefined) {
     if (oldData.info?.addresses?.list)
-      oldData.info?.addresses.list.push(coords);
+      oldData.info?.addresses.list.unshift(coords);
     else oldData.info!.addresses = { list: [coords] }
     if (active_address)
       oldData.info!.addresses.active_address = active_address

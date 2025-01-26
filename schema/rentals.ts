@@ -14,6 +14,7 @@ export const rentalsColl = z.object({
   returned_on: z.string().optional(),
   requestReturn_on: z.string().optional(),
   returnDate: z.string().optional(),
+  droppingDate: z.string().optional(),
   status,
   subscription_period: z.string(),
   deliveryNote: z.string()
@@ -23,6 +24,7 @@ export const rentalsHistoryClient = rentalsColl.pick({
   _id: true,
   status: true,
   book_id: true,
+  droppingDate: true,
   returnDate: true,
   copy_id: true,
 })

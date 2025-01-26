@@ -265,13 +265,13 @@
     }
   }
   ::-webkit-scrollbar {
-    @apply w-3  bg-transparent;
+    @apply w-2 bg-transparent;
   }
   ::-webkit-scrollbar-corner {
     @apply hidden bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-accent rounded-full;
+    @apply bg-accent rounded-sm;
   }
   .no-scrollBar {
     @apply [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:bg-transparent;

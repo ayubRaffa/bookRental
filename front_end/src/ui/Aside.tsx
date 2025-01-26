@@ -56,7 +56,7 @@ export function RightAside({ active, setActive, book_id }: {
       <button type={"button"} onClick={() => {
         setActive(true)
       }} className={"flex gap-2 items-center fixed z-[140] bottom-5 right-5 rounded-full bg-primary p-3 border border-white"}>
-        <strong className={"text-teint capitalize"}>borrow</strong>
+        <strong className={"text-teint capitalize"}>borrow a copy</strong>
         <FaShippingFast className={"size-8 fill-teint"} />
       </button>
     </div>

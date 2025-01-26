@@ -26,8 +26,8 @@ const rentals = new Hono<Context>()
     return c.json({ concurrentRentes, rentsInPeriod })
 
   })
-  .put("/rent", zValidator("json", z.object({ book_id: z.string(), swap: z.boolean(), deliveryNote: z.string() })), async (c) => {
-    const { book_id, swap, deliveryNote } = c.req.valid("json")
+  .put("/borrow", zValidator("json", z.object({ book_id: z.string(), swap: z.boolean(), deliveryNote: z.string(), droppingDate: z.string() })), async (c) => {
+    const { book_id, swap, deliveryNote, droppingDate } = c.req.valid("json")
 
     const { _id } = c.get("jwtPayload")
 
@@ -42,6 +42,7 @@ const rentals = new Hono<Context>()
 
     // check if user did not reach max concurrent books, else offer a SWAP operation
     if (concurrentRentes >= UserPlan?.max_concurrent_books)
+      //todo swap
       throw new HTTPException(401, { message: "max concurrent books reached" })
 
 
@@ -61,6 +62,7 @@ const rentals = new Hono<Context>()
       book_id: new ObjectId(book_id),
       copy_id: new ObjectId(copy_id),
       subscription_period: monthly_period,
+      droppingDate,
       reader_id: new ObjectId(_id as string),
       deliveryNote
     })
@@ -73,9 +75,12 @@ const rentals = new Hono<Context>()
       reader_id: new ObjectId(_id as string)
     })
 
-    const json: RENTALS["client"] = {
+    const status = "pending" as const
+
+    const json = {
       _id: rent_id,
-      status: "pending",
+      // droppingDate,
+      status,
       book_id,
       copy_id
     }
@@ -102,7 +107,7 @@ const rentals = new Hono<Context>()
   .post("/cancel", zValidator("json", z.object({ rent_id: z.string().optional() })), async (c) => {
     const { rent_id } = c.req.valid("json")
 
-    const { status } = await db.rentals.getInfo({ _id: rent_id }, ["status"])
+    const { status, copy_id } = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id"])
 
     if (status !== "pending")
       throw new HTTPException(403, { message: "operation can not be canceled" })
@@ -110,7 +115,10 @@ const rentals = new Hono<Context>()
     await db.rentals.update({ _id: rent_id }).data({
       status: "canceled",
       canceled_on: new Date().toISOString(),
+    })
 
+    await db.Copies.update({ _id: copy_id }).data({
+      status: "available",
     })
 
     return c.json({})

@@ -527,7 +527,16 @@ export default {
                 $match: {
                   $expr: {
                     $or: [
-                      { $setIsSubset: ["$details.subGenres", "$$subGenres"] },
+                      {
+                        $gt: [
+                          {
+                            $size: {
+                              $setIntersection: ["$details.subGenres", "$$subGenres"],
+                            },
+                          },
+                          3,
+                        ],
+                      },
                       {
                         $and: [
                           { $ne: ["$details.bookSeries", null] },
@@ -560,9 +569,25 @@ export default {
             newRoot: "$similarBooks",
           },
         },
+        {
+          $group: {
+            _id: { id: "$_id" },
+            document: {
+              $first: "$$ROOT",
+            },
+          },
+        },
+        {
+          $replaceRoot: {
+            newRoot: "$document",
+          },
+        },
       ]).toArray()
 
       if (!results.length) throw new HTTPException(404, { message: "no similar books", cause: causes.no_resource })
+
+      ArticleBooksSchema.array().parse(results)
+
       return results
     },
   },
@@ -857,11 +882,11 @@ export default {
         data,
       }
     },
-    unReturnedRents: async (user_id: string) => {
+    unReturnedRents: async (reader_id: string) => {
       const [result] = await c.Rentals.aggregate<{ Total: number }>([
         {
           $match: {
-            user_id: new ObjectId(user_id),
+            reader_id: new ObjectId(reader_id),
             status: { $ne: "returned" }
           }
         },
@@ -870,11 +895,11 @@ export default {
       ]).toArray()
       return result?.Total || 0
     },
-    rentsInPeriod: async (user_id: string, period: string) => {
+    rentsInPeriod: async (reader_id: string, period: string) => {
       const [result] = await c.Rentals.aggregate<{ Total: number }>([
         {
           $match: {
-            user_id: new ObjectId(user_id),
+            reader_id: new ObjectId(reader_id),
             subscription_period: period
           }
         },
