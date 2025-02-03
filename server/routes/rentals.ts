@@ -13,12 +13,8 @@ const rentals = new Hono<Context>()
   .get("borrowing_history", async (c) => {
     const { _id } = c.get("jwtPayload")
 
-    const { monthly_period, payPal_plan_id } = c.get("subscription")
 
-    // const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
-
-
-    const rentals = await db.rentals.getInfo({ reader_id: _id }, [], ["subscription_period"])
+    const rentals = await db.rentals.getInfo({ reader_id: _id }, [], ["subscription_period", "deliveryNote"])
 
     return c.json(rentals)
 
@@ -72,7 +68,7 @@ const rentals = new Hono<Context>()
 
 
       // get book info
-      const { title, imageUrl } = await db.resources.getBookInfo(book_id, ["title", "imageUrl"])
+      const { details: { title, imageUrl } } = await db.resources.getBookInfo(book_id, ["title", "imageUrl"])
       console.log("🚀 ~ title:", title)
 
 
@@ -115,7 +111,7 @@ const rentals = new Hono<Context>()
 
       return c.json({
         _id: rent_id,
-        // droppingDate,
+        droppingDate,
         status,
         bookInfo: {
           book_id,
@@ -138,8 +134,8 @@ const rentals = new Hono<Context>()
     return c.json({})
 
   })
-  .post("/cancel", zValidator("json", z.object({ rent_id: z.string().optional() })), async (c) => {
-    const { rent_id } = c.req.valid("json")
+  .post("/cancel", zValidator("json", z.object({ cancelReason: z.string(), rent_id: z.string().optional() })), async (c) => {
+    const { rent_id, cancelReason } = c.req.valid("json")
 
     const [{ status, copy_id }] = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id"])
 
@@ -149,6 +145,7 @@ const rentals = new Hono<Context>()
     await db.rentals.update({ _id: rent_id }).data({
       status: "canceled",
       canceled_on: new Date().toISOString(),
+      cancelReason
     })
 
     await db.Copies.update({ _id: copy_id }).data({

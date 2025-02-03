@@ -1,5 +1,5 @@
 import Pending from '@/components/pending'
-import { updateUser } from '@/lib/user'
+import { newUserData } from '@/lib/user'
 import { SubscriptionQueryFn } from '@/lib/userQueries/paymentsOptions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useLocation, useNavigate, useParams, useRouteContext, useRouter, useSearch } from '@tanstack/react-router'
@@ -56,7 +56,7 @@ function C() {
 
   useEffect(() => {
     if (data)
-      dispatch!(old => updateUser(old).info("subscription", data))
+      dispatch!(old => newUserData(old).info("subscription", data))
   }, [__tempKey, data, dispatch, navigate, sub_id])
 
 
@@ -89,9 +89,10 @@ function C() {
               </small>
             </div>
             <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
+              {/* //todo */}
               <Link
-                params={{ plan_id: user.info?.subscription.plan_id }}
                 to={"/user/plans/$plan_id"}
+                params={{ plan_id: user.info?.subscription.plan_id }}
                 className={"flex gap-2 items-center underline"}>
                 <span>
                   explore benefits

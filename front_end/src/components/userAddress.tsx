@@ -3,7 +3,7 @@ import { USER } from "../../../types"
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { UserAddAddressMutationFn, UserDataUpdateMutationFn, UserDeleteAdressesMutationFn, UserUpdateAdressesMutationFn } from "@/lib/userQueries/userMutateOptions"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { useForm } from "@tanstack/react-form"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import Dialog from "./dialogs/Dialog"
@@ -25,7 +25,7 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
     mutationFn: UserUpdateAdressesMutationFn,
     onSuccess(data, variables, context) {
       console.log("🚀 ~ onSuccess ~ variables:", variables)
-      dispatch!(old => updateUser(old).updateAdresse({ coords: { ...variables.coords, id }, active_address: active ? variables.active_Address_id : undefined }))
+      dispatch!(old => newUserData(old).updateAdresse({ coords: { ...variables.coords, id }, active_address: active ? variables.active_Address_id : undefined }))
       setShow(false)
     },
   })
@@ -154,7 +154,7 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
             <div className="flex items-center justify-between py-2">
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
-                  set default
+                  set as active address
                 </span>
               </Checkbox>
             </div>
@@ -204,7 +204,7 @@ export function DeleteAddress({ id }: { id: string }) {
   const mutation = useMutation({
     mutationFn: UserDeleteAdressesMutationFn,
     onSuccess(data, variables, context) {
-      dispatch!(old => updateUser(old).deleteAdresse(data.id))
+      dispatch!(old => newUserData(old).deleteAdresse(data.id))
       setShow(false)
     },
   })
@@ -308,7 +308,7 @@ export function AddUserAdresses() {
   const mutation = useMutation({
     mutationFn: UserAddAddressMutationFn,
     onSuccess(data, variables) {
-      dispatch!(old => updateUser(old).addAdresse({ ...variables.coords, id: data.id }, active ? data.id : undefined))
+      dispatch!(old => newUserData(old).addAdresse({ ...variables.coords, id: data.id }, active ? data.id : undefined))
       setShow(false)
     },
   })
@@ -437,7 +437,7 @@ export function AddUserAdresses() {
             <div className="flex items-center justify-between py-2">
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
-                  set default
+                  set as active address
                 </span>
               </Checkbox>
             </div>
@@ -493,7 +493,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
   const userUpdateMutation = useMutation({
     mutationFn: UserDataUpdateMutationFn,
     onSuccess(data) {
-      dispatch!(old => updateUser(old).info(fields, data.newData[fields]))
+      dispatch!(old => newUserData(old).info(fields, data.newData[fields]))
       setShow(false)
 
     },
@@ -643,7 +643,7 @@ export function ReplaceAdresse() {
   const mutation = useMutation({
     mutationFn: UserUpdateAdressesMutationFn,
     onSuccess(data, variables, context) {
-      dispatch!(old => updateUser(old).updateAdresse({ active_address: variables.active_Address_id ?? undefined }))
+      dispatch!(old => newUserData(old).updateAdresse({ active_address: variables.active_Address_id ?? undefined }))
       setShow(false)
     },
   })

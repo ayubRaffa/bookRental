@@ -8,49 +8,50 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { bookRentFn, bookReturnFn, CancelBorrowFn } from "@/lib/userQueries/userMutateOptions"
 import { LuBookKey, LuCheckCircle, LuXCircle } from "react-icons/lu"
 import { ErrorC } from "../errs/ErrorC"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { plans } from "../../../../utils/constants"
 import { UserRentingStatsOptions } from "@/lib/Queries/userQueries"
-import { FaShippingFast } from "react-icons/fa"
+import { FaExchangeAlt, FaShippingFast } from "react-icons/fa"
 import { TbTruckReturn } from "react-icons/tb"
-import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { MdDateRange } from "react-icons/md"
+import { MdDateRange, MdOutlineCollectionsBookmark } from "react-icons/md"
 
 import { add, formatDistanceToNow } from "date-fns"
 import { USER } from "../../../../types"
-import { IoHourglass } from "react-icons/io5"
-import { GiFireworkRocket } from "react-icons/gi"
+import { IoHourglass, IoThumbsUpSharp } from "react-icons/io5"
+import { GiCardExchange, GiFireworkRocket } from "react-icons/gi"
 import { Address } from "../address/Adresse"
 import { PiSealCheck } from "react-icons/pi"
 import UserAddressString from "../address/UserAddressString"
+import { PickUpDate } from "../PickUpDate"
+import { GrArticle } from "react-icons/gr"
+import { RiArticleLine } from "react-icons/ri"
 export function BookRents({ book_id, swapWith_id }: {
   book_id: string,
   swapWith_id?: string
 }) {
 
-  const { userState: [user] } = useRouteContext({ from: "__root__" })
+  const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
 
   const { data, isSuccess } = useQuery(
     BookDetailsOptions(book_id)
   )
 
 
-
   const { data: rentsStats } = useQuery(UserRentingStatsOptions(user.info))
-  console.log("🚀 ~ rentsStats:", rentsStats)
+  // console.log("🚀 ~ rentsStats:", rentsStats)
 
-  const activeAdresse = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
+  const activeAddress = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
   const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
   const bookInHistory = useMemo(() => user.info?.rental_history.find(e => e.bookInfo?.book_id === book_id), [book_id, user.info?.rental_history])
 
 
   useEffect(() => {
-    updateUser(user).RentsStats({
+    dispatch!((oldData) => newUserData(oldData).RentsStats({
       concurrentRentes: rentsStats && activePlan ? activePlan.max_concurrent_books - rentsStats.concurrentRentes : 0,
       rentsInPeriod: rentsStats && activePlan ? activePlan.max_books_per_month - rentsStats.rentsInPeriod : 0
-    })
-  }, [activePlan, rentsStats, user])
+    }))
+  }, [activePlan, dispatch, rentsStats])
 
 
 
@@ -88,23 +89,27 @@ export function BookRents({ book_id, swapWith_id }: {
           <div className={""}>
             {
               bookInHistory?.status === "pending"
-                ? <CancelBorrowRequest rent_id={bookInHistory._id} />
+                ? <PendingRequest rent_id={bookInHistory._id} />
                 : bookInHistory?.status === "reading"
-                  ? <ReturnCopy activeAdresse={activeAdresse!} rent_id={bookInHistory._id} />
+                  ? <ReturnCopy activeAddress={activeAddress!} rent_id={bookInHistory._id} />
                   : bookInHistory?.status === "delivering"
                     ? <DeliveringBook />
-                    : bookInHistory?.status === "returned"
-                      ? <BorrowBook
-                        isCopyAvailable={data.book.isCopyAvailable}
-                        activeAdresse={activeAdresse!}
-                        book_id={book_id}
-                        swapWith_id={swapWith_id}
-                        borrowAgain />
-                      : <BorrowBook
-                        isCopyAvailable={data.book.isCopyAvailable}
-                        activeAdresse={activeAdresse!}
-                        swapWith_id={swapWith_id}
-                        book_id={book_id} />
+                    // : bookInHistory?.status === "canceled"
+                    //   ? <CanceledRequest />
+                    : bookInHistory?.status === "returning"
+                      ? <ReturningBook />
+                      : bookInHistory?.status === "returned"
+                        ? <BorrowBook
+                          isCopyAvailable={data.book.isCopyAvailable}
+                          activeAddress={activeAddress!}
+                          book_id={book_id}
+                          swapWith_id={swapWith_id}
+                          borrowAgain />
+                        : <BorrowBook
+                          isCopyAvailable={data.book.isCopyAvailable}
+                          activeAddress={activeAddress!}
+                          swapWith_id={swapWith_id}
+                          book_id={book_id} />
             }
           </div>
 
@@ -114,19 +119,25 @@ export function BookRents({ book_id, swapWith_id }: {
       </div>
       <div className={"flex items-center gap-2 justify-between border-t "}>
         <div className={"flex items-center gap-2 "}>
-          <small>
-            max concurrent books
-          </small>
+          <span>
+            {user.rentingStats?.rentsInPeriod || "0"}
+          </span>
           <span>:</span>
-          {user.rentingStats?.concurrentRentes || "0"}
+          <small className={"max-w-36"}>
+            book(s) left to borrow this month
+          </small>
         </div>
         <div className={"flex items-center gap-2 "}>
-          <small>
-            num books left
-          </small>
+          <span>
+            {user.rentingStats?.concurrentRentes || "0"}
+          </span>
           <span>:</span>
-          {user.rentingStats?.rentsInPeriod || "0"}
+          <small className={"max-w-36"}>
+            book(s) to {/* //todo */}
+          </small>
+
         </div>
+
       </div>
     </div>
   )
@@ -135,89 +146,9 @@ export function BookRents({ book_id, swapWith_id }: {
 }
 
 
-function PickUpDate({ date, setDate, type }: {
-  date: Date | null
-  setDate: React.Dispatch<React.SetStateAction<Date>>
-  type: "return" | "borrow"
-}) {
-  const tomorrow = add(new Date(), {
-    days: 1,
-  })
-  const nextDate = add(new Date(), {
-    days: 2,
-  })
-  const [show, setShow] = useState(false)
-  return (
-    <>
-      {date ? (
-        <>
-          <span>
-            {formatDistanceToNow(date, { addSuffix: true, })}
-          </span>
-          < button className={"underline"} onClick={() => {
-            setShow(true)
-          }}>
-            <em>
-              change
-            </em>
-          </button >
-        </>
-      ) : <>
-        < button className={"underline"} onClick={() => {
-          setShow(true)
-        }}>
-          <em>
-            {type === "return" ? <>select return date</> : <>select borrow date</>}
-          </em>
-        </button >
-      </>
-      }
-      <Dialog show={show} setShow={setShow}>
-        <div>
-          <span>
-            {type === "return" ? <>choose when you prefer to return the book</> : <>choose when you prefer to receive the book</>}
-          </span>
-          <div className={"flex gap-4 flex-wrap py-4 items-center"}>
-            <small>
-              {type === "return" ? <>return book</> : <>deliver book</>}
 
-            </small>
-            <button className={`text-background rounded px-2 ${date?.toDateString() === tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
-              setDate(tomorrow)
-            }}>
-              tomorrow
-            </button>
-            <small>
-              or
-            </small>
-            <button className={`text-background rounded px-2 ${date?.toDateString() === nextDate?.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
-              setDate(nextDate)
-            }}>
-              the next date
-            </button>
-            <small>
-              or select a pickup date
-            </small>
-            <label htmlFor="datePicker" className={"flex gap-2 items-center "}>
-              <DatePicker
-                className={`text-background rounded pb-0   ${date && date?.toDateString() !== nextDate?.toDateString() && date?.toDateString() !== tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`}
-                icon={<MdDateRange className={"text-white "} />}
-                showIcon
-                startDate={tomorrow}
-                // popperClassName={"p-6 bg-red-600"}
-                calendarClassName={"p-2"}
-                dateFormat={"DD/MM/YYYY"}
-                filterDate={(d: Date) => tomorrow <= d}
-                selected={date} onChange={(d) => { if (!d) return; setDate(d) }} />
-            </label>
-          </div>
-        </div>
-      </Dialog>
-    </>
-  )
-}
 
-function ReturnCopy({ activeAdresse, rent_id }: { rent_id: string, activeAdresse: USER["client"]["addresses"]["list"][number] }) {
+function ReturnCopy({ activeAddress, rent_id }: { rent_id: string, activeAddress: USER["client"]["addresses"]["list"][number] }) {
   const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
   const [date, setDate] = useState<Date>(add(new Date(), {
     days: 1,
@@ -226,9 +157,10 @@ function ReturnCopy({ activeAdresse, rent_id }: { rent_id: string, activeAdresse
   const bookReturnMutation = useMutation({
     mutationFn: bookReturnFn,
     onSuccess(data, variables) {
-      dispatch!(old => updateUser(old).rentalsHistory({
+      dispatch!(old => newUserData(old).rentalsHistory({
         status: "returning",
-        returnDate: variables.returnDate
+        returnDate: variables.returnDate,
+        requestReturn_on: new Date().toISOString()
       }))
 
     },
@@ -297,8 +229,8 @@ function ReturnCopy({ activeAdresse, rent_id }: { rent_id: string, activeAdresse
           <span>:</span>
           <AddUserAdresses />
         </div>
-        {activeAdresse ? (
-          <Address active_address_id={user.info?.addresses.active_address} address={activeAdresse} />
+        {activeAddress ? (
+          <Address active_address_id={user.info?.addresses.active_address} address={activeAddress} />
         ) : ""}
 
       </div>
@@ -347,16 +279,22 @@ function ReturnCopy({ activeAdresse, rent_id }: { rent_id: string, activeAdresse
   )
 }
 
-function CancelBorrowRequest({ rent_id }: { rent_id: string }) {
+function PendingRequest({ rent_id }: { rent_id: string }) {
   const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
-  const navigate = useNavigate()
+  const [cancelReason, setCancelReason] = useState("")
+  const [ShowCancelDialog, setShowCancelDialog] = useState(false)
+  // const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const CancelBorrowMutation = useMutation({
     mutationFn: CancelBorrowFn,
     onSuccess(_, variables) {
-      dispatch!(old => updateUser(old).rentalsHistory({
+      dispatch!(old => newUserData(old).rentalsHistory({
         _id: variables.rent_id,
         status: "canceled",
+        canceled_on: new Date().toISOString()
       }))
+      queryClient.invalidateQueries({ queryKey: ["book", user.info?.rental_history.find(e => e.bookInfo?.book_id === rent_id)?.bookInfo?.book_id], exact: true, })
+
 
     },
     onError(error) {
@@ -365,58 +303,68 @@ function CancelBorrowRequest({ rent_id }: { rent_id: string }) {
     },
   })
 
-  if (CancelBorrowMutation.isSuccess) return (
-    <Dialog show onClose={() => {
-      navigate({ to: "/rentals", search: { bookToSwap: null } })
-    }}>
-      <div className={"flex flex-col gap-3"}>
-        <h4 className={"flex gap-2 items-center py-2"}>
-          <PiSealCheck className={"text-green-700"} />
-          your book borrow request was successfully canceled
-
-        </h4>
-        <b>
-          happy reading
-        </b>
-        <button className={"underline"} onClick={() => CancelBorrowMutation.reset()}>
-          <span>
-            return
-          </span>
-        </button>
-      </div>
-    </Dialog>
-  )
-
 
   return (
-    <div className={"flex flex-col gap-12"}>
-      <div className={"flex gap-2 justify-between"}>
-        <small>
-          status:
-        </small>
-        <em>
-          pending...
-        </em>
+    <>
+      <div className={"flex flex-col gap-12"}>
+        <div className={"flex gap-2 justify-between"}>
+          <small>
+            status:
+          </small>
+          <em>
+            pending...
+          </em>
+        </div>
+        <p className={"px-3"}>
+          your book borrow request has been received and is now pending. we a preparing your boo for shipment,
+          and you will be notified once it is on its way.
+          thank you for your patience!
+        </p>
+        {CancelBorrowMutation.isPending
+          ? (<LoaderDiv loader={"dots"} accent />)
+          : CancelBorrowMutation.error
+            ? (<ErrorC error={CancelBorrowMutation.error} reset={CancelBorrowMutation.reset} />) : (
+              <button
+                className={"underline p-2 self-center"}
+                onClick={() => {
+                  setShowCancelDialog(true)
+                }}>
+                <small>
+                  cancel request
+                </small>
+              </button>
+            )}
       </div>
-      {CancelBorrowMutation.isPending
-        ? (<LoaderDiv loader={"dots"} accent />)
-        : CancelBorrowMutation.error
-          ? (<ErrorC error={CancelBorrowMutation.error} reset={CancelBorrowMutation.reset} />) : (
-            <button
-              className={"underline p-2 self-center"}
-              onClick={() => {
-                CancelBorrowMutation.mutate({ rent_id, token: user.info!.token })
-              }}>
-              <small>
-                cancel request
-              </small>
-            </button>
-          )}
-    </div>
+      <Dialog show={ShowCancelDialog} setShow={setShowCancelDialog} >
+        <div className={"flex flex-col gap-3"}>
+          we see that you want to cancel your book request.
+          could you let us know why? your feedback helps us improve our service!
+          <textarea
+            cols={100}
+            rows={3}
+            onChange={(e) => {
+              setCancelReason(e.target.value)
+            }}
+            className="basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6"
+            //todo
+            placeholder={" why would you like to cancel your book request?"}
+            defaultValue={cancelReason}
+          >
+          </textarea>
+          <button className={"underline"} onClick={() =>
+            CancelBorrowMutation.mutate({ rent_id, token: user.info!.token, cancelReason })
+          }>
+            <span>
+              return
+            </span>
+          </button>
+        </div>
+      </Dialog>
+    </>
   )
 }
 
-function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swapWith_id }: { swapWith_id?: string, isCopyAvailable: boolean, book_id: string, borrowAgain?: boolean, activeAdresse: USER["client"]["addresses"]["list"][number] }) {
+function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swapWith_id }: { swapWith_id?: string, isCopyAvailable: boolean, book_id: string, borrowAgain?: boolean, activeAddress: USER["client"]["addresses"]["list"][number] }) {
   const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
   const queryClient = useQueryClient()
   const [date, setDate] = useState<Date>(add(new Date(), {
@@ -428,7 +376,7 @@ function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swap
   const bookRentMutation = useMutation({
     mutationFn: bookRentFn,
     onSuccess(data, variables) {
-      dispatch!(old => updateUser(old).rentalsHistory({ ...data, droppingDate: variables.droppingDate }))
+      dispatch!(old => newUserData(old).rentalsHistory(data))
       queryClient.invalidateQueries({ queryKey: ["book", book_id], exact: true, })
 
     },
@@ -500,8 +448,8 @@ function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swap
             </em>
           </Link>
         </div>
-        {activeAdresse ? (
-          <Address active_address_id={user.info?.addresses.active_address} address={activeAdresse} />
+        {activeAddress ? (
+          <Address active_address_id={user.info?.addresses.active_address} address={activeAddress} />
         ) : ""}
         <div className="flex items-center gap-2 px-0.5 flex-wrap">
           <small>
@@ -516,7 +464,7 @@ function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swap
             }}
             className="basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6"
             //todo
-            placeholder={" us what you think about the game"}
+            placeholder={"any extra details for the delivery agency to ensure a smooth delivery (e.g., landmarks, preferred time, etc.)"}
             defaultValue={deliveryNote}
           >
           </textarea>
@@ -545,8 +493,8 @@ function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swap
                 {
                   bookRentMutation.isError ?
                     <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
-                    : (user.rentingStats?.concurrentRentes || swapWith_id) && <>
-                      {<button
+                    : (user.rentingStats?.concurrentRentes || swapWith_id) ? <>
+                      <button
                         className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                         onClick={() => {
                           bookRentMutation.mutate({
@@ -561,12 +509,36 @@ function BorrowBook({ activeAdresse, borrowAgain, book_id, isCopyAvailable, swap
                         <strong className={" underline  capitalize"}>
                           {borrowAgain ? <>borrow this book again</> : <>borrow a copy</>}
                         </strong>
-                      </button>}
-                    </>
+                      </button>
+                    </> : <>
+                      <div className={"flex flex-col gap-2"}>
+                        <em>
+                          wait until you receive your current book before requesting a new one or you can cancel your request
+                        </em>
+                        <div className={"flex justify-between items-center gap-2"}>
+                          <Link to={"/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
+                            <span>
+                              to rentals page
+                            </span>
+                            <FaExchangeAlt className={"text-accent"} />
+                          </Link>
+                          <Link to={"/user/revisePlan"} className={"underline flex gap-2 items-center grow basis-0"}>
+                            <RiArticleLine className={"text-accent size-7"} />
+                            <span>
+                              upgrade plan for more books
+                            </span>
+                          </Link>
+                        </div>
+                      </div>
+                    </ >
                 }
                 {user.info.rental_history.find(e => e.status === "reading")
-                  && <Link to={"/rentals"} search={{ bookToSwap: book_id }}>
-                    <strong className={" underline  capitalize"}>
+                  && <Link
+                    className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+
+                    to={"/rentals"} search={{ bookToSwap: book_id }}>
+                    <GiCardExchange className={"size-5"} />
+                    <strong className={"underline capitalize"} >
                       swap with this book
                     </strong>
                   </Link>}
@@ -604,4 +576,40 @@ function DeliveringBook() {
   )
 
 }
+function ReturningBook() {
+  return (
+    <div className={"flex flex-col gap-12"}>
+      <div className={"flex gap-2 justify-between"}>
+        <small>
+          status:
+        </small>
+        <em>
+          returning ...
+        </em>
+      </div>
+      <div>
+        <p>
+          we have received your book return request. please ensure the book is in good condition and ready for pickup.
+          our delivery agency will contact you soon to arrange the return of book you've finished.
+        </p>
+        <strong className={"flex gap-2 items-center"}>
+          great word <IoThumbsUpSharp />
+        </strong>
+      </div>
+      <div>
+        <p>
+          ready for your next read? brows and browse your next book today
+        </p>
+        <Link to={"/books/filter"}
+          className={"flex gap-2 items-center underline "}>
+          <small>browse collection</small>
+          <MdOutlineCollectionsBookmark />
+        </Link>
+      </div>
+    </div>
+  )
+
+}
+
+
 

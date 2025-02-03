@@ -4,7 +4,7 @@ import { useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-quer
 import { Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
-import { updateUser } from '../../lib/user'
+import { newUserData } from '../../lib/user'
 import Dialog from '../dialogs/Dialog';
 import { SERVER_ERROR, USER } from '../../../../types';
 import { causes, minPlanFee } from '../../../../utils/constants';
@@ -119,7 +119,7 @@ export function ErrorC({ error, reset }: { user?: USER["client"], error: Error |
                     : error.cause === "not_sign_up"
                       ? (
                         <button onClick={() => {
-                          dispatch(old => updateUser(old).visitor())
+                          dispatch(old => newUserData(old).visitor())
                           navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
                         }}
                           className={"flex gap-2 items-center underline "}>
@@ -130,7 +130,7 @@ export function ErrorC({ error, reset }: { user?: USER["client"], error: Error |
                       : error.cause === "unverified"
                         ? (
                           <button onClick={() => {
-                            dispatch(old => updateUser(old).verify(old.info!))
+                            dispatch(old => newUserData(old).verify(old.info!))
                             navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
                           }}
                             className={"flex gap-2 items-center underline "}>
@@ -146,7 +146,7 @@ export function ErrorC({ error, reset }: { user?: USER["client"], error: Error |
                                 session expired sign in again
                               </p>
                               <button onClick={() => {
-                                dispatch(old => updateUser(old).logout())
+                                dispatch(old => newUserData(old).logout())
                                 navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
                               }}
                                 className={"flex gap-2 items-center underline "}>

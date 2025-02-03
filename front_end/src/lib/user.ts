@@ -20,7 +20,7 @@ const returnUserData = () => {
 
 }
 
-export const updateUser = (oldData: user) => ({
+export const newUserData = (oldData: user) => ({
   login(userInfo: USER["client"], stayedIn: boolean): user {
     return { info: userInfo, status: "loggedIn", stayedIn, preferences: oldData.preferences }
   },

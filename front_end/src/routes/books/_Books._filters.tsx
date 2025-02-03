@@ -75,7 +75,7 @@ function C() {
             key={`primaryGenres_${e.id}`}
             onClick={() => {
               if (dispatch)
-                dispatch(old => updateUser(old).preference("primaryGenres", e.id))
+                dispatch(old => newUserData(old).preference("primaryGenres", e.id))
             }}
           >
             <strong className="name">{e.name}</strong>

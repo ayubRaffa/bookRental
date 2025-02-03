@@ -24,7 +24,7 @@ export function BorrowDialog({ setActive, book_id, className, swapWith_id }:
   //     return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
   // }, [user.info])
 
-
+  console.count("first")
 
   return (
     <>
@@ -59,7 +59,7 @@ export function BorrowDialog({ setActive, book_id, className, swapWith_id }:
               <strong>
                 rentals
               </strong>
-              <GrTransaction   className={"size-5 text-accent"} />
+              <GrTransaction className={"size-5 text-accent"} />
             </Link>
             <Link
               to="/user/bookmarks"

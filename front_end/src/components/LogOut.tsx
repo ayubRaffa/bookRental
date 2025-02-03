@@ -20,7 +20,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
           <button
             className="hover:bg-slate-500 border rounded-lg border-black px-6 py-1"
             onClick={() => {
-              dispatch(old => updateUser(old).logout())
+              dispatch(old => newUserData(old).logout())
 
             }}
           >

@@ -1,5 +1,5 @@
 import { UserRentingHistoryOptions } from "@/lib/Queries/userQueries"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { useQuery } from "@tanstack/react-query"
 import { useRouteContext } from "@tanstack/react-router"
 import { useEffect } from "react"
@@ -10,9 +10,9 @@ import { IoMdRefresh } from "react-icons/io"
 //todo refresh book availability
 
 const RefreshRentHistory = () => {
-  const user = useRouteContext({
+  const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
-      return search.userState[0]
+      return search.userState
     },
   })
 
@@ -20,8 +20,8 @@ const RefreshRentHistory = () => {
 
   useEffect(() => {
     if (data)
-      updateUser(user).overRideHistory(data)
-  }, [data, user])
+      dispatch!((oldData) => newUserData(oldData).overRideHistory(data))
+  }, [data, dispatch, user])
 
   return (
     <button onClick={() => {

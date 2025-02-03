@@ -1,0 +1,88 @@
+
+import { add, formatDistanceToNow } from "date-fns";
+import { useState } from "react";
+import DatePicker from "react-datepicker";
+import Dialog from "./dialogs/Dialog";
+import { MdDateRange } from "react-icons/md";
+
+export function PickUpDate({ date, setDate, type }: {
+  date: Date | null
+  setDate: React.Dispatch<React.SetStateAction<Date>>
+  type: "return" | "borrow"
+}) {
+  const tomorrow = add(new Date(), {
+    days: 1,
+  })
+  const nextDate = add(new Date(), {
+    days: 2,
+  })
+  const [show, setShow] = useState(false)
+  return (
+    <>
+      {date ? (
+        <>
+          <span>
+            {formatDistanceToNow(date, { addSuffix: true, })}
+          </span>
+          < button className={"underline"} onClick={() => {
+            setShow(true)
+          }}>
+            <em>
+              change
+            </em>
+          </button >
+        </>
+      ) : <>
+        < button className={"underline"} onClick={() => {
+          setShow(true)
+        }}>
+          <em>
+            {type === "return" ? <>select return date</> : <>select borrow date</>}
+          </em>
+        </button >
+      </>
+      }
+      <Dialog show={show} setShow={setShow}>
+        <div>
+          <span>
+            {type === "return" ? <>choose when you prefer to return the book</> : <>choose when you prefer to receive the book</>}
+          </span>
+          <div className={"flex gap-4 flex-wrap py-4 items-center"}>
+            <small>
+              {type === "return" ? <>return book</> : <>deliver book</>}
+
+            </small>
+            <button className={`text-background rounded px-2 ${date?.toDateString() === tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
+              setDate(tomorrow)
+            }}>
+              tomorrow
+            </button>
+            <small>
+              or
+            </small>
+            <button className={`text-background rounded px-2 ${date?.toDateString() === nextDate?.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
+              setDate(nextDate)
+            }}>
+              the next date
+            </button>
+            <small>
+              or select a pickup date
+            </small>
+            <label htmlFor="datePicker" className={"flex gap-2 items-center "}>
+              <DatePicker
+                className={`text-background rounded pb-0   ${date && date?.toDateString() !== nextDate?.toDateString() && date?.toDateString() !== tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`}
+                icon={<MdDateRange className={"text-white "} />}
+                showIcon
+                startDate={tomorrow}
+                // popperClassName={"p-6 bg-red-600"}
+                calendarClassName={"p-2"}
+                dateFormat={"DD/MM/YYYY"}
+                filterDate={(d: Date) => tomorrow <= d}
+                selected={date} onChange={(d) => { if (!d) return; setDate(d) }} />
+            </label>
+          </div>
+        </div>
+      </Dialog>
+    </>
+  )
+}

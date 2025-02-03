@@ -121,10 +121,11 @@ export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false
     }
   ))
 }
-export const CancelBorrowFn = ({ token, rent_id }: { rent_id?: string, token: string }) => {
+export const CancelBorrowFn = ({ token, rent_id, cancelReason }: { cancelReason: string, rent_id?: string, token: string }) => {
   return f(async () => await client.api.auth.subscriber.rentals.cancel.$post({
     json: {
       rent_id,
+      cancelReason
     }
   },
     {

@@ -12,7 +12,7 @@ import { differenceInSeconds } from "date-fns"
 import { addTime } from "../../../../utils/utils"
 import { RememberMe } from "./SignIn"
 import { ErrorC } from "@/components/errs/ErrorC"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 
@@ -29,7 +29,7 @@ const Verify = () => {
     onSuccess: (newUser) => {
       if (dispatch)
         dispatch((old) => {
-          return updateUser(old).login(newUser, StayInState[0])
+          return newUserData(old).login(newUser, StayInState[0])
         })
 
     },
@@ -162,7 +162,7 @@ const Verify = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => updateUser(old).logout())
+              dispatch!(old => newUserData(old).logout())
             }}>
             <small>
               start over !

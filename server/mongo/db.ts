@@ -286,14 +286,15 @@ export default {
     //   console.log("🚀 ~ getBooksInfo: ~ results:", results)
     //   return results
     // },
-    getBookInfo: async <T extends (keyof BOOK["storedData"]["details"]), D extends T[]>(_id: string, project: D) => {
-      const projectValue: { details: Partial<Record<T, 1>> } = { details: {} }
-      project.forEach(e => { projectValue.details[e] = 1 })
+    getBookInfo: async <T extends (keyof BOOK["storedData"]["details"])>(_id: string, project: T[]) => {
+      const projectValue: Record<any, 1> = {}
+      project.forEach(e => { projectValue["details." + e] = 1 })
+      console.log("🚀 ~ getBookInfo:<Textends ~ project:", projectValue)
       const [result] = await c.Books.find(
         { "_id": new ObjectId(_id) }
-      ).project<BOOK["storedData"]["details"]>(projectValue).toArray()
+      ).project<{ details: BOOK["storedData"]["details"] }>(projectValue).toArray()
       // if (!result) throw new HTTPException(404, { message: "user not found" })
-      // console.log("🚀 ~ getVerificationInfo: ~ results:", result)
+      console.log("🚀 ~ :", result)
       return result
 
     },
@@ -866,7 +867,7 @@ export default {
 
 
   rentals: {
-    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id, reader_id }: { _id?: string, reader_id?: string },  project: D, unProject?: D ) => {
+    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id, reader_id }: { _id?: string, reader_id?: string }, project: D, unProject?: D) => {
 
       const projectValue: Partial<Record<T, 1 | 0>> = {}
       if (project)

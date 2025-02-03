@@ -5,7 +5,7 @@ import { useRouteContext } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 import { userMutationSchema } from "../../../../schema/user"
 import { UserResetPassMutationFn } from "@/lib/userQueries/userMutateOptions"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { useState } from "react"
 import { BiCheck, BiShow, BiUser } from "react-icons/bi"
@@ -44,8 +44,8 @@ function C() {
     mutationFn: UserResetPassMutationFn,
     onSuccess: (data) => {
       if (data) {
-        dispatch(old => updateUser(old).verify({
-          email: data.email, token: "",
+        dispatch(old => newUserData(old).verify({
+          email: data.email, token: "", addresses: { list: [], active_address: "" }, rental_history: []
         }))
       }
     },
@@ -252,8 +252,8 @@ function C() {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => updateUser(old).visitor())
-              navigate({to:"/user/account"})
+              dispatch!(old => newUserData(old).visitor())
+              navigate({ to: "/user/account" })
             }}>
             <small>
               dont have an account ?

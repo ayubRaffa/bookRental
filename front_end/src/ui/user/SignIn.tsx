@@ -15,7 +15,7 @@ import { Section } from "@/components/Section";
 import { BsEyeSlash } from "react-icons/bs";
 import { Features } from "../ServiceFeatures";
 import { ErrorC } from "@/components/errs/ErrorC";
-import { updateUser } from "@/lib/user";
+import { newUserData } from "@/lib/user";
 import { useMutation } from "@tanstack/react-query";
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
 
@@ -33,12 +33,12 @@ const SignIn = () => {
   const UserSigninMutation = useMutation({
     mutationFn: UserSigninMutationFn,
     onSuccess: (userInfo) => {
-      dispatch!(old => updateUser(old).login(userInfo, StayInState[0]))
+      dispatch!(old => newUserData(old).login(userInfo, StayInState[0]))
     },
     onError(error, variables) {
       console.log("🚀 ~ onError ~ error:", error)
       if (error?.cause === "unverified")
-        dispatch!(old => updateUser(old).verify({
+        dispatch!(old => newUserData(old).verify({
           rental_history: [],
           rentingStats: {
             concurrentRentes: 0,
@@ -211,7 +211,7 @@ const SignIn = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => updateUser(old).visitor())
+              dispatch!(old => newUserData(old).visitor())
             }}>
             <small>
               dont have an account ?

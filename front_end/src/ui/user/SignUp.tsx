@@ -14,7 +14,7 @@ import { useState } from "react"
 import { Section } from "@/components/Section"
 import { Features } from "../ServiceFeatures"
 import { ErrorC } from "@/components/errs/ErrorC"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
 import { APP_INFO } from "../../../../utils/constants"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
@@ -36,12 +36,9 @@ const SignUp = () => {
     mutationFn: SignUpMutationFn,
     onSuccess: (data) => {
       if (data) {
-        dispatch(old => updateUser(old).verify({
+        dispatch(old => newUserData(old).verify({
           email: data.email,
-          rental_history: {
-            booksRead: [],
-            booksReading: []
-          },
+          rental_history: [],
           rentingStats: {
             concurrentRentes: 0,
             rentsInPeriod: 0
@@ -255,7 +252,7 @@ const SignUp = () => {
           <button
             className={"underline text-accent"}
             onClick={() => {
-              dispatch!(old => updateUser(old).logout())
+              dispatch!(old => newUserData(old).logout())
             }}>
             <small>
               already  have an account ?
