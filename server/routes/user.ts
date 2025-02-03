@@ -9,6 +9,7 @@ import db from "../mongo/db";
 import { addTime, generateRandomDigits } from "../../utils/utils";
 import { causes, verificationCode } from "../../utils/constants";
 import { USER } from "../../types";
+import { env } from "bun";
 
 type payload = {
   // email: string,
@@ -150,6 +151,11 @@ export const user = new Hono()
       email
     }), secret)
 
+
+
+    // c.header("Set-Cookie", `token=${token};HttpOnly;${env.NODE_ENV !== "dev" ? "Secure" : ""};SameSite=Strict`)
+
+    // console.log("🚀 ~ .post ~ env.NODE_ENV:", env.NODE_ENV)
 
     return c.json({
       token,

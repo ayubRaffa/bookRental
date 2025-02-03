@@ -37,7 +37,6 @@ export const faq = [
 
 
 
-const constante = "start your risk-free subscription plan"
 const Switch = {
   title: "exchange-at-delivery",
   order: "exchange"//

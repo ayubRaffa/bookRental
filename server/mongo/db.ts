@@ -202,6 +202,7 @@ export default {
 
     },
     getBookDetails: async (id: string) => {
+
       const result = await c.Books.aggregate<BOOK["fullDetails"]>([
         {
           $match: { _id: new ObjectId(id) }
@@ -278,6 +279,23 @@ export default {
       BookFullDetailsSchema.array().parse(result)
 
       return result[0]
+    },
+    // getBooksInfo: async (_ids: string[]) => {
+    //   let obj_ids = _ids.map((id) => new ObjectId(id));
+    //   const results = await c.Books.find({ _id: { $in: obj_ids } }).project<{ _id: string, details: { title: string, imageUrl: string } }>({ "details.title": 1, "details.imageUrl": 1 }).toArray()
+    //   console.log("🚀 ~ getBooksInfo: ~ results:", results)
+    //   return results
+    // },
+    getBookInfo: async <T extends (keyof BOOK["storedData"]["details"]), D extends T[]>(_id: string, project: D) => {
+      const projectValue: { details: Partial<Record<T, 1>> } = { details: {} }
+      project.forEach(e => { projectValue.details[e] = 1 })
+      const [result] = await c.Books.find(
+        { "_id": new ObjectId(_id) }
+      ).project<BOOK["storedData"]["details"]>(projectValue).toArray()
+      // if (!result) throw new HTTPException(404, { message: "user not found" })
+      // console.log("🚀 ~ getVerificationInfo: ~ results:", result)
+      return result
+
     },
     getContributorDetails: async (id: string) => {
       const _id = new ObjectId(id)
@@ -848,13 +866,18 @@ export default {
 
 
   rentals: {
-    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id }: { _id?: string }, project: D) => {
-      console.log("🚀 ~ getInfo:<Textends ~ _id:", _id)
-      const projectValue: Partial<Record<T, 1>> = {}
-      project.forEach(e => { projectValue[e] = 1 })
-      const [result] = await c.Rentals.find(
-        { "_id": new ObjectId(_id) }
+    getInfo: async <T extends (keyof RENTALS["coll"]), D extends T[]>({ _id, reader_id }: { _id?: string, reader_id?: string },  project: D, unProject?: D ) => {
+
+      const projectValue: Partial<Record<T, 1 | 0>> = {}
+      if (project)
+        project.forEach(e => { projectValue[e] = 1 })
+      if (unProject)
+        unProject.forEach(e => { projectValue[e] = 0 })
+
+      const result = await c.Rentals.find(
+        _id ? { "_id": new ObjectId(_id) } : { "reader_id": new ObjectId(reader_id) }
       ).project<RENTALS["coll"]>(projectValue).toArray()
+
       if (!result) throw new HTTPException(404, { message: "$collation not found" })
       console.log("🚀 ~ getVerificationInfo: ~ results:", result)
       return result

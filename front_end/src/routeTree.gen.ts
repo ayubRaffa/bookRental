@@ -25,6 +25,7 @@ import { Route as ContributorContributorImport } from './routes/Contributor/_con
 import { Route as rentalsRentalsImport } from './routes/(rentals)/rentals'
 import { Route as UserUserRevisePlanImport } from './routes/user/_user.revisePlan'
 import { Route as UserUserPaymentImport } from './routes/user/_user.payment'
+import { Route as UserUserBookmarksImport } from './routes/user/_user.bookmarks'
 import { Route as UserUserAccountImport } from './routes/user/_user.account'
 import { Route as SeriesSeriesSeriesidImport } from './routes/series/_series.$series_id'
 import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
@@ -142,6 +143,12 @@ const UserUserRevisePlanRoute = UserUserRevisePlanImport.update({
 const UserUserPaymentRoute = UserUserPaymentImport.update({
   id: '/payment',
   path: '/payment',
+  getParentRoute: () => UserUserRoute,
+} as any)
+
+const UserUserBookmarksRoute = UserUserBookmarksImport.update({
+  id: '/bookmarks',
+  path: '/bookmarks',
   getParentRoute: () => UserUserRoute,
 } as any)
 
@@ -377,6 +384,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserUserAccountImport
       parentRoute: typeof UserUserImport
     }
+    '/user/_user/bookmarks': {
+      id: '/user/_user/bookmarks'
+      path: '/bookmarks'
+      fullPath: '/user/bookmarks'
+      preLoaderRoute: typeof UserUserBookmarksImport
+      parentRoute: typeof UserUserImport
+    }
     '/user/_user/payment': {
       id: '/user/_user/payment'
       path: '/payment'
@@ -567,6 +581,7 @@ const SeriesRouteWithChildren =
 
 interface UserUserRouteChildren {
   UserUserAccountRoute: typeof UserUserAccountRoute
+  UserUserBookmarksRoute: typeof UserUserBookmarksRoute
   UserUserPaymentRoute: typeof UserUserPaymentRoute
   UserUserRevisePlanRoute: typeof UserUserRevisePlanRoute
   UserUserBillingSuccessSubidRoute: typeof UserUserBillingSuccessSubidRoute
@@ -574,6 +589,7 @@ interface UserUserRouteChildren {
 
 const UserUserRouteChildren: UserUserRouteChildren = {
   UserUserAccountRoute: UserUserAccountRoute,
+  UserUserBookmarksRoute: UserUserBookmarksRoute,
   UserUserPaymentRoute: UserUserPaymentRoute,
   UserUserRevisePlanRoute: UserUserRevisePlanRoute,
   UserUserBillingSuccessSubidRoute: UserUserBillingSuccessSubidRoute,
@@ -614,6 +630,7 @@ export interface FileRoutesByFullPath {
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/account': typeof UserUserAccountRoute
+  '/user/bookmarks': typeof UserUserBookmarksRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
@@ -639,6 +656,7 @@ export interface FileRoutesByTo {
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/account': typeof UserUserAccountRoute
+  '/user/bookmarks': typeof UserUserBookmarksRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
@@ -672,6 +690,7 @@ export interface FileRoutesById {
   '/books/_books/search': typeof BooksBooksSearchRoute
   '/series/_series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/_user/account': typeof UserUserAccountRoute
+  '/user/_user/bookmarks': typeof UserUserBookmarksRoute
   '/user/_user/payment': typeof UserUserPaymentRoute
   '/user/_user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
@@ -700,6 +719,7 @@ export interface FileRouteTypes {
     | '/books/search'
     | '/series/$series_id'
     | '/user/account'
+    | '/user/bookmarks'
     | '/user/payment'
     | '/user/revisePlan'
     | '/books/filter'
@@ -724,6 +744,7 @@ export interface FileRouteTypes {
     | '/books/search'
     | '/series/$series_id'
     | '/user/account'
+    | '/user/bookmarks'
     | '/user/payment'
     | '/user/revisePlan'
     | '/books/filter'
@@ -755,6 +776,7 @@ export interface FileRouteTypes {
     | '/books/_books/search'
     | '/series/_series/$series_id'
     | '/user/_user/account'
+    | '/user/_user/bookmarks'
     | '/user/_user/payment'
     | '/user/_user/revisePlan'
     | '/books/_books/_filters/filter'
@@ -884,6 +906,7 @@ export const routeTree = rootRoute
       "parent": "/user",
       "children": [
         "/user/_user/account",
+        "/user/_user/bookmarks",
         "/user/_user/payment",
         "/user/_user/revisePlan",
         "/user/_user/billing/success/$sub_id"
@@ -934,6 +957,10 @@ export const routeTree = rootRoute
     },
     "/user/_user/account": {
       "filePath": "user/_user.account.tsx",
+      "parent": "/user/_user"
+    },
+    "/user/_user/bookmarks": {
+      "filePath": "user/_user.bookmarks.tsx",
       "parent": "/user/_user"
     },
     "/user/_user/payment": {

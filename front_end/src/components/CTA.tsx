@@ -1,13 +1,10 @@
-import { Link, useRouteContext } from "@tanstack/react-router"
+import { BorrowDialogContainer } from "@/ui/BorrowDialogContainer"
+import { useRouteContext } from "@tanstack/react-router"
 import { useMemo, useState } from "react"
-import { FaCheckDouble } from "react-icons/fa"
 import { LuBookOpenCheck, LuCheckCircle, LuXCircle } from "react-icons/lu"
-import { MdOutlinePendingActions, MdOutlinePinDrop } from "react-icons/md"
-import { BookRentingDialog } from "./dialogs/RentingDialog"
+import { MdOutlinePendingActions,  } from "react-icons/md"
+
 import { TbTruckReturn } from "react-icons/tb"
-import { PiBookOpenText } from "react-icons/pi"
-import { RightAside } from "@/ui/Aside"
-import { CiAlignRight } from "react-icons/ci"
 
 export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: string }) => {
   const user = useRouteContext({
@@ -87,7 +84,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
 
       </>}
 
-      <RightAside book_id={_id} active={show} setActive={setShow} />
+      <BorrowDialogContainer book_id={_id} active={show} setActive={setShow} />
     </>
   )
 }

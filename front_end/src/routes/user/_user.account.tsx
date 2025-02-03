@@ -91,7 +91,7 @@ function C() {
                 </div>
                 <div className="flex items-center gap-2 px-0.5">
                   <small>
-                    <Trans ns="user" i18nKey="adresses">adresses </Trans>
+                    <Trans ns="user" i18nKey="adresses">addresses </Trans>
                   </small>
                   <span>:</span>
                   <AddUserAdresses />

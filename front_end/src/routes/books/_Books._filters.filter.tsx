@@ -23,7 +23,6 @@ export const Route = createFileRoute('/books/_books/_filters/filter')({
     },
     deps: { search },
   }) {
-    console.log('first', userState[0])
     return queryClient.ensureInfiniteQueryData(
       FilteredBooksOptions({
         ...search,

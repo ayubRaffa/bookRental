@@ -1,4 +1,4 @@
-import { client, fetch } from "../hcClient";
+import { client, f } from "../hcClient";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { SERVER_ERROR, USER } from "../../../../types";
 import { useRouteContext } from "@tanstack/react-router";
@@ -8,32 +8,32 @@ import { t } from "i18next";
 
 
 export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
-  fetch(async () => await client.api.user["register"].$put({
+  f(async () => await client.api.user["register"].$put({
     form: newUser
   }))
 
 export const VerifyUserMutationFn = (newUser: USER["verifyMutation"]) =>
-  fetch(async () => await client.api.user["verify"].$post({
+  f(async () => await client.api.user["verify"].$post({
     form: newUser
   }))
 export const ResendUserMutationFn = (email: string) =>
-  fetch(async () => await client.api.user["resendValidationEmail"].$post({
+  f(async () => await client.api.user["resendValidationEmail"].$post({
     form: { email }
   }))
 
 export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
-  fetch(async () => await client.api.user["signin"].$post({
+  f(async () => await client.api.user["signin"].$post({
     form: user
   }))
 
 
 export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
-  fetch(async () => await client.api.user["ResetPassword"].$post({
+  f(async () => await client.api.user["ResetPassword"].$post({
     form: user
   }))
 
 export const UserDataUpdateMutationFn = ({ token, user }: { user: Omit<USER["update"], "validation">, token: string }) =>
-  fetch(async () => await client.api.auth.updateUser.updateInfo.$post({
+  f(async () => await client.api.auth.updateUser.updateInfo.$post({
     form: user
   },
     {
@@ -43,7 +43,7 @@ export const UserDataUpdateMutationFn = ({ token, user }: { user: Omit<USER["upd
     }
   ))
 export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id'>, token: string, isActive: boolean }) =>
-  fetch(async () => await client.api.auth.updateUser.Adresses.add.$put({
+  f(async () => await client.api.auth.updateUser.Adresses.add.$put({
     json: {
       address: coords,
       isActive
@@ -56,7 +56,7 @@ export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: 
     }
   ))
 export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords?: Omit<USER["storedData"]["addresses"]["list"][number], 'city' | 'state'>, token: string, active_Address_id?: string }) => {
-  return fetch(async () => await client.api.auth.updateUser.Adresses.update.$post({
+  return f(async () => await client.api.auth.updateUser.Adresses.update.$post({
     json: {
       coords,
       active_Address_id
@@ -70,13 +70,14 @@ export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id 
   ))
 }
 export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token: string }) =>
-  fetch(async () => await client.api.auth.updateUser.Adresses.delete.$delete({
+  f(async () => await client.api.auth.updateUser.Adresses.delete.$delete({
     json: {
       id
     }
   },
     {
       headers: {
+        // Credential: "include",
         authorization: `Bearer ${token}`
       }
     }
@@ -84,15 +85,15 @@ export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token:
 
 
 
-export const bookRentFn = ({ token, book_id, swap = false, deliveryNote, droppingDate }: { droppingDate: string, deliveryNote: string, swap?: boolean, book_id: string, token: string }) => {
+export const bookRentFn = ({ token, book_id, swapWith_id, deliveryNote, droppingDate }: { swapWith_id: string | null, droppingDate: string, deliveryNote: string, swap?: boolean, book_id: string, token: string }) => {
   if (!droppingDate) throw new Error("pick a return date")
 
-  return fetch(async () => await client.api.auth.subscriber.rentals.borrow.$put({
+  return f(async () => await client.api.auth.subscriber.rentals.borrow.$put({
     json: {
       book_id,
       droppingDate,
       deliveryNote,
-      swap
+      swapWith_id
     }
   },
     {
@@ -105,7 +106,7 @@ export const bookRentFn = ({ token, book_id, swap = false, deliveryNote, droppin
 export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, copy_id?: string, token: string }) => {
   //todo
   if (!returnDate) throw new Error(t("pick a return date"))
-  return fetch(async () => await client.api.auth.subscriber.rentals.return.$post({
+  return f(async () => await client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,
       copy_id,
@@ -121,7 +122,7 @@ export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false
   ))
 }
 export const CancelBorrowFn = ({ token, rent_id }: { rent_id?: string, token: string }) => {
-  return fetch(async () => await client.api.auth.subscriber.rentals.cancel.$post({
+  return f(async () => await client.api.auth.subscriber.rentals.cancel.$post({
     json: {
       rent_id,
     }

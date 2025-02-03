@@ -13,6 +13,7 @@ import { ErrorC } from './components/errs/ErrorC'
 import NotFoundC from './components/errs/NotFoundC'
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { SERVER_ERROR } from '../../types'
+import { hc } from "hono/client"
 // import '@tanstack/react-query'
 
 declare module '@tanstack/react-query' {
@@ -116,10 +117,12 @@ if (!rootElement.innerHTML) {
 function App() {
   const [user, dispatchUser] = useUser();
   useEffect(() => {
-    console.log("🚀 ~ App ~ user:", user)
     saveUserData(user)
     router.invalidate()
   }, [user])
+
+
+
   return (
     <>
       <PayPalScriptProvider options={{
@@ -129,9 +132,6 @@ function App() {
       }}>
         <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
       </PayPalScriptProvider>
-      {/* <dialog
-        ref={dialogRef}
-      >
-      </dialog> */}
+
     </>)
 }

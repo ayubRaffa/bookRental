@@ -77,8 +77,12 @@ const apiRoutes = app
   // ! user
   .basePath("/auth")
   .use(async (c, next) => {
+    // console.log('c.req.header', c.)
     const jwtMiddleware = jwt({
-      secret,//c.env.JWT_SECRET
+      secret,
+      // cookie: {
+      //   key: "Set-Cookie",
+      // }
 
     })
     return jwtMiddleware(c, next)

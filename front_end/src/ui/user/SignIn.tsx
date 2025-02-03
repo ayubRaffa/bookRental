@@ -39,10 +39,7 @@ const SignIn = () => {
       console.log("🚀 ~ onError ~ error:", error)
       if (error?.cause === "unverified")
         dispatch!(old => updateUser(old).verify({
-          rental_history: {
-            booksRead: [],
-            booksReading: []
-          },
+          rental_history: [],
           rentingStats: {
             concurrentRentes: 0,
             rentsInPeriod: 0
@@ -90,7 +87,7 @@ const SignIn = () => {
           form.handleSubmit()
         }}
       >
-        <div className=' bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
+        <div className=' bg-primary even:[&>*]:bg-background  even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
           <form.Field
             name="email"
             validators={{
@@ -99,10 +96,10 @@ const SignIn = () => {
             }}
             children={(field) => {
               return (
-                <label htmlFor="email" className="flex gap-3 items-center p-2" >
-                  <TfiEmail className="text-2xl fill-white md:text-3xl shrink-0" />
+                <label htmlFor="email" className="flex items-center gap-3 p-2" >
+                  <TfiEmail className="fill-white md:text-3xl shrink-0 text-2xl" />
                   <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex items-baseline justify-between">
                       <small>
                         Email:
                       </small>
@@ -116,7 +113,7 @@ const SignIn = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start'
+                      className='text-start w-full bg-transparent'
                     />
                     <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
@@ -140,8 +137,8 @@ const SignIn = () => {
             }}
             children={(field) => {
               return (
-                <label htmlFor="password" className="flex gap-3 items-center p-2" >
-                  <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
+                <label htmlFor="password" className="flex items-center gap-3 p-2" >
+                  <MdPassword className="md:text-3xl shrink-0 fill-white text-2xl" />
                   <div className={"flex flex-col grow relative"}>
                     <small>
                       Password:
@@ -155,9 +152,9 @@ const SignIn = () => {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start '
+                      className='text-start  w-full bg-transparent'
                     />
-                    <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
+                    <button type="button" tabIndex={-1} className="top-1/2  absolute right-0" onClick={(e) => {
                       setShowPassword((e) => !e)
                     }}>
                       {ShowPassword

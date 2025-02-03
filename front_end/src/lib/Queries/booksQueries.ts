@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { infiniteQueryOptions, keepPreviousData, NoInfer, QueryKey, queryOptions, useQuery, UseQueryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
-import { client, fetch } from '../hcClient.js'
+import { client, f } from '../hcClient.js'
 import { PARAMS, SERVER_ERROR } from '../../../../types.js'
 
 
@@ -9,21 +9,21 @@ import { PARAMS, SERVER_ERROR } from '../../../../types.js'
 
 export const BookDetailsOptions = (_id?: string) => queryOptions({
   queryKey: ['book', _id],
-  queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
+  queryFn: () => f(async () => await client.api.books.info[':_id'].$get({
     param: { _id: _id! }
   })),
   enabled: !!_id
 })
 export const ContributorDetailsOptions = (_id: string, legacyId: string | undefined) => queryOptions({
   queryKey: ['contributor', _id],
-  queryFn: () => fetch(async () => await client.api.contributor.Info[":_id"].$get({
+  queryFn: () => f(async () => await client.api.contributor.Info[":_id"].$get({
     param: { _id },
     query: { legacyId }
   })),
 })
 export const SeriesDetailsOptions = (_id: string) => queryOptions({
   queryKey: ['series', _id],
-  queryFn: () => fetch(async () => await client.api.series.Info[":_id"].$get({
+  queryFn: () => f(async () => await client.api.series.Info[":_id"].$get({
     param: { _id }
   })),
 })
@@ -31,7 +31,7 @@ export const SeriesDetailsOptions = (_id: string) => queryOptions({
 export const SearchOptions = (query: PARAMS["searchQuery"]) =>
   infiniteQueryOptions({
     queryKey: ['search', query],
-    queryFn: ({ pageParam = 1 }) => fetch(async () => await client.api.books["BookSearch"].$get({
+    queryFn: ({ pageParam = 1 }) => f(async () => await client.api.books["BookSearch"].$get({
       query: {
         ...query,
         PageNum: pageParam.toString()
@@ -45,7 +45,7 @@ export const SearchOptions = (query: PARAMS["searchQuery"]) =>
 export const FastSearchOptions = (string: string) =>
   queryOptions({
     queryKey: ['fast_search', string],
-    queryFn: () => fetch(async () => await client.api.books["FastBookSearch"].$get({
+    queryFn: () => f(async () => await client.api.books["FastBookSearch"].$get({
       query: { string }
     })),
     enabled: !!string,
@@ -58,7 +58,7 @@ export const FastSearchOptions = (string: string) =>
 export const FilteredBooksOptions = (query: PARAMS["filtersQuery"]) =>
   infiniteQueryOptions({
     queryKey: ['filtered__Books', query],
-    queryFn: ({ pageParam = 1 }) => fetch(async () => await client.api.books["filters"].$post({
+    queryFn: ({ pageParam = 1 }) => f(async () => await client.api.books["filters"].$post({
       json: {
         ...query,
         PageNum: pageParam
@@ -73,14 +73,14 @@ export const FilteredBooksOptions = (query: PARAMS["filtersQuery"]) =>
 export const GenresOptions = () =>
   queryOptions({
     queryKey: ['genres'],
-    queryFn: () => fetch(async () => await client.api.books.subGenres.$get()),
+    queryFn: () => f(async () => await client.api.books.subGenres.$get()),
     // enabled: !!string,
   })
 
 export const BookReviewsOptions = (id: string) =>
   queryOptions({
     queryKey: ['bookReview', id],
-    queryFn: () => fetch(async () => await client.api.books.reviews[':legacyId'].$get({
+    queryFn: () => f(async () => await client.api.books.reviews[':legacyId'].$get({
       param: { legacyId: id }
     })),
     // enabled: !!string,
@@ -89,26 +89,37 @@ export const BookReviewsOptions = (id: string) =>
 export const BookQuotesOptions = (quotesId: string) =>
   queryOptions({
     queryKey: ['BookQuotes', quotesId],
-    queryFn: () => fetch(async () => await client.api.books.quotes[":quotesId"].$get({
+    queryFn: () => f(async () => await client.api.books.quotes[":quotesId"].$get({
       param: { quotesId }
     })),
     // enabled: !!string,
   })
 export const SimilarBookOptions = (_id: string) => {
-  console.log("🚀 ~ genres:", _id)
+  // console.log("🚀 ~ genres:", _id)
   return queryOptions({
     queryKey: ['SimilarBook', _id],
-    queryFn: () => fetch(async () => await client.api.books.similarBooks[':_id'].$get({
+    queryFn: () => f(async () => await client.api.books.similarBooks[':_id'].$get({
       param: { _id }
     })),
     enabled: !!_id,
   })
 }
+// export const ReadingBooksInfoOptions = (_ids: string[]) => {
+//   console.log("🚀 ~ ReadingBooksInfoOptions ~ _ids:", _ids)
+//   // console.log("🚀 ~ genres:", _id)
+//   return queryOptions({
+//     queryKey: ['BooksInfo', _ids],
+//     queryFn: () => f(async () => await client.api.books.booksInfo.$get({
+//       query: { _ids }
+//     })),
+//     enabled: !!_ids.length,
+//   })
+// }
 
 
 // export const BookCopiesOptions = (_id: string) => queryOptions({
 //   queryKey: ['book', _id],
-//   queryFn: () => fetch(async () => await client.api.books.info[':_id'].$get({
+//   queryFn: () => f(async () => await client.api.books.info[':_id'].$get({
 //     param: { _id }
 //   })),
 // })

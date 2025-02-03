@@ -23,6 +23,7 @@ export const CACHES = {
   notChanging: 1000 * 60 * 60 * 24 * 4, // 4 day
   garbage: 1000 * 60,
   staleTime: 1000 * 60 * 60 * 6, // 6 h
+  rentals: 1000 * 60 * 60
 } as const
 
 export const LANGUAGES = [
@@ -215,6 +216,24 @@ export const plans: PLANS[] = [
 ]
 export const minPlanFee = 55
 
+export const plansInfo = {
+  slogans: [
+    "your Reading journey, your way!",
+    "more books, less hassle",
+    "start your risk-free subscription plan",
+    "no need to buy books, or read on a screen",
+    "real books, real pages--just rent and read!",
+    "paper over pixels--borrow books, embrace the experience.",
+    "Own the story, not the book--rent, read, and return",
+    "why buy or stare at screens? rent real books, read with ease!"
+  ],
+  desc: [
+    "upgrade or downgrade your subscription plan effortlessly. whether you're looking for more books to dive into or prefer to keep it simple \
+    we make it easy to adjust your plan to fit your lifestyle. explore new possibilities today!",
+    "take control of your book rental experience. Switch between plans to match your reading habits--whether you're and occasional reader or a book enthusiast,\
+    we've got the perfect plan for you. adjust anytime and keep your journey going"
+  ],
+}
 
 export const baseUrls = {
   profileImageUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com",

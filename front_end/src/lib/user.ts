@@ -49,7 +49,7 @@ export const updateUser = (oldData: user) => ({
       }
     }
   },
-  rentalsHistory(rental: RENTALS["client"]) {
+  rentalsHistory(rental: Partial<RENTALS["client"]>) {
     if (oldData.info?.rental_history.find((e) => e._id === rental._id))
       oldData.info.rental_history = oldData.info.rental_history.map(e => {
         return e._id === rental._id ? {
@@ -57,9 +57,13 @@ export const updateUser = (oldData: user) => ({
           ...rental
         } : e
       });
-    else oldData.info?.rental_history.push(rental)
+    else oldData.info?.rental_history.push(rental as RENTALS["client"])
     return { ...oldData }
 
+  },
+  overRideHistory(rental: RENTALS["client"][]) {
+    oldData.info!.rental_history = rental
+    return { ...oldData }
   },
   addAdresse(coords: USER["storedData"]["addresses"]["list"][number], active_address: string | undefined) {
     if (oldData.info?.addresses?.list)
@@ -89,7 +93,13 @@ export const updateUser = (oldData: user) => ({
     oldData.info!.addresses.list = newAdresseList
     if (oldData.info?.addresses.active_address === id)
       oldData.info!.addresses.active_address = newAdresseList.length ? newAdresseList[0].id : ""
-      return { ...oldData }
+    return { ...oldData }
+  },
+  RentsStats(newStats: user["rentingStats"]) {
+    // if (newStats?.toString() !== oldData?.rentingStats?.toString()) {
+    oldData.rentingStats = newStats
+    return { ...oldData }
+    // }
   }
 })
 
@@ -109,6 +119,11 @@ interface user {
   preferences: {
     primaryGenres: BOOK["details"]["primaryGenres"]
   },
+  rentingStats?: {
+    concurrentRentes: number;
+    rentsInPeriod: number;
+
+  }
 }
 
 // interface loggedInUser {

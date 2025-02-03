@@ -4,21 +4,10 @@ import { createFileRoute, useRouteContext } from '@tanstack/react-router'
 import { FiUnlock } from 'react-icons/fi'
 import { IoIosRadioButtonOn } from 'react-icons/io'
 import { FaAngleDoubleDown } from 'react-icons/fa'
-import { plans } from '../../../../utils/constants'
+import { plans, plansInfo } from '../../../../utils/constants'
 
 
-const plansInfo = {
-  slogans: [
-    "your Reading journey, your way!",
-    "more books, less hassle",
-  ],
-  desc: [
-    "upgrade or downgrade your subscription plan effortlessly. whether you're looking for more books to dive into or prefer to keep it simple \
-    we make it easy to adjust your plan to fit your lifestyle. explore new possibilities today!",
-    "take control of your book rental experience. Switch between plans to match your reading habits--whether you're and occasional reader or a book enthusiast,\
-    we've got the perfect plan for you. adjust anytime and keep your journey going"
-  ],
-}
+
 
 export const Route = createFileRoute('/user/_user/revisePlan')({
   component: C,

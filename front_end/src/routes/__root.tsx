@@ -12,11 +12,12 @@ import { LuLoader } from "react-icons/lu";
 // import { Aside } from '@/ui/Aside';
 import { useEffect, useState } from 'react';
 // import { useUser } from '../lib/user';
-import { RightAside, LeftAside } from '../ui/Aside';
+import { LeftAside, RightAside } from '../ui/Aside';
 import { TopNavBar } from '../ui/Navbar';
 import { user, useUser } from '@/lib/user';
 import { Page } from '@/components/Page';
 import { CiAlignRight } from 'react-icons/ci';
+import { plansInfo } from '../../../utils/constants';
 // import Navbar from '@/ui/Navbar';
 // import { useUser } from '@/lib/user';
 
@@ -50,13 +51,12 @@ function RootComponent() {
 
       <div className="relative max-w-5xl mx-auto p-4 md:p-6 lg:p-10">
         <LeftAside active={LeftActive} setActive={setLeftActive} />
-        {/* <RightAside  active={RightActive} setActive={setRightActive} /> */}
 
-        {/* //! aside */}
         <div className="hidden lg:block basis-48 shrink-0">
           <LeftAside lg />
-          {/* <RightAside lg /> */}
         </div>
+
+        <RightAside />
 
         <Page>
           <Outlet />

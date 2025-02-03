@@ -1,0 +1,97 @@
+import { BookRents } from "@/components/dialogs/RentingDialog"
+import { Link } from "@tanstack/react-router"
+import { BsBookmarks } from "react-icons/bs"
+import { GiBookshelf } from "react-icons/gi"
+import { GrTransaction } from "react-icons/gr"
+import { TfiAngleDoubleDown, TfiClose } from "react-icons/tfi"
+
+export function BorrowDialog({ setActive, book_id, className, swapWith_id }:
+  {
+    swapWith_id?: string
+    className?: string
+    setActive?: React.Dispatch<React.SetStateAction<boolean>>
+    book_id?: string
+  }
+) {
+  // const user = useRouteContext({
+  //   from: "__root__", select(search) {
+  //     return search.userState[0]
+  //   },
+  // })
+
+  // const userPlan = useMemo(() => {
+  //   if (user.info?.subscription)
+  //     return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
+  // }, [user.info])
+
+
+
+  return (
+    <>
+      <div className={`${className} h-[90vh]  da rk text-foreground relative  bg-background mx-auto  flex flex-col justify-stretch`}>
+        <div className={"lg:px-0 px-8 z-20 flex flex-col gap-2 justify-between items-stretch grow"}>
+          <div className="flex justify-between py-4">
+            <button
+              onClick={() => {
+                if (setActive)
+                  setActive(e => !e)
+              }}
+              className=" flex gap-3 items-center">
+              <TfiClose className="size-6" />
+              <span>close</span>
+            </button>
+            {/* //* logo */}
+            <div className="">
+              logo
+            </div>
+          </div>
+          <div className="border-b-2 lg:hidden" />
+          {/* //todo */}
+          <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
+          >
+            <Link
+              to="/rentals"
+              search={{ bookToSwap: null }}
+              inactiveProps={{ className: "opacity-75" }}
+              className={"flex gap-4 items-center px-1"}
+              activeProps={{ className: "bg-primary rounded " }}
+            >
+              <strong>
+                rentals
+              </strong>
+              <GrTransaction   className={"size-5 text-accent"} />
+            </Link>
+            <Link
+              to="/user/bookmarks"
+              inactiveProps={{ className: "opacity-75" }}
+              className={"flex gap-4 items-center px-1"}
+              activeProps={{ className: "bg-primary rounded " }}
+            >
+              <strong>
+                bookmarks
+              </strong>
+              <BsBookmarks className={"size-5 text-accent"} />
+            </Link>
+          </nav>
+          {/* <Features /> */}
+          {
+            book_id && <BookRents book_id={book_id} swapWith_id={swapWith_id} />
+          }
+
+
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            if (setActive)
+              setActive(e => !e)
+          }}
+          className="lg:hidden w-full bottom-0 flex  justify-center  opacity-50 py-3 bg-teint"
+        >
+          <TfiAngleDoubleDown className="size-7 fill-background" />
+        </button>
+      </div >
+    </>
+
+  )
+}

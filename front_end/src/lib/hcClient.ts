@@ -1,12 +1,19 @@
 import { ClientResponse, hc } from "hono/client";
 import { type ApiRoutes } from '../../../server/app'
 import { SERVER_ERROR } from "../../../types";
+import { user } from "./user";
 
 
-export const client = hc<ApiRoutes>("/")
+export const client = hc<ApiRoutes>("/", {
+  fetch: (req, init) =>
+    fetch(req, {
+      ...init,
+      // credentials: "include",
+    })
+})
 
 
-export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
+export async function f<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {
 
   const res = await clientResponse()
   if (!res.ok) {
@@ -19,7 +26,7 @@ export async function fetch<T>(clientResponse: () => Promise<ClientResponse<T, n
       cause,
     }
     throw Err
-    
+
   }
   const data = await res.json();
   return data

@@ -77,6 +77,15 @@ export const books = new Hono()
     const results = await db.resources.similarBooks({ _id })
     return c.json(results)
   })
+  // .get("/booksInfo", zValidator("query", z.object({ _ids: z.string().array() })), /* zValidator("query", z.object({ genres: z.string().array() })) ,*/ async (c) => {
+  //   const { _ids } = c.req.valid("query")
+  //   if (!_ids[0]) throw Error("no renting history")
+
+  //   console.log("🚀 ~ .get ~ _ids:", _ids)
+  //   const results = await db.resources.getBooksInfo(_ids)
+  //   // throw "skdljf"
+  //   return c.json(results)
+  // })
 
 
 
