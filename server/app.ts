@@ -21,6 +21,8 @@ import updateUser from "./routes/userController/updateUser"
 import rentals from "./routes/rentals"
 import { causes } from "../utils/constants"
 import copies from "./routes/copies"
+import waitList from "./routes/userController/waitList"
+import bookMarks from "./routes/userController/bookMarks"
 
 const app = new Hono<Context>()
 
@@ -88,6 +90,8 @@ const apiRoutes = app
     return jwtMiddleware(c, next)
   })
   .route("/updateUser", updateUser)
+  .route("/waitList", waitList)
+  .route("/bookMarks", bookMarks)
   .route("/subscriptions", subscriptions)
   // ! subscriber
   .basePath("/subscriber")

@@ -5,27 +5,29 @@ import { useEffect, useMemo, useState } from "react"
 import { BookDetailsOptions } from "@/lib/Queries/booksQueries"
 import { Link, useNavigate, useRouteContext } from "@tanstack/react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { bookRentFn, bookReturnFn, CancelBorrowFn } from "@/lib/userQueries/userMutateOptions"
+import { bookRentFn, bookReturnFn, CancelBorrowFn, JoinWaitLitFn } from "@/lib/userQueries/userMutateOptions"
 import { LuBookKey, LuCheckCircle, LuXCircle } from "react-icons/lu"
 import { ErrorC } from "../errs/ErrorC"
 import { newUserData } from "@/lib/user"
 import { plans } from "../../../../utils/constants"
 import { UserRentingStatsOptions } from "@/lib/Queries/userQueries"
 import { FaExchangeAlt, FaShippingFast } from "react-icons/fa"
-import { TbTruckReturn } from "react-icons/tb"
+import { TbExchange, TbTruckReturn } from "react-icons/tb"
 import "react-datepicker/dist/react-datepicker.css";
 import { MdDateRange, MdOutlineCollectionsBookmark } from "react-icons/md"
 
 import { add, formatDistanceToNow } from "date-fns"
 import { USER } from "../../../../types"
 import { IoHourglass, IoThumbsUpSharp } from "react-icons/io5"
-import { GiCardExchange, GiFireworkRocket } from "react-icons/gi"
+import { GiBookshelf, GiCardExchange, GiFireworkRocket } from "react-icons/gi"
 import { Address } from "../address/Adresse"
 import { PiSealCheck } from "react-icons/pi"
 import UserAddressString from "../address/UserAddressString"
 import { PickUpDate } from "../PickUpDate"
 import { GrArticle } from "react-icons/gr"
-import { RiArticleLine } from "react-icons/ri"
+import { RiArticleLine, RiExchangeBoxFill } from "react-icons/ri"
+import { CgArrowsExchangeAlt } from "react-icons/cg"
+import { TiInputChecked } from "react-icons/ti"
 export function BookRents({ book_id, swapWith_id }: {
   book_id: string,
   swapWith_id?: string
@@ -44,7 +46,7 @@ export function BookRents({ book_id, swapWith_id }: {
   const activeAddress = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
   const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
   const bookInHistory = useMemo(() => user.info?.rental_history.find(e => e.bookInfo?.book_id === book_id), [book_id, user.info?.rental_history])
-  console.log("🚀 ~ bookInHistory:", bookInHistory)
+  // console.log("🚀 ~ bookInHistory:", bookInHistory)
 
 
   useEffect(() => {
@@ -54,6 +56,8 @@ export function BookRents({ book_id, swapWith_id }: {
     }))
   }, [activePlan, dispatch, rentsStats])
 
+
+  //todo user did join waitlist
 
 
   if (!isSuccess) return <LoaderDiv loader={"bars"} />
@@ -88,34 +92,27 @@ export function BookRents({ book_id, swapWith_id }: {
           </div>
 
           <div className={""}>
-            {
+            {bookInHistory ?
               bookInHistory?.status === "pending"
                 ? <PendingRequest rent_id={bookInHistory._id} />
                 : bookInHistory?.status === "reading"
-                  ? <ReturnCopy activeAddress={activeAddress!} rent_id={bookInHistory._id} />
+                  ? <ReturnBook activeAddress={activeAddress!} rent_id={bookInHistory._id} />
                   : bookInHistory?.status === "delivering"
                     ? <DeliveringBook />
                     // : bookInHistory?.status === "canceled"
                     //   ? <CanceledRequest />
                     : bookInHistory?.status === "returning"
                       ? <ReturningBook />
-                      : bookInHistory?.status === "returned"
-                        ? <BorrowBook
-                          isCopyAvailable={data.book.isCopyAvailable}
-                          activeAddress={activeAddress!}
-                          book_id={book_id}
-                          swapWith_id={swapWith_id}
-                          borrowAgain />
-                        : <BorrowBook
-                          isCopyAvailable={data.book.isCopyAvailable}
-                          activeAddress={activeAddress!}
-                          swapWith_id={swapWith_id}
-                          book_id={book_id} />
+                      : data.book.isCopyAvailable
+                      && <BorrowBook
+                        // isCopyAvailable={data.book.isCopyAvailable}
+                        activeAddress={activeAddress!}
+                        book_id={book_id}
+                        // swapWith_id={swapWith_id}
+                        borrowAgain={bookInHistory?.status === "returned"} />
+              : <JoinWaitingList book_id={book_id} />
             }
           </div>
-
-          {/* //todo return bk */}
-
         </div>
       </div>
       <div className={"flex items-center gap-2 justify-between border-t "}>
@@ -123,18 +120,16 @@ export function BookRents({ book_id, swapWith_id }: {
           <span>
             {user.rentingStats?.rentsInPeriod || "0"}
           </span>
-          <span>:</span>
           <small className={"max-w-36"}>
             book(s) left to borrow this month
           </small>
         </div>
         <div className={"flex items-center gap-2 "}>
           <span>
-            {user.rentingStats?.concurrentRentes || "0"}
+            {rentsStats && activePlan ? activePlan.max_concurrent_books - rentsStats.concurrentRentes : 0}
           </span>
-          <span>:</span>
           <small className={"max-w-36"}>
-            book(s) to {/* //todo */}
+            book(s) at a time
           </small>
 
         </div>
@@ -149,7 +144,7 @@ export function BookRents({ book_id, swapWith_id }: {
 
 
 
-function ReturnCopy({ activeAddress, rent_id }: { rent_id: string, activeAddress: USER["client"]["addresses"]["list"][number] }) {
+function ReturnBook({ activeAddress, rent_id }: { rent_id: string, activeAddress: USER["client"]["addresses"]["list"][number] }) {
   const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
   const [date, setDate] = useState<Date>(add(new Date(), {
     days: 1,
@@ -172,34 +167,34 @@ function ReturnCopy({ activeAddress, rent_id }: { rent_id: string, activeAddress
   })
 
 
-  //todo
+
   if (bookReturnMutation.isSuccess) return (
     <Dialog show onClose={() => {
-      navigate({ to: "/rentals", search: { bookToSwap: null } })
+      bookReturnMutation.reset()
     }}>
       <div className={"flex flex-col gap-3"}>
+        <div className={"flex gap-2"}>
+          <PiSealCheck className={"text-green-700 size-10"} />
+          <h3>
+            nice reading!
+          </h3>
+        </div>
         <h4 className={"flex gap-2 items-center py-2"}>
-          <PiSealCheck className={"text-green-700"} />
-          you have successfully borrowed :
+          Our delivery agency will contact you soon for the return
         </h4>
-        <div className={"px-4"}>
-          <p>
-            a copy will be sent to:
-          </p>
-          <UserAddressString className="px-4" />
-        </div>
-        <div className={"px-4"}>
-          <p>
-            expected dropping date
-          </p>
-
-        </div>
-        <Link className={"px-4"}>
-          happy reading
+        <Link className={"underline underline-offset-2 flex gap-2 items-center"}
+          to={"/books/filter"} search={{ sortBy: "recently added" }} state={{ __tempKey: location.pathname }}>
+          <GiBookshelf className="text-accent" />
+          <em>
+            <span>
+              discover latest additions
+            </span>
+          </em>
         </Link>
-        <button className={"underline"} onClick={() => bookReturnMutation.reset()}>
+        <button className={"underline flex justify-end items-center gap-2 mt-8"} onClick={() => navigate({ to: "/rentals", search: { bookToSwap: null } })
+        }>
           <span>
-            return
+            to rentals section
           </span>
         </button>
       </div>
@@ -251,20 +246,22 @@ function ReturnCopy({ activeAddress, rent_id }: { rent_id: string, activeAddress
                       onClick={() => {
                         bookReturnMutation.mutate({ rent_id, returnDate: date?.toDateString(), token: user.info!.token })
                       }}>
-                      <TbTruckReturn className={"size-5"} />
-                      <strong className={" underline  uppercase"}>
+                      <TbTruckReturn className={"size-6"} />
+                      <strong className={" underline  capitalize"}>
                         return book
                       </strong>
                     </button>
                 }
               </>
-
               )}
+              <Link>
+                smldkfm
+              </Link>
             </>
           )
           : user.status === "loggedIn"
             ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
-              <strong className={" underline  uppercase"}>
+              <strong className={" underline  capitalize"}>
                 subscribe to borrow a copy now !
               </strong>
             </Link>
@@ -294,7 +291,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
         status: "canceled",
         canceled_on: new Date().toISOString()
       }))
-      queryClient.invalidateQueries({ queryKey: ["book", user.info?.rental_history.find(e => e.bookInfo?.book_id === rent_id)?.bookInfo?.book_id], exact: true, })
+      queryClient.invalidateQueries({ queryKey: ["book", user.info?.rental_history.find(e => e._id === rent_id)?.bookInfo?.book_id], exact: true, })
 
 
     },
@@ -317,7 +314,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
           </em>
         </div>
         <p className={"px-3"}>
-          your book borrow request has been received and is now pending. we a preparing your boo for shipment,
+          your book borrow request has been received and is now pending. we are preparing your book for shipment,
           and you will be notified once it is on its way.
           thank you for your patience!
         </p>
@@ -347,7 +344,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
               setCancelReason(e.target.value)
             }}
             className="basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6"
-            //todo
+
             placeholder={" why would you like to cancel your book request?"}
             defaultValue={cancelReason}
           >
@@ -356,7 +353,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
             CancelBorrowMutation.mutate({ rent_id, token: user.info!.token, cancelReason })
           }>
             <span>
-              return
+              cancel now
             </span>
           </button>
         </div>
@@ -365,13 +362,15 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
   )
 }
 
-function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swapWith_id }: { swapWith_id?: string, isCopyAvailable: boolean, book_id: string, borrowAgain?: boolean, activeAddress: USER["client"]["addresses"]["list"][number] }) {
+function BorrowBook({ activeAddress, borrowAgain, book_id }: { book_id: string, borrowAgain?: boolean, activeAddress: USER["client"]["addresses"]["list"][number] }) {
   const { userState: [user, dispatch] } = useRouteContext({ from: "__root__" })
   const queryClient = useQueryClient()
   const [date, setDate] = useState<Date>(add(new Date(), {
     days: 1,
   }))
-  console.log("🚀 ~ BorrowBook ~ date:", date)
+
+
+  const [swapWith_title, setSwapWith_title] = useState("")
   const [deliveryNote, setDeliveryNote] = useState("")
   const navigate = useNavigate()
   const bookRentMutation = useMutation({
@@ -389,32 +388,58 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
 
   if (bookRentMutation.isSuccess) return (
     <Dialog show onClose={() => {
-      navigate({ to: "/rentals", search: { bookToSwap: null } })
+      bookRentMutation.reset()
     }}>
       <div className={"flex flex-col gap-3"}>
+        <div className={"flex gap-2"}>
+          <PiSealCheck className={"text-green-700 size-10"} />
+          <h3>
+            nice reading!
+          </h3>
+        </div>
         <h4 className={"flex gap-2 items-center py-2"}>
-          <PiSealCheck className={"text-green-700"} />
-          you have successfully borrowed :
+          you have successfully borrowed : {user.info?.rental_history.find((e) => e.bookInfo?.book_id === book_id)?.bookInfo?.title}
         </h4>
-        <div className={"px-4"}>
-          <p>
-            a copy will be sent to:
-          </p>
-          <UserAddressString className="px-4" />
+
+        <div className={"p-4"}>
+          <div >
+            <p>
+              a copy will be sent to:
+            </p>
+            <UserAddressString className="px-4" />
+          </div>
+          <div className="">
+            <p>
+              expected dropping date
+            </p>
+          </div>
+
         </div>
-        <div className="">
-          <p>
-            expected dropping date
+        {
+          swapWith_title && <p className={"p-2 font-bold"}>
+            please ensure the book : ({swapWith_title}) is in good condition and ready for pickup
           </p>
+        }
+        <Link className={"underline underline-offset-2 flex gap-2 items-center"}
+          to={"/books/filter"} search={{ sortBy: "recently added" }} state={{ __tempKey: location.pathname }}>
+          <GiBookshelf className="text-accent" />
+          <em>
+            <span>
+              discover latest additions
+            </span>
+          </em>
+        </Link>
+        <div className={"flex justify-between items-center gap-2 mt-8"}>
+          <button className={"underline flex justify-end items-center gap-2 "} onClick={() => navigate({ to: "/rentals", search: { bookToSwap: null } })
+          }>
+            <span>
+              to rentals section
+            </span>
+          </button>
+          <b>
+            happy reading
+          </b>
         </div>
-        <b>
-          happy reading
-        </b>
-        <button className={"underline"} onClick={() => bookRentMutation.reset()}>
-          <span>
-            return
-          </span>
-        </button>
       </div>
     </Dialog>
   )
@@ -464,7 +489,6 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
               setDeliveryNote(e.target.value)
             }}
             className="basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6"
-            //todo
             placeholder={"any extra details for the delivery agency to ensure a smooth delivery (e.g., landmarks, preferred time, etc.)"}
             defaultValue={deliveryNote}
           >
@@ -474,97 +498,79 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
       </div>
       <div className={"my-4 py-4 self-center"}>
         {user.info?.subscription
-          ? !isCopyAvailable ? (
-            <button
-              className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-              onClick={() => {
-                //todo
-                // bookRentMutation.mutate({ book_id, token: user.info!.token })
-              }}>
-              <IoHourglass className={"size-5"} />
-              <strong className={" underline  capitalize"}>
-                join waiting list
-              </strong>
-            </button>
-          ) : (
-            <>
-              {bookRentMutation.isPending ? (
-                <LoaderDiv loader={"dots"} accent />
-              ) : (<>
-                {
-                  bookRentMutation.isError ?
-                    <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
-                    : swapWith_id ? (
-                      <button
-                        className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-                        onClick={() => {
-                          bookRentMutation.mutate({
-                            book_id,
-                            token: user.info!.token,
-                            deliveryNote,
-                            droppingDate: date?.toISOString(),
-                            swapWith_id: swapWith_id || null
-                          })
-                        }}>
-                        <GiCardExchange className={"size-5"} />
-                        <strong className={" underline  capitalize"}>
-                          swap now
-                        </strong>
-                      </button>
-                    ) : user.rentingStats?.concurrentRentes ? <>
-                      <button
-                        className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-                        onClick={() => {
-                          bookRentMutation.mutate({
-                            book_id,
-                            token: user.info!.token,
-                            deliveryNote,
-                            droppingDate: date?.toISOString(),
-                            swapWith_id: swapWith_id || null
-                          })
-                        }}>
-                        <FaShippingFast className={"size-5"} />
-                        <strong className={" underline  capitalize"}>
-                          {borrowAgain ? <>borrow this book again</> : <>borrow a copy</>}
-                        </strong>
-                      </button>
-                    </> : !user.info.rental_history.find(e => e.status === "reading") && <>
-                      <div className={"flex flex-col gap-2"}>
-                        <em>
-                          wait until you receive your current book before requesting a new one or you can cancel your request
-                        </em>
-                        <div className={"flex justify-between items-center gap-2"}>
-                          <Link to={"/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
-                            <span>
-                              to rentals page
-                            </span>
-                            <FaExchangeAlt className={"text-accent"} />
-                          </Link>
-                          <Link to={"/user/revisePlan"} className={"underline flex gap-2 items-center grow basis-0"}>
-                            <RiArticleLine className={"text-accent size-7"} />
-                            <span>
-                              upgrade plan for more books
-                            </span>
-                          </Link>
-                        </div>
+          ? <>
+            {bookRentMutation.isPending ? (
+              <LoaderDiv loader={"dots"} accent />
+            ) : (<>
+              {
+                bookRentMutation.isError ?
+                  <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
+                  : user.rentingStats?.concurrentRentes ? <>
+                    <button
+                      className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                      onClick={() => {
+                        bookRentMutation.mutate({
+                          book_id,
+                          token: user.info!.token,
+                          deliveryNote,
+                          droppingDate: date?.toISOString(),
+                          swapWith_id: null
+                        })
+                      }}>
+                      <FaShippingFast className={"size-5"} />
+                      <strong className={" underline  capitalize"}>
+                        {borrowAgain ? <>borrow this book again</> : <>borrow a copy</>}
+                      </strong>
+                    </button>
+                  </> : !user.info.rental_history.find(e => e.status === "reading") && <>
+                    <div className={"flex flex-col gap-2"}>
+                      <em>
+                        wait until you receive your current book before requesting a new one or you can cancel your request
+                      </em>
+                      <div className={"flex justify-between items-center gap-2"}>
+                        <Link to={"/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
+                          <span>
+                            to rentals page
+                          </span>
+                          <FaExchangeAlt className={"text-accent"} />
+                        </Link>
+                        <Link to={"/user/revisePlan"} className={"underline flex gap-2 items-center grow basis-0"}>
+                          <RiArticleLine className={"text-accent size-7"} />
+                          <span>
+                            upgrade plan for more books
+                          </span>
+                        </Link>
                       </div>
-                    </ >
-                }
-                {user.info.rental_history.find(e => e.status === "reading") && !swapWith_id
-                  && <Link
-                    className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
-
-                    to={"/rentals"} search={{ bookToSwap: book_id }}>
+                    </div>
+                  </ >
+              }
+              {user.info.rental_history.map(e => (
+                e.status === "reading" && <div>
+                  <button
+                    className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl"}
+                    onClick={() => {
+                      setSwapWith_title(e.bookInfo!.title)
+                      bookRentMutation.mutate({
+                        book_id,
+                        token: user.info!.token,
+                        deliveryNote,
+                        droppingDate: date?.toISOString(),
+                        swapWith_id: e._id
+                      })
+                    }}>
                     <GiCardExchange className={"size-5"} />
-                    <strong className={"underline capitalize"} >
-                      swap with this book
-                    </strong>
-                  </Link>}
-              </>
-
-              )}
+                    <em>
+                      <strong className={" underline  capitalize"}>
+                        swap with :{e.bookInfo?.title}
+                      </strong>
+                    </em>
+                  </button>
+                </div>
+              ))}
             </>
-          )
+
+            )}
+          </>
           : user.status === "loggedIn"
             ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
               <strong className={" underline  capitalize"}>
@@ -611,7 +617,7 @@ function ReturningBook() {
           our delivery agency will contact you soon to arrange the return of book you've finished.
         </p>
         <strong className={"flex gap-2 items-center"}>
-          great word <IoThumbsUpSharp />
+          great work <IoThumbsUpSharp />
         </strong>
       </div>
       <div>
@@ -629,5 +635,73 @@ function ReturningBook() {
 
 }
 
+
+function JoinWaitingList({ book_id }: { book_id: string }) {
+  const [user, dispatch] = useRouteContext({
+    from: '__root__', select(search) {
+      return search.userState
+    },
+  })
+  const joinWaitingListMutation = useMutation({
+    mutationFn: JoinWaitLitFn,
+    onSuccess(data, variables) {
+      dispatch!(oldData => newUserData(oldData).waitList({
+        _id: data.insertedId,
+        book_id: variables.book_id,
+      }))
+    },
+  })
+
+  return (
+    <div className={"flex flex-col gap-y-12 items-center"}>
+
+      <p>
+        this book is currently unavailable. you can join the waitList, and we'll notify you as soon as a copy is available.
+      </p>
+      <div>
+        {user.status !== "loggedIn"
+          ? <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
+            className={"mx-auto my-4 flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+          >
+            <IoHourglass className={"size-5"} />
+            <strong className={" underline  capitalize"}>
+              sign up to join waiting list
+            </strong>
+          </Link>
+          : user.info?.waitList?.find(e => e.book_id === book_id)
+            ? <>
+              <p className={"p-4"}>
+                you've been added to the waiting list for this book. we'll notify you as soon as it's available!
+              </p>
+            </> : joinWaitingListMutation.isPending
+              ? <LoaderDiv loader={"dots"} accent />
+              : joinWaitingListMutation.error
+                ? <ErrorC error={joinWaitingListMutation.error} reset={joinWaitingListMutation.reset} />
+                : <button
+                  className={"mx-auto my-4 flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                  onClick={() => {
+                    console.log("🚀 ~ JoinWaitingList ~ book_id:", book_id)
+                    joinWaitingListMutation.mutate({ book_id, token: user.info!.token })
+                  }}>
+                  <IoHourglass className={"size-5"} />
+                  <strong className={" underline  capitalize"}>
+                    join waiting list
+                  </strong>
+                </button>
+        }
+
+
+        <Link to={"/books/filter"}
+          search={{ isCopyAvailable: true }}
+          className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl text-accent"}
+
+        >
+          <strong>browse available books !</strong>
+          <TiInputChecked />
+        </Link>
+      </div>
+    </div>
+  )
+}
 
 

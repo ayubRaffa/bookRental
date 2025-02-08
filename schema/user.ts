@@ -3,6 +3,7 @@ import { InputRegex } from "../utils/utils";
 import { verificationCode } from "../utils/constants";
 import { subscriptionsStoredData } from "./subscription";
 import { rentalsHistoryClient } from "./rentals";
+import { waitListClientSchema } from "./dataStored";
 
 export const password = z.string().regex(InputRegex("password"), {
   message: "password"
@@ -44,6 +45,7 @@ export const userStoredDataSchema = z.object({
   }),
   preferred_genres_ids: z.string().array().optional(),
   profile_picture_url: z.string().optional(),
+  bookMarks: z.string().array().optional(),
   trust_Level,
 })
 export const clientGeolocation = z.object({
@@ -61,6 +63,7 @@ export const userResults = userStoredDataSchema
   .merge(z.object({
     subscription: subscriptionsStoredData.omit({ cancel_time: true, create_time: true, }).optional(),
   }))
+  .merge(z.object({ waitList: waitListClientSchema.array().optional() }))
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
 export const userClientSchema = userResults.merge(z.object({
   token: z.string(),

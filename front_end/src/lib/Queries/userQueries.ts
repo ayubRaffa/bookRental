@@ -17,7 +17,6 @@ export const UserRentingStatsOptions = (userInfo?: USER["client"]) => queryOptio
 
 })
 export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => {
-  console.count("UserRentingHistoryOptions")
   return queryOptions({
     queryKey: ["UserRentingHistory", userInfo?._id],
     queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrowing_history.$get({},
@@ -32,5 +31,18 @@ export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => {
     refetchOnMount: "always",
     enabled: !!userInfo?._id,
     staleTime: CACHES.rentals
+  })
+}
+export const UserBookMarksOptions = (userInfo?: USER["client"]) => {
+  return queryOptions({
+    queryKey: ["UserBookMarks", userInfo?._id,userInfo?.bookMarks],
+    queryFn: () => f(async () => await client.api.auth.bookMarks.$get({},
+      {
+        headers: {
+          authorization: `Bearer ${userInfo?.token}`
+        }
+      }
+    )),
+    enabled: !!userInfo?._id,
   })
 }

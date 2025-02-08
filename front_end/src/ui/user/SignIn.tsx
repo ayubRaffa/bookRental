@@ -49,7 +49,7 @@ const SignIn = () => {
         }))
     },
   })
-  console.log('user', user)
+  // console.log('user', user)
 
   const form = useForm({
     defaultValues: {

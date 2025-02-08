@@ -3,8 +3,8 @@ import { BookDetailsOptions, SimilarBookOptions } from '@/lib/Queries/booksQueri
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { ErrorC } from '@/components/errs/ErrorC'
-import { useQueries, useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { useMutation, useQueries, useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute, Link, Outlet, useMatchRoute, useRouteContext, useRouter, useRouterState } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
 import { IoBookmark } from 'react-icons/io5'
 import { LuCheckCircle } from 'react-icons/lu'
@@ -12,6 +12,11 @@ import { TbBooks } from 'react-icons/tb'
 import { baseUrls } from '../../../../utils/constants'
 import { useQuery } from '@tanstack/react-query'
 import { SimilarBooks } from '@/ui/SimilarBooks'
+import { FacebookShareButton, WhatsappShareButton } from 'react-share'
+import { newUserData } from '@/lib/user'
+import { removeBookFn, saveBookFn } from '@/lib/userQueries/userMutateOptions'
+import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
+import Dialog from '@/components/dialogs/Dialog'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
@@ -30,6 +35,12 @@ function C() {
   const {
     data: { book, contributors },
   } = useSuspenseQuery(BookDetailsOptions(book_id))
+
+  const location = useRouterState({
+    select(state) {
+      return state.location
+    },
+  })
 
   return (
     <>
@@ -58,13 +69,14 @@ function C() {
               />
               <div className="absolute top-0 left-0.5 bottom-0 right-[97%] bg-white z-10 mix-blend-overlay"></div>
               <div className="absolute right-full  bottom-1 px-2 rounded-full">
-                <div className="h-full flex flex-col gap-4 items-center justify-center">
-                  <button>
-                    <IoBookmark className="text-accent-light size-5" />
-                  </button>
-                  <button>
-                    <FaShareAlt className="text-accent-light size-5" />
-                  </button>
+                <div className="h-full flex flex-col gap-6 items-center justify-center">
+                  <BookMark book_id={book_id} />
+                  <WhatsappShareButton
+                    title={`hey! i found this great book: __${book.details.title}__ check it out`}
+                    url={location.href}
+                  >
+                    <FaShareAlt className=" mx-1 text-accent-light size-5 hover:scale-105" />
+                  </WhatsappShareButton>
                 </div>
               </div>
             </div>
@@ -145,3 +157,47 @@ function C() {
   )
 }
 
+
+
+function BookMark({ book_id }: { book_id: string }) {
+  const [user, dispatch] = useRouteContext({
+    from: "__root__", select(search) {
+      return search.userState
+    },
+  })
+
+  const saveBookMutation = useMutation({
+    mutationFn: saveBookFn,
+    onSuccess(data, variables) {
+      dispatch!(oldData => newUserData(oldData).bookMarks(variables.book_id))
+    },
+  })
+  const removeBookMutation = useMutation({
+    mutationFn: removeBookFn,
+    onSuccess(data, variables) {
+      dispatch!(oldData => newUserData(oldData).bookMarks(variables.book_id))
+    },
+  })
+
+  if (saveBookMutation.isPending || removeBookMutation.isPending)
+    return (
+      <LoaderDiv loader={"bars"} accent />
+    )
+
+  return (
+    <>
+      <button onClick={() => {
+        if (user.info?.bookMarks?.includes(book_id))
+          removeBookMutation.mutate({ book_id, token: user.info?.token });
+        else saveBookMutation.mutate({ book_id, token: user.info?.token });
+
+      }}>
+        <IoBookmark className="text-accent-light size-5" />
+      </button>
+      {
+        saveBookMutation.error &&
+        <ErrorC error={saveBookMutation.error} reset={saveBookMutation.reset} isInDialog />
+      }
+    </>
+  )
+}

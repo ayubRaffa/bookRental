@@ -13,6 +13,8 @@ import { BiHome, BiUser } from 'react-icons/bi';
 import { FiUnlock } from 'react-icons/fi';
 import { LuBookMarked } from 'react-icons/lu';
 import { SearchHistory } from './SearchHistory';
+import { GrTransaction } from 'react-icons/gr';
+import { BsBookmarks } from 'react-icons/bs';
 
 export const TopNavBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
@@ -172,7 +174,7 @@ export function LeftNavBar({ setActive }:
 
       <div className="border-b-2 lg:hidden" />
 
-      <nav className="flex flex-col flex-wrap max-h-[30vh]   gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
+      <nav className="flex flex-col flex-wrap max-h-[27vh] lg:max-h-[32vh]  gap-y-8 gap-x-12 py-4 [&>a]:capitalize "
       >
         <Link
           to="/books/filter"
@@ -184,6 +186,18 @@ export function LeftNavBar({ setActive }:
           <GiBookshelf className={"size-5 text-accent"} />
           <strong>
             books
+          </strong>
+        </Link>
+        <Link
+          to="/rentals"
+          search={{ bookToSwap: null }}
+          inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+        >
+          <GrTransaction className={"size-5 text-accent"} />
+          <strong>
+            rentals
           </strong>
         </Link>
         <Link
@@ -225,6 +239,20 @@ export function LeftNavBar({ setActive }:
             </strong>
           </Link>
         )}
+        {user.status === "loggedIn" &&
+          <Link
+            to="/user/bookmarks"
+            search={{ bookToSwap: null }}
+            inactiveProps={{ className: "opacity-75" }}
+            className={"flex gap-4 items-center px-1"}
+            activeProps={{ className: "bg-primary rounded " }}
+          >
+            <BsBookmarks className={"size-5 text-accent"} />
+            <strong>
+              bookmarks
+            </strong>
+          </Link>
+        }
       </nav>
 
       <SearchHistory />
@@ -258,4 +286,61 @@ export function LeftNavBar({ setActive }:
   )
 }
 
+export function RightNavBar({ setActive }:
+  { setActive?: React.Dispatch<React.SetStateAction<boolean>> }
+) {
+  return (
+    <div className="relative bor der from-accent bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
+      <div className="flex lg:flex-col justify-between py-4 lg:hidden">
+        <button
+          onClick={() => {
+            if (setActive)
+              setActive(e => !e)
+          }}
+          className=" flex gap-3 items-center">
+          <TfiClose className="size-6" />
+          <span>close</span>
+        </button>
+        {/* //* logo */}
+        <div className="">
+          logo
+        </div>
+      </div>
 
+      <div className="border-b-2 lg:hidden" />
+
+      <h4 className={"lg:max-w-32 lg:text- py-2  capitalize italic text-teint underline underline-offset-8 font-ex trabold"}>
+        {plansInfo.slogans[4]}
+      </h4>
+
+      <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize "
+      >
+        <Link
+          to="/rentals"
+          search={{ bookToSwap: null }}
+          inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+        >
+          <strong>
+            rentals
+          </strong>
+          <GrTransaction className={"size-5 text-accent"} />
+        </Link>
+        <Link
+          to="/user/bookmarks"
+          inactiveProps={{ className: "opacity-75" }}
+          className={"flex gap-4 items-center px-1"}
+          activeProps={{ className: "bg-primary rounded " }}
+        >
+          <strong>
+            bookmarks
+          </strong>
+          <BsBookmarks className={"size-5 text-accent"} />
+        </Link>
+      </nav>
+
+
+    </div >
+  )
+}

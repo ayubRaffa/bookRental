@@ -13,7 +13,7 @@ import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
 import { FiAlertOctagon, FiAlertTriangle } from 'react-icons/fi';
 import { GiUpgrade } from 'react-icons/gi';
-export function ErrorC({ error, reset }: { user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
+export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
   const queryClient = useQueryClient()
 
@@ -80,118 +80,152 @@ export function ErrorC({ error, reset }: { user?: USER["client"], error: Error |
   const location = useLocation()
   const navigate = useNavigate()
 
+  const Err = <div className={"flex gap-2 items-stretch py-6"}>
+    <em className={"err"}>
+      {error?.status}
+    </em>
+    <div className="border-l bg-destructive"></div>
+    <div className={"flex flex-col gap-2 items-stretch"}>
+      <em>
+        <strong className={"err"}>
+          {typeof error.message === "string" ? error.message : "an error occurred"}
+        </strong>
+      </em>
+      <div className={"flex gap-2 justify-between items-center"}>
+        <button
+          className='underline flex gap-2 items-center'
+          onClick={() => {
+            router.invalidate()
+            if (reset) reset()
+          }}
+        >
+          <small>
+            retry again
+          </small>
+          <GrPowerReset />
+        </button>
+        {error?.cause
+          ? (
+            <div>
+              {error.cause === causes.not_signed_in
+                ? (
+                  <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
+                    className={"flex gap-2 items-center underline "}>
+                    <small>sign in</small>
+                    <BiUser />
+                  </Link>
+                )
+                : error.cause === causes.not_sign_up
+                  ? (
+                    <button onClick={() => {
+                      dispatch(old => newUserData(old).visitor())
+                      navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                    }}
+                      className={"flex gap-2 items-center underline "}>
+                      <small>sign up</small>
+                      <BiUser />
+                    </button>
+                  )
+                  : error.cause === causes.unverified
+                    ? (
+                      <button onClick={() => {
+                        dispatch(old => newUserData(old).verify(old.info!))
+                        navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                      }}
+                        className={"flex gap-2 items-center underline "}>
+                        <small>sign up</small>
+                        <BiUser />
+                      </button>
+                    )
+                    : error.cause === causes.not_subscriber
+                      ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                        className={"flex gap-2 items-center underline "}>
+                        <small>
+                          subscribe for only {minPlanFee}
+                          <>.د.م </>
+                        </small>
+                        <TiUserAddOutline />
+                      </Link>
+                      : error.cause === causes.subscription_inactive
+                        ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                          className={"flex gap-2 items-center underline "}>
+                          <small>re-activate subscription</small>
+                          <IoPower />
+                        </Link>
+                        : error.cause === causes.no_resource
+                          ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
+                            className={"flex gap-2 items-center underline "}>
+                            <small>browse collection</small>
+                            <MdOutlineCollectionsBookmark />
+                          </Link>
+                          : error.cause === causes.maxBookPMReached
+                            ? <>
+                              <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
+                                className={"flex gap-2 items-center underline "}>
+                                <small>upgrade your plan to borrow more books</small>
+                                <GiUpgrade />
+                              </Link>
+                            </> : <></>}
+            </div>
+          )
+          : <></>}
+      </div>
+    </div>
+
+  </div>
+
+
+  if (isInDialog) return (
+    <Dialog show onClose={reset}>
+      {error.cause
+        ? (error.cause.toString().startsWith('JwtTokenExpired')
+          ? <div className={"flex gap-3 flex-col py-2 px-4"}>
+            <div className={"flex gap-2 items-center"}>
+              <BiError className={"size-6 text-red-700"} />
+              <span>an error occurred</span>
+            </div>
+            <em>
+              <strong className={"err font-extrabold"}>
+                session expired sign in again
+              </strong>
+            </em>
+            <button onClick={() => {
+              dispatch(old => newUserData(old).logout())
+              navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+            }}
+              className={"flex gap-2 items-center underline "}>
+              <small>sign in now</small>
+              <BiUser />
+            </button>
+          </div>
+          : error.cause.toString().startsWith('JwtTokenInvalid')
+            ? <div className={"flex gap-6 flex-col py-2 px-4"}>
+              <div className={"flex gap-2 items-center"}>
+                <BiError className={"size-6 text-red-700"} />
+                <span>an error occurred</span>
+              </div>
+              <em className={"err font-extrabold px-4 text-xl"}>
+                you need to sign in first
+              </em>
+              <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
+                className={"flex gap-2 items-center underline "}>
+                <small>sign in</small>
+                <BiUser />
+              </Link>
+            </div> : <>
+
+            </>)
+        : Err}
+    </Dialog>
+  )
+
   return (
     <div className={"mx-auto"}>
-
-      {/* <ErrorComponent error={error} /> */}
-      <div className={"flex gap-2 items-stretch py-6"}>
-        <em className={"err"}>
-          {error?.status}
-        </em>
-        <div className="border-l bg-destructive"></div>
-        <div className={"flex flex-col gap-2 items-stretch"}>
-          <strong className={"err"}>
-            {typeof error.message === "string" ? error.message : "an error occurred"}
-          </strong>
-          <div className={"flex gap-2 justify-between items-center"}>
-            <button
-              className='underline flex gap-2 items-center'
-              onClick={() => {
-                router.invalidate()
-                if (reset) reset()
-              }}
-            >
-              <small>
-                retry again
-              </small>
-              <GrPowerReset />
-            </button>
-            {error?.cause
-              ? (
-                <div>
-                  {error.cause === "not_signed_in"
-                    ? (
-                      <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
-                        className={"flex gap-2 items-center underline "}>
-                        <small>sign in</small>
-                        <BiUser />
-                      </Link>
-                    )
-                    : error.cause === "not_sign_up"
-                      ? (
-                        <button onClick={() => {
-                          dispatch(old => newUserData(old).visitor())
-                          navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
-                        }}
-                          className={"flex gap-2 items-center underline "}>
-                          <small>sign up</small>
-                          <BiUser />
-                        </button>
-                      )
-                      : error.cause === "unverified"
-                        ? (
-                          <button onClick={() => {
-                            dispatch(old => newUserData(old).verify(old.info!))
-                            navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
-                          }}
-                            className={"flex gap-2 items-center underline "}>
-                            <small>sign up</small>
-                            <BiUser />
-                          </button>
-                        )
-                        : error.cause.toString().startsWith('JwtTokenExpired') ? <>
-                          <Dialog show  >
-                            <div className={"flex gap-3 flex-col "}>
-                              <BiError />
-                              <p className={"err font-extrabold"}>
-                                session expired sign in again
-                              </p>
-                              <button onClick={() => {
-                                dispatch(old => newUserData(old).logout())
-                                navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
-                              }}
-                                className={"flex gap-2 items-center underline "}>
-                                <small>sign in</small>
-                                <BiUser />
-                              </button>
-                            </div>
-                          </Dialog>
-                        </> : error.cause === causes.not_subscriber
-                          ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
-                            className={"flex gap-2 items-center underline "}>
-                            <small>
-                              subscribe for only {minPlanFee}
-                              <>.د.م </>
-                            </small>
-                            <TiUserAddOutline />
-                          </Link>
-                          : error.cause === causes.subscription_inactive
-                            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
-                              className={"flex gap-2 items-center underline "}>
-                              <small>re-activate subscription</small>
-                              <IoPower />
-                            </Link>
-                            : error.cause === causes.no_resource
-                              ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
-                                className={"flex gap-2 items-center underline "}>
-                                <small>browse collection</small>
-                                <MdOutlineCollectionsBookmark />
-                              </Link>
-                              : error.cause === causes.maxBookPMReached
-                                ? <>
-                                  <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
-                                    className={"flex gap-2 items-center underline "}>
-                                    <small>upgrade your plan to borrow more books</small>
-                                    <GiUpgrade />
-                                  </Link>
-                                </> : <></>}
-                </div>
-              )
-              : <></>}
-          </div>
-        </div>
-      </div>
+      {Err}
     </div >
   )
 }
+
+
+
 

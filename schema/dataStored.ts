@@ -134,3 +134,11 @@ export const bookReviewsSchema = z.object({
 })
 export const bookQuoteSchema = z.string()
 
+export const waitListSchema = z.object({
+  _id: z.any(),
+  book_id: z.string(),
+  reader_id: z.string()
+})
+export const waitListClientSchema = waitListSchema.omit({
+  reader_id: true
+})

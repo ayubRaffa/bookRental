@@ -135,5 +135,44 @@ export const CancelBorrowFn = ({ token, rent_id, cancelReason }: { cancelReason:
     }
   ))
 }
+export const JoinWaitLitFn = ({ book_id, token }: { book_id: string, token: string }) => {
+  return f(async () => await client.api.auth.waitList.add.$post({
+    json: {
+      book_id
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+}
+export const saveBookFn = ({ book_id, token }: { book_id: string, token?: string }) => {
+  return f(async () => await client.api.auth.bookMarks.add.$post({
+    json: {
+      book_id
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+}
+export const removeBookFn = ({ book_id, token }: { book_id: string, token?: string }) => {
+  return f(async () => await client.api.auth.bookMarks.remove.$delete({
+    json: {
+      book_id
+    }
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+}
 
 

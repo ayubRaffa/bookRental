@@ -29,7 +29,8 @@ export async function connect(client: () => Promise<Db>) {
     Reservations: c.collection("Reservations"),
     FavoriteBooks: c.collection("FavoriteBooks"),
     subscriptions: c.collection<SUBSCRIPTION["storedData"]>("subscriptions"),
-    genres: c.collection("genres")
+    genres: c.collection("genres"),
+    waitingList: c.collection("waitingList")
   }
 
 }

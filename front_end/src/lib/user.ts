@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { BOOK, RENTALS, USER } from '../../../types'
-
-
+import { BOOK, RENTALS, USER, WAIT_LIST } from '../../../types'
 
 export const useUser = () => useState(user)
 
@@ -100,6 +98,18 @@ export const newUserData = (oldData: user) => ({
     oldData.rentingStats = newStats
     return { ...oldData }
     // }
+  },
+  waitList(waitingList: WAIT_LIST["client"]) {
+    if (oldData.info?.waitList) oldData.info.waitList.unshift(waitingList)
+    oldData.info!.waitList = [waitingList]
+    return { ...oldData }
+  },
+  bookMarks(book_id: string) {
+    oldData.info!.bookMarks ||= []
+    if (!oldData.info?.bookMarks.includes(book_id))
+      oldData.info!.bookMarks.unshift(book_id);
+    else oldData.info.bookMarks.filter(e => e !== book_id)
+    return { ...oldData }
   }
 })
 
@@ -123,7 +133,8 @@ interface user {
     concurrentRentes: number;
     rentsInPeriod: number;
 
-  }
+  },
+  // waitList?: WAIT_LIST["client"][]
 }
 
 // interface loggedInUser {

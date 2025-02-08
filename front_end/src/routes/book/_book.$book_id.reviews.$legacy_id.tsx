@@ -30,6 +30,7 @@ function Component() {
   })
   const { data } = useSuspenseQuery(BookReviewsOptions(legacy_id.toString()))
 
+  // console.log("🚀 ~ Component ~ data:", data)
   return (
     <>
       <Section

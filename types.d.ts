@@ -1,11 +1,10 @@
 import { z } from "zod"
-import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema } from "./schema/dataStored"
+import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema, waitListSchema, waitListClientSchema } from "./schema/dataStored"
 import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "./schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "./schema/queries"
 import { clientGeolocation, clientUpdateUserMutationSchema, UpdateUserMutationSchema, userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "./schema/user"
 import { subscriptionsResults, subscriptionsStoredData } from "./schema/subscription"
 import { rentalsColl, rentalsHistoryClient } from "./schema/rentals"
-
 
 export interface BOOK {
   storedData: z.infer<typeof bookSchema>
@@ -101,4 +100,8 @@ export interface PLANS {
 export interface RENTALS {
   coll: z.infer<typeof rentalsColl>
   client: z.infer<typeof rentalsHistoryClient>
+}
+export interface WAIT_LIST {
+  coll: z.infer<typeof waitListSchema>
+  client: z.infer<typeof waitListClientSchema>
 }

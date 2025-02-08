@@ -274,6 +274,11 @@ export default {
 
       return result[0]
     },
+    getBooksFromIds: async (ids: string[]) => {
+      let obj_ids = ids.map(function (id) { return new ObjectId(id); });
+      const results = await c.Books.find({ _id: { $in: obj_ids } }).project<BOOK["article"]>(projects.BookArticle).toArray()
+      return results
+    },
     getBookInfo: async <T extends (keyof BOOK["storedData"]["details"])>(_id: string, project: T[]) => {
       const projectValue: Record<any, 1> = {}
       project.forEach(e => { projectValue["details." + e] = 1 })
@@ -495,7 +500,7 @@ export default {
       return results
 
     },
-    similarBooks: async ({ _id }: {  _id?: string }) => {
+    similarBooks: async ({ _id }: { _id?: string }) => {
 
       const results = await c.Books.aggregate<BOOK["article"]>([
         {
@@ -633,7 +638,22 @@ export default {
             pipeline: [
               {
                 $project: {
-                  "subscription_period":0, deliveryNote:0
+                  "subscription_period": 0, deliveryNote: 0
+                }
+              },
+            ],
+          }
+        },
+        {
+          $lookup: {
+            from: c.waitingList.collectionName,
+            localField: "_id",
+            foreignField: "reader_id",
+            as: "waitingList",
+            pipeline: [
+              {
+                $project: {
+                  "reader_id": 0
                 }
               },
             ],
@@ -732,15 +752,20 @@ export default {
             updateFn({ $set: { "rental_history.$.copy_id": v.copy_id } });
 
         },
-      }
-
+      },
+        bookMarks = {
+          saveBook: async (_id: string) => updateFn({ $addToSet: { bookMarks: _id } }),
+          removeBook: async (_id: string) => updateFn({ $pull: { bookMarks: _id } })
+        }
 
       return {
         set,
         address,
-        rentalHistory
+        rentalHistory,
+        bookMarks
       }
     },
+
   },
 
 
@@ -885,5 +910,26 @@ export default {
       ]).toArray()
       return result?.Total || 0
     },
+  },
+
+  waitingList: {
+    async add(user_id: string, book_id: string) {
+      const { acknowledged, insertedId } = await c.waitingList.insertOne({
+        book_id: new ObjectId(book_id),
+        user_id: new ObjectId(user_id),
+        addData: new Date().toISOString(),
+      })
+      if (!insertedId) throw new HTTPException(500)
+      return insertedId.toString()
+    },
+    async userListsJoinedCount(user_id: string, max: number) {
+      const [result] = await c.waitingList.aggregate<{ Total: number }>([
+        { $match: { user_id: new ObjectId(user_id) } },
+        { $count: "Total" }
+      ]).toArray()
+      console.log("🚀 ~ userListsJoinedCount ~ result:", result)
+
+      if (result && result.Total > max) throw new HTTPException(429, { message: "max requests reached " })
+    }
   }
 }

@@ -21,6 +21,9 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
   }, [darkMode])
 
 
+  //todo dialog not closing
+
+
   function clickOutsideToClose(e: MouseEvent) {
     if (!e.target) return
     /* //! */// @ts-expect-error Property 'id' does exist on type 'EventTarget'
@@ -31,6 +34,7 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
   function closeFn() {
     if (onClose) onClose();
     if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0); else dialogRef.current!.hidden = true
+    console.log("🚀 ~ closeFn ~ dialogRef.current:", dialogRef.current)
 
   }
 
@@ -49,7 +53,7 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
       ref={dialogRef}
       className={`${show ? "fixed" : "hidden"} z-[500] inset-0 grid content-center place-items-center backdrop-blur-sm`}
     >
-      <div className=" border bg-secondary rounded-xl overflow-hidden mx-4 lg:max-w-[40rem]">
+      <div className=" border bg-secondary-foreground rounded-xl overflow-hidden mx-4 lg:max-w-[40rem]">
         <div className={"flex items-center justify-between px-2"}>
           <button onClick={() => { setDarkMode((e) => !e) }} className="mb-1  flex gap-2 items-center">
             {!darkMode ? <FiMoon className="fill-white text-xl" /> : <FaSun className="fill-white text-xl" />}
@@ -68,7 +72,7 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
         </div>
         <div className={`${darkMode
           ? ' bg-background '
-          : ' bg-foreground text-background '}
+          : ' bg-secondary text-background '}
         ${noPadding ? '' : 'p-4'} rounded-lg
   			[&_button]:p-2 [&_button]:rounded-lg
   			[&_a]:underline [&_a]:underline-offset-2

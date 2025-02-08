@@ -1,6 +1,6 @@
 import { useRouteContext } from "@tanstack/react-router"
 import Dialog from "./dialogs/Dialog"
-import { updateUser } from "@/lib/user"
+import { newUserData } from "@/lib/user"
 
 export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: boolean, setSignOutConfirm: React.Dispatch<React.SetStateAction<boolean>> }) {
   const dispatch = useRouteContext({

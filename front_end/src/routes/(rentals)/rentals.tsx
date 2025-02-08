@@ -20,49 +20,26 @@ export const Route = createFileRoute('/(rentals)/rentals')({
       <Section noWrap noBorder title={"rentals"} icon={
         <CgArrowsExchangeAlt />
       }>
-        {user.status !== "loggedIn"
-          ? (
-            <div className={"flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8"}>
-              {/* <GiBookStorm className={"size-20 rotate-180 opacity-50"} /> */}
-              <GiSecretBook className={"size-20  opacity-50"} />
-              {/* <GiBookAura className={"size-20  opacity-50"} />
-          <GiBurningBook className={"size-20  opacity-50"} />
-          <GiSpellBook className={"size-20  opacity-50"} />
-          <GiBookmarklet className={"size-20  opacity-50"} />
-          <LuBookKey className={"size-20  opacity-50"} /> */}
-              <p className={"text-center"}>
-                once you subscribe, all your book rentals will be displayed here!
-              </p>
-              <Link className={"underline underline-offset-2 flex gap-2 items-center"} to={"/user/account"} state={{ __tempKey: location.pathname }}>
-                <FaUserCheck className="text-accent" />
-                <em>
-                  <span>
-                    sign up now
-                  </span>
-                </em>
-              </Link>
-            </div>
-          )
-          : !user.info?.subscription?._id ? (
-            <div className={"flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8"}>
-              <GiSecretBook className={"size-20  opacity-50"} />
-              <p className={"text-center"}>
-                once you subscribe, all your book rentals will be displayed here!
-              </p>
-              <Link
-                to={"/user/plans"} state={{ __tempKey: location.pathname }}
-                className={"underline underline-offset-2 flex gap-2 items-center"}
-              >
-                <IoIosUnlock className="text-accent" />
-                <em>
-                  <span>
-                    subscribe now
-                  </span>
-                </em>
-              </Link>
-            </div>
-          )
-            : <C />}
+        {!user.info?.subscription?._id ? (
+          <div className={"flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8"}>
+            <GiSecretBook className={"size-20  opacity-50"} />
+            <p className={"text-center"}>
+              once you subscribe, all your book rentals will be displayed here!
+            </p>
+            <Link
+              to={"/user/plans"} state={{ __tempKey: location.pathname }}
+              className={"underline underline-offset-2 flex gap-2 items-center"}
+            >
+              <IoIosUnlock className="text-accent" />
+              <em>
+                <span>
+                  subscribe now
+                </span>
+              </em>
+            </Link>
+          </div>
+        )
+          : <C />}
       </Section>
     )
   }
@@ -360,7 +337,7 @@ function C() {
             </span>
           </div>
           <b className={"pt-4"}>
-            "your book is on its way! Our delivery agency wll contact you soon. Enjoy your read!"
+            "your book is on its way! Our delivery agency will contact you soon. Enjoy your read!"
           </b>
           {e.swapWith_id ? (
             <div>

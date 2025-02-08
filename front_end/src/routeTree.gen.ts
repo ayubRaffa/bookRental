@@ -18,6 +18,7 @@ import { Route as HowToIndexImport } from './routes/how-to/index'
 import { Route as UserResetPasswordImport } from './routes/user/resetPassword'
 import { Route as UserPlansImport } from './routes/user/plans'
 import { Route as UserUserImport } from './routes/user/_user'
+import { Route as UserBookmarksImport } from './routes/user/_bookmarks'
 import { Route as SeriesSeriesImport } from './routes/series/_series'
 import { Route as BooksBooksImport } from './routes/books/_books'
 import { Route as BookBookImport } from './routes/book/_book'
@@ -25,8 +26,8 @@ import { Route as ContributorContributorImport } from './routes/Contributor/_con
 import { Route as rentalsRentalsImport } from './routes/(rentals)/rentals'
 import { Route as UserUserRevisePlanImport } from './routes/user/_user.revisePlan'
 import { Route as UserUserPaymentImport } from './routes/user/_user.payment'
-import { Route as UserUserBookmarksImport } from './routes/user/_user.bookmarks'
 import { Route as UserUserAccountImport } from './routes/user/_user.account'
+import { Route as UserBookmarksBookmarksImport } from './routes/user/_bookmarks.bookmarks'
 import { Route as SeriesSeriesSeriesidImport } from './routes/series/_series.$series_id'
 import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
@@ -108,6 +109,11 @@ const UserUserRoute = UserUserImport.update({
   getParentRoute: () => UserRoute,
 } as any)
 
+const UserBookmarksRoute = UserBookmarksImport.update({
+  id: '/_bookmarks',
+  getParentRoute: () => UserRoute,
+} as any)
+
 const SeriesSeriesRoute = SeriesSeriesImport.update({
   id: '/_series',
   getParentRoute: () => SeriesRoute,
@@ -146,16 +152,16 @@ const UserUserPaymentRoute = UserUserPaymentImport.update({
   getParentRoute: () => UserUserRoute,
 } as any)
 
-const UserUserBookmarksRoute = UserUserBookmarksImport.update({
-  id: '/bookmarks',
-  path: '/bookmarks',
-  getParentRoute: () => UserUserRoute,
-} as any)
-
 const UserUserAccountRoute = UserUserAccountImport.update({
   id: '/account',
   path: '/account',
   getParentRoute: () => UserUserRoute,
+} as any)
+
+const UserBookmarksBookmarksRoute = UserBookmarksBookmarksImport.update({
+  id: '/bookmarks',
+  path: '/bookmarks',
+  getParentRoute: () => UserBookmarksRoute,
 } as any)
 
 const SeriesSeriesSeriesidRoute = SeriesSeriesSeriesidImport.update({
@@ -307,12 +313,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserImport
       parentRoute: typeof rootRoute
     }
-    '/user/_user': {
-      id: '/user/_user'
+    '/user/_bookmarks': {
+      id: '/user/_bookmarks'
       path: '/user'
       fullPath: '/user'
-      preLoaderRoute: typeof UserUserImport
+      preLoaderRoute: typeof UserBookmarksImport
       parentRoute: typeof UserRoute
+    }
+    '/user/_user': {
+      id: '/user/_user'
+      path: ''
+      fullPath: '/user'
+      preLoaderRoute: typeof UserUserImport
+      parentRoute: typeof UserImport
     }
     '/user/plans': {
       id: '/user/plans'
@@ -377,18 +390,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeriesSeriesSeriesidImport
       parentRoute: typeof SeriesSeriesImport
     }
+    '/user/_bookmarks/bookmarks': {
+      id: '/user/_bookmarks/bookmarks'
+      path: '/bookmarks'
+      fullPath: '/user/bookmarks'
+      preLoaderRoute: typeof UserBookmarksBookmarksImport
+      parentRoute: typeof UserBookmarksImport
+    }
     '/user/_user/account': {
       id: '/user/_user/account'
       path: '/account'
       fullPath: '/user/account'
       preLoaderRoute: typeof UserUserAccountImport
-      parentRoute: typeof UserUserImport
-    }
-    '/user/_user/bookmarks': {
-      id: '/user/_user/bookmarks'
-      path: '/bookmarks'
-      fullPath: '/user/bookmarks'
-      preLoaderRoute: typeof UserUserBookmarksImport
       parentRoute: typeof UserUserImport
     }
     '/user/_user/payment': {
@@ -579,9 +592,20 @@ const SeriesRouteChildren: SeriesRouteChildren = {
 const SeriesRouteWithChildren =
   SeriesRoute._addFileChildren(SeriesRouteChildren)
 
+interface UserBookmarksRouteChildren {
+  UserBookmarksBookmarksRoute: typeof UserBookmarksBookmarksRoute
+}
+
+const UserBookmarksRouteChildren: UserBookmarksRouteChildren = {
+  UserBookmarksBookmarksRoute: UserBookmarksBookmarksRoute,
+}
+
+const UserBookmarksRouteWithChildren = UserBookmarksRoute._addFileChildren(
+  UserBookmarksRouteChildren,
+)
+
 interface UserUserRouteChildren {
   UserUserAccountRoute: typeof UserUserAccountRoute
-  UserUserBookmarksRoute: typeof UserUserBookmarksRoute
   UserUserPaymentRoute: typeof UserUserPaymentRoute
   UserUserRevisePlanRoute: typeof UserUserRevisePlanRoute
   UserUserBillingSuccessSubidRoute: typeof UserUserBillingSuccessSubidRoute
@@ -589,7 +613,6 @@ interface UserUserRouteChildren {
 
 const UserUserRouteChildren: UserUserRouteChildren = {
   UserUserAccountRoute: UserUserAccountRoute,
-  UserUserBookmarksRoute: UserUserBookmarksRoute,
   UserUserPaymentRoute: UserUserPaymentRoute,
   UserUserRevisePlanRoute: UserUserRevisePlanRoute,
   UserUserBillingSuccessSubidRoute: UserUserBillingSuccessSubidRoute,
@@ -600,12 +623,14 @@ const UserUserRouteWithChildren = UserUserRoute._addFileChildren(
 )
 
 interface UserRouteChildren {
+  UserBookmarksRoute: typeof UserBookmarksRouteWithChildren
   UserUserRoute: typeof UserUserRouteWithChildren
   UserPlansRoute: typeof UserPlansRoute
   UserResetPasswordRoute: typeof UserResetPasswordRoute
 }
 
 const UserRouteChildren: UserRouteChildren = {
+  UserBookmarksRoute: UserBookmarksRouteWithChildren,
   UserUserRoute: UserUserRouteWithChildren,
   UserPlansRoute: UserPlansRoute,
   UserResetPasswordRoute: UserResetPasswordRoute,
@@ -629,8 +654,8 @@ export interface FileRoutesByFullPath {
   '/book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
+  '/user/bookmarks': typeof UserBookmarksBookmarksRoute
   '/user/account': typeof UserUserAccountRoute
-  '/user/bookmarks': typeof UserUserBookmarksRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
@@ -655,8 +680,8 @@ export interface FileRoutesByTo {
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
+  '/user/bookmarks': typeof UserBookmarksBookmarksRoute
   '/user/account': typeof UserUserAccountRoute
-  '/user/bookmarks': typeof UserUserBookmarksRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
@@ -679,6 +704,7 @@ export interface FileRoutesById {
   '/series': typeof SeriesRouteWithChildren
   '/series/_series': typeof SeriesSeriesRouteWithChildren
   '/user': typeof UserRouteWithChildren
+  '/user/_bookmarks': typeof UserBookmarksRouteWithChildren
   '/user/_user': typeof UserUserRouteWithChildren
   '/user/plans': typeof UserPlansRoute
   '/user/resetPassword': typeof UserResetPasswordRoute
@@ -689,8 +715,8 @@ export interface FileRoutesById {
   '/books/_books/_filters': typeof BooksBooksFiltersRouteWithChildren
   '/books/_books/search': typeof BooksBooksSearchRoute
   '/series/_series/$series_id': typeof SeriesSeriesSeriesidRoute
+  '/user/_bookmarks/bookmarks': typeof UserBookmarksBookmarksRoute
   '/user/_user/account': typeof UserUserAccountRoute
-  '/user/_user/bookmarks': typeof UserUserBookmarksRoute
   '/user/_user/payment': typeof UserUserPaymentRoute
   '/user/_user/revisePlan': typeof UserUserRevisePlanRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
@@ -718,8 +744,8 @@ export interface FileRouteTypes {
     | '/book/$book_id'
     | '/books/search'
     | '/series/$series_id'
-    | '/user/account'
     | '/user/bookmarks'
+    | '/user/account'
     | '/user/payment'
     | '/user/revisePlan'
     | '/books/filter'
@@ -743,8 +769,8 @@ export interface FileRouteTypes {
     | '/Contributor/$Cont_id'
     | '/books/search'
     | '/series/$series_id'
-    | '/user/account'
     | '/user/bookmarks'
+    | '/user/account'
     | '/user/payment'
     | '/user/revisePlan'
     | '/books/filter'
@@ -765,6 +791,7 @@ export interface FileRouteTypes {
     | '/series'
     | '/series/_series'
     | '/user'
+    | '/user/_bookmarks'
     | '/user/_user'
     | '/user/plans'
     | '/user/resetPassword'
@@ -775,8 +802,8 @@ export interface FileRouteTypes {
     | '/books/_books/_filters'
     | '/books/_books/search'
     | '/series/_series/$series_id'
+    | '/user/_bookmarks/bookmarks'
     | '/user/_user/account'
-    | '/user/_user/bookmarks'
     | '/user/_user/payment'
     | '/user/_user/revisePlan'
     | '/books/_books/_filters/filter'
@@ -896,9 +923,17 @@ export const routeTree = rootRoute
     "/user": {
       "filePath": "user",
       "children": [
+        "/user/_bookmarks",
         "/user/_user",
         "/user/plans",
         "/user/resetPassword"
+      ]
+    },
+    "/user/_bookmarks": {
+      "filePath": "user/_bookmarks.tsx",
+      "parent": "/user",
+      "children": [
+        "/user/_bookmarks/bookmarks"
       ]
     },
     "/user/_user": {
@@ -906,7 +941,6 @@ export const routeTree = rootRoute
       "parent": "/user",
       "children": [
         "/user/_user/account",
-        "/user/_user/bookmarks",
         "/user/_user/payment",
         "/user/_user/revisePlan",
         "/user/_user/billing/success/$sub_id"
@@ -955,12 +989,12 @@ export const routeTree = rootRoute
       "filePath": "series/_series.$series_id.tsx",
       "parent": "/series/_series"
     },
+    "/user/_bookmarks/bookmarks": {
+      "filePath": "user/_bookmarks.bookmarks.tsx",
+      "parent": "/user/_bookmarks"
+    },
     "/user/_user/account": {
       "filePath": "user/_user.account.tsx",
-      "parent": "/user/_user"
-    },
-    "/user/_user/bookmarks": {
-      "filePath": "user/_user.bookmarks.tsx",
       "parent": "/user/_user"
     },
     "/user/_user/payment": {

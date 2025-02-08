@@ -4,11 +4,11 @@ import { Link, useParams } from '@tanstack/react-router';
 import { BiLink } from 'react-icons/bi';
 // import { GenresApplied } from './FiltersApplied';
 
-export function Section({ noBorder, to, back, wrapped = false, noWrap, icon, children, title, background }:
+export function Section({ noBorder, to, back, wrapped, noWrap, icon, children, title, background }:
   { noBorder?: boolean, back?: { book_id: string }, to?: boolean, wrapped?: boolean, noWrap?: boolean, icon: JSX.Element, background?: boolean, title: string, children?: JSX.Element | JSX.Element[] }) {
   const [Wrap, setWrap] = useState(() => {
     const c = window.sessionStorage.getItem(title)
-    return c == undefined ? wrapped : !!c
+    return wrapped === false || c == undefined ? wrapped : !!c
   })
   useEffect(() => {
     window.sessionStorage.setItem(title, Wrap ? " " : "")
