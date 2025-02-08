@@ -44,6 +44,7 @@ export function BookRents({ book_id, swapWith_id }: {
   const activeAddress = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
   const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
   const bookInHistory = useMemo(() => user.info?.rental_history.find(e => e.bookInfo?.book_id === book_id), [book_id, user.info?.rental_history])
+  console.log("🚀 ~ bookInHistory:", bookInHistory)
 
 
   useEffect(() => {
@@ -493,7 +494,24 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
                 {
                   bookRentMutation.isError ?
                     <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
-                    : (user.rentingStats?.concurrentRentes || swapWith_id) ? <>
+                    : swapWith_id ? (
+                      <button
+                        className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                        onClick={() => {
+                          bookRentMutation.mutate({
+                            book_id,
+                            token: user.info!.token,
+                            deliveryNote,
+                            droppingDate: date?.toISOString(),
+                            swapWith_id: swapWith_id || null
+                          })
+                        }}>
+                        <GiCardExchange className={"size-5"} />
+                        <strong className={" underline  capitalize"}>
+                          swap now
+                        </strong>
+                      </button>
+                    ) : user.rentingStats?.concurrentRentes ? <>
                       <button
                         className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                         onClick={() => {
@@ -510,7 +528,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
                           {borrowAgain ? <>borrow this book again</> : <>borrow a copy</>}
                         </strong>
                       </button>
-                    </> : <>
+                    </> : !user.info.rental_history.find(e => e.status === "reading") && <>
                       <div className={"flex flex-col gap-2"}>
                         <em>
                           wait until you receive your current book before requesting a new one or you can cancel your request
@@ -532,7 +550,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, isCopyAvailable, swap
                       </div>
                     </ >
                 }
-                {user.info.rental_history.find(e => e.status === "reading")
+                {user.info.rental_history.find(e => e.status === "reading") && !swapWith_id
                   && <Link
                     className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
 

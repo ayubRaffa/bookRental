@@ -8,7 +8,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { baseUrls, plans, plansInfo } from '../../../utils/constants';
 import Searchbox from './Searchbox';
-import { GiBookshelf } from 'react-icons/gi';
+import { GiBookshelf, GiUpgrade } from 'react-icons/gi';
 import { BiHome, BiUser } from 'react-icons/bi';
 import { FiUnlock } from 'react-icons/fi';
 import { LuBookMarked } from 'react-icons/lu';
@@ -214,14 +214,14 @@ export function LeftNavBar({ setActive }:
           </Link>
         ) : (
           <Link
-            to="/user/bookmarks"
+            to="/user/revisePlan"
             inactiveProps={{ className: "opacity-75" }}
             activeProps={{ className: "bg-primary rounded " }}
             className={"flex gap-4 items-center px-1"}
           >
-            <LuBookMarked className={"size-5 text-accent stroke"} />
+            <GiUpgrade className={"size-5 text-accent stroke"} />
             <strong>
-              bookmarks
+              upgrade
             </strong>
           </Link>
         )}

@@ -16,18 +16,21 @@ export const UserRentingStatsOptions = (userInfo?: USER["client"]) => queryOptio
   gcTime: CACHES.rentals,
 
 })
-export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => queryOptions({
-  queryKey: ["UserRentingHistory", userInfo?._id],
-  queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrowing_history.$get({},
-    {
-      headers: {
-        authorization: `Bearer ${userInfo?.token}`
+export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => {
+  console.count("UserRentingHistoryOptions")
+  return queryOptions({
+    queryKey: ["UserRentingHistory", userInfo?._id],
+    queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrowing_history.$get({},
+      {
+        headers: {
+          authorization: `Bearer ${userInfo?.token}`
+        }
       }
-    }
-  )),
-  refetchOnWindowFocus: true,
-  refetchOnReconnect: true,
-  refetchOnMount: true,
-  enabled: !!userInfo?._id,
-  gcTime: CACHES.rentals
-})
+    )),
+    refetchOnWindowFocus: "always",
+    refetchOnReconnect: "always",
+    refetchOnMount: "always",
+    enabled: !!userInfo?._id,
+    staleTime: CACHES.rentals
+  })
+}

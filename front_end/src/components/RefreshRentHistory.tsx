@@ -15,13 +15,15 @@ const RefreshRentHistory = () => {
       return search.userState
     },
   })
+  console.log("🚀 ~ RefreshRentHistory ~ user:", user.info?.rental_history)
 
   const { data, isFetching, refetch } = useQuery(UserRentingHistoryOptions(user.info))
+  console.log("🚀 ~ RefreshRentHistory ~ data:", data)
 
   useEffect(() => {
     if (data)
       dispatch!((oldData) => newUserData(oldData).overRideHistory(data))
-  }, [data, dispatch, user])
+  }, [data, dispatch])
 
   return (
     <button onClick={() => {

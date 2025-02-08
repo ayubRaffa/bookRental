@@ -56,7 +56,7 @@ const rentals = new Hono<Context>()
 
       // check if usr didnt reach max allowed books per subscription period
       if (rentsInPeriod >= UserPlan.max_books_per_month)
-        throw new HTTPException(401, { message: "max books per month reached" })
+        throw new HTTPException(401, { message: "max books per month reached",cause:causes.maxBookPMReached })
 
 
       // check if user did not reach max concurrent books, else offer a SWAP operation

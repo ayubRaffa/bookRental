@@ -32,12 +32,12 @@ export function LeftAside({ active, setActive, lg }: {
 
 export function RightAside() {
   return (
-    <div className={"mr-6 lg flex flex-col fixed top-32 right-0 min-w-32  no-scrollBar text-end rounded-b-lg overflow-hidden z-[150]"}>
+    <div className={"hidden mr-6 lg lg:flex flex-col fixed top-32 right-0 min-w-32  no-scrollBar text-end rounded-b-lg overflow-hidden z-[150]"}>
       <h4 className={"lg:max-w-32 lg:text- py-2  capitalize italic text-teint underline underline-offset-8 font-ex trabold"}>
         {plansInfo.slogans[4]}
       </h4>
 
-      <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize py- "
+      <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize "
       >
         <Link
           to="/rentals"

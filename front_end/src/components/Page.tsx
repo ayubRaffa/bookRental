@@ -10,7 +10,7 @@ export function Page({ children }: { children: JSX.Element }) {
   //   },
   // }))
   return (
-    <div className=" pb-16 max-w-5xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-5xl w-fit mx-auto md:min-w-[35rem]">
+    <div className=" pb-16 max-w-5xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-4xl w-fit mx-auto md:min-w-[35rem]">
       <div className="flex items-center justify-between mb-10">
         {/*         <button onClick={()=>{
 

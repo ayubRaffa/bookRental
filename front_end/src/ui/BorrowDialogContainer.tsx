@@ -1,36 +1,45 @@
 import { FaShippingFast } from "react-icons/fa"
 import { BorrowDialog } from "./BorrowDialog"
 
-export function BorrowDialogContainer({ active, setActive, book_id }: {
+export function BorrowDialogContainer({ active, setActive, book_id, btn = true, swapWith_id }: {
   active?: boolean,
   setActive: React.Dispatch<React.SetStateAction<boolean>>,
   book_id?: string
+  btn?: boolean
+  swapWith_id?: string
 }) {
-
 
 
   return (
     <div className={"[&>.lg]:hidden lg:[&>.lg]:block [&>.sm]:block lg:[&>.sm]:hidden"}>
+
       <div className={`${active ? "shadow-right" : "translate-x-full"} lg flex fixed bottom-0  top-0 right-0 min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150] `}>
-        <BorrowDialog setActive={setActive} className={"px-2 h-full shadow-top border min-w-72 max-w-md"} book_id={book_id} />
+        <BorrowDialog
+          className={"px-2 h-full shadow-top border min-w-72 max-w-md"}
+          swapWith_id={swapWith_id}
+          setActive={setActive}
+          book_id={book_id} />
       </div>
-
-
-
 
       <div
         style={{ top: active ? "0%" : "100%" }}
         className="sm lg:hidden fixed right-0 left-0 bottom-0 no-scrollBar  overflow-hidden z-[150]  "
       >
         <div className={"h-[10vh] backdrop-blur-sm "} />
-        <BorrowDialog className={" rounded-b-lg shadow-top border rounded-3xl"} setActive={setActive} book_id={book_id} />
+        <BorrowDialog
+          className={" rounded-b-lg shadow-top border rounded-3xl"}
+          swapWith_id={swapWith_id}
+          setActive={setActive}
+          book_id={book_id} />
       </div>
-      <button type={"button"} onClick={() => {
+
+
+      {btn && <button type={"button"} onClick={() => {
         setActive(true)
       }} className={"flex gap-2 items-center fixed z-[140] bottom-5 right-5 rounded-full bg-primary p-3 border border-white"}>
         <strong className={"text-teint capitalize"}>borrow a copy</strong>
         <FaShippingFast className={"size-8 fill-teint"} />
-      </button>
+      </button>}
     </div>
 
 

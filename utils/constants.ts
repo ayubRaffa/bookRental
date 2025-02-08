@@ -256,5 +256,6 @@ export const causes = {
   subscription_inactive: "subscription_inactive",
   resend_verification_mail: "resend_verification_mail",
   unverified: "unverified",
-  adresses: "adresses"
+  adresses: "adresses",
+  maxBookPMReached: "max_books_per_month_reached"
 }

@@ -73,7 +73,6 @@ export default {
 
 
     } catch (error: any) {
-      console.log("🚀 ~ connectToGamesDB: ~ error:", error)
       new HTTPException(500, { message: error?.message || "unable to connect to database" })
     }
   },
@@ -93,8 +92,6 @@ export default {
     filter: async (query: PARAMS["filtersQuery"], limit = 10) => {
       let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
       const skip = (limit) * (PageNum - 1)
-      console.log("🚀 ~ filter: ~ skip:", skip)
-
       const sortBPipeline =
         sortBy === "most reviewed"
           ? { "details.reviewsCount": -1 }
@@ -196,7 +193,6 @@ export default {
 
       const remains = !!(results.length > limit)
       if (remains) { results.length = limit; }
-      console.log("🚀 ~ filter: ~ remains:", remains)
       return { results, remains }
 
 
@@ -273,28 +269,18 @@ export default {
       ]).toArray()
 
       if (result.length === 0) throw new HTTPException(404, { message: "the game is not added yet or it is no longer available" })
-      console.log("🚀 ~ getBookDetails: ~ result:", result)
-
       console.log("parsing BookFullDetailsSchema.array().parse(result)")
       BookFullDetailsSchema.array().parse(result)
 
       return result[0]
     },
-    // getBooksInfo: async (_ids: string[]) => {
-    //   let obj_ids = _ids.map((id) => new ObjectId(id));
-    //   const results = await c.Books.find({ _id: { $in: obj_ids } }).project<{ _id: string, details: { title: string, imageUrl: string } }>({ "details.title": 1, "details.imageUrl": 1 }).toArray()
-    //   console.log("🚀 ~ getBooksInfo: ~ results:", results)
-    //   return results
-    // },
     getBookInfo: async <T extends (keyof BOOK["storedData"]["details"])>(_id: string, project: T[]) => {
       const projectValue: Record<any, 1> = {}
       project.forEach(e => { projectValue["details." + e] = 1 })
-      console.log("🚀 ~ getBookInfo:<Textends ~ project:", projectValue)
       const [result] = await c.Books.find(
         { "_id": new ObjectId(_id) }
       ).project<{ details: BOOK["storedData"]["details"] }>(projectValue).toArray()
       // if (!result) throw new HTTPException(404, { message: "user not found" })
-      console.log("🚀 ~ :", result)
       return result
 
     },
@@ -325,9 +311,6 @@ export default {
           },
         },
       ]).toArray()
-
-      console.log("🚀 ~ getContributorDetails: ~ results:", results)
-
       if (!results.length) throw new HTTPException(404)
 
       console.log("parsing ContributorSchema.array().parse(results)")
@@ -336,7 +319,6 @@ export default {
       return results[0]
     },
     getSeriesDetails: async (id: string) => {
-      console.log("🚀 ~ getSeriesDetails: ~ id:", id)
       const results = await c.Series.aggregate<SERIES["fullDetails"]>([
         {
           $match: {
@@ -362,9 +344,6 @@ export default {
         },
       ]).toArray()
 
-
-
-      console.log("🚀 ~ getSeriesDetails: ~ results:", results)
 
       // const results = await c.Contributors.find<contributorResults>({
       //   "_id": new ObjectId(id)
@@ -431,8 +410,6 @@ export default {
         { $limit: 10 },
         { $project: { score: 0 } },
       ]).toArray()
-      console.log("🚀 ~ search: ~ results:", results)
-
       console.log('parsing ArticleSearchSchema')
       // ArticleSearchSchema.array().parse(results)
       console.log('parsed')
@@ -518,13 +495,7 @@ export default {
       return results
 
     },
-    similarBooks: async ({ _id, genres }: { genres?: string[], _id?: string }) => {
-      // const results = await c.Books
-      //   .find({ "details.subGenres": { $all: genres } })
-      //   .project<BOOK["article"]>(projects.BookArticle)
-      //   .toArray()
-
-
+    similarBooks: async ({ _id }: {  _id?: string }) => {
 
       const results = await c.Books.aggregate<BOOK["article"]>([
         {
@@ -611,17 +582,6 @@ export default {
     },
   },
   user: {
-    // getVerificationInfo: async ({ email }: { email: string }) => {
-    //   const results = await c.Users
-    //     .find({ email })
-    //     .project<Pick<USER["storedData"], "validation">>({
-    //       validation: 1
-    //     })
-    //     .toArray()
-    //   if (!results?.length) throw new HTTPException(404, { message: "user not found" })
-    //   console.log("🚀 ~ getVerificationInfo: ~ results:", results)
-    //   return results[0]
-    // },
     getUserInfo: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D) => {
       const projectValue: Partial<Record<T, 1>> = {}
       project.forEach(e => { projectValue[e] = 1 })
@@ -629,7 +589,6 @@ export default {
         _id ? { "_id": new ObjectId(_id) } : { email }
       ).project<USER["storedData"]>(projectValue).toArray()
       if (!result) throw new HTTPException(404, { message: "user not found" })
-      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
       return result
 
     },
@@ -674,10 +633,7 @@ export default {
             pipeline: [
               {
                 $project: {
-                  _id: 1,
-                  status: 1,
-                  book_id: 1,
-                  copy_id: 1,
+                  "subscription_period":0, deliveryNote:0
                 }
               },
             ],
@@ -712,8 +668,6 @@ export default {
       return insertedId
     },
     update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
-      console.log("🚀 ~ address_id:", address_id)
-
       let filter: any = _id
         ? { _id: new ObjectId(_id) }
         : { email }
@@ -880,7 +834,6 @@ export default {
       ).project<RENTALS["coll"]>(projectValue).toArray()
 
       if (!result) throw new HTTPException(404, { message: "$collation not found" })
-      console.log("🚀 ~ getVerificationInfo: ~ results:", result)
       return result
 
     },
@@ -933,9 +886,4 @@ export default {
       return result?.Total || 0
     },
   }
-
-
-
-
-
 }

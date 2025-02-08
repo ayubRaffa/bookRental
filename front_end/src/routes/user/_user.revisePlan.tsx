@@ -5,6 +5,7 @@ import { FiUnlock } from 'react-icons/fi'
 import { IoIosRadioButtonOn } from 'react-icons/io'
 import { FaAngleDoubleDown } from 'react-icons/fa'
 import { plans, plansInfo } from '../../../../utils/constants'
+import { GiUpgrade } from 'react-icons/gi'
 
 
 
@@ -63,7 +64,7 @@ function C() {
           </div>
           <div className="relative h-0.5 my-12  bg-secondary opacity-50">
             <div className={"absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-background"}>
-              <FaAngleDoubleDown className={" size-12 opacity-50 text-center mx-auto"} />
+              <GiUpgrade className={"scale-125 rotate-180 size-12 opacity-50 text-center mx-auto"} />
             </div>
           </div>
           <Plans />

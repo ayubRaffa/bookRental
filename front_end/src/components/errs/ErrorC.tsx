@@ -12,6 +12,7 @@ import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
 import { FiAlertOctagon, FiAlertTriangle } from 'react-icons/fi';
+import { GiUpgrade } from 'react-icons/gi';
 export function ErrorC({ error, reset }: { user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -176,7 +177,14 @@ export function ErrorC({ error, reset }: { user?: USER["client"], error: Error |
                                 <small>browse collection</small>
                                 <MdOutlineCollectionsBookmark />
                               </Link>
-                              : <></>}
+                              : error.cause === causes.maxBookPMReached
+                                ? <>
+                                  <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
+                                    className={"flex gap-2 items-center underline "}>
+                                    <small>upgrade your plan to borrow more books</small>
+                                    <GiUpgrade />
+                                  </Link>
+                                </> : <></>}
                 </div>
               )
               : <></>}
