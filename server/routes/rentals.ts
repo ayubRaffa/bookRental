@@ -56,7 +56,7 @@ const rentals = new Hono<Context>()
 
       // check if usr didnt reach max allowed books per subscription period
       if (rentsInPeriod >= UserPlan.max_books_per_month)
-        throw new HTTPException(401, { message: "max books per month reached",cause:causes.maxBookPMReached })
+        throw new HTTPException(401, { message: "max books per month reached", cause: causes.maxBookPMReached })
 
 
       // check if user did not reach max concurrent books, else offer a SWAP operation
@@ -69,63 +69,72 @@ const rentals = new Hono<Context>()
 
       // get book info
       const { details: { title, imageUrl } } = await db.resources.getBookInfo(book_id, ["title", "imageUrl"])
-      console.log("🚀 ~ title:", title)
-
 
       //todo return copies base on its location
       const copy_id = await db.Copies.findAvailableCopy(book_id)
 
+      const [rent_id] = await Promise.all([
+        db.rentals.add({
+          status: "pending",
+          requested_on: new Date().toISOString(),
+          bookInfo: {
+            book_id: new ObjectId(book_id),
+            imageUrl,
+            title
+          },
+          copy_id: new ObjectId(copy_id.toString()),
+          subscription_period: monthly_period,
+          droppingDate,
+          reader_id: new ObjectId(_id.toString() as string),
+          swapWith_id,
+          deliveryNote
+        }),
 
-      const rent_id = await db.rentals.add({
-        status: "pending",
-        requested_on: new Date().toISOString(),
-        bookInfo: {
-          book_id: new ObjectId(book_id),
-          imageUrl,
-          title
-        },
-        copy_id: new ObjectId(copy_id),
-        subscription_period: monthly_period,
-        droppingDate,
-        reader_id: new ObjectId(_id as string),
-        swapWith_id,
-        deliveryNote
-      })
+        db.Copies.update({ _id: copy_id.toString() }).data({
+          status: "reserved",
+          reader_id: new ObjectId(_id.toString() as string)
+        })
+      ])
+
 
       if (swapWith_id) {
+        // update swappedWith book
         await db.rentals.update({ _id: swapWith_id }).data({
           status: "returning",
           requestReturn_on: new Date().toISOString(),
+          swapWith_id: rent_id,
           returnDate: droppingDate,
         })
       }
 
-
-
-      await db.Copies.update({ _id: copy_id }).data({
-        status: "reserved",
-        reader_id: new ObjectId(_id as string)
-      })
-
-      const status = "pending" as const
-
       return c.json({
-        _id: rent_id,
-        droppingDate,
-        status,
-        bookInfo: {
-          book_id,
-          imageUrl,
-          title
+        rent: {
+          _id: rent_id,
+          droppingDate,
+          requested_on: new Date().toISOString(),
+          swapWith_id,
+          status: "pending" as const,
+          bookInfo: {
+            book_id,
+            imageUrl,
+            title
+          },
+          copy_id
         },
-        copy_id
+        swappedWith: swapWith_id ? {
+          _id: swapWith_id,
+          status: "returning" as const,
+          requestReturn_on: new Date().toISOString(),
+          swapWith_id: rent_id,
+          returnDate: droppingDate,
+        } : undefined
       })
 
     })
-  .post("/return", zValidator("json", z.object({ rent_id: z.string().optional(), copy_id: z.string().optional(), returnDate: z.string(), swap: z.boolean() })), async (c) => {
-    const { copy_id, rent_id, swap, returnDate } = c.req.valid("json")
+  .post("/return", zValidator("json", z.object({ rent_id: z.string().optional(), returnDate: z.string(), swap: z.boolean() })), async (c) => {
+    const { rent_id, returnDate } = c.req.valid("json")
 
-    await db.rentals.update({ copy_id, _id: rent_id }).data({
+    await db.rentals.update({ _id: rent_id }).data({
       status: "returning",
       requestReturn_on: new Date().toISOString(),
       returnDate,
@@ -136,22 +145,48 @@ const rentals = new Hono<Context>()
   })
   .post("/cancel", zValidator("json", z.object({ cancelReason: z.string(), rent_id: z.string().optional() })), async (c) => {
     const { rent_id, cancelReason } = c.req.valid("json")
-
-    const [{ status, copy_id }] = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id"])
-
+    const [{ status, copy_id, swapWith_id }] = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id", "swapWith_id"])
     if (status !== "pending")
       throw new HTTPException(403, { message: "operation can not be canceled" })
 
-    await db.rentals.update({ _id: rent_id }).data({
-      status: "canceled",
-      canceled_on: new Date().toISOString(),
-      cancelReason
-    })
+    await Promise.all([
+      db.rentals.update({ _id: rent_id }).data({
+        status: "canceled",
+        canceled_on: new Date().toISOString(),
+        droppingDate: undefined,
+        deliveryNote: undefined,
+        requested_on: undefined,
+        cancelReason
+      }),
+      db.Copies.update({ _id: copy_id.toString() }).data({
+        status: "available",
+      })
+    ])
 
-    await db.Copies.update({ _id: copy_id }).data({
-      status: "available",
-    })
 
-    return c.json({})
+
+
+
+
+    if (swapWith_id) {
+      // update swappedWith book
+      await db.rentals.update({ _id: swapWith_id.toString() }).data({
+        status: "reading",
+        requestReturn_on: undefined,
+        swapWith_id: undefined,
+        returnDate: undefined,
+      })
+
+    }
+
+    return c.json({
+      swappedWith: swapWith_id ? {
+        _id: swapWith_id,
+        status: "reading" as const,
+        requestReturn_on: undefined,
+        swapWith_id: undefined,
+        returnDate: undefined,
+      } : undefined
+    })
   })
 export default rentals

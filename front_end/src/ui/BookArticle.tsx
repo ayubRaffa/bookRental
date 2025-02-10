@@ -41,18 +41,6 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
               </div>
             </div>
             <div className="h-60  w-40 relative">
-              <div className="absolute right-full  top-0 p-2 rounded-full">
-                {/* //todo share and bookmarks */}
-                {/* <div className="h-full flex flex-col gap-3 items-center justify-center">
-                  <button>
-                    <IoBookmark className='' />
-                  </button>
-                  <button>
-                    <FaShareAlt className='' />
-                  </button>
-
-                </div> */}
-              </div>
               <img
                 className="rounded-l rounded-r-lg  w-full h-full shadow-2xl shadow-accent-light "
                 src={`${baseUrls.imageUrl}${book.details.imageUrl}`}

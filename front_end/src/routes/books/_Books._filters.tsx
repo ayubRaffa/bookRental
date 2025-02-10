@@ -27,30 +27,7 @@ import { PrimaryGenresData, sorting } from '../../../../utils/constants'
 import { BsBookmarkStar } from 'react-icons/bs'
 
 export const Route = createFileRoute('/books/_books/_filters')({
-  component: () => (
-    <Section noBorder noWrap title={"user bookmarks"}
-      icon={
-        <BsBookmarkStar />
-      }
-    >
-      <div className=" flex flex-col gap-6">
-        <h1 className="self-center">filter & sort</h1>
-        <p className="text-center  self-center">
-          Welcome to your portal for discovering new worlds!
-          <br />
-          Use our book-Finder to filter by genre, author, series and more, and let
-          us guide you to your next unforgettable read.
-          <br />
-          Whether you're after a thrilling adventure, heartfelt stories, or
-          something entirely new, start your journey ere and find the stores that
-          resonate with you
-        </p>
-
-        <C />
-      </div>
-    </Section>
-  ),
-
+  component: C,
   loader({ context: { queryClient, userState } }) {
     return queryClient.ensureQueryData(GenresOptions())
   },
@@ -73,7 +50,7 @@ function C() {
   })
   // const router = useRouter()
   const [user, dispatch] = useRouteContext({
-    from: '/books/_books/_filters',
+    from: '__root__',
     select(search) {
       return search.userState!
     },

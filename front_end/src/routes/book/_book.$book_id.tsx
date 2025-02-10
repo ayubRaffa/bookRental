@@ -6,7 +6,7 @@ import { ErrorC } from '@/components/errs/ErrorC'
 import { useMutation, useQueries, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, Outlet, useMatchRoute, useRouteContext, useRouter, useRouterState } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
-import { IoBookmark } from 'react-icons/io5'
+import { IoBookmark, IoBookmarkOutline } from 'react-icons/io5'
 import { LuCheckCircle } from 'react-icons/lu'
 import { TbBooks } from 'react-icons/tb'
 import { baseUrls } from '../../../../utils/constants'
@@ -17,6 +17,7 @@ import { newUserData } from '@/lib/user'
 import { removeBookFn, saveBookFn } from '@/lib/userQueries/userMutateOptions'
 import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
 import Dialog from '@/components/dialogs/Dialog'
+import { useMemo } from 'react'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
@@ -179,6 +180,7 @@ function BookMark({ book_id }: { book_id: string }) {
     },
   })
 
+
   if (saveBookMutation.isPending || removeBookMutation.isPending)
     return (
       <LoaderDiv loader={"bars"} accent />
@@ -192,7 +194,11 @@ function BookMark({ book_id }: { book_id: string }) {
         else saveBookMutation.mutate({ book_id, token: user.info?.token });
 
       }}>
-        <IoBookmark className="text-accent-light size-5" />
+        {
+          user.info?.bookMarks?.includes(book_id)
+            ? <IoBookmark className="fill-teint-light size-5" />
+            : <IoBookmark className=" text-accent-light size-5" />
+        }
       </button>
       {
         saveBookMutation.error &&

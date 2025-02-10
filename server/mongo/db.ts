@@ -833,6 +833,7 @@ export default {
           update,
         )
         if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (!modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
         if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
         // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
         return upsertedId?.toString()
@@ -857,7 +858,6 @@ export default {
       const result = await c.Rentals.find(
         _id ? { "_id": new ObjectId(_id) } : { "reader_id": new ObjectId(reader_id) }
       ).project<RENTALS["coll"]>(projectValue).toArray()
-
       if (!result) throw new HTTPException(404, { message: "$collation not found" })
       return result
 
@@ -867,14 +867,15 @@ export default {
       if (!insertedId) throw new HTTPException(500)
       return insertedId.toString()
     },
-    update: ({ _id, copy_id }: { _id?: string, copy_id?: string }) => {
-      let filter = copy_id ? { copy_id: new ObjectId(copy_id) } : { _id: new ObjectId(_id) }
+    update: ({ _id }: { _id?: string }) => {
+      let filter = { _id: new ObjectId(_id) }
       const updateFn = async (update: object) => {
-        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
+        const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.Rentals.updateOne(
           filter,
           update,
         )
         if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
+        if (modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
         if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
         // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
         return upsertedId?.toString()
@@ -927,8 +928,6 @@ export default {
         { $match: { user_id: new ObjectId(user_id) } },
         { $count: "Total" }
       ]).toArray()
-      console.log("🚀 ~ userListsJoinedCount ~ result:", result)
-
       if (result && result.Total > max) throw new HTTPException(429, { message: "max requests reached " })
     }
   }

@@ -108,7 +108,8 @@ export const newUserData = (oldData: user) => ({
     oldData.info!.bookMarks ||= []
     if (!oldData.info?.bookMarks.includes(book_id))
       oldData.info!.bookMarks.unshift(book_id);
-    else oldData.info.bookMarks.filter(e => e !== book_id)
+    else oldData.info.bookMarks = oldData.info.bookMarks.filter(e => e !== book_id)
+    // console.log("🚀 ~ bookMarks ~ oldData.info.bookMarks:", oldData.info.bookMarks)
     return { ...oldData }
   }
 })

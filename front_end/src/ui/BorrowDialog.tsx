@@ -1,30 +1,20 @@
 import { BookRents } from "@/components/dialogs/RentingDialog"
+import RefreshRentHistory from "@/components/RefreshRentHistory"
 import { Link } from "@tanstack/react-router"
 import { BsBookmarks } from "react-icons/bs"
 import { GiBookshelf } from "react-icons/gi"
 import { GrTransaction } from "react-icons/gr"
 import { TfiAngleDoubleDown, TfiClose } from "react-icons/tfi"
 
-export function BorrowDialog({ setActive, book_id, className, swapWith_id }:
+export function BorrowDialog({ setActive, book_id, className }:
   {
-    swapWith_id?: string
+    // swapWith_id?: string
     className?: string
     setActive?: React.Dispatch<React.SetStateAction<boolean>>
     book_id?: string
   }
 ) {
-  // const user = useRouteContext({
-  //   from: "__root__", select(search) {
-  //     return search.userState[0]
-  //   },
-  // })
 
-  // const userPlan = useMemo(() => {
-  //   if (user.info?.subscription)
-  //     return plans.find((e) => (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id))
-  // }, [user.info])
-
-  console.count("first")
 
   return (
     <>
@@ -44,38 +34,46 @@ export function BorrowDialog({ setActive, book_id, className, swapWith_id }:
             <div className="">
               logo
             </div>
+            <div className={'flex justify-end'}>
+              <RefreshRentHistory autoRefresh />
+            </div>
           </div>
           <div className="border-b-2 lg:hidden" />
           {/* //todo */}
-          <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
-          >
-            <Link
-              to="/rentals"
-              search={{ bookToSwap: null }}
-              inactiveProps={{ className: "opacity-75" }}
-              className={"flex gap-4 items-center px-1"}
-              activeProps={{ className: "bg-primary rounded " }}
+          <div className={"flex items-center gap-2 "}>
+            <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
             >
-              <strong>
-                rentals
-              </strong>
-              <GrTransaction className={"size-5 text-accent"} />
-            </Link>
-            <Link
-              to="/user/bookmarks"
-              inactiveProps={{ className: "opacity-75" }}
-              className={"flex gap-4 items-center px-1"}
-              activeProps={{ className: "bg-primary rounded " }}
-            >
-              <strong>
-                bookmarks
-              </strong>
-              <BsBookmarks className={"size-5 text-accent"} />
-            </Link>
-          </nav>
+              <Link
+                to="/rentals"
+                search={{ bookToSwap: null }}
+                inactiveProps={{ className: "opacity-75" }}
+                className={"flex gap-4 items-center px-1"}
+                activeProps={{ className: "bg-primary rounded " }}
+              >
+                <strong>
+                  rentals
+                </strong>
+                <GrTransaction className={"size-5 text-accent"} />
+              </Link>
+              <Link
+                to="/user/bookmarks"
+                inactiveProps={{ className: "opacity-75" }}
+                className={"flex gap-4 items-center px-1"}
+                activeProps={{ className: "bg-primary rounded " }}
+              >
+                <strong>
+                  bookmarks
+                </strong>
+                <BsBookmarks className={"size-5 text-accent"} />
+              </Link>
+            </nav>
+            {/* <div className={'flex justify-end'}>
+              <RefreshRentHistory />
+            </div> */}
+          </div>
           {/* <Features /> */}
           {
-            book_id && <BookRents book_id={book_id} swapWith_id={swapWith_id} />
+            book_id && <BookRents book_id={book_id}/*  swapWith_id={swapWith_id}  */ />
           }
 
 

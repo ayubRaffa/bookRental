@@ -16,7 +16,7 @@ export const UserRentingStatsOptions = (userInfo?: USER["client"]) => queryOptio
   gcTime: CACHES.rentals,
 
 })
-export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => {
+export const UserRentingHistoryOptions = (userInfo?: USER["client"], auto?: boolean) => {
   return queryOptions({
     queryKey: ["UserRentingHistory", userInfo?._id],
     queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrowing_history.$get({},
@@ -29,13 +29,13 @@ export const UserRentingHistoryOptions = (userInfo?: USER["client"]) => {
     refetchOnWindowFocus: "always",
     refetchOnReconnect: "always",
     refetchOnMount: "always",
-    enabled: !!userInfo?._id,
+    enabled: !!userInfo?._id && !!auto,
     staleTime: CACHES.rentals
   })
 }
 export const UserBookMarksOptions = (userInfo?: USER["client"]) => {
   return queryOptions({
-    queryKey: ["UserBookMarks", userInfo?._id,userInfo?.bookMarks],
+    queryKey: ["UserBookMarks", userInfo?._id, userInfo?.bookMarks],
     queryFn: () => f(async () => await client.api.auth.bookMarks.$get({},
       {
         headers: {

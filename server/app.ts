@@ -96,7 +96,7 @@ const apiRoutes = app
   // ! subscriber
   .basePath("/subscriber")
   .use(async (c, next) => {
-    console.count("first")
+    // console.count("first")
     // check if user subscription active
     const { _id } = c.get("jwtPayload")
 

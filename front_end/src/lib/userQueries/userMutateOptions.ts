@@ -103,13 +103,12 @@ export const bookRentFn = ({ token, book_id, swapWith_id, deliveryNote, dropping
     }
   ))
 }
-export const bookReturnFn = ({ token, copy_id, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, copy_id?: string, token: string }) => {
+export const bookReturnFn = ({ token, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, token: string }) => {
   //todo
   if (!returnDate) throw new Error(t("pick a return date"))
   return f(async () => await client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,
-      copy_id,
       rent_id,
       swap
     }

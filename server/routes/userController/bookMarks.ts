@@ -25,7 +25,7 @@ export default new Hono()
     const { _id } = c.get("jwtPayload")
 
     const { bookMarks } = await db.user.getUserInfo({ _id }, ["bookMarks"])
-    if (bookMarks && bookMarks?.length > 9)
+    if (bookMarks && bookMarks?.length > 20)
       throw new HTTPException(429, { message: "max saves books allowed reached, remove some bookmarks and retry" })
 
     await db.user.update({ _id }).bookMarks.saveBook(book_id)

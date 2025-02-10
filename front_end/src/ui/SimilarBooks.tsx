@@ -7,7 +7,6 @@ import { Trans } from "react-i18next"
 import { baseUrls } from "../../../utils/constants"
 
 
-//todo
 export function SimilarBooks({ id }: { id: string }) {
   const { pathname } = useLocation()
 
@@ -25,15 +24,6 @@ export function SimilarBooks({ id }: { id: string }) {
             <small className="p-2">
               <Trans ns="gameDetails" i18nKey="youMayLikeAlso">you may like also</Trans>
             </small>
-            {/* <Link
-              className="strong w-fit hover:scale-105  text-ascent-300 py-2 underline underline-offset-2 text-start"
-              to={`/${PATHS.search.i}/${PATHS.search.similors}/${id}`}
-              state={{ from: pathname }}
-            >
-              <small className="underline-offset-2 underline">
-                <Trans i18nKey="index.seeAll">see more</Trans>
-              </small>
-            </Link> */}
           </div>
           <div
             onWheel={(e) => {

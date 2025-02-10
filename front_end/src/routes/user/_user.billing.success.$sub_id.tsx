@@ -28,7 +28,7 @@ export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
     )
   },
   loader({ context: { queryClient, userState }, params }) {
-    console.log('first', userState[0])
+    // console.log('first', userState[0])
     return queryClient.ensureQueryData(
       SubscriptionQueryFn({
         subscription_id: params.sub_id,
@@ -74,12 +74,12 @@ function C() {
               </span>
               {operation === "create"
                 ? <p className={"py-6"}>
-                  thank you for Subscribing to our {/* //todo */}[plan]!
+                  thank you for Subscribing to our service{/* //todo */}[plan]!
                   we're thrilled to have you onboard. Enjoy exploring our collection of books.
                   if you have any question, feel free to reach out to us.
                 </p>
                 : <p className={"py-6"}>
-                  your subscription has been successfullly upgraded/downgraded to the {/* //todo */}[plan]!
+                  your subscription has been successfully upgraded/downgraded to the your chosen plan
                   you can now enjoy all the features of this plan
                 </p>}
 
@@ -89,7 +89,7 @@ function C() {
               </small>
             </div>
             <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
-              {/* //todo */}
+              {/* //todo plan_id*/}
               <Link
                 to={"/user/plans/$plan_id"}
                 params={{ plan_id: user.info?.subscription.plan_id }}

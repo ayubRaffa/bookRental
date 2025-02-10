@@ -1,14 +1,14 @@
 import { FaShippingFast } from "react-icons/fa"
 import { BorrowDialog } from "./BorrowDialog"
+import { memo } from "react"
 
-export function BorrowDialogContainer({ active, setActive, book_id, btn = true, swapWith_id }: {
+function BorrowDialogContainer({ active, setActive, book_id, btn = true }: {
   active?: boolean,
   setActive: React.Dispatch<React.SetStateAction<boolean>>,
   book_id?: string
   btn?: boolean
-  swapWith_id?: string
+  // swapWith_id?: string
 }) {
-
 
   return (
     <div className={"[&>.lg]:hidden lg:[&>.lg]:block [&>.sm]:block lg:[&>.sm]:hidden"}>
@@ -16,7 +16,7 @@ export function BorrowDialogContainer({ active, setActive, book_id, btn = true, 
       <div className={`${active ? "shadow-right" : "translate-x-full"} lg flex fixed bottom-0  top-0 right-0 min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150] `}>
         <BorrowDialog
           className={"px-2 h-full shadow-top border min-w-72 max-w-md"}
-          swapWith_id={swapWith_id}
+          // swapWith_id={swapWith_id}
           setActive={setActive}
           book_id={book_id} />
       </div>
@@ -28,7 +28,7 @@ export function BorrowDialogContainer({ active, setActive, book_id, btn = true, 
         <div className={"h-[10vh] backdrop-blur-sm "} />
         <BorrowDialog
           className={" rounded-b-lg shadow-top border rounded-3xl"}
-          swapWith_id={swapWith_id}
+          // swapWith_id={swapWith_id}
           setActive={setActive}
           book_id={book_id} />
       </div>
@@ -45,3 +45,5 @@ export function BorrowDialogContainer({ active, setActive, book_id, btn = true, 
 
   )
 }
+
+export default BorrowDialogContainer
