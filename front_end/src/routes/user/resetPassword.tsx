@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { Section } from "@/components/Section"
 import { useForm } from "@tanstack/react-form"
 import { useRouteContext } from "@tanstack/react-router"
@@ -263,16 +263,18 @@ function C() {
 
       </form>
 
-      {UserResetPassMutation.isError ? (
-        <div className={"flex flex-col py-2 my-6"}>
-          <small>
-            error :
-          </small>
-          <ErrorC error={UserResetPassMutation.error} />
-        </div>
+      {
+        UserResetPassMutation.isError ? (
+          <div className={"flex flex-col py-2 my-6"}>
+            <small>
+              error :
+            </small>
+            <ErrorC error={UserResetPassMutation.error} />
+          </div>
 
-      ) : <></>}
+        ) : <></>
+      }
 
-    </Section>
+    </Section >
   )
 }

@@ -3,7 +3,7 @@ import { client, f } from "../hcClient";
 import { USER } from "../../../../types";
 import { CACHES } from "../../../../utils/constants";
 
-export const UserRentingStatsOptions = (userInfo?: USER["client"]) => queryOptions({
+export const UserRentingStatsOptions = (userInfo?: USER["client"], auto?: boolean) => queryOptions({
   queryKey: ["UserRentingStats", userInfo?._id, userInfo?.rental_history],
   queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrower_stats.$get({},
     {
@@ -12,7 +12,7 @@ export const UserRentingStatsOptions = (userInfo?: USER["client"]) => queryOptio
       }
     }
   )),
-  enabled: !!userInfo?._id,
+  enabled: !!userInfo?._id && !!auto,
   gcTime: CACHES.rentals,
 
 })

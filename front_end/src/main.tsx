@@ -118,6 +118,7 @@ function App() {
   const [user, dispatchUser] = useUser();
   useEffect(() => {
     saveUserData(user)
+    console.log('"first"', "first")
     router.invalidate()
   }, [user])
 

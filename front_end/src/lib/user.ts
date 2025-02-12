@@ -60,6 +60,7 @@ export const newUserData = (oldData: user) => ({
 
   },
   overRideHistory(rental: RENTALS["client"][]) {
+    console.log("🚀 ~ overRideHistory ~ rental:", rental)
     oldData.info!.rental_history = rental
     return { ...oldData }
   },

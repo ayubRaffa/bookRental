@@ -22,7 +22,7 @@ const Verify = () => {
       return search.userState!
     },
   })
-  const StayInState = useState(false)
+  const StayInState = useState(true)
 
   const verifyUserMutation = useMutation({
     mutationFn: VerifyUserMutationFn,

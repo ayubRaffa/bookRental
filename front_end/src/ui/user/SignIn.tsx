@@ -22,7 +22,7 @@ import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
 const SignIn = () => {
   const { i18n: { language } } = useTranslation()
 
-  const StayInState = useState(false)
+  const StayInState = useState(true)
 
 
   const [user, dispatch] = useRouteContext({
@@ -183,8 +183,6 @@ const SignIn = () => {
               </small>
             </Link>
           </div>
-
-
         </div>
         <div className={"flex flex-col items-center gap-2"}>
           <form.Subscribe

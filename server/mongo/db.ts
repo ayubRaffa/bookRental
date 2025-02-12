@@ -875,7 +875,7 @@ export default {
           update,
         )
         if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-        if (modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
+        if (!modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
         if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
         // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
         return upsertedId?.toString()

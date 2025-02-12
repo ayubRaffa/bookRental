@@ -189,8 +189,8 @@ export function LeftNavBar({ setActive }:
           </strong>
         </Link>
         <Link
-          to="/rentals"
-          search={{ bookToSwap: null }}
+          to="/user/rentals"
+          // search={{ bookToSwap: null }}
           inactiveProps={{ className: "opacity-75" }}
           className={"flex gap-4 items-center px-1"}
           activeProps={{ className: "bg-primary rounded " }}
@@ -316,8 +316,8 @@ export function RightNavBar({ setActive }:
       <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize "
       >
         <Link
-          to="/rentals"
-          search={{ bookToSwap: null }}
+          to="/user/rentals"
+          // search={{ bookToSwap: null }}
           inactiveProps={{ className: "opacity-75" }}
           className={"flex gap-4 items-center px-1"}
           activeProps={{ className: "bg-primary rounded " }}

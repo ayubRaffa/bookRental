@@ -34,7 +34,7 @@ export function BookRents({ book_id }: {
 
   const { data, isSuccess } = useQuery(BookDetailsOptions(book_id))
 
-  const { data: rentsStats } = useQuery(UserRentingStatsOptions(user.info))
+  const { data: rentsStats } = useQuery(UserRentingStatsOptions(user.info, true))
   console.log("🚀 ~ rentsStats:", rentsStats)
 
   const activeAddress = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
@@ -42,10 +42,11 @@ export function BookRents({ book_id }: {
   const bookInHistory = useMemo(() => user.info?.rental_history.find(e => e.bookInfo?.book_id === book_id), [book_id, user.info?.rental_history])
 
   useEffect(() => {
-    dispatch!((oldData) => newUserData(oldData).RentsStats({
-      concurrentRentes: rentsStats && activePlan ? activePlan.max_concurrent_books - rentsStats.concurrentRentes : 0,
-      rentsInPeriod: rentsStats && activePlan ? activePlan.max_books_per_month - rentsStats.rentsInPeriod : 0
-    }))
+    if (rentsStats)
+      dispatch!((oldData) => newUserData(oldData).RentsStats({
+        concurrentRentes: activePlan ? activePlan.max_concurrent_books - rentsStats.concurrentRentes : 0,
+        rentsInPeriod: activePlan ? activePlan.max_books_per_month - rentsStats.rentsInPeriod : 0
+      }))
   }, [activePlan, dispatch, rentsStats])
 
 
@@ -167,6 +168,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
     if (bookReturnMutation.isSuccess)
       setOnSuccess(() =>
         <Dialog show onClose={() => {
+          setOnSuccess(<></>)
           bookReturnMutation.reset()
         }}>
           <div className={"flex flex-col gap-3"}>
@@ -183,17 +185,14 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
               to={"/books/filter"} search={{ sortBy: "recently added" }} state={{ __tempKey: location.pathname }}>
               <GiBookshelf className="text-accent" />
               <em>
-                <span>
-                  discover latest additions
-                </span>
+                discover latest additions
               </em>
             </Link>
-            <button className={"underline flex justify-end items-center gap-2 mt-8"} onClick={() => navigate({ to: "/rentals", search: { bookToSwap: null } })
-            }>
+            <Link to={"/user/rentals"} className={"underline flex justify-end items-center gap-2 mt-8"}>
               <span>
-                to rentals section
+                to rentals page
               </span>
-            </button>
+            </Link>
           </div>
         </Dialog>
       )
@@ -394,6 +393,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
   useEffect(() => {
     if (bookRentMutation.isSuccess)
       setOnSuccess(() => <Dialog show onClose={() => {
+        setOnSuccess(<></>)
         bookRentMutation.reset()
       }}>
         <div className={"flex flex-col gap-3"}>
@@ -430,18 +430,15 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             to={"/books/filter"} search={{ sortBy: "recently added" }} state={{ __tempKey: location.pathname }}>
             <GiBookshelf className="text-accent" />
             <em>
-              <span>
-                discover latest additions
-              </span>
+              discover latest additions
             </em>
           </Link>
           <div className={"flex justify-between items-center gap-2 mt-8"}>
-            <button className={"underline flex justify-end items-center gap-2 "} onClick={() => navigate({ to: "/rentals", search: { bookToSwap: null } })
-            }>
+            <Link to={"/user/rentals"} className={"underline flex justify-end items-center gap-2 "}>
               <span>
                 to rentals section
               </span>
-            </button>
+            </Link>
             <b>
               happy reading
             </b>
@@ -538,7 +535,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                         wait until you receive your current book before requesting a new one or you can cancel your request
                       </em>
                       <div className={"flex justify-between items-center gap-2"}>
-                        <Link to={"/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
+                        <Link to={"/user/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
                           <span>
                             to rentals page
                           </span>

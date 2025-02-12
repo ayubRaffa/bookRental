@@ -1,6 +1,7 @@
 import { BookRents } from "@/components/dialogs/RentingDialog"
 import RefreshRentHistory from "@/components/RefreshRentHistory"
 import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import { BsBookmarks } from "react-icons/bs"
 import { GiBookshelf } from "react-icons/gi"
 import { GrTransaction } from "react-icons/gr"
@@ -15,6 +16,7 @@ export function BorrowDialog({ setActive, book_id, className }:
   }
 ) {
 
+  const [, reRender] = useState(false)
 
   return (
     <>
@@ -35,7 +37,7 @@ export function BorrowDialog({ setActive, book_id, className }:
               logo
             </div>
             <div className={'flex justify-end'}>
-              <RefreshRentHistory autoRefresh />
+              <RefreshRentHistory reRender={reRender} />
             </div>
           </div>
           <div className="border-b-2 lg:hidden" />
