@@ -6,35 +6,11 @@ import Context from "../context";
 import { causes, plans } from "../../utils/constants";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { RENTALS } from "../../types";
+import { RENTALS } from "../../@types/types";
 import db from "../mongo/db";
+import { t } from "../app";
 
-const rentals = new Hono<Context>()
-  .get("borrowing_history", async (c) => {
-    const { _id } = c.get("jwtPayload")
-
-
-    const rentals = await db.rentals.getInfo({ reader_id: _id }, [], ["subscription_period", "deliveryNote"])
-
-    return c.json(rentals)
-
-  })
-  .get("borrower_stats", async (c) => {
-    const { _id } = c.get("jwtPayload")
-
-    const { monthly_period, payPal_plan_id } = c.get("subscription")
-
-    // const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
-
-
-    const [concurrentRentes, rentsInPeriod] = await Promise.all([
-      db.rentals.unReturnedRents(_id),
-      db.rentals.rentsInPeriod(_id, monthly_period)
-    ])
-
-    return c.json({ concurrentRentes, rentsInPeriod })
-
-  })
+export const rentals = new Hono<Context>()
   .put(
     "/borrow",
     zValidator("json", z.object({
@@ -45,23 +21,23 @@ const rentals = new Hono<Context>()
 
       const { _id } = c.get("jwtPayload")
 
-      const { monthly_period, payPal_plan_id, } = c.get("subscription")
+      const { payPal_plan_id, } = c.get("subscription")
 
       const [concurrentRentes, rentsInPeriod] = await Promise.all([
         db.rentals.unReturnedRents(_id),
-        db.rentals.rentsInPeriod(_id, monthly_period)
+        db.rentals.rentsInPeriod(_id)
       ])
 
       const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
 
       // check if usr didnt reach max allowed books per subscription period
       if (rentsInPeriod >= UserPlan.max_books_per_month)
-        throw new HTTPException(401, { message: "max books per month reached", cause: causes.maxBookPMReached })
+        throw new HTTPException(401, { message: t("rentals.maxPerM","max books per month reached"), cause: causes.maxBookPMReached })
 
 
       // check if user did not reach max concurrent books, else offer a SWAP operation
       if (concurrentRentes >= UserPlan?.max_concurrent_books) {
-        if (!swapWith_id) throw new HTTPException(401, { message: "max concurrent books reached" })
+        if (!swapWith_id) throw new HTTPException(401, { message: t("rentals.maxConcurrentBooks","max concurrent books to borrow has been reached,") ,cause:causes.maxConcurrentBooks})
       }
       //todo swap
 
@@ -83,7 +59,8 @@ const rentals = new Hono<Context>()
             title
           },
           copy_id: new ObjectId(copy_id.toString()),
-          subscription_period: monthly_period,
+          // subscription_period: monthly_period,
+          // rentalDate: new Date().toISOString(),
           droppingDate,
           reader_id: new ObjectId(_id.toString() as string),
           swapWith_id,
@@ -147,7 +124,7 @@ const rentals = new Hono<Context>()
     const { rent_id, cancelReason } = c.req.valid("json")
     const [{ status, copy_id, swapWith_id }] = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id", "swapWith_id"])
     if (status !== "pending")
-      throw new HTTPException(403, { message: "operation can not be canceled" })
+      throw new HTTPException(403, { message: t("rentals.canNotCancel","operation can not be canceled") })
 
     await Promise.all([
       db.rentals.update({ _id: rent_id }).data({
@@ -189,4 +166,34 @@ const rentals = new Hono<Context>()
       } : undefined
     })
   })
-export default rentals
+
+
+export const borrowInfo = new Hono<Context>()
+  .get("history", async (c) => {
+    const { _id } = c.get("jwtPayload")
+
+
+    const rentals = await db.rentals.getInfo({ reader_id: _id }, [], ["deliveryNote"])
+
+    return c.json(rentals)
+
+  })
+  .get("stats", async (c) => {
+    const { _id } = c.get("jwtPayload")
+
+    // const { monthly_period, payPal_plan_id } = c.get("subscription")
+
+    // const UserPlan = plans.find((e) => payPal_plan_id === e.payPal_plan_id)!
+
+
+    const [concurrentRentes, rentsInPeriod] = await Promise.all([
+      db.rentals.unReturnedRents(_id),
+      db.rentals.rentsInPeriod(_id)
+    ])
+
+    return c.json({ concurrentRentes, rentsInPeriod })
+
+  })
+
+
+// export default rentals

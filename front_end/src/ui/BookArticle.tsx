@@ -4,7 +4,7 @@ import { formatDistance } from 'date-fns';
 import { IoBookmark } from 'react-icons/io5';
 import { ReadNow } from '@/components/CTA';
 import { baseUrls } from '../../../utils/constants';
-import { BOOK } from '../../../types';
+import { BOOK } from '../../../@types/types';
 import { LuCheckCircle, LuXCircle } from 'react-icons/lu';
 
 

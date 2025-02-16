@@ -1,5 +1,4 @@
 import { z } from "zod";
-import rentals from "../server/routes/rentals";
 
 const status = z.enum(["pending", "delivering", "canceled", "reading", "returned", "returning"])
 
@@ -23,12 +22,11 @@ export const rentalsColl = z.object({
   swapWith_id: z.any().optional(),
   droppingDate: z.string().optional(),
   status,
-  subscription_period: z.string(),
-  deliveryNote: z.string()
+  // rentalDate: z.string(),
+  deliveryNote: z.string(),
 })
 
 export const rentalsHistoryClient = rentalsColl.omit({
   deliveryNote: true,
-  subscription_period: true,
   reader_id: true
 })

@@ -15,15 +15,17 @@ import { LuBookMarked } from 'react-icons/lu';
 import { SearchHistory } from './SearchHistory';
 import { GrTransaction } from 'react-icons/gr';
 import { BsBookmarks } from 'react-icons/bs';
+import LanguageBtn from '@/components/LanguageBtn';
+import { Trans, useTranslation } from 'react-i18next';
 
 export const TopNavBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
 }) => {
   const queryClient = useQueryClient()
   const { status } = useRouterState()
-  const userInfo = useRouteContext({
+  const user = useRouteContext({
     from: '__root__', select(search) {
-      return search.userState[0]!.info
+      return search.userState[0]
     },
   })
   const [String, setString] = useState<string>("")
@@ -64,14 +66,29 @@ export const TopNavBar = ({ active, setActive }: {
           <div className="hidden md:block">
             <Searchbox setString={setString} />
           </div>
-          {(
-            <Link to={"/user/account"} className={"flex gap-2 items-center"}>
-              <em>
-                {userInfo?.email.replace(/@.*/, "")}
-              </em>
-              <CiUser />
-            </Link>
-          )}
+          {!user.info?.subscription?._id
+            ? (
+              <Link to={"/user/plans"} className={"flex gap-2 items-center"}>
+                <h4 className={"text-teint-light uppercase"}>
+                  borrow now
+                </h4>
+              </Link>
+            ) : (
+              <Link
+                to="/user/account"
+                className={"flex gap-4 items-center px-1"}
+              >
+                <div className={"relative"}>
+                  <div className={"bg-green-700 absolute right-0 bottom-0 rounded-full size-2  z-10"}></div>
+                  <BiUser className={"size-5 text-current"} />
+                </div>
+                <span>
+                  {user.info?.email.replace(/@.*/, "")}
+                </span>
+              </Link>
+            )}
+          <LanguageBtn />
+
         </div>
 
 
@@ -141,7 +158,7 @@ export const TopNavBar = ({ active, setActive }: {
           <Pagination />
         </div> */}
       </div>
-    </div>
+    </div >
   )
 }
 
@@ -154,6 +171,7 @@ export function LeftNavBar({ setActive }:
       return search.userState[0]
     },
   })
+  // const { t } = useTranslation()
   return (
     <div className="relative bor der from-accent bg-background lg:bg-transparent lg:px-0 px-8 pb-14 z-20 flex flex-col gap-2 justify-start items-stretch h-full  max-h-screen ">
       <div className="flex lg:flex-col justify-between py-4 lg:hidden">
@@ -164,7 +182,9 @@ export function LeftNavBar({ setActive }:
           }}
           className=" flex gap-3 items-center">
           <TfiClose className="size-6" />
-          <span>close</span>
+          <span>
+            <Trans i18nKey="close"></Trans>
+          </span>
         </button>
         {/* //* logo */}
         <div className="">
@@ -185,7 +205,7 @@ export function LeftNavBar({ setActive }:
         >
           <GiBookshelf className={"size-5 text-accent"} />
           <strong>
-            books
+            <Trans i18nKey={"aside.books"}>books</Trans>
           </strong>
         </Link>
         <Link
@@ -197,7 +217,7 @@ export function LeftNavBar({ setActive }:
         >
           <GrTransaction className={"size-5 text-accent"} />
           <strong>
-            rentals
+            <Trans i18nKey="aside.rentals">Rentals</Trans>
           </strong>
         </Link>
         <Link
@@ -211,7 +231,7 @@ export function LeftNavBar({ setActive }:
             <BiUser className={"size-5 text-accent"} />
           </div>
           <strong>
-            account
+            <Trans i18nKey="aside.account">Account</Trans>
           </strong>
         </Link>
         {!user.info?.subscription ? (
@@ -223,7 +243,7 @@ export function LeftNavBar({ setActive }:
           >
             <FiUnlock className={"size-5 text-accent stroke"} />
             <strong>
-              plans
+              <Trans i18nKey="aside.plans">Plans</Trans>
             </strong>
           </Link>
         ) : (
@@ -235,7 +255,7 @@ export function LeftNavBar({ setActive }:
           >
             <GiUpgrade className={"size-5 text-accent stroke"} />
             <strong>
-              upgrade
+              <Trans i18nKey="aside.upgrade">Upgrade</Trans>
             </strong>
           </Link>
         )}
@@ -249,7 +269,7 @@ export function LeftNavBar({ setActive }:
           >
             <BsBookmarks className={"size-5 text-accent"} />
             <strong>
-              bookmarks
+              <Trans i18nKey="aside.bookmarks">Bookmarks</Trans>
             </strong>
           </Link>
         }
@@ -261,13 +281,13 @@ export function LeftNavBar({ setActive }:
         : user.status === "loggedIn"
           ? <Link to={"/user/plans"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
             <strong className={" underline  uppercase"}>
-              subscribe
+              <Trans i18nKey="subscribe">subscribe</Trans>
             </strong>
           </Link>
           : (
             <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
               <strong className={" underline  uppercase"}>
-                sign up now
+                <Trans i18nKey="signUpNow">sign Up now</Trans>
               </strong>
             </Link>
           )}
@@ -299,7 +319,9 @@ export function RightNavBar({ setActive }:
           }}
           className=" flex gap-3 items-center">
           <TfiClose className="size-6" />
-          <span>close</span>
+          <span>
+            <Trans i18nKey="close">close</Trans>
+          </span>
         </button>
         {/* //* logo */}
         <div className="">
@@ -323,7 +345,7 @@ export function RightNavBar({ setActive }:
           activeProps={{ className: "bg-primary rounded " }}
         >
           <strong>
-            rentals
+            <Trans i18nKey="aside.rentals">rentals</Trans>
           </strong>
           <GrTransaction className={"size-5 text-accent"} />
         </Link>

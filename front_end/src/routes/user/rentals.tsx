@@ -2,7 +2,7 @@ import { Section } from '@/components/Section'
 import { createFileRoute, Link, useRouteContext } from '@tanstack/react-router'
 import { baseUrls } from '../../../../utils/constants'
 import { useMemo, useState } from 'react'
-import { USER } from '../../../../types'
+import { USER } from '../../../../@types/types'
 import RefreshRentHistory from '@/components/RefreshRentHistory'
 import { formatDistanceToNow } from 'date-fns'
 import BorrowDialogContainer from '@/ui/BorrowDialogContainer'
@@ -30,7 +30,6 @@ function C() {
   })
   return (
     <Section
-      key={`user.rents.${userInfo?.rental_history.toString()}`}
       noWrap
       noBorder
       title={'rentals'}

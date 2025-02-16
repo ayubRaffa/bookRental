@@ -1,7 +1,7 @@
 import axios from "axios";
 import { scrape } from "../utils/utils";
 import { HTTPException } from 'hono/http-exception'
-import { BOOK, CONTRIBUTOR } from "../types";
+import { BOOK, CONTRIBUTOR } from "../@types/types";
 
 
 export default {

@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { infiniteQueryOptions, keepPreviousData, NoInfer, QueryKey, queryOptions, useQuery, UseQueryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query'
 // import axios from 'axios'
 import { client, f } from '../hcClient.js'
-import { PARAMS, SERVER_ERROR } from '../../../../types.js'
+import { PARAMS } from '../../../../@types/types.js'
 
 
 

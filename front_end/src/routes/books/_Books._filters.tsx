@@ -22,9 +22,11 @@ import { TbCategory2 } from 'react-icons/tb'
 import { MdOutlineCategory } from 'react-icons/md'
 import { FaSortAmountDownAlt } from 'react-icons/fa'
 import { newUserData } from '@/lib/user'
-import { PARAMS } from '../../../../types'
+import { PARAMS } from '../../../../@types/types'
 import { PrimaryGenresData, sorting } from '../../../../utils/constants'
 import { BsBookmarkStar } from 'react-icons/bs'
+import i18next from 'i18next'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,
@@ -34,6 +36,7 @@ export const Route = createFileRoute('/books/_books/_filters')({
 })
 
 function C() {
+  const [t] = useTranslation()
   const navigate = useNavigate()
   const {
     subGenres,
@@ -60,6 +63,7 @@ function C() {
 
   return (
     <>
+    {/* {t("")} */}
       <div className="flex gap-2 items-center self-center">
         <MdOutlineCategory />
         <small>categories.</small>

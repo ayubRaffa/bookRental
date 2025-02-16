@@ -1,11 +1,9 @@
-import { UserRentingHistoryOptions, UserRentingStatsOptions } from "@/lib/Queries/userQueries"
+import { UserRentingHistoryOptions,  } from "@/lib/Queries/userQueries"
 import { newUserData } from "@/lib/user"
 import { useQuery } from "@tanstack/react-query"
-import { useRouteContext, useRouter } from "@tanstack/react-router"
-import { useEffect, useMemo, useState } from "react"
+import { useRouteContext,  } from "@tanstack/react-router"
+import { useEffect,  } from "react"
 import { IoMdRefresh } from "react-icons/io"
-import { plans } from "../../../utils/constants"
-
 
 const RefreshRentHistory = ({ autoRefresh, reRender }: { reRender: React.Dispatch<React.SetStateAction<boolean>>, autoRefresh?: boolean }) => {
   const [user, dispatch] = useRouteContext({

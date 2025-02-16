@@ -1,0 +1,76 @@
+{
+	"languages": "langue prise en charge",
+	"genres": "catégorie",
+	"rating": "notation",
+	"ageRating": "classification d'âge",
+	"website": "siteWeb",
+	"writeReview": "laisser un commentaire",
+	"download": "télécharger",
+	"translate": "traduire",
+	"translateBack": "texte original",
+	"hrs": "hrs",
+	"playWithSound": "lire avec le son",
+	"addFavoriteList": "Ajouter aux favoris",
+	"removeFavoriteList": "retirer de la liste",
+	"whatYouThinkAboutTheGame": "dites-nous ce que vous pensez de ce jeu",
+	"publisher": "maison d'édition",
+	"shareAt": "partagez:",
+	"averagePlaytime": "temps de jeu moyen",
+	"gameRatings": "evaluations de jeu",
+	"charts": {
+		"ratings": "rating",
+		"ratingCounts": "number of votes",
+		"outOf": "sur",
+		"beaten": "fini le jeu",
+		"yet": "encore",
+		"toplay": "veut jouer",
+		"owned": "posséder le jeu",
+		"playing": "joue actuellement",
+		"dropped": "Dropper"
+	},
+	"description": "à propos du jeu...",
+	"readMore": "lire plus",
+	"gameInfo": "informations sur le jeu",
+	"deals": "offres disponibles",
+	"releaseDate": "date de publication",
+	"systemRequirement": "configuration requise",
+	"screenShots": "captures d'écran",
+	"game": "le jeu {{Game}} en français",
+	"buyFullVersion": {
+		"1": "Je vais opter pour la version originale",
+		"2": "Trouvez-moi les meilleures offres!"
+	},
+	"downloadFreeVersion": "Télécharger la version gratuite (crack)",
+	"dontShowAgain": "Ne pas montrer de nouveau",
+	"freeGamesDisclaimerDialog": "la version gratuite peut contenir certains programmes malveillants,<br/> assurez-vous d'avoir le dernier antivirus installé",
+	"youMayLikeAlso": "Vous aimerez peut-être aussi",
+	"stats": {
+		"summary": {
+			"s1": "Des joueurs ont trouvé ce jeu exceptionnel",
+			"s2": "Des joueurs recommandent de découvrir ce jeu.",
+			"s3": "Des joueurs trouvent ce jeu un jeu moyen",
+			"s4": "Des joueurs n'ont pas aimé ce jeu",
+			"p1": "n'ont pas encore joué à ce jeu",
+			"p2": "A déjà battu le jeu",
+			"p3": "veulent jouer ce jeu",
+			"p4": "sont retirés du jeu",
+			"p5": "jouent le jeu en ce moment",
+			"p6": "Possèdent ce jeu"
+		}
+	},
+	"section": "section",
+	"sections": {
+		"gameInfo": "section info de jeu",
+		"tags": "section tags",
+		"screenshots": "Section Captures d'écran",
+		"gameRatings": "section évaluations",
+		"getTheGame": "section des téléchargements",
+		"similarGames": "section jeu similaire"
+	},
+	"similarGames": "jeu similaire",
+	"getTheGame": "Télécharger le jeu",
+	"moreOnYoutube": {
+		"0": "Voir plus de vidéos sur",
+		"1": "sur"
+	}
+}

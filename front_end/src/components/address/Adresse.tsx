@@ -1,4 +1,4 @@
-import { USER } from "../../../../types";
+import { USER } from "../../../../@types/types";
 import { DeleteAddress, UpdateAddress } from "../userAddress";
 import UserAddressString from "./UserAddressString";
 

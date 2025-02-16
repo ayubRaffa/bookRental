@@ -6,13 +6,16 @@ import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
 import { newUserData } from '../../lib/user'
 import Dialog from '../dialogs/Dialog';
-import { SERVER_ERROR, USER } from '../../../../types';
+import { SERVER_ERROR, USER } from '../../../../@types/types';
 import { causes, minPlanFee } from '../../../../utils/constants';
 import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
 import { FiAlertOctagon, FiAlertTriangle } from 'react-icons/fi';
 import { GiUpgrade } from 'react-icons/gi';
+import { Address } from '../address/Adresse';
+import { AddUserAdresses } from '../userAddress';
+import { AddUserInfo } from '../AddUserInfo';
 export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -159,13 +162,22 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                             <MdOutlineCollectionsBookmark />
                           </Link>
                           : error.cause === causes.maxBookPMReached
-                            ? <>
-                              <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
-                                className={"flex gap-2 items-center underline "}>
-                                <small>upgrade your plan to borrow more books</small>
-                                <GiUpgrade />
-                              </Link>
-                            </> : <></>}
+                            ? <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
+                              className={"flex gap-2 items-center underline "}>
+                              <small>upgrade your plan to borrow more books</small>
+                              <GiUpgrade />
+                            </Link>
+                            : error.cause === causes.no_address
+                              ? <div>
+                                you need to add an address
+                                <AddUserAdresses />
+                              </div>
+                              : error.cause === causes.no_phone_number
+                                ? <div>
+                                  your need to add phone number
+                                  <AddUserInfo fields={"phoneNum"} />
+                                </div>
+                                : <></>}
             </div>
           )
           : <></>}

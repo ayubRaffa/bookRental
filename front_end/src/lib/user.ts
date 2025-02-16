@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BOOK, RENTALS, USER, WAIT_LIST } from '../../../types'
+import { BOOK, RENTALS, USER, WAIT_LIST } from '../../../@types/types'
 
 export const useUser = () => useState(user)
 

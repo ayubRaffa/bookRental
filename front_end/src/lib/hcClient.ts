@@ -1,16 +1,21 @@
 import { ClientResponse, hc } from "hono/client";
 import { type ApiRoutes } from '../../../server/app'
-import { SERVER_ERROR } from "../../../types";
+import { SERVER_ERROR } from "../../../@types/types";
 import { user } from "./user";
+import i18next from "i18next";
 
 
 export const client = hc<ApiRoutes>("/", {
   fetch: (req, init) =>
     fetch(req, {
       ...init,
+      // headers: {
+      //   'accept-language': i18next.language,
+      // }
       // credentials: "include",
     })
 })
+
 
 
 export async function f<T>(clientResponse: () => Promise<ClientResponse<T, number, "json">>) {

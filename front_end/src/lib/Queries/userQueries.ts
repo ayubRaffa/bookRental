@@ -1,11 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
 import { client, f } from "../hcClient";
-import { USER } from "../../../../types";
+import { USER } from "../../../../@types/types";
 import { CACHES } from "../../../../utils/constants";
 
 export const UserRentingStatsOptions = (userInfo?: USER["client"], auto?: boolean) => queryOptions({
   queryKey: ["UserRentingStats", userInfo?._id, userInfo?.rental_history],
-  queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrower_stats.$get({},
+  queryFn: () => f(async () => await client.api.auth.borrowInfo.stats.$get({},
     {
       headers: {
         authorization: `Bearer ${userInfo?.token}`
@@ -19,7 +19,7 @@ export const UserRentingStatsOptions = (userInfo?: USER["client"], auto?: boolea
 export const UserRentingHistoryOptions = (userInfo?: USER["client"], auto?: boolean) => {
   return queryOptions({
     queryKey: ["UserRentingHistory", userInfo?._id],
-    queryFn: () => f(async () => await client.api.auth.subscriber.rentals.borrowing_history.$get({},
+    queryFn: () => f(async () => await client.api.auth.borrowInfo.history.$get({},
       {
         headers: {
           authorization: `Bearer ${userInfo?.token}`

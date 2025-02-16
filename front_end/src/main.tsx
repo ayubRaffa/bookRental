@@ -12,9 +12,31 @@ import { useEffect } from 'react'
 import { ErrorC } from './components/errs/ErrorC'
 import NotFoundC from './components/errs/NotFoundC'
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
-import { SERVER_ERROR } from '../../types'
-import { hc } from "hono/client"
-// import '@tanstack/react-query'
+import { SERVER_ERROR } from '../../@types/types'
+import i18next from "i18next"
+import { initReactI18next } from "react-i18next"
+import LanguageDetector from 'i18next-browser-languagedetector';
+import HttpApi from 'i18next-http-backend'
+
+// import common from '../public/locales/translations/fr/common.json'
+// import User from '../public/locales/translations/fr/user.json'
+// import bookInfo from '../public/locales/translations/fr/bookInfo.json'
+
+declare module "i18next" {
+  // Extend CustomTypeOptions
+  interface CustomTypeOptions {
+    // custom namespace type, if you changed it
+    defaultNS: "common";
+    // custom resources type
+    resources: {
+      common: typeof import("../public/locales/translations/fr/common.json");
+      user: typeof import("../public/locales/translations/fr/user.json")
+      bookInfo: typeof import("../public/locales/translations/fr/bookInfo.json")
+      // ns2: typeof ns2;
+    };
+    // other
+  }
+}
 
 declare module '@tanstack/react-query' {
   interface Register {
@@ -28,24 +50,30 @@ declare module '@tanstack/react-router' {
   }
 }
 // * initiate i18next
-// i18next
-//   .use(HttpApi)
-//   .use(initReactI18next)
-//   .use(LanguageDetector)
-//   .init({
-//     supportedLngs: ['en', 'fr', 'ar'],
-//     // fallbackLng: 'en',
-//     // keySeparator: false,
-//     detection: {
-//       order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
-//       caches: ['sessionStorage', 'localStorage', 'cookie'],
-//       lookupQuerystring: 'lng',
-//     },
-//     load: 'currentOnly',
-//     backend: { loadPath: '/locales/translations/{{lng}}/{{ns}}.json' },
-//     react: { useSuspense: false },
-//     // debug: true,
-//   });
+i18next
+  .use(HttpApi)
+  .use(initReactI18next)
+  .use(LanguageDetector)
+  .init({
+    defaultNS: "common",
+    supportedLngs: ['en', 'fr', 'ar'],
+    // fallbackLng: 'en',
+    // keySeparator: false,
+    detection: {
+      order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
+      caches: ['sessionStorage', 'localStorage', 'cookie', 'header'],
+      // lookupQuerystring: 'lang',
+    },
+    load: 'currentOnly',
+    backend: {
+      loadPath: '/locales/translations/{{lng}}/{{ns}}.json',
+      // customHeaders: (lng) => ({
+      //   'Accept-language': lng,
+      // })
+    },
+    react: { useSuspense: false },
+    debug: true,
+  });
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,10 +87,10 @@ const queryClient = new QueryClient({
       retry: (failedCount, err: any) => {
         const statusCode = err?.status as number
         if (statusCode) {
-          if (statusCode >= 500) return !(failedCount === 3)
-          if (statusCode >= 400) return false
+          // if (statusCode >= 500) return !(failedCount === 3)
+          if (statusCode >= 400 && statusCode < 500) return false
         }
-        return !(failedCount === 3)
+        return failedCount < 3
       },
     },
   },
@@ -118,7 +146,6 @@ function App() {
   const [user, dispatchUser] = useUser();
   useEffect(() => {
     saveUserData(user)
-    console.log('"first"', "first")
     router.invalidate()
   }, [user])
 
@@ -126,6 +153,7 @@ function App() {
 
   return (
     <>
+      {/* {i18next.t("navbar.HOME")} */}
       <PayPalScriptProvider options={{
         clientId: "AQXiYwVxwY1VqObtoTXLNLVIqasbzqXHht6q7bLIPWtFh5bZ4OZmkSkBsfR0cv-k1-bJTODA-eqi8QXD",
         intent: "subscription",

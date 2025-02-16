@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { seriesArticle } from '../../../types'
+import { seriesArticle } from '../../../@types/types'
 import { useState } from 'react';
 
 

@@ -1,9 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { plansInfo } from "../../../utils/constants";
-import { LeftNavBar, RightNavBar } from "./Navbar";
-import { GiBookshelf } from "react-icons/gi";
-import { BsBookmarks } from "react-icons/bs";
-import { GrTransaction } from "react-icons/gr";
+import { LeftNavBar } from "./Navbar";
 
 export function LeftAside({ active, setActive, lg }: {
   active?: boolean, setActive?: React.Dispatch<React.SetStateAction<boolean>>, lg?: boolean
@@ -29,30 +24,30 @@ export function LeftAside({ active, setActive, lg }: {
 
   )
 }
-export function RightAside({ active, setActive, lg }: {
-  active?: boolean, setActive?: React.Dispatch<React.SetStateAction<boolean>>, lg?: boolean
-}) {
+// export function RightAside({ active, setActive, lg }: {
+//   active?: boolean, setActive?: React.Dispatch<React.SetStateAction<boolean>>, lg?: boolean
+// }) {
 
 
-  if (lg) return (
-    <aside
-      className="bottom-10 ml-6 xl:ml-12 fixed right-0  min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150]"
-    >
-      <RightNavBar />
-    </aside>
-  )
+//   if (lg) return (
+//     <aside
+//       className="bottom-10 ml-6 xl:ml-12 fixed right-0  min-w-32  no-scrollBar  rounded-b-lg overflow-hidden z-[150]"
+//     >
+//       <RightNavBar />
+//     </aside>
+//   )
 
-  return (
-    <aside
-      style={{ bottom: active ? "0%" : "100%" }}
-      className="lg:hidden fixed right-0 left-0 top-0 no-scrollBar  rounded-b-lg overflow-hidden z-[150]"
-    >
-      <RightNavBar setActive={setActive} />
-    </aside>
+//   return (
+//     <aside
+//       style={{ bottom: active ? "0%" : "100%" }}
+//       className="lg:hidden fixed right-0 left-0 top-0 no-scrollBar  rounded-b-lg overflow-hidden z-[150]"
+//     >
+//       <RightNavBar setActive={setActive} />
+//     </aside>
 
 
-  )
-}
+//   )
+// }
 
 
 

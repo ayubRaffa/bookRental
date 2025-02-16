@@ -1,4 +1,4 @@
-import { contributorArticle } from '../../../types'
+import { contributorArticle } from '../../../@types/types'
 import { Link } from '@tanstack/react-router';
 import { baseUrls } from '../../../utils/constants';
 

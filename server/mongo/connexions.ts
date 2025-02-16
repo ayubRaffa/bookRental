@@ -1,7 +1,7 @@
 import { MongoClient, type Db } from 'mongodb'
 // import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../../schema/book'
 import { z } from 'zod'
-import { BOOK, CONTRIBUTOR, COPIES, SERIES, SUBSCRIPTION, USER } from '../../types'
+import { BOOK, CONTRIBUTOR, COPIES, SERIES, SUBSCRIPTION, USER } from '../../@types/types'
 
 // import { userStoredDataSchema } from '../../schema/user'
 

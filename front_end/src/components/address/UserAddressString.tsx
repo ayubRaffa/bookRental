@@ -1,5 +1,5 @@
 import { useRouteContext } from "@tanstack/react-router"
-import { USER } from "../../../../types"
+import { USER } from "../../../../@types/types"
 import { useMemo } from "react"
 
 const UserAddressString = ({ address, className = "" }: { className?: string, address?: USER["client"]["addresses"]["list"][number] }) => {

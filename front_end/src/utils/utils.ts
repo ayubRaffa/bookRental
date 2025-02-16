@@ -1,6 +1,6 @@
 
 import { TFunction } from 'i18next'
-import { BOOK } from '../../../types'
+import { BOOK } from '../../../@types/types'
 
 // import { RefObject } from 'react'
 // import { differenceInYears, intervalToDuration, parse } from 'date-fns'

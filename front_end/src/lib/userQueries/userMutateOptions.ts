@@ -1,6 +1,6 @@
 import { client, f } from "../hcClient";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
-import { SERVER_ERROR, USER } from "../../../../types";
+import { SERVER_ERROR, USER } from "../../../../@types/types";
 import { useRouteContext } from "@tanstack/react-router";
 import { t } from "i18next";
 
@@ -103,9 +103,9 @@ export const bookRentFn = ({ token, book_id, swapWith_id, deliveryNote, dropping
     }
   ))
 }
-export const bookReturnFn = ({ token, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate?: string, swap?: boolean, token: string }) => {
+export const bookReturnFn = ({ token, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate: string, swap?: boolean, token: string }) => {
   //todo
-  if (!returnDate) throw new Error(t("pick a return date"))
+  // if (!returnDate) throw new Error(t("pick a return date"))
   return f(async () => await client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,

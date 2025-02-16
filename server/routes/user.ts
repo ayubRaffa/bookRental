@@ -8,8 +8,9 @@ import { z } from "zod";
 import db from "../mongo/db";
 import { addTime, generateRandomDigits } from "../../utils/utils";
 import { causes, verificationCode } from "../../utils/constants";
-import { USER } from "../../types";
+import { USER } from "../../@types/types";
 import { env } from "bun";
+import { t } from "../app";
 
 type payload = {
   // email: string,
@@ -33,8 +34,7 @@ export const user = new Hono()
     const { email, password, userLang } = c.req.valid('form')
     console.log("🚀 ~ .post ~ password:", password)
 
-    if (await db.user.Exists({ email }))
-      throw new HTTPException(400, { message: "email Already Exist" })
+    await db.user.get({ email }, ["_id"], "shouldNotExist")
 
     const hashedPassword = await Bun.password.hash(password, {
       algorithm: "bcrypt",
@@ -68,17 +68,17 @@ export const user = new Hono()
   .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('form')
-    const { validation } = await db.user.getUserInfo({ email }, ["validation"])
+    const { validation } = await db.user.get({ email }, ["validation"])
 
     if (validation.isValid)
-      throw new HTTPException(400, { message: "account Already verified, you can sign in now 👍", cause: causes.not_signed_in })
+      throw new HTTPException(400, { message:t("emailVerify.alreadyVerified", "account Already verified, you can sign in now 👍"), cause: causes.not_signed_in })
 
     if (verificationCode !== validation.verificationCode)
-      throw new HTTPException(401, { message: "verification code is not correct" })
+      throw new HTTPException(401, { message: t("emailVerify.cantVerifyAccount","verification code is not correct") })
 
 
     if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
-      throw new HTTPException(409, { message: "Email verification expired. Please request a new verification email.", cause: causes.resend_verification_mail })
+      throw new HTTPException(409, { message: t("emailVerify.emailNoLongerValid","Email verification expired. Please request a new verification email"), cause: causes.resend_verification_mail })
 
 
     const [_, user] = await Promise.all([
@@ -105,9 +105,9 @@ export const user = new Hono()
 
     const { email } = c.req.valid('form')
 
-    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
+    const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
     if (isValid)
-      throw new HTTPException(400, { message: "account already validated, you can sign in now", cause: causes.not_signed_in })
+      throw new HTTPException(400, { message: t("emailVerify.alreadyVerified","account already validated, you can sign in now"), cause: causes.not_signed_in })
 
     const verificationCode = generateRandomDigits(6)
     db.user.update({ email }).set({
@@ -125,23 +125,22 @@ export const user = new Hono()
 
     const { email, password } = c.req.valid('form')
 
-    const user = await db.user.Exists({ email })
+    const user = await db.user.get({ email }, ["_id", "hashedPassword"], "shouldExist")
 
-    if (!user)
-      throw new HTTPException(400, { message: "account does not exist", cause: causes.not_sign_up })
+
 
     const { _id, hashedPassword } = user
 
     const isMatch = await Bun.password.verify(password, hashedPassword);
 
     if (!isMatch)
-      throw new HTTPException(401, { message: "password incorrect" })
+      throw new HTTPException(401, { message: t("signIn.passwordIncorrect","password incorrect") })
 
 
-    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
+    const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
 
     if (!isValid)
-      throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
+      throw new HTTPException(401, { message: t("emailVerify.needToVerify","you need to verify you account first"), cause: causes.unverified })
 
 
     const userResults = await db.user.find({ _id })
@@ -166,9 +165,9 @@ export const user = new Hono()
 
     const { email, password } = c.req.valid('form')
 
-    const { validation: { isValid } } = await db.user.getUserInfo({ email }, ["validation"])
+    const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
     if (!isValid)
-      throw new HTTPException(401, { message: "you need to verify you account first", cause: causes.unverified })
+      throw new HTTPException(401, { message: t("emailVerify.needToVerify","you need to verify you account first"), cause: causes.unverified })
 
 
     const hashedPassword = await Bun.password.hash(password, {

@@ -6,10 +6,10 @@ import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { ArticleBooksSchema, BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
-import { BOOK, CONTRIBUTOR, COPIES, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../types";
+import { BOOK, CONTRIBUTOR, COPIES, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../@types/types";
 import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
-import { collections as c } from "../app";
+import { collections as c, t } from "../app";
 import { causes } from "../../utils/constants";
 
 // let c: connectReturnType
@@ -73,7 +73,8 @@ export default {
 
 
     } catch (error: any) {
-      new HTTPException(500, { message: error?.message || "unable to connect to database" })
+      console.log('unable to connect to database', error?.message)
+      new HTTPException(500)
     }
   },
   resources: {
@@ -86,7 +87,7 @@ export default {
     },
     getAllFormats: async () => {
       const result = await c.Books.distinct('details.format',/*  { 'details.genres': { $ne: null } }, *//*  { collation } */)
-      if (!result?.length) throw new HTTPException(500, { message: "database_error" })
+      if (!result?.length) throw new HTTPException(500)
       return result.sort()
     },
     filter: async (query: PARAMS["filtersQuery"], limit = 10) => {
@@ -189,7 +190,7 @@ export default {
       ]).toArray()
 
       ArticleBooksSchema.array().parse(results)
-      if (results.length === 0) throw new HTTPException(404, { message: "no match was found, try removing some filters" })
+      if (results.length === 0) throw new HTTPException(404, { message: t("resource.noMatch", "no match was found, try removing some filters") })
 
       const remains = !!(results.length > limit)
       if (remains) { results.length = limit; }
@@ -579,7 +580,7 @@ export default {
         },
       ]).toArray()
 
-      if (!results.length) throw new HTTPException(404, { message: "no similar books", cause: causes.no_resource })
+      if (!results.length) throw new HTTPException(404, { message: t("resource.noSimilarFound", "no similar books were found"), cause: causes.no_resource })
 
       ArticleBooksSchema.array().parse(results)
 
@@ -587,14 +588,24 @@ export default {
     },
   },
   user: {
-    getUserInfo: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D) => {
+    get: async <T extends (keyof USER["storedData"]), D extends T[]>({ _id, email }: { _id?: string, email?: string }, project: D, shouldShouldNot: "shouldExist" | "shouldNotExist" = "shouldExist") => {
       const projectValue: Partial<Record<T, 1>> = {}
       project.forEach(e => { projectValue[e] = 1 })
-      const [result] = await c.Users.find(
-        _id ? { "_id": new ObjectId(_id) } : { email }
-      ).project<USER["storedData"]>(projectValue).toArray()
-      if (!result) throw new HTTPException(404, { message: "user not found" })
-      return result
+
+      const [user] = await c.Users
+        .find(_id ? { "_id": new ObjectId(_id) } : { email })
+        .project<USER["storedData"]>(projectValue)
+        .toArray()
+
+      if (shouldShouldNot === "shouldNotExist" && user)
+        throw new HTTPException(400, { message: t("signUp.emailAlreadyExist", "email Already Exist") })
+
+      if (shouldShouldNot === "shouldExist" && !user)
+        throw new HTTPException(400, { message: t("account", "account does not exist"), cause: causes.not_sign_up })
+
+
+      // if (!result) throw new HTTPException(404, { message: t("user.cantFindAccount", "user not found"), cause: causes.not_sign_up })
+      return user
 
     },
     find: async ({ _id, email }: { _id?: string, email?: string }) => {
@@ -669,17 +680,22 @@ export default {
       ]).toArray()
 
 
-      if (!results?.length) throw new HTTPException(404, { message: "user not found" })
+      if (!results?.length) throw new HTTPException(404, { message: t("user.cantFindAccount", "user not found"), cause: causes.not_sign_up })
       console.log('parsing userClient')
       userResults.array().parse(results)
       console.log('parsing end')
       return results[0]
     },
-    Exists: async ({ email }: { email: string }) => {
+    Exists: async (email: string, shouldShouldNot: "shouldExist" | "shouldNotExist") => {
       const [user] = await c.Users
         .find({ email })
         .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
         .toArray()
+      if (shouldShouldNot === "shouldExist" && !user)
+        throw new HTTPException(400, { message: "account does not exist", cause: causes.not_sign_up })
+
+      if (shouldShouldNot === "shouldNotExist" && user)
+        throw new HTTPException(400, { message: "email Already Exist" })
       return user
     },
     add: async (newUser: USER["storedData"]) => {
@@ -699,12 +715,15 @@ export default {
           filter,
           update,
         )
-        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-        if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        if (!acknowledged) throw new HTTPException(500, { message: t("user.operationNotAcknowledged", "operation not acknowledged") })
+        if (!matchedCount) throw new HTTPException(404, { message: t("noData", "there is no data available") })
+        if (matchedCount > 1) {
+          console.count("there are more than one account")
+          throw new HTTPException(500)
+        }
         if (!modifiedCount) {
           return { modified: false }
         }
-        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
         return { upsertedId, modified: !upsertedId }
       }
 
@@ -715,7 +734,7 @@ export default {
             "size": { $size: "$addresses.list" },
           }).toArray()
           if (user.size > 5)
-            throw new HTTPException(400, { message: "max addresses reached, delete invalid address or update it ", cause: causes.adresses })
+            throw new HTTPException(400, { message: t("user.maxAddresses", "max addresses reached, delete invalid addresses or update it"), cause: causes.no_address })
           updateFn({ $addToSet: { "addresses.list": v } })
           if (active)
             updateFn({ $set: { "addresses.active_address": v.id } })
@@ -779,7 +798,7 @@ export default {
           user_id: 0
         })
         .toArray()
-      if (!results?.length) throw new HTTPException(404, { message: "no subscription found", cause: causes.not_subscriber })
+      if (!results?.length) throw new HTTPException(404, { message: t("user.noSubscriptionFound", "no subscription were found"), cause: causes.not_subscriber })
       return results[0]
     },
     update: ({ _id, payPal_subscription_id, user_id }: { user_id?: string, _id?: string, payPal_subscription_id?: string }) => {
@@ -795,9 +814,12 @@ export default {
           update,
           { upsert: true }
         )
-        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        if (!acknowledged) throw new HTTPException(500, { message: t("user.operationNotAcknowledged", "operation not acknowledged") })
+        if (!matchedCount) throw new HTTPException(404, { message: t("noData", "there is no data available") })
+        if (matchedCount > 1) {
+          console.count("there are more than one account")
+          throw new HTTPException(500)
+        }
         return { upsertedId }
       }
       const data = async (v: Partial<SUBSCRIPTION["storedData"]>) => updateFn({ $set: v })
@@ -822,7 +844,7 @@ export default {
         .find({ book_id: new ObjectId(book_id), status: "available" })
         .project<{ _id: string }>({ _id: 1 })
         .toArray()
-      if (!result) throw new HTTPException(404, { message: "there is no copy available", cause: causes.no_resource })
+      if (!result) throw new HTTPException(404, { message: t("resource.noCopyAvailable", "there is no copy available"), cause: causes.no_resource })
       return result._id
     },
     update: ({ _id, }: { _id?: string, }) => {
@@ -832,10 +854,12 @@ export default {
           filter,
           update,
         )
-        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-        if (!modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
-        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        if (!acknowledged) throw new HTTPException(500, { message: t("user.operationNotAcknowledged", "operation not acknowledged") })
+        if (!matchedCount) throw new HTTPException(404, { message: t("noData", "there is no data available") })
+        if (matchedCount > 1) {
+          console.count("there are more than one account")
+          throw new HTTPException(500)
+        }
         return upsertedId?.toString()
       }
       const data = async (v: Partial<COPIES["storedData"]>) => updateFn({ $set: v })
@@ -858,7 +882,10 @@ export default {
       const result = await c.Rentals.find(
         _id ? { "_id": new ObjectId(_id) } : { "reader_id": new ObjectId(reader_id) }
       ).project<RENTALS["coll"]>(projectValue).toArray()
-      if (!result) throw new HTTPException(404, { message: "$collation not found" })
+      if (!result) {
+        console.count("$collation not found")
+        throw new HTTPException(404)
+      }
       return result
 
     },
@@ -874,10 +901,12 @@ export default {
           filter,
           update,
         )
-        if (matchedCount > 1) throw new HTTPException(500, { message: "there are more than one account" })
-        if (!modifiedCount) throw new HTTPException(500, { message: "account was not modified" })
-        if (!acknowledged) throw new HTTPException(500, { message: "operation not acknowledged" })
-        // if (!matchedCount) throw new HTTPException(404, { message: "we couldn't found the account" })
+        if (!acknowledged) throw new HTTPException(500, { message: t("user.operationNotAcknowledged", "operation not acknowledged") })
+        if (!matchedCount) throw new HTTPException(404, { message: t("noData", "there is no data available") })
+        if (matchedCount > 1) {
+          console.count("there are more than one account")
+          throw new HTTPException(500)
+        }
         return upsertedId?.toString()
       }
       const data = async (set: Partial<RENTALS["coll"]>) => updateFn({ $set: set })
@@ -898,12 +927,12 @@ export default {
       ]).toArray()
       return result?.Total || 0
     },
-    rentsInPeriod: async (reader_id: string, period: string) => {
+    rentsInPeriod: async (reader_id: string) => {
       const [result] = await c.Rentals.aggregate<{ Total: number }>([
         {
           $match: {
             reader_id: new ObjectId(reader_id),
-            subscription_period: period
+            expiration_date: { $gt: new Date().toISOString() }
           }
         },
 
@@ -928,7 +957,7 @@ export default {
         { $match: { user_id: new ObjectId(user_id) } },
         { $count: "Total" }
       ]).toArray()
-      if (result && result.Total > max) throw new HTTPException(429, { message: "max requests reached " })
+      if (result && result.Total > max) throw new HTTPException(429, { message: t("resource.maxRequests", "max requests reached ") })
     }
   }
 }

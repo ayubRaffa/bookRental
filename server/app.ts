@@ -1,10 +1,8 @@
 import { logger } from "hono/logger"
-import { cors } from 'hono/cors'
 import { books } from "./routes/books"
 import { Hono } from "hono"
-import Context from './context'
+import context from './context'
 import { jwt } from 'hono/jwt'
-import type { JwtVariables } from 'hono/jwt'
 import {
   HTTPException
 } from 'hono/http-exception'
@@ -12,41 +10,78 @@ import db from "./mongo/db"
 import { contributor } from "./routes/contributor"
 import { series } from "./routes/series"
 import { user } from "./routes/user"
-import { zValidator } from "@hono/zod-validator"
-import { z } from "zod"
 import { subscriptions } from "./routes/subscriptions"
-// import ngrok = require('ngrok')
 import { connectReturnType } from "./mongo/connexions";
 import updateUser from "./routes/userController/updateUser"
-import rentals from "./routes/rentals"
+import { borrowInfo, rentals } from "./routes/rentals"
 import { causes } from "../utils/constants"
 import copies from "./routes/copies"
 import waitList from "./routes/userController/waitList"
 import bookMarks from "./routes/userController/bookMarks"
+import { defineI18nMiddleware, useTranslation, TranslationFunction } from '@intlify/hono'
+import type { Context } from 'hono'
+import fr from './middleware/locales/translations/fr'
+import ar from './middleware/locales/translations/fr'
 
-const app = new Hono<Context>()
+// define resource schema, as 'en' is master resource schema
 
 const secret = Bun.env.JWT_SECRET!
 
 
+const localeDetector = (ctx: Context): string => {
+  try {
+    return ctx.req.header("cookie")!.split("i18next=")[1]
+  } catch (err) {
+    console.log("🚀 ~ localeDetector ~ err:", err)
+    return "en"
+  }
+}
+
+
 export let collections: connectReturnType;
-// export let payPal_access_token: string = ""
+export let t: TranslationFunction<typeof fr>
 
-const saveCollectionsConnexion =
-  // const Cors = cors({
-  //   origin: 'http://example.com',
-  //   allowHeaders: ['X-Custom-Header', 'Upgrade-Insecure-Requests'],
-  //   allowMethods: ['POST', 'GET', 'OPTIONS'],
-  //   exposeHeaders: ['Content-Length', 'X-Kuma-Revision'],
-  //   maxAge: 600,
-  //   credentials: true,
-  // })
 
-  app.use("*", logger())
+const app = new Hono<context>()
+
+app.use("*", logger())
+
+
+
+// define middleware with vue-i18n like options
+const i18nMiddleware = defineI18nMiddleware({
+  // detect locale with `accept-language` header
+  locale: localeDetector,
+  // resource messages
+  messages: {
+    ar,
+    fr,
+  },
+  // something options
+  // ...
+})
+
+
+// install middleware with `app.use`
+app.use('*', i18nMiddleware)
+
+// app.get('/', c => {
+//   // use `useTranslation` in handler
+//   const t = useTranslation(c)
+//   return c.text(t('hello', { name: 'hono' }) + `\n`)
+// })
+
+// app.use(handle(i18n), async (c) => {
+//   await i18n.changeLanguage(c.t(""))
+//   return n()
+// })
+
 
 
 app.use(async (c, next) => {
+  t = useTranslation(c)
   try {
+    // getCookieLocale()
     await db.connectToGamesDB(
       (c: connectReturnType) => {
         collections = c
@@ -93,6 +128,7 @@ const apiRoutes = app
   .route("/waitList", waitList)
   .route("/bookMarks", bookMarks)
   .route("/subscriptions", subscriptions)
+  .route("/borrowInfo", borrowInfo)
   // ! subscriber
   .basePath("/subscriber")
   .use(async (c, next) => {
@@ -104,9 +140,9 @@ const apiRoutes = app
     if (subscription.status === "ACTIVE") {
       const user = await db.user.getUserInfo({ _id }, ["addresses", "phoneNum"])
       if (!user.addresses?.list?.length)
-        throw new HTTPException(400, { message: "no address provided", cause: causes.adresses });
+        throw new HTTPException(400, { message: t("user.noAddress", "no address provided"), cause: causes.no_address });
       if (!user.phoneNum)
-        throw new HTTPException(400, { message: "add phone number provided", cause: causes.adresses });
+        throw new HTTPException(400, { message: t("user.noPhoneNumber", "no phone number provided"), cause: causes.no_phone_number });
 
 
       c.set("subscription", subscription)
@@ -116,7 +152,7 @@ const apiRoutes = app
     // if (subscription.status === "CANCELLED")
     // throw new HTTPException(403, { message: "subscription CANCELLED" });
 
-    throw new HTTPException(403, { message: "no active subscription", cause: causes.subscription_inactive });
+    throw new HTTPException(403, { message: t("noActiveSubscription", "no active subscription"), cause: causes.subscription_inactive });
 
   })
   .route("/rentals", rentals)
@@ -128,7 +164,7 @@ app.onError((error, c) => {
     // throw new HTTPException(error.status, { message: `${error.message}::${error.cause || ""}` })
     return c.text(`${error.message}::${error.cause || ""}`, error.status)
   }
-  throw new HTTPException(500, { message: `server error` })
+  throw new HTTPException(500, { message: t("something_went_wrong") })
 
 })
 

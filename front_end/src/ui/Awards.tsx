@@ -2,7 +2,7 @@ import { z } from "zod"
 import { useState } from "react"
 import { format } from "date-fns"
 import { FaAward, FaMedal, FaTrophy } from "react-icons/fa"
-import { WORK } from "../../../types"
+import { WORK } from "../../../@types/types"
 
 
 

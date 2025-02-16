@@ -4,14 +4,15 @@ import { z } from "zod";
 import db from "../../mongo/db";
 import { HTTPException } from 'hono/http-exception'
 import { causes } from "../../../utils/constants";
+import { t } from "../../app";
 
 export default new Hono()
   .get("/", async (c) => {
     const { _id } = c.get("jwtPayload")
 
-    const { bookMarks } = await db.user.getUserInfo({ _id }, ["bookMarks"])
+    const { bookMarks } = await db.user.get({ _id }, ["bookMarks"])
     if (!bookMarks || !bookMarks.length)
-      throw new HTTPException(404, { message: "no saved books found,", cause: causes.no_resource })
+      throw new HTTPException(404, { message: t("user.noFavs", "no saved books found,"), cause: causes.no_resource })
 
 
     const results = await db.resources.getBooksFromIds(bookMarks)
@@ -24,9 +25,9 @@ export default new Hono()
 
     const { _id } = c.get("jwtPayload")
 
-    const { bookMarks } = await db.user.getUserInfo({ _id }, ["bookMarks"])
+    const { bookMarks } = await db.user.get({ _id }, ["bookMarks"])
     if (bookMarks && bookMarks?.length > 20)
-      throw new HTTPException(429, { message: "max saves books allowed reached, remove some bookmarks and retry" })
+      throw new HTTPException(429, { message: t("user.maxSavingBook", "max saves books allowed reached, remove some bookmarks and retry") })
 
     await db.user.update({ _id }).bookMarks.saveBook(book_id)
 

@@ -9,7 +9,7 @@ import readlineSync from "readline-sync"
 import { object, type z } from "zod";
 import { bookSchema, contributors_Ids, ContributorSchema, seriesSchema } from "../schema/dataStored";
 import { getSeriesInfo } from "./authr";
-import type { BOOK, CONTRIBUTOR, SERIES, WORK } from "../types";
+import type { BOOK, CONTRIBUTOR, SERIES, WORK } from "../@types/types";
 
 const c = await connect(mongoDbClient)
 

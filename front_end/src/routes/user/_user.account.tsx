@@ -7,22 +7,25 @@ import { Trans, useTranslation } from 'react-i18next'
 import { CiPickerEmpty } from 'react-icons/ci'
 import { MdAccountCircle, MdArrowBackIos } from 'react-icons/md'
 import { LogOut } from '@/components/LogOut'
-import { AddUserAdresses, AddUserInfo } from '@/components/userAddress'
+import { AddUserAdresses } from '@/components/userAddress'
 import { plans } from '../../../../utils/constants'
 import { IoIosRadioButtonOff, IoIosRadioButtonOn } from 'react-icons/io'
 import { BiEdit } from 'react-icons/bi'
 import { formatDistanceToNow } from 'date-fns'
 import { RiContractLine } from 'react-icons/ri'
 import { Address } from '@/components/address/Adresse'
+import { AddUserInfo } from '@/components/AddUserInfo'
 
 export const Route = createFileRoute('/user/_user/account')({
   component: C,
 })
 
+//todo pause subscription
+
 
 function C() {
-  const { t } = useTranslation()
-  const [user, dispatch] = useRouteContext({
+  const { t } = useTranslation("user")
+  const [user] = useRouteContext({
     from: '__root__', select(search) {
       return search.userState
     },
@@ -60,7 +63,7 @@ function C() {
               <div className="pb-2 px-4 flex flex-col items-stretch gap-2">
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
-                    <Trans ns="user" i18nKey="name">name </Trans>
+                    <Trans ns="user" i18nKey="name">name</Trans>
                   </small>
                   <span>:</span>
                   <AddUserInfo fields={"nickname"} />
@@ -91,7 +94,7 @@ function C() {
                 </div>
                 <div className="flex items-center gap-2 px-0.5">
                   <small>
-                    <Trans ns="user" i18nKey="adresses">addresses </Trans>
+                    <Trans ns="user" i18nKey="addresses">addresses </Trans>
                   </small>
                   <span>:</span>
                   <AddUserAdresses />
@@ -112,7 +115,7 @@ function C() {
                   {user.info?.subscription ? (
                     <Link to={"/user/revisePlan"}>
                       <em className={"underline"}>
-                        edit
+                        <Trans i18nKey="edit">edit</Trans>
                         <BiEdit className={"inline mx-1"} />
                       </em>
                     </Link>
@@ -192,7 +195,7 @@ function C() {
               <div className="flex flex-col [&_.clairCache]:focus-within:block [&.MdArrowBackIos]:focus-within:-rotate-90">
                 <button className="flex items-center gap-3">
                   <small>
-                    cache sizes
+                    <Trans ns="user" i18nKey="cacheSize">cache sizes</Trans>
                   </small>
                   <small>:</small>
                   <small className="Chip">{formatBytes({ Bytes: localStorageSize, t, decimals: 2 })[0]}</small>
@@ -208,8 +211,7 @@ function C() {
                     }, 500);
                   }}
                 >
-                  clear cache
-
+                  <Trans ns="user" i18nKey="clairCache">clear cache</Trans>
                   {/* <MdClearAll className="inline" /> */}
                   <CiPickerEmpty className="inline" />
                 </button>
@@ -225,7 +227,7 @@ function C() {
                 onClick={() => { setSignOutConfirm(true) }}
               >
                 <small>
-                  log out
+                  <Trans ns="user" i18nKey="logout">log out</Trans>
                 </small>
               </button>
             )}

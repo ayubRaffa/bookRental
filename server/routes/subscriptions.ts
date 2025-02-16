@@ -6,6 +6,8 @@ import { z } from "zod";
 import payPal from "../../api/payPal";
 import db from "../mongo/db";
 import { ObjectId } from "mongodb";
+import { addMonths } from "date-fns";
+import { t } from "../app";
 
 
 export const subscriptions = new Hono()
@@ -23,12 +25,12 @@ export const subscriptions = new Hono()
     // await next()
   })
 
-  .post("/create", zValidator("json", z.object({ payPal_plan_id: z.string() })), async (c, next) => {
+  .put("/create", zValidator("json", z.object({ payPal_plan_id: z.string() })), async (c, next) => {
     const { payPal_plan_id } = c.req.valid("json")
 
     const { email, _id } = c.get("jwtPayload")
 
-    const { create_time, id: payPal_subscription_id, status } = await payPal.createSubscription({ email, payPal_plan_id })
+    const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.createSubscription({ email, payPal_plan_id })
 
     const { upsertedId } = await db.subscription.update({
       payPal_subscription_id,
@@ -37,6 +39,7 @@ export const subscriptions = new Hono()
       user_id: new ObjectId(_id as string),
       payPal_subscription_id,
       payPal_plan_id,
+      start_date: start_time,
       status,
     })
     // await db.user.update(_id).set({ subscription_id: upsertedId })
@@ -54,7 +57,7 @@ export const subscriptions = new Hono()
     const { payPal_plan_id } = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
     if (payPal_plan_id === new_plan_id)
-      throw new HTTPException(400, { message: "you are already subscriber to this plan! choose another plan " })
+      throw new HTTPException(400, { message: t("subscription.alreadySubscriberToPlan","you are already subscriber to this plan! choose another subscription plan " )})
 
     const reviseSubscription = await payPal.reviseSubscription(subscription_id, new_plan_id)
     console.log("🚀 ~ .post ~ reviseSubscription:", reviseSubscription)
@@ -92,8 +95,8 @@ export const subscriptions = new Hono()
         if (custom_id === "subscriptionPayment")
           await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
             status,
-            monthly_period: new Date().toLocaleString('default', { month: "long", year: "numeric" }),
-            start_time,
+            // monthly_period: new Date().toLocaleString('default', { month: "long", year: "numeric" }),
+            expiration_date: addMonths(new Date(), 1).toISOString(),
             next_billing_time,
           });
         else console.error('custom_id error', custom_id)

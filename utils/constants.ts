@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { primaryGenres, sortBy } from "../schema/queries"
-import { PLANS } from "../types"
+import { PLANS } from "../@types/types"
 
 export const APP_INFO = {
   name: 'chapiterWahr',
@@ -256,6 +256,9 @@ export const causes = {
   subscription_inactive: "subscription_inactive",
   resend_verification_mail: "resend_verification_mail",
   unverified: "unverified",
-  adresses: "adresses",
-  maxBookPMReached: "max_books_per_month_reached"
+  no_address: "no_address",
+  no_phone_number: "no_phone_number",
+  maxBookPMReached: "max_books_per_month_reached",
+  //todo frontend
+  maxConcurrentBooks: "max_Concurrent_Books"
 }

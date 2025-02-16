@@ -1,4 +1,4 @@
-import { AddUserAdresses, AddUserInfo } from "../userAddress"
+import { AddUserAdresses } from "../userAddress"
 import Dialog from "./Dialog"
 import LoaderDiv from "../loadersMaterials/LoaderDiv"
 import { useEffect, useMemo, useState } from "react"
@@ -6,7 +6,7 @@ import { BookDetailsOptions } from "@/lib/Queries/booksQueries"
 import { Link, useNavigate, useRouteContext } from "@tanstack/react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { bookRentFn, bookReturnFn, CancelBorrowFn, JoinWaitLitFn } from "@/lib/userQueries/userMutateOptions"
-import { LuBookKey, LuCheckCircle, LuXCircle } from "react-icons/lu"
+import { LuCheckCircle, LuXCircle } from "react-icons/lu"
 import { ErrorC } from "../errs/ErrorC"
 import { newUserData } from "@/lib/user"
 import { plans } from "../../../../utils/constants"
@@ -17,7 +17,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { MdOutlineCollectionsBookmark } from "react-icons/md"
 
 import { add } from "date-fns"
-import { USER } from "../../../../types"
+import { USER } from "../../../../@types/types"
 import { IoHourglass, IoThumbsUpSharp } from "react-icons/io5"
 import { GiBookshelf, GiCardExchange } from "react-icons/gi"
 import { Address } from "../address/Adresse"
@@ -25,6 +25,7 @@ import { PiSealCheck } from "react-icons/pi"
 import UserAddressString from "../address/UserAddressString"
 import { PickUpDate } from "../PickUpDate"
 import { RiArticleLine } from "react-icons/ri"
+import { AddUserInfo } from "../AddUserInfo"
 export function BookRents({ book_id }: {
   book_id: string,
   // swapWith_id?: string
@@ -152,15 +153,13 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
   const navigate = useNavigate()
   const bookReturnMutation = useMutation({
     mutationFn: bookReturnFn,
-    onSuccess(data, variables) {
+    onSuccess(_, variables) {
       dispatch!(old => newUserData(old).rentalsHistory({
         status: "returning",
         returnDate: variables.returnDate,
         requestReturn_on: new Date().toISOString()
       }))
 
-    },
-    onError(error) {
     },
   })
 

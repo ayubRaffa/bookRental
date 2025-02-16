@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import RatingsSummary from './RatingsSummary';
 import { dataset } from '@/utils/utils';
-import { BOOK } from '../../../types';
+import { BOOK } from '../../../@types/types';
 
 
 

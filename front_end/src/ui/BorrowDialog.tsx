@@ -46,8 +46,7 @@ export function BorrowDialog({ setActive, book_id, className }:
             <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
             >
               <Link
-                to="/rentals"
-                search={{ bookToSwap: null }}
+                to="/user/rentals"
                 inactiveProps={{ className: "opacity-75" }}
                 className={"flex gap-4 items-center px-1"}
                 activeProps={{ className: "bg-primary rounded " }}

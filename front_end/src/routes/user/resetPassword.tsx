@@ -256,7 +256,7 @@ function C() {
               navigate({ to: "/user/account" })
             }}>
             <small>
-              dont have an account ?
+             dont have an account ?
             </small>
           </button>
         </div>

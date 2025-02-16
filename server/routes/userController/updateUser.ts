@@ -2,9 +2,8 @@ import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import db from "../../mongo/db";
 import { clientGeolocation, UpdateUserMutationSchema, userStoredDataSchema } from "../../../schema/user";
-import { USER } from "../../../types";
-import { z } from "zod";
-import { HTTPException } from 'hono/http-exception'
+import { USER } from "../../../@types/types";
+
 import googleAPIs from "../../../api/googleAPIs";
 import userAdresses from "./addresses";
 

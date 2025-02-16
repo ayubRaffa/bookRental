@@ -3,7 +3,7 @@ import { client, f } from "../hcClient";
 
 
 export const UserPlanSubscriptionFn = ({ payPal_plan_id, token }: { payPal_plan_id: string, token: string }) =>
-  f(async () => await client.api.auth.subscriptions.create.$post({
+  f(async () => await client.api.auth.subscriptions.create.$put({
     json: { payPal_plan_id },
   },
     {

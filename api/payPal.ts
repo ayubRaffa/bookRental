@@ -1,7 +1,7 @@
 import axios from "axios";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { SUBSCRIPTION } from "../types";
+import { SUBSCRIPTION } from "../@types/types";
 import { APP_INFO } from "../utils/constants";
 const PayPalClientId = Bun.env.PAYPAL_CLIENT_ID!
 const PayPalSecret = Bun.env.PAYPAL_SECRET!
