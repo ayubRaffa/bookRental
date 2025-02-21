@@ -12,6 +12,26 @@ export const UserPlanSubscriptionFn = ({ payPal_plan_id, token }: { payPal_plan_
       }
     }
   ))
+export const pauseSubscriptionFn = ({ token }: { token?: string }) =>
+  f(async () => await client.api.auth.subscriptions.pause.$patch({
+    json: {},
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
+export const ReactivateSubscriptionFn = ({ token }: { token?: string }) =>
+  f(async () => await client.api.auth.subscriptions.reactivate.$post({
+    json: {},
+  },
+    {
+      headers: {
+        authorization: `Bearer ${token}`
+      }
+    }
+  ))
 
 export const UserPlanReviseFn = ({ new_plan_id, subscription_id, token }: { subscription_id: string, new_plan_id: string, token: string }) =>
   f(async () => await client.api.auth.subscriptions.revise.$post({
@@ -24,7 +44,7 @@ export const UserPlanReviseFn = ({ new_plan_id, subscription_id, token }: { subs
     }
   ))
 
-export const SubscriptionQueryFn = ({ subscription_id, token }: { subscription_id: string, token: string }) =>
+export const SubscriptionQueryFn = ({ subscription_id, token }: { subscription_id: string, token?: string }) =>
   queryOptions({
     queryKey: ['Subscription', subscription_id],
     queryFn: () => f(async () => await client.api.auth.subscriptions[":subscription_id"].$get({

@@ -24,11 +24,11 @@
     "**/index.html": true,
     // "**/package.json": true,
     "**/package-lock.json": true,
-    "**/docker*": true,
+    // "**/docker*": true,
     // "**/tsconfig*": true,
     // "**/*eslint*": true,
     // "**/postcss*": true,
     // ".env": true,
-    "**/bun*": true
+    // "**/bun*": true
   }
 }

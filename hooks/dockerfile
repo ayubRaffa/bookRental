@@ -1,0 +1,24 @@
+FROM oven/bun:1
+
+RUN mkdir -p /app && mkdir -p /api && mkdir -p /utils
+
+# WORKDIR /
+
+# COPY api /api
+
+# CMD [ "cd hooks" ]
+
+WORKDIR /app
+
+COPY hooks/package*.json hooks/bun.lockb ./
+
+RUN bun install
+
+COPY /hooks .
+
+COPY ../api /api
+COPY ../utils /utils
+
+EXPOSE 8080
+
+ENTRYPOINT [ "bun", "run", "src/app.ts" ]

@@ -90,7 +90,7 @@ export default {
     },
     "user": "Trop de demandes, réessayez après un moment",
     "default": "Beaucoup de demandes, veuillez patienter quelques minutes et réessayer",
-    "requestGame": "Trop de demandes, vous avez dépassé le nombre maximum de commandes par semaine"
+    "requestBook": "Trop de demandes, vous avez dépassé le nombre maximum de commandes par semaine"
   },
   "specs": {
     "NoRank": "Cet appareil n’est pas enregistré! Veuillez sélectionner dans la liste ci-dessus"

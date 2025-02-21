@@ -51,7 +51,7 @@
 		"Downloads": "téléchargements",
 		"remains": "restants",
 		"willResetAt": "Réinitialiser après",
-		"signUpToDownload": "inscrivez-vous maintenant",
+		"signUpToDownload": "inscrivez-vous",
 		"recentSearch": "historique des recherches",
 		"goUp": "remonter"
 	},
@@ -166,7 +166,7 @@
 	"refreshPage": "rafraîchir la page",
 	"free": "gratuit",
 	"requestBook": "faire une demande pour le livre",
-	"signUpNow": "Inscrivez-vous maintenant!",
+	"signUpNow": "Inscrivez-vous!",
 	"subscribe": "s'abonner",
 	"close": "fermer",
 	"edit": "modifier"

@@ -40,15 +40,11 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
             <GrPowerReset />
           </button>
         </div>
-        {/* //todo */}
         <div className="absolute -bottom-14 flex flex-col [&_.btn]:focus-within:opacity-0 [&_.clairCache]:focus-within:flex [&.MdArrowBackIos]:focus-within:-rotate-90">
           <button className="btn flex items-center gap-3">
             <small>
               issue persist ?
             </small>
-            {/* <small>:</small> */}
-            {/* <small className="Chip">{formatBytes(localStorageSize)}</small> */}
-            {/* <small><MdArrowBackIos className="inline MdArrowBackIos" /></small> */}
           </button>
           <button
             className="clairCache hidden underline underline-offset-4 items-center gap-2"

@@ -1,0 +1,83 @@
+version: "3.8"
+services:
+
+  webhooks:
+    container_name: WEB_HOOKS
+    image: europe-west1-docker.pkg.dev/neon-equinox-370517/book-rental/webhooks:${TAG_WEB_HOOKS}
+    restart: on-failure
+    build:
+      context: ./
+      dockerfile: hooks/Dockerfile
+    networks:
+      - frontend
+    environment:
+      NODE_ENV: dev
+    ports:
+      - "3000:3000"
+
+
+  # backend:
+  #   container_name: node
+  #   image: europe-west1-docker.pkg.dev/woven-diorama-400319/games/backend:${TAG_BACK}
+  #   restart: on-failure
+  #   build:
+  #     context: ./
+  #     dockerfile: Dockerfile
+  #   networks:
+  #     # - redis
+  #     - mailer
+  #     - frontend
+  #   environment:
+  #     NODE_ENV: dev
+  #   init: true
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "3001:3001"
+
+
+
+  # googleapis:
+  #   container_name: mailer
+  #   image: europe-west1-docker.pkg.dev/woven-diorama-400319/games/mailer:${TAG_MAIL}
+  #   build:
+  #     context: ./googleApi
+  #     dockerfile: dockerfile
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "3002:3002"
+  #   networks:
+  #     - mailer
+
+
+
+
+  # redis:
+    # image: redis
+    # container_name: redis
+    # restart: on-failure
+    # command:
+    #   - /bin/sh
+    #   - -c
+    #   - redis-server --requirepass "${REDIS_PASS:?REDIS_PASS variable is not set}"
+    # networks:
+    #   - redis
+    # volumes:
+    #   - redis_data:/data
+    # ports:
+    #   - "6379:6379"
+
+
+
+
+
+
+
+networks:
+  # redis:
+  #   name: node/redis
+  mailer:
+  frontend:
+    name: nginx/node
+

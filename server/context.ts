@@ -5,6 +5,7 @@ import { SUBSCRIPTION } from "../@types/types";
 
 export default interface context extends Env {
   Variables: {
-    subscription: SUBSCRIPTION["results"]
+    subscription: SUBSCRIPTION["results"],
+    clientAddress: string | undefined
   },
 }

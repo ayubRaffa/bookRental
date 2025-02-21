@@ -3,7 +3,7 @@ import { createFileRoute, Link, useRouteContext } from '@tanstack/react-router'
 import { baseUrls } from '../../../../utils/constants'
 import { useMemo, useState } from 'react'
 import { USER } from '../../../../@types/types'
-import RefreshRentHistory from '@/components/RefreshRentHistory'
+// import RefreshRentHistory from '@/components/RefreshBtn'
 import { formatDistanceToNow } from 'date-fns'
 import BorrowDialogContainer from '@/ui/BorrowDialogContainer'
 import { GiSecretBook } from 'react-icons/gi'
@@ -17,6 +17,7 @@ import {
   TbTruckDelivery,
   TbTruckReturn,
 } from 'react-icons/tb'
+import { RefreshRentHistory } from '@/components/RefreshBtn'
 export const Route = createFileRoute('/user/rentals')({
   component: C,
 })

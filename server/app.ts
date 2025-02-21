@@ -22,7 +22,9 @@ import { defineI18nMiddleware, useTranslation, TranslationFunction } from '@intl
 import type { Context } from 'hono'
 import fr from './middleware/locales/translations/fr'
 import ar from './middleware/locales/translations/fr'
-
+import { defaultLimiter, userLimiter } from "./middleware/rateLimit"
+import { secureHeaders } from 'hono/secure-headers'
+import { getConnInfo } from "hono/bun"
 // define resource schema, as 'en' is master resource schema
 
 const secret = Bun.env.JWT_SECRET!
@@ -50,38 +52,27 @@ app.use("*", logger())
 
 // define middleware with vue-i18n like options
 const i18nMiddleware = defineI18nMiddleware({
-  // detect locale with `accept-language` header
   locale: localeDetector,
-  // resource messages
-  messages: {
-    ar,
-    fr,
-  },
-  // something options
-  // ...
+  messages: { ar, fr },
 })
 
 
-// install middleware with `app.use`
 app.use('*', i18nMiddleware)
 
-// app.get('/', c => {
-//   // use `useTranslation` in handler
-//   const t = useTranslation(c)
-//   return c.text(t('hello', { name: 'hono' }) + `\n`)
-// })
 
-// app.use(handle(i18n), async (c) => {
-//   await i18n.changeLanguage(c.t(""))
-//   return n()
-// })
 
+app.use(secureHeaders())
+
+app.use((c, next) => {
+  const info = getConnInfo(c)
+  c.set("clientAddress", info.remote.address)
+  return next()
+})
 
 
 app.use(async (c, next) => {
   t = useTranslation(c)
   try {
-    // getCookieLocale()
     await db.connectToGamesDB(
       (c: connectReturnType) => {
         collections = c
@@ -91,13 +82,11 @@ app.use(async (c, next) => {
     return await next()
   } catch (error) {
     if (error instanceof HTTPException) {
-      console.log('error', error)
       return c.text(
         `${error.message}::${error.cause || ""}`
         , error.status
       );
     }
-    // Handle other errors
     return c.text('server error', 500);
   }
 
@@ -105,6 +94,7 @@ app.use(async (c, next) => {
 
 const apiRoutes = app
   // ! visiter
+  .use(defaultLimiter)
   .basePath("/api")
   .route("/books", books)
   .route("/copies", copies)
@@ -114,16 +104,12 @@ const apiRoutes = app
   // ! user
   .basePath("/auth")
   .use(async (c, next) => {
-    // console.log('c.req.header', c.)
     const jwtMiddleware = jwt({
       secret,
-      // cookie: {
-      //   key: "Set-Cookie",
-      // }
-
     })
     return jwtMiddleware(c, next)
   })
+  .use(userLimiter)
   .route("/updateUser", updateUser)
   .route("/waitList", waitList)
   .route("/bookMarks", bookMarks)
@@ -138,7 +124,7 @@ const apiRoutes = app
 
     const subscription = await db.subscription.find({ user_id: _id })
     if (subscription.status === "ACTIVE") {
-      const user = await db.user.getUserInfo({ _id }, ["addresses", "phoneNum"])
+      const user = await db.user.get({ _id }, ["addresses", "phoneNum"])
       if (!user.addresses?.list?.length)
         throw new HTTPException(400, { message: t("user.noAddress", "no address provided"), cause: causes.no_address });
       if (!user.phoneNum)
@@ -147,6 +133,9 @@ const apiRoutes = app
 
       c.set("subscription", subscription)
       return await next();
+    }
+    if (subscription.status === "SUSPENDED") {
+      //todo
     }
 
     // if (subscription.status === "CANCELLED")

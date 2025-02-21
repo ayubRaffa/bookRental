@@ -3,6 +3,8 @@ import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { SUBSCRIPTION } from "../@types/types";
 import { APP_INFO } from "../utils/constants";
+
+
 const PayPalClientId = Bun.env.PAYPAL_CLIENT_ID!
 const PayPalSecret = Bun.env.PAYPAL_SECRET!
 const payPalBaseUrl = "https://api-m.sandbox.paypal.com"
@@ -150,97 +152,38 @@ interface revise {
   ]
 
 }
+interface suspend {
+  //todo
+}
+interface reactivate {
+  //todo
+}
 
 export default {
-  async createSubscription({ payPal_plan_id, email }: { payPal_plan_id: string, email: string }) {
-    access_token ||= await generateAccessToken()
-    console.log("🚀 ~ .post ~ access_token:", access_token)
-    return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
-      {
-        "plan_id": payPal_plan_id,
-        "custom_id": "subscriptionPayment",
-        "shipping_amount": {
-          "currency_code": "USD",
-          "value": "0.00"
-        },
-        "subscriber": {
-          // "name": { "given_name": "John", "surname": "Doe" },
-          "email_address": email,
-        },
-        "application_context": {
-          "brand_name": APP_INFO.name,
-          // "locale": "en-US",
-          "shipping_preference": "NO_SHIPPING",
-          "user_action": "SUBSCRIBE_NOW",
-          "return_url": "#",
-          "cancel_url": "#"
-        }
-      },
-      {
-        headers: {
-          'Authorization': `Bearer ${access_token}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
-          'Prefer': 'return=representation'
-        }
-      })
-      .then(response => {
-        console.log('Subscription created successfully:', response.data);
-        const data = response.data
-        return data
-      })
-  },
-  async subscriptionDetails(subscription_id: string): Promise<subscription> {
-    access_token ||= await generateAccessToken()
-    return await axios.get(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}`,
-      {
-        params: {
-          // fields:
-        },
-        headers: {
-          'Authorization': `Bearer ${access_token}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
-          'Prefer': 'return=representation'
-        }
-      },
-    ).then(res => {
-      const d = res.data
-      console.log("🚀x ~ subscriptionDetails ~ res.data:", res.data)
-      return {
-        custom_id: d.start_time,
-        next_billing_time: d.next_billing_time,
-        id: d.id,
-        status: d.status,
-        plan_id: d.plan_id,
-        start_time: d.start_time,
-        // full_name: d.shipping_address.name.full_nameaccess_token
-      }
-    }).catch((err) => {
-      console.log("🚀 ~ subscriptionDetails ~ err:", err)
-
-      throw new HTTPException(500)
-    })
-
-  },
-  async reviseSubscription(subscription_id: string, new_plan_id: string): Promise<revise> {
-    access_token ||= await generateAccessToken()
-    return await axios
-      .post<revise>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/revise`,
-
+  subscription: {
+    async create({ payPal_plan_id, email }: { payPal_plan_id: string, email: string }) {
+      access_token ||= await generateAccessToken()
+      console.log("🚀 ~ .post ~ access_token:", access_token)
+      return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
         {
-          plan_id: new_plan_id,
+          "plan_id": payPal_plan_id,
+          "custom_id": "subscriptionPayment",
+          "shipping_amount": {
+            "currency_code": "USD",
+            "value": "0.00"
+          },
+          "subscriber": {
+            // "name": { "given_name": "John", "surname": "Doe" },
+            "email_address": email,
+          },
           "application_context": {
-
             "brand_name": APP_INFO.name,
+            // "locale": "en-US",
             "shipping_preference": "NO_SHIPPING",
-            "return_url": "https://example.com/returnUrl",
-            "cancel_url": "https://example.com/cancelUrl"
-
+            "user_action": "SUBSCRIBE_NOW",
+            "return_url": "#",
+            "cancel_url": "#"
           }
-
         },
         {
           headers: {
@@ -250,12 +193,129 @@ export default {
             // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
             'Prefer': 'return=representation'
           }
+        })
+        .then(response => {
+          console.log('Subscription created successfully:', response.data);
+          const data = response.data
+          return data
+        })
+    },
+    async Details(subscription_id: string): Promise<subscription> {
+      access_token ||= await generateAccessToken()
+      return await axios.get(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}`,
+        {
+          params: {
+            // fields:
+          },
+          headers: {
+            'Authorization': `Bearer ${access_token}`,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+            'Prefer': 'return=representation'
+          }
+        },
+      ).then(res => {
+        const d = res.data
+        console.log("🚀x ~ subscriptionDetails ~ res.data:", res.data)
+        return {
+          custom_id: d.start_time,
+          next_billing_time: d.next_billing_time,
+          id: d.id,
+          status: d.status,
+          plan_id: d.plan_id,
+          start_time: d.start_time,
+          // full_name: d.shipping_address.name.full_nameaccess_token
         }
-      ).then(e => e.data)
-      .catch(err => {
-        console.log('err.response', err.response)
-        throw new HTTPException(500, { message: "could not upgrade" })
+      }).catch((err) => {
+        console.log("🚀 ~ subscriptionDetails ~ err:", err)
+
+        throw new HTTPException(500)
       })
 
+    },
+    async revise(subscription_id: string, new_plan_id: string): Promise<revise> {
+      access_token ||= await generateAccessToken()
+      return await axios
+        .post<revise>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/revise`,
+
+          {
+            plan_id: new_plan_id,
+            "application_context": {
+
+              "brand_name": APP_INFO.name,
+              "shipping_preference": "NO_SHIPPING",
+              "return_url": "https://example.com/returnUrl",
+              "cancel_url": "https://example.com/cancelUrl"
+
+            }
+
+          },
+          {
+            headers: {
+              'Authorization': `Bearer ${access_token}`,
+              'Content-Type': 'application/json',
+              "PayPal-Auth-Assertion": "AUTH-ASSERTION",
+              'Accept': 'application/json',
+              // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+              'Prefer': 'return=representation'
+            }
+          }
+        ).then(e => e.data)
+        .catch(err => {
+          console.log('err.response', err.response)
+          throw new HTTPException(500, { message: "could not upgrade" })
+        })
+
+    },
+    async reactivate(subscription_id: string): Promise<reactivate> {  
+      access_token ||= await generateAccessToken()
+      return await axios
+        .post<reactivate>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/activate`,
+
+          {
+            "reason": "Reactivating on customer request"
+          },
+          {
+            headers: {
+              'Authorization': `Bearer ${access_token}`,
+              "PayPal-Auth-Assertion": "AUTH-ASSERTION",
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+              'Prefer': 'return=representation'
+            }
+          }
+        ).then(e => e.data)
+        .catch(err => {
+          console.log('err.response', err.response)
+          throw new HTTPException(500, { message: "could not suspend" })
+        })
+
+    },
+    async pause(subscription_id: string): Promise<suspend> {
+      access_token ||= await generateAccessToken()
+      return await axios
+        .post<suspend>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/suspend`,
+
+          {
+            "reason": "Customer-requested pause"
+          },
+          {
+            headers: {
+              'Authorization': `Bearer ${access_token}`,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              // 'PayPal-Request-Id': 'SUBSCRIPTION-21092019-001',
+              'Prefer': 'return=representation'
+            }
+          }
+        ).then(e => e.data)
+        .catch(err => {
+          console.log('err.response', err.response)
+          throw new HTTPException(500, { message: "could not suspend" })
+        })
+
+    }
   }
 }

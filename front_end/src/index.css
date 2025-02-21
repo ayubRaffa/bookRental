@@ -202,6 +202,9 @@
   em {
     @apply font-mono text-accent;
   }
+  button:disabled {
+    @apply opacity-50;
+  }
 }
 @layer components {
   @media (max-width: 768px) {

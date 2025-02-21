@@ -601,7 +601,7 @@ export default {
         throw new HTTPException(400, { message: t("signUp.emailAlreadyExist", "email Already Exist") })
 
       if (shouldShouldNot === "shouldExist" && !user)
-        throw new HTTPException(400, { message: t("account", "account does not exist"), cause: causes.not_sign_up })
+        throw new HTTPException(400, { message: t("signIn.emailNotCorrect", "account does not exist"), cause: causes.not_sign_up })
 
 
       // if (!result) throw new HTTPException(404, { message: t("user.cantFindAccount", "user not found"), cause: causes.not_sign_up })
@@ -692,7 +692,7 @@ export default {
         .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
         .toArray()
       if (shouldShouldNot === "shouldExist" && !user)
-        throw new HTTPException(400, { message: "account does not exist", cause: causes.not_sign_up })
+        throw new HTTPException(400, { message: t("signIn.emailNotCorrect", "account does not exist"), cause: causes.not_sign_up })
 
       if (shouldShouldNot === "shouldNotExist" && user)
         throw new HTTPException(400, { message: "email Already Exist" })

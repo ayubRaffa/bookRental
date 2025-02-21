@@ -8,9 +8,10 @@ import db from "../mongo/db";
 import { ObjectId } from "mongodb";
 import { addMonths } from "date-fns";
 import { t } from "../app";
+import context from "../context";
 
 
-export const subscriptions = new Hono()
+export const subscriptions = new Hono<context>()
   .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c, next) => {
 
     const { subscription_id } = c.req.valid("param")
@@ -30,7 +31,7 @@ export const subscriptions = new Hono()
 
     const { email, _id } = c.get("jwtPayload")
 
-    const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.createSubscription({ email, payPal_plan_id })
+    const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.subscription.create({ email, payPal_plan_id })
 
     const { upsertedId } = await db.subscription.update({
       payPal_subscription_id,
@@ -57,9 +58,9 @@ export const subscriptions = new Hono()
     const { payPal_plan_id } = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
     if (payPal_plan_id === new_plan_id)
-      throw new HTTPException(400, { message: t("subscription.alreadySubscriberToPlan","you are already subscriber to this plan! choose another subscription plan " )})
+      throw new HTTPException(400, { message: t("subscription.alreadySubscriberToPlan", "you are already subscriber to this plan! choose another subscription plan ") })
 
-    const reviseSubscription = await payPal.reviseSubscription(subscription_id, new_plan_id)
+    const reviseSubscription = await payPal.subscription.revise(subscription_id, new_plan_id)
     console.log("🚀 ~ .post ~ reviseSubscription:", reviseSubscription)
 
 
@@ -67,47 +68,46 @@ export const subscriptions = new Hono()
     // await next()
   })
 
-  .post("/payPalHooks", async (c) => {
-
-    const payload = await c.req.text();
-
-    const { resource, event_type } = JSON.parse(payload);
-
-    console.log('Received PayPal webhook event:', { resource, event_type });
+  .post("/reactivate", async (c) => {
 
 
+    const subscription = c.get("subscription")
 
-    switch (event_type) {
-      // case 'BILLING.SUBSCRIPTION.CANCELLED':
-      //   await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
-      //     status: "CANCELLED",
-      //     create_time: resource.create_time,
-      //     payPal_subscription_id: resource.billing_agreement_id,
-      //     cancel_time: new Date().toISOString(),
-      //     start_time: resource.start_time,
-      //     next_billing_time: null,
-      //   })
-      //   break;
+    await payPal.subscription.reactivate(subscription.payPal_subscription_id)
 
-      case 'PAYMENT.SALE.COMPLETED':
+    await db.subscription.update({ payPal_subscription_id: subscription.payPal_subscription_id }).data({
+      status: "ACTIVE",
+      activation_date: new Date().toISOString()
+    })
 
-        const { next_billing_time, start_time, id, status, custom_id } = await payPal.subscriptionDetails(resource.billing_agreement_id)
-        if (custom_id === "subscriptionPayment")
-          await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
-            status,
-            // monthly_period: new Date().toLocaleString('default', { month: "long", year: "numeric" }),
-            expiration_date: addMonths(new Date(), 1).toISOString(),
-            next_billing_time,
-          });
-        else console.error('custom_id error', custom_id)
-        break;
-      default:
-        console.log(`Unhandled event type: ${event_type}`);
-        break;
-    }
+    return c.json({
+      ...subscription,
+      status: "ACTIVE",
+      activation_date: new Date().toISOString()
+    })
 
-    // Return a response to acknowledge receipt of the webhook
-    return c.json({ status: 'success' });
+  })
+
+  .patch("/pause", async (c) => {
+
+
+    const subscription = c.get("subscription")
+
+    await payPal.subscription.pause(subscription.payPal_subscription_id)
+
+
+    await db.subscription.update({ payPal_subscription_id: subscription.payPal_subscription_id }).data({
+      status: "SUSPENDED",
+      suspension_date: new Date().toISOString()
+
+    })
+
+    return c.json({
+      ...subscription,
+      status: "SUSPENDED",
+      suspension_date: new Date().toISOString()
+    })
+
   })
 
 

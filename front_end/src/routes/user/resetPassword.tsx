@@ -265,13 +265,7 @@ function C() {
 
       {
         UserResetPassMutation.isError ? (
-          <div className={"flex flex-col py-2 my-6"}>
-            <small>
-              error :
-            </small>
-            <ErrorC error={UserResetPassMutation.error} />
-          </div>
-
+            <ErrorC error={UserResetPassMutation.error} reset={UserResetPassMutation.reset} />
         ) : <></>
       }
 

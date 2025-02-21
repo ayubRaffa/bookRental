@@ -2,12 +2,13 @@ import { MongoClient, type Db } from 'mongodb'
 // import { bookCopiesSchema, bookSchema, ContributorSchema, seriesSchema } from '../../schema/book'
 import { z } from 'zod'
 import { BOOK, CONTRIBUTOR, COPIES, SERIES, SUBSCRIPTION, USER } from '../../@types/types'
+import { env } from 'bun'
 
 // import { userStoredDataSchema } from '../../schema/user'
 
+const MONGO_DB_URI = env.MONGO_DB_URI
 
-
-const mongo = async () => await MongoClient.connect('mongodb+srv://raffa4991:WgZMIy5U4Q6qwG3m@bookrenting.ip70j.mongodb.net/?retryWrites=true&w=majority&appName=bookRenting')
+const mongo = async () => await MongoClient.connect(`${MONGO_DB_URI}/?retryWrites=true&w=majority&appName=bookRenting`)
 
 const bookRentalDb = "bookRentalDb"
 export const mongoDbClient = async () => (await mongo()).db(bookRentalDb)

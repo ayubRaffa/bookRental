@@ -220,13 +220,7 @@ const SignIn = () => {
 
       </form>
       {UserSigninMutation.isError ? (
-        <div className={"flex flex-col py-2 my-6"}>
-          <small>
-            error :
-          </small>
-          <ErrorC error={UserSigninMutation.error} />
-        </div>
-
+        <ErrorC error={UserSigninMutation.error} reset={UserSigninMutation.reset} />
       ) : <></>}
     </Section>
   )

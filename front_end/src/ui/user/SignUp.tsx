@@ -263,13 +263,7 @@ const SignUp = () => {
       </form>
 
       {saveUserMutation.isError ? (
-        <div className={"flex flex-col py-2 my-6"}>
-          <small>
-            error :
-          </small>
-          <ErrorC error={saveUserMutation.error} />
-        </div>
-
+        <ErrorC error={saveUserMutation.error} reset={saveUserMutation.reset} />
       ) : <></>}
 
     </Section>

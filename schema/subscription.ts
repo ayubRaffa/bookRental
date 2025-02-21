@@ -10,7 +10,9 @@ export const subscriptionsStoredData = z.object({
   start_date: z.string(),
   expiration_date: z.string(),
   next_billing_time: z.string().nullable(),
-  cancel_time: z.string().optional()
+  cancel_time: z.string().optional(),
+  suspension_date: z.string().optional(),
+  activation_date:z.string().optional()
 })
 
 

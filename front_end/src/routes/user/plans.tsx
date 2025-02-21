@@ -1,3 +1,4 @@
+import { RefreshSubscription } from '@/components/RefreshBtn'
 import { Section } from '@/components/Section'
 import Plans from '@/ui/Plans'
 import { Features } from '@/ui/ServiceFeatures'
@@ -42,6 +43,7 @@ function C() {
   //   },
   // })
 
+  // const [, setReRender] = useState(false)
 
   return (
     <Section noWrap title={'subscription plan'} noBorder icon={<FiUnlock />}>
@@ -52,11 +54,11 @@ function C() {
         </p>
         <Features />
         <Plans />
-        {/* <Outlet /> */}
         <div className="pt-12 px-6">
           <Faq />
         </div>
       </div>
+
     </Section>
   )
 }

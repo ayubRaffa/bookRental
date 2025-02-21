@@ -49,7 +49,7 @@ function C() {
       return search.userState
     },
   })
-  console.log("🚀 ~ C ~ user:", user)
+  // console.log("🚀 ~ C ~ user:", user)
   const { __tempKey } = useLocation().state
   const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
   const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id, token: user.info!.token! }))
@@ -90,7 +90,7 @@ function C() {
             </div>
             <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
               {/* //todo plan_id*/}
-              <Link
+              {/* <Link
                 to={"/user/plans/$plan_id"}
                 params={{ plan_id: user.info?.subscription.plan_id }}
                 className={"flex gap-2 items-center underline"}>
@@ -98,7 +98,7 @@ function C() {
                   explore benefits
                 </span>
                 <SiBookstack className={"text-accent"} />
-              </Link>
+              </Link> */}
               {__tempKey ? (
                 <Link
                   to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>

@@ -71,7 +71,7 @@ function Component() {
                     bookAvailable={data.books.find(c => c.details.legacyId === e.legacyId)?.isCopyAvailable as boolean} />
                 ) : (
                   /* //todo request book */
-                  <button>
+                  <button disabled >
                     <b className={"underline  rounded-md text-accent px-2 py-0.5"}>
                       request this book!
                     </b>

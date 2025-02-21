@@ -1,5 +1,6 @@
 import { BookRents } from "@/components/dialogs/RentingDialog"
-import RefreshRentHistory from "@/components/RefreshRentHistory"
+import { RefreshRentHistory } from "@/components/RefreshBtn"
+// import RefreshRentHistory from "@/components/RefreshBtn"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { BsBookmarks } from "react-icons/bs"

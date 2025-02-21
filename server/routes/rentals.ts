@@ -6,7 +6,7 @@ import Context from "../context";
 import { causes, plans } from "../../utils/constants";
 import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
-import { RENTALS } from "../../@types/types";
+// import { RENTALS } from "../../@types/types";
 import db from "../mongo/db";
 import { t } from "../app";
 

@@ -1,0 +1,16 @@
+{
+  "name": "hooks",
+  "scripts": {
+    "dev": "bun run --hot src/app.ts"
+  },
+  "dependencies": {
+    "buffer-crc32": "^1.0.0",
+    "crypto": "^1.0.1",
+    "date-fns": "^4.1.0",
+    "hono": "^4.7.1",
+    "mongodb": "^6.13.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
