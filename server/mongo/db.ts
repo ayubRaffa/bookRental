@@ -703,6 +703,11 @@ export default {
       if (!insertedId) throw new HTTPException(500)
       return insertedId
     },
+    delete: async (_id: string) => {
+      const { deletedCount } = await c.Users.deleteOne({ _id: new ObjectId(_id) })
+      if (!deletedCount) throw new HTTPException(500)
+      return true
+    },
     update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
       let filter: any = _id
         ? { _id: new ObjectId(_id) }
@@ -801,6 +806,11 @@ export default {
       if (!results?.length) throw new HTTPException(404, { message: t("user.noSubscriptionFound", "no subscription were found"), cause: causes.not_subscriber })
       return results[0]
     },
+    add: async (newSubscription: Partial<SUBSCRIPTION["storedData"]>) => {
+      const { insertedId } = await c.subscriptions.insertOne(newSubscription as SUBSCRIPTION["storedData"])
+      if (!insertedId) throw new HTTPException(500)
+      return insertedId.toString()
+    },
     update: ({ _id, payPal_subscription_id, user_id }: { user_id?: string, _id?: string, payPal_subscription_id?: string }) => {
       let filter = _id
         ? { _id: new ObjectId(_id) }
@@ -812,7 +822,7 @@ export default {
         const { acknowledged, modifiedCount, matchedCount, upsertedId } = await c.subscriptions.updateOne(
           filter,
           update,
-          { upsert: true }
+          // { upsert: true }
         )
         if (!acknowledged) throw new HTTPException(500, { message: t("user.operationNotAcknowledged", "operation not acknowledged") })
         if (!matchedCount) throw new HTTPException(404, { message: t("noData", "there is no data available") })

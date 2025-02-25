@@ -37,9 +37,7 @@ export function BorrowDialog({ setActive, book_id, className }:
             <div className="">
               logo
             </div>
-            <div className={'flex justify-end'}>
-              <RefreshRentHistory reRender={reRender} />
-            </div>
+            <RefreshRentHistory reRender={reRender} />
           </div>
           <div className="border-b-2 lg:hidden" />
           {/* //todo */}

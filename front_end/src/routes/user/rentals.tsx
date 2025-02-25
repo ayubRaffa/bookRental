@@ -105,9 +105,7 @@ function RentsHistory() {
 
   return (
     <>
-      <div className={'flex justify-end'}>
-        <RefreshRentHistory reRender={reRender} autoRefresh />
-      </div>
+      <RefreshRentHistory reRender={reRender} autoRefresh />
       {!Object.values(history).find((e) => !!e) ? (
         <div
           className={

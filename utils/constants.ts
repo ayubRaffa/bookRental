@@ -242,9 +242,9 @@ export const baseUrls = {
 } as const
 
 
-export const verificationCode = {
+export const verification_code = {
   _length: 6, // 6 digits
-  _age: 1000 * 60 * 60 * 24 // 1 day
+  _age: 60 * 60 * 24 // 1 day
 
 } as const
 

@@ -3,6 +3,7 @@ import { HTTPException } from 'hono/http-exception'
 import { ObjectId } from "mongodb";
 import { SUBSCRIPTION } from "../@types/types";
 import { APP_INFO } from "../utils/constants";
+import db from "../server/mongo/db";
 
 
 const PayPalClientId = Bun.env.PAYPAL_CLIENT_ID!
@@ -162,6 +163,7 @@ interface reactivate {
 export default {
   subscription: {
     async create({ payPal_plan_id, email }: { payPal_plan_id: string, email: string }) {
+      console.log("🚀 ~ create ~ payPal_plan_id:", payPal_plan_id)
       access_token ||= await generateAccessToken()
       console.log("🚀 ~ .post ~ access_token:", access_token)
       return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
@@ -181,8 +183,8 @@ export default {
             // "locale": "en-US",
             "shipping_preference": "NO_SHIPPING",
             "user_action": "SUBSCRIBE_NOW",
-            "return_url": "#",
-            "cancel_url": "#"
+            "return_url": "http://localhost:5173/",
+            "cancel_url": "http://localhost:5173/"
           }
         },
         {
@@ -198,6 +200,9 @@ export default {
           console.log('Subscription created successfully:', response.data);
           const data = response.data
           return data
+        }).catch(er => {
+          console.log('er.response', er.response)
+          throw new HTTPException(500)
         })
     },
     async Details(subscription_id: string): Promise<subscription> {
@@ -217,7 +222,8 @@ export default {
         },
       ).then(res => {
         const d = res.data
-        console.log("🚀x ~ subscriptionDetails ~ res.data:", res.data)
+        // await db.logs.store({ res: res.data })
+
         return {
           custom_id: d.start_time,
           next_billing_time: d.next_billing_time,
@@ -268,7 +274,7 @@ export default {
         })
 
     },
-    async reactivate(subscription_id: string): Promise<reactivate> {  
+    async reactivate(subscription_id: string): Promise<reactivate> {
       access_token ||= await generateAccessToken()
       return await axios
         .post<reactivate>(`${payPalBaseUrl}/v1/billing/subscriptions/${subscription_id}/activate`,

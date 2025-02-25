@@ -6,7 +6,11 @@ import { rentalsHistoryClient } from "./rentals";
 import { waitListClientSchema } from "./dataStored";
 
 export const password = z.string().regex(InputRegex("password"), {
-  message: "password"
+  message: "user:weakPassWord"
+})
+
+export const email = z.string().email({
+  message: "user:emailNotValid"
 })
 const memberShipStatus = z.enum(["active", "inactive", "suspended", "pending"])
 const trust_Level = z.enum(["pathfinder", "voyager", "pioneer"]).default("pathfinder")
@@ -15,7 +19,7 @@ const readerStatus = z.enum(["read", "reading", "waiting"])
 
 export const userStoredDataSchema = z.object({
   _id: z.any(),
-  email: z.string().email(),
+  email,
   nickname: z.string().optional(),
   hashedPassword: password,
   userLang: z.string().optional(),
@@ -91,9 +95,7 @@ export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
 })
 
 export const userMutationSchema = z.object({
-  email: z.string().email({
-    message: "email"
-  }),
+  email,
   password,
   userLang: z.string()
   // confirmPassword: password,
@@ -107,14 +109,10 @@ export const verifyUserMutationSchema = z.object({
   })
 })
 export const UserResendEmailMutationSchema = z.object({
-  email: z.string().email({
-    message: "email"
-  }),
+  email,
 })
 export const UserSigninMutationSchema = z.object({
-  email: z.string().email({
-    message: "email"
-  }),
+  email,
   password
 })
 

@@ -18,26 +18,18 @@ import { causes } from "../utils/constants"
 import copies from "./routes/copies"
 import waitList from "./routes/userController/waitList"
 import bookMarks from "./routes/userController/bookMarks"
-import { defineI18nMiddleware, useTranslation, TranslationFunction } from '@intlify/hono'
-import type { Context } from 'hono'
+import { useTranslation, TranslationFunction } from '@intlify/hono'
 import fr from './middleware/locales/translations/fr'
-import ar from './middleware/locales/translations/fr'
 import { defaultLimiter, userLimiter } from "./middleware/rateLimit"
 import { secureHeaders } from 'hono/secure-headers'
 import { getConnInfo } from "hono/bun"
+import i18nMiddleware from "./middleware/i18n"
+import Mail from "../api/NodeMailer"
+import { subscriber } from "./middleware/subscriber"
+import { authUser } from "./middleware/authUser"
 // define resource schema, as 'en' is master resource schema
 
 const secret = Bun.env.JWT_SECRET!
-
-
-const localeDetector = (ctx: Context): string => {
-  try {
-    return ctx.req.header("cookie")!.split("i18next=")[1]
-  } catch (err) {
-    console.log("🚀 ~ localeDetector ~ err:", err)
-    return "en"
-  }
-}
 
 
 export let collections: connectReturnType;
@@ -47,14 +39,6 @@ export let t: TranslationFunction<typeof fr>
 const app = new Hono<context>()
 
 app.use("*", logger())
-
-
-
-// define middleware with vue-i18n like options
-const i18nMiddleware = defineI18nMiddleware({
-  locale: localeDetector,
-  messages: { ar, fr },
-})
 
 
 app.use('*', i18nMiddleware)
@@ -71,8 +55,9 @@ app.use((c, next) => {
 
 
 app.use(async (c, next) => {
-  t = useTranslation(c)
   try {
+
+    t = useTranslation(c)
     await db.connectToGamesDB(
       (c: connectReturnType) => {
         collections = c
@@ -103,12 +88,7 @@ const apiRoutes = app
   .route("/user", user)
   // ! user
   .basePath("/auth")
-  .use(async (c, next) => {
-    const jwtMiddleware = jwt({
-      secret,
-    })
-    return jwtMiddleware(c, next)
-  })
+  .use(authUser)
   .use(userLimiter)
   .route("/updateUser", updateUser)
   .route("/waitList", waitList)
@@ -117,43 +97,20 @@ const apiRoutes = app
   .route("/borrowInfo", borrowInfo)
   // ! subscriber
   .basePath("/subscriber")
-  .use(async (c, next) => {
-    // console.count("first")
-    // check if user subscription active
-    const { _id } = c.get("jwtPayload")
-
-    const subscription = await db.subscription.find({ user_id: _id })
-    if (subscription.status === "ACTIVE") {
-      const user = await db.user.get({ _id }, ["addresses", "phoneNum"])
-      if (!user.addresses?.list?.length)
-        throw new HTTPException(400, { message: t("user.noAddress", "no address provided"), cause: causes.no_address });
-      if (!user.phoneNum)
-        throw new HTTPException(400, { message: t("user.noPhoneNumber", "no phone number provided"), cause: causes.no_phone_number });
-
-
-      c.set("subscription", subscription)
-      return await next();
-    }
-    if (subscription.status === "SUSPENDED") {
-      //todo
-    }
-
-    // if (subscription.status === "CANCELLED")
-    // throw new HTTPException(403, { message: "subscription CANCELLED" });
-
-    throw new HTTPException(403, { message: t("noActiveSubscription", "no active subscription"), cause: causes.subscription_inactive });
-
-  })
+  .use(subscriber)
   .route("/rentals", rentals)
 
 
 app.onError((error, c) => {
-  console.log("🚀 ~ app.onError ~ error:", error)
+  Mail.SendMeUpdates.errorReport(`${JSON.stringify(error)},  req: ${JSON.stringify(c.req)}`)
+
   if (error instanceof HTTPException) {
     // throw new HTTPException(error.status, { message: `${error.message}::${error.cause || ""}` })
     return c.text(`${error.message}::${error.cause || ""}`, error.status)
   }
-  throw new HTTPException(500, { message: t("something_went_wrong") })
+  // throw new HTTPException(500, { message: t("something_went_wrong") })
+  return c.text(t("an_error_occurred"), 500);
+
 
 })
 

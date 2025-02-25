@@ -3,7 +3,7 @@ import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiCheck, BiShow, BiUser } from "react-icons/bi"
 import { FaTimes } from "react-icons/fa"
 import { GiArchiveRegister } from "react-icons/gi"
-import { userMutationSchema } from "../../../../schema/user"
+import { email, password, userMutationSchema } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
 import { Link, useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
@@ -19,11 +19,17 @@ import { useMutation } from "@tanstack/react-query"
 import { APP_INFO } from "../../../../utils/constants"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 import { DefaultDialog } from "@/components/dialogs/DefaultDialog"
+import { t } from "i18next"
+
+
+
 
 const SignUp = () => {
   // const navigate = useNavigate()
   // const router = useRouter()
-  const { i18n: { language } } = useTranslation()
+  const { i18n: { language } } = useTranslation(["user"])
+
+
 
   const dispatch = useRouteContext({
     from: '__root__',
@@ -88,8 +94,8 @@ const SignUp = () => {
           <form.Field
             name="email"
             validators={{
-              onBlur: userMutationSchema.shape.email,
-              onChange: userMutationSchema.shape.email,
+              onBlur: email,
+              onChange: email,
             }}
             children={(field) => {
               return (
@@ -112,7 +118,10 @@ const SignUp = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='bg-transparent w-full text-start '
                     />
-                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
+                    <em className={"err"}>
+                      {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "email not valid")}
+                    </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
@@ -129,8 +138,8 @@ const SignUp = () => {
           <form.Field
             name="password"
             validators={{
-              onBlur: userMutationSchema.shape.password,
-              onChange: userMutationSchema.shape.password
+              onBlur: password,
+              onChange: password
             }}
             children={(field) => {
               return (
@@ -152,14 +161,17 @@ const SignUp = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className=' bg-transparent w-full text-start '
                     />
-                    <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
+                    <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={() => {
                       setShowPassword((e) => !e)
                     }}>
                       {ShowPassword
                         ? <BiShow />
                         : <BsEyeSlash />}
                     </button>
-                    <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
+                    <em className={"err"}>
+                      {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "password not strong enough")}
+                    </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
@@ -180,12 +192,12 @@ const SignUp = () => {
               onChangeListenTo: ["password"],
               onChange: ({ value, fieldApi }) => {
                 if (value !== fieldApi.form.getFieldValue("password"))
-                  return 'passwords d not match'
+                  return t("user:passWordNoMatch", 'passwords do not match')
                 return undefined
               },
               onBlur: ({ value, fieldApi }) => {
                 if (value !== fieldApi.form.getFieldValue("password"))
-                  return 'passwords d not match'
+                  return t("user:passWordNoMatch", 'passwords do not match')
                 return undefined
               }
             }}

@@ -39,7 +39,7 @@ export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
 })
 
 function C() {
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
   const { operation } = useSearch({
     from: "/user/_user/billing/success/$sub_id",
   })
@@ -50,14 +50,14 @@ function C() {
     },
   })
   // console.log("🚀 ~ C ~ user:", user)
-  const { __tempKey } = useLocation().state
+  // const { __tempKey } = useLocation().state //todo
   const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
   const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id, token: user.info!.token! }))
 
   useEffect(() => {
     if (data)
       dispatch!(old => newUserData(old).info("subscription", data))
-  }, [__tempKey, data, dispatch, navigate, sub_id])
+  }, [data, dispatch])
 
 
   return (
@@ -99,7 +99,7 @@ function C() {
                 </span>
                 <SiBookstack className={"text-accent"} />
               </Link> */}
-              {__tempKey ? (
+              {/* {__tempKey ? (
                 <Link
                   to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>
                   <span>
@@ -107,7 +107,7 @@ function C() {
                   </span>
                   <GrPowerReset />
                 </Link>
-              ) : <></>}
+              ) : <></>} */}
             </div>
           </div>
         )

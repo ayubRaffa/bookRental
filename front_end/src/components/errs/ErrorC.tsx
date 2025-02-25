@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 import { useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query'
-import { Link, useLocation, useMatch, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
+import { Link, useLocation, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
 import { newUserData } from '../../lib/user'
@@ -11,9 +11,8 @@ import { causes, minPlanFee } from '../../../../utils/constants';
 import { IoPower } from 'react-icons/io5';
 import { TiUserAddOutline } from "react-icons/ti";
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
-import { FiAlertOctagon, FiAlertTriangle } from 'react-icons/fi';
+import { FiAlertTriangle } from 'react-icons/fi';
 import { GiUpgrade } from 'react-icons/gi';
-import { Address } from '../address/Adresse';
 import { AddUserAdresses } from '../userAddress';
 import { AddUserInfo } from '../AddUserInfo';
 export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
@@ -79,7 +78,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
   const location = useLocation()
   const navigate = useNavigate()
 
-  const Err = <div className={"flex gap-2 items-stretch py-6"}>
+  const Err = <div className={"flex gap-2 items-stretch py-6 justify-center"}>
     <em className={"err"}>
       {error?.status}
     </em>

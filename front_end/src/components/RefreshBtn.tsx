@@ -12,43 +12,28 @@ export const RefreshRentHistory = ({ autoRefresh, reRender }: { reRender: React.
       return search.userState
     },
   })
-  // const router = useRouter()
   const rentsHistory = useQuery(UserRentingHistoryOptions(user.info, autoRefresh))
-  // const rentStats = useQuery(UserRentingStatsOptions(user.info, autoRefresh))
-  // console.log("🚀 ~ RefreshRentHistory ~ rentStats:", rentStats.data)
-  // console.log("🚀 ~ RefreshRentHistory ~ data:", data)
-
-  // const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
 
 
   useEffect(() => {
     if (rentsHistory.data)
       dispatch!((oldData) => newUserData(oldData).overRideHistory(rentsHistory.data))
-    // if (rentStats.data) {
-    //   dispatch!((oldData) => newUserData(oldData).RentsStats({
-    //     concurrentRentes:  activePlan ? activePlan.max_concurrent_books - rentStats.data.concurrentRentes : 0,
-    //     rentsInPeriod:  activePlan ? activePlan.max_books_per_month - rentStats.data.rentsInPeriod : 0
-    //   }))
-    // }
-    // router.invalidate()
     reRender(e => !e)
-
-    // console.log("🚀 ~ useEffect ~ rentsHistory.data:", rentsHistory.data)
-
   }, [rentsHistory.data, dispatch, reRender])
 
   return (
-    <button onClick={() => {
-      rentsHistory.refetch()
-      // rentStats.refetch()
-    }}
-      disabled={rentsHistory.isFetching /* || rentStats.isFetching */}
-      className={"flex gap-2 items-center underline underline-offset-2"}>
-      <IoMdRefresh className={`${rentsHistory.isFetching /* || rentStats.isFetching */ ? "animate-spin" : ""} size-5`} />
-      <small>
-        refresh
-      </small>
-    </button>
+    <div className={'flex justify-end'}>
+      <button onClick={() => {
+        rentsHistory.refetch()
+      }}
+        disabled={rentsHistory.isFetching /* || rentStats.isFetching */}
+        className={"flex gap-2 items-center underline underline-offset-2"}>
+        <IoMdRefresh className={`${rentsHistory.isFetching /* || rentStats.isFetching */ ? "animate-spin" : ""} size-5`} />
+        <small>
+          refresh
+        </small>
+      </button>
+    </div>
   )
 }
 
@@ -63,19 +48,20 @@ export function RefreshSubscription({ setReRender }: { setReRender: React.Dispat
   useEffect(() => {
     dispatch!(old => newUserData(old).info("subscription", subscription.data))
     setReRender(e => !e)
+  }, [dispatch, setReRender, subscription.data])
 
-  }, [dispatch, subscription.data])
   return (
-    <button onClick={() => {
-      subscription.refetch()
-      // rentStats.refetch()
-    }}
-      disabled={subscription.isFetching /* || rentStats.isFetching */}
-      className={"flex gap-2 items-center underline underline-offset-2"}>
-      <IoMdRefresh className={`${subscription.isFetching /* || rentStats.isFetching */ ? "animate-spin" : ""} size-5`} />
-      <small>
-        refresh
-      </small>
-    </button>
+    <div className={'flex justify-end'}>
+      <button onClick={() => {
+        subscription.refetch()
+      }}
+        disabled={subscription.isFetching /* || rentStats.isFetching */}
+        className={"flex gap-2 items-center underline underline-offset-2"}>
+        <IoMdRefresh className={`${subscription.isFetching /* || rentStats.isFetching */ ? "animate-spin" : ""} size-5`} />
+        <small>
+          refresh
+        </small>
+      </button>
+    </div>
   )
 }

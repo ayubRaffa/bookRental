@@ -12,7 +12,7 @@ import context from "../context";
 
 
 export const subscriptions = new Hono<context>()
-  .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c, next) => {
+  .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c) => {
 
     const { subscription_id } = c.req.valid("param")
 
@@ -26,16 +26,15 @@ export const subscriptions = new Hono<context>()
     // await next()
   })
 
-  .put("/create", zValidator("json", z.object({ payPal_plan_id: z.string() })), async (c, next) => {
+  .put("/create", zValidator("json", z.object({ payPal_plan_id: z.string() })), async (c) => {
     const { payPal_plan_id } = c.req.valid("json")
 
     const { email, _id } = c.get("jwtPayload")
 
     const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.subscription.create({ email, payPal_plan_id })
 
-    const { upsertedId } = await db.subscription.update({
-      payPal_subscription_id,
-    }).data({
+    console.log("🚀 ~ .put ~ payPal_subscription_id:", payPal_subscription_id)
+    const upsertedId = await db.subscription.add({
       create_time,
       user_id: new ObjectId(_id as string),
       payPal_subscription_id,
@@ -43,14 +42,14 @@ export const subscriptions = new Hono<context>()
       start_date: start_time,
       status,
     })
-    // await db.user.update(_id).set({ subscription_id: upsertedId })
 
 
-    return c.json({ id: payPal_subscription_id }, 201)
+
+    return c.json({ payPal_subscription_id })
     // await next()
   })
 
-  .post("/revise", zValidator("json", z.object({ subscription_id: z.string(), new_plan_id: z.string() })), async (c, next) => {
+  .post("/revise", zValidator("json", z.object({ subscription_id: z.string(), new_plan_id: z.string() })), async (c) => {
     const { subscription_id, new_plan_id } = c.req.valid("json")
 
     // const { _id, email } = c.get("jwtPayload")

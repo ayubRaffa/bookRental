@@ -1,23 +1,20 @@
 import { ReadNow } from '@/components/CTA'
-import { BookDetailsOptions, SimilarBookOptions } from '@/lib/Queries/booksQueries'
+import { BookDetailsOptions } from '@/lib/Queries/booksQueries'
 import { Awards } from '@/ui/Awards'
 import { Stars } from '@/ui/BookStars'
 import { ErrorC } from '@/components/errs/ErrorC'
-import { useMutation, useQueries, useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, Link, Outlet, useMatchRoute, useRouteContext, useRouter, useRouterState } from '@tanstack/react-router'
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute, Link, Outlet, useRouteContext, useRouterState } from '@tanstack/react-router'
 import { FaShareAlt } from 'react-icons/fa'
-import { IoBookmark, IoBookmarkOutline } from 'react-icons/io5'
-import { LuCheckCircle } from 'react-icons/lu'
+import { IoBookmark } from 'react-icons/io5'
 import { TbBooks } from 'react-icons/tb'
 import { baseUrls } from '../../../../utils/constants'
-import { useQuery } from '@tanstack/react-query'
 import { SimilarBooks } from '@/ui/SimilarBooks'
-import { FacebookShareButton, WhatsappShareButton } from 'react-share'
+import { WhatsappShareButton } from 'react-share'
 import { newUserData } from '@/lib/user'
 import { removeBookFn, saveBookFn } from '@/lib/userQueries/userMutateOptions'
 import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
-import Dialog from '@/components/dialogs/Dialog'
-import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
@@ -27,12 +24,9 @@ export const Route = createFileRoute('/book/_book/$book_id')({
 })
 
 function C() {
+  const { i18n: { language } } = useTranslation()
   const book_id = Route.useParams().book_id
-  // const user = useRouteContext({
-  //   from: "__root__", select(search) {
-  //     return search.userState[0]
-  //   },
-  // })
+
   const {
     data: { book, contributors },
   } = useSuspenseQuery(BookDetailsOptions(book_id))
@@ -46,16 +40,7 @@ function C() {
   return (
     <>
       <div className="relative  flex flex-col lg:flex- row flex-wrap lg:items-start items-center gap-x-4 mb-20 pt-6">
-        {/* <div className="absolute blur-[200px]  -z-10 inset-0  bg-accent rounded-full translate-y-1/2 translate-x-1/2"></div> */}
-        {/* <div className="absolute blur-[100px]  -z-10 inset-0 bg-for rounded-full -translate-y-1/2 -translate-x-1/2"></div> */}
-        {/* <div className="border-2 border-background rounded-2xl overflow-hidden">
-          <img
-            src={baseUrls.imageUrl + data.details.imageUrl}
-            alt=""
-            className="w-full max-h-72 shadow-lg"
-          />
-
-        </div> */}
+        
         <div className={"basis-1/2 grow flex flex-col lg:flex-row self-center"}>
           <div>
             <div className="flex gap-1 items-center justify-center">
@@ -106,7 +91,7 @@ function C() {
               <div className="flex gap-2 items-center">
                 <Stars r={book.details.work.statsRating.averageRating} />
                 <small>
-                  {Intl.NumberFormat('en', {
+                  {Intl.NumberFormat(language, {
                     maximumSignificantDigits: 3,
                   }).format(book.details.work.statsRating.ratingsCount)}{' '}
                   ratings
@@ -118,7 +103,7 @@ function C() {
                 )}</div> */}
                 -
                 <small>
-                  {Intl.NumberFormat('en', {
+                  {Intl.NumberFormat(language, {
                     maximumSignificantDigits: 3,
                   }).format(book.details.reviewsCount)}{' '}
                   reviews

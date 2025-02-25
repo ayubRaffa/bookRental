@@ -8,8 +8,8 @@ import { Section } from "@/components/Section"
 import { TfiEmail } from "react-icons/tfi"
 import { FaThumbsUp } from "react-icons/fa"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { differenceInSeconds } from "date-fns"
-import { addTime } from "../../../../utils/utils"
+import { addSeconds, differenceInSeconds } from "date-fns"
+// import { addTime } from "../../../../utils/utils"
 import { RememberMe } from "./SignIn"
 import { ErrorC } from "@/components/errs/ErrorC"
 import { newUserData } from "@/lib/user"
@@ -208,8 +208,8 @@ function ResendEmail() {
   useEffect(() => {
     const intervalId = setInterval(() => {
       if (CanResend || DiffInSecond > 30) return clearInterval(intervalId)
-      console.count("first")
-      setSentAt((prevCount) => new Date(addTime(1000, prevCount)));
+      // console.count("first")
+      setSentAt((prevCount) => new Date(addSeconds(prevCount, 1)));
     }, 1000);
     return () => clearInterval(intervalId);
   }, [CanResend]);

@@ -28,7 +28,7 @@ export function InputRegex(f?: 'email' | 'password' | 'text' | 'mongodb_Id') {
       regex = /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/
       break;
     case 'password':
-      regex = /^(?=.*[A-Z].*[A-Z])(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z]).{8,64}$/ // (?=.*[!@#$&+=,:*_-])
+      regex = /^(?=.*[0-9].*[0-9])(?=.*[a-zA-Z].*[a-zA-Z]).{8,64}$/ // (?=.*[!@#$&+=,:*_-])(?=.*[A-Z].*[A-Z])
       break;
     case 'text':
       regex = /^[A-Za-z0-9\p{L}À-ú\s:\-~@='+-_,()&\u0621-\u064A]{2,400}$/u
@@ -98,15 +98,17 @@ export function generateRandomDigits(numberOFDigits: number) {
   return g.toString()
 }
 
-export function addTime(milliseconds: number, newDate = new Date()): Date {
-  // Create a new Date object to avoid mutating the original one
-  // const newDate = new Date();
+// export function addTime(milliseconds: number, newDate = new Date()): Date {
+//   // Create a new Date object to avoid mutating the original one
+//   // const newDate = new Date();
 
-  // Add 30 minutes (30 * 60 * 1000 milliseconds)
-  newDate.setTime(newDate.getTime() + milliseconds);
+//   // Add 30 minutes (30 * 60 * 1000 milliseconds)
+//   newDate.setTime(newDate.getTime() + milliseconds);
 
-  return newDate;
-}
+//   return newDate;
+// }
+
+
 
 
 

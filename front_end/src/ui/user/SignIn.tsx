@@ -2,7 +2,7 @@ import { UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
 import { useForm } from "@tanstack/react-form";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
-import { UserSigninMutationSchema } from "../../../../schema/user";
+import { email, password, UserSigninMutationSchema } from "../../../../schema/user";
 import { MdPassword } from "react-icons/md";
 import { FaTimes } from "react-icons/fa";
 import { BiCheck, BiShow } from "react-icons/bi";
@@ -19,13 +19,15 @@ import { newUserData } from "@/lib/user";
 import { useMutation } from "@tanstack/react-query";
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
 
+
+
 const SignIn = () => {
-  const { i18n: { language } } = useTranslation()
+  const { i18n: { language }, t } = useTranslation(["user"])
 
   const StayInState = useState(true)
 
 
-  const [user, dispatch] = useRouteContext({
+  const [, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState
     },
@@ -36,7 +38,7 @@ const SignIn = () => {
       dispatch!(old => newUserData(old).login(userInfo, StayInState[0]))
     },
     onError(error, variables) {
-      console.log("🚀 ~ onError ~ error:", error)
+      // console.log("🚀 ~ onError ~ error:", error)
       if (error?.cause === "unverified")
         dispatch!(old => newUserData(old).verify({
           rental_history: [],
@@ -91,8 +93,8 @@ const SignIn = () => {
           <form.Field
             name="email"
             validators={{
-              onChange: UserSigninMutationSchema.shape.email,
-              onBlur: UserSigninMutationSchema.shape.email
+              onChange: email,
+              onBlur: email
             }}
             children={(field) => {
               return (
@@ -115,7 +117,10 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='text-start w-full bg-transparent'
                     />
-                    <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
+                    <em className={"err"}>
+                      {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "email not valid")}
+                    </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>
@@ -132,8 +137,8 @@ const SignIn = () => {
           <form.Field
             name="password"
             validators={{
-              onChange: UserSigninMutationSchema.shape.password,
-              onBlur: UserSigninMutationSchema.shape.password,
+              onChange: password,
+              onBlur: password,
             }}
             children={(field) => {
               return (
@@ -154,14 +159,17 @@ const SignIn = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       className='text-start  w-full bg-transparent'
                     />
-                    <button type="button" tabIndex={-1} className="top-1/2  absolute right-0" onClick={(e) => {
+                    <button type="button" tabIndex={-1} className="top-1/2  absolute right-0" onClick={() => {
                       setShowPassword((e) => !e)
                     }}>
                       {ShowPassword
                         ? <BiShow />
                         : <BsEyeSlash />}
                     </button>
-                    <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
+                    <em className={"err"} >
+                      {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "password not strong enough")}
+                    </em>
                   </div>
                   {!field.state.meta.isTouched ? (
                     <div></div>

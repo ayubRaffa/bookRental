@@ -7,7 +7,7 @@ import { FaCheck } from 'react-icons/fa'
 import { plans, plansInfo } from '../../../../utils/constants'
 import { GiUpgrade } from 'react-icons/gi'
 import Dialog from '@/components/dialogs/Dialog'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { TbCheckbox } from 'react-icons/tb'
 import { MdOutlineCheckBoxOutlineBlank } from 'react-icons/md'
 import { useMutation } from '@tanstack/react-query'
@@ -35,6 +35,11 @@ function C() {
       return search.userState[0].info!
     },
   })
+  console.log("🚀 ~ C ~ subscription:", subscription)
+
+  const plan = useMemo(() => plans.find((e) => e.payPal_plan_id === subscription?.payPal_plan_id), [subscription])
+
+
 
 
   return (
@@ -47,33 +52,33 @@ function C() {
         </p>
         <RefreshSubscription setReRender={setReRender} />
         <div className={"flex flex-col items-stretch gap-12"}>
-          <div>
+          {plan && <div>
             <small className={"px-5"}>
               current plan:
             </small>
-            {plans.map((p) => {
-              if (subscription?.payPal_plan_id === p.payPal_plan_id)
-                return (
-                  <div key={`$plans.${p.payPal_plan_id}`}
-                    className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
-                    <div className={'flex gap-2 items-center'}>
-                      <IoIosRadioButtonOn className={'fill-white'} />
-                      <div className={'flex gap-2 items-center'}>
-                        <strong>
-                          {p.label}
-                        </strong>
-                        <small>({p.name})</small>
-                      </div>
-                    </div>
-                    <div className="">
-                      <em className={`font-bold ${subscription.status === "ACTIVE" ? "text-green-600" : "text-red-700"}`}>
-                        {subscription.status}
-                      </em>
-                    </div>
+            {subscription?.status === "ACTIVE"
+              ? <div className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
+                <div className={'flex gap-2 items-center'}>
+                  <IoIosRadioButtonOn className={'fill-white'} />
+                  <div className={'flex gap-2 items-center'}>
+                    <strong>
+                      {plan.label}
+                    </strong>
+                    <small>{plan.name}</small>
                   </div>
-                )
-            })}
-          </div>
+                </div>
+                <div className="">
+                  <em className={`font-bold ${subscription!.status === "ACTIVE" ? "text-green-600" : "text-red-700"}`}>
+                    {subscription!.status}
+                  </em>
+                </div>
+              </div>
+              : <div>
+                <span className={"err"}>
+                  no active subscription
+                </span>
+              </div>}
+          </div>}
           <div className="relative h-0.5 my-12  bg-secondary opacity-50">
             <div className={"absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-background"}>
               <GiUpgrade className={"scale-125 rotate-180 size-12 opacity-50 text-center mx-auto"} />

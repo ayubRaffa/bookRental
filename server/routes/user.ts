@@ -1,16 +1,19 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
-import { UpdateUserMutationSchema, userClientSchema, userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
+import { userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
 import { HTTPException } from 'hono/http-exception'
 
 import { sign } from 'hono/jwt'
-import { z } from "zod";
 import db from "../mongo/db";
-import { addTime, generateRandomDigits } from "../../utils/utils";
-import { causes, verificationCode } from "../../utils/constants";
+import { generateRandomDigits } from "../../utils/utils";
+import { causes, verification_code } from "../../utils/constants";
 import { USER } from "../../@types/types";
 import { env } from "bun";
 import { t } from "../app";
+import { addSeconds } from "date-fns";
+import Mail from "../../api/NodeMailer";
+import context from "../context";
+// import { addSeconds } from "react-datepicker/dist/date_utils";
 
 type payload = {
   // email: string,
@@ -28,12 +31,14 @@ const payload = (payload: payload) => ({
 })
 const secret = Bun.env.JWT_SECRET!
 
-export const user = new Hono()
+export const user = new Hono<context>()
   .put("/register", zValidator("form", userMutationSchema), async (c) => {
 
     const { email, password, userLang } = c.req.valid('form')
-    console.log("🚀 ~ .post ~ password:", password)
 
+    const { locale } = c.get('i18n')
+
+    console.log("🚀 ~ .put ~ locale:", locale)
     await db.user.get({ email }, ["_id"], "shouldNotExist")
 
     const hashedPassword = await Bun.password.hash(password, {
@@ -43,7 +48,10 @@ export const user = new Hono()
 
     // const verificationCode = generateRandomDigits(verificationCode)
 
-    db.user.add({
+    const expirationDate = addSeconds(new Date(), verification_code._age).toISOString()
+    const verificationCode = generateRandomDigits(verification_code._length)
+
+    const insertedId = await db.user.add({
       email,
       hashedPassword,
       trust_Level: "pathfinder",
@@ -55,13 +63,32 @@ export const user = new Hono()
       rental_history: [],
       validation: {
         isValid: false,
-        expirationDate: addTime(verificationCode._age).toISOString(),
-        verificationCode: generateRandomDigits(verificationCode._length)
+        expirationDate,
+        verificationCode
       },
 
     })
 
     //todo send email with verification cde
+    /* // * send verification email */
+    const mail = await Mail.sendVerificationText(email, {
+      nickname: '',
+      RanString: customCrypt(verificationCode),
+      e: customCrypt(email),
+      type: 'signUp',
+      userLang: locale || 'en',
+    })
+
+    if (mail.length === 0) {
+      await db.user.delete(insertedId.toString())
+      throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
+    }
+
+
+    // * notify me
+    try {
+      Mail.SendMeUpdates.newUser(email, 'undefined')
+    } catch (error) { /* empty */ }
 
     return c.json({ status: "code_sent", email })
   })
@@ -71,14 +98,14 @@ export const user = new Hono()
     const { validation } = await db.user.get({ email }, ["validation"])
 
     if (validation.isValid)
-      throw new HTTPException(400, { message:t("emailVerify.alreadyVerified", "account Already verified, you can sign in now 👍"), cause: causes.not_signed_in })
+      throw new HTTPException(400, { message: t("emailVerify.alreadyVerified", "account Already verified, you can sign in now 👍"), cause: causes.not_signed_in })
 
     if (verificationCode !== validation.verificationCode)
-      throw new HTTPException(401, { message: t("emailVerify.cantVerifyAccount","verification code is not correct") })
+      throw new HTTPException(401, { message: t("emailVerify.cantVerifyAccount", "verification code is not correct") })
 
 
     if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
-      throw new HTTPException(409, { message: t("emailVerify.emailNoLongerValid","Email verification expired. Please request a new verification email"), cause: causes.resend_verification_mail })
+      throw new HTTPException(409, { message: t("emailVerify.emailNoLongerValid", "Email verification expired. Please request a new verification email"), cause: causes.resend_verification_mail })
 
 
     const [_, user] = await Promise.all([
@@ -99,24 +126,45 @@ export const user = new Hono()
       ...user
     }
 
+    // * notify me
+    Mail.SendMeUpdates.isValidated(user.nickname || user.email)
+
     return c.json(userClient)
   })
   .post("/resendValidationEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
 
     const { email } = c.req.valid('form')
 
+    const { locale } = c.get('i18n')
+
     const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
     if (isValid)
-      throw new HTTPException(400, { message: t("emailVerify.alreadyVerified","account already validated, you can sign in now"), cause: causes.not_signed_in })
+      throw new HTTPException(400, { message: t("emailVerify.alreadyVerified", "account already validated, you can sign in now"), cause: causes.not_signed_in })
 
-    const verificationCode = generateRandomDigits(6)
-    db.user.update({ email }).set({
+    const expirationDate = addSeconds(new Date(), verification_code._age).toISOString()
+    const verificationCode = generateRandomDigits(verification_code._length)
+
+    await db.user.update({ email }).set({
       validation: {
         isValid: false,
-        expirationDate: addTime(3 * 60 * 1000).toISOString(),
+        expirationDate,
         verificationCode,
       }
     })
+
+    // * send to string to the user via email
+    const mail = await Mail.sendVerificationText(email, {
+      nickname: '',
+      RanString: customCrypt(verificationCode),
+      e: customCrypt(email),
+      type: 'signUp',
+      userLang: locale,
+    })
+
+    if (!mail.length)
+      throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
+
+    //todo user resend validation email request notify me
 
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
@@ -134,13 +182,13 @@ export const user = new Hono()
     const isMatch = await Bun.password.verify(password, hashedPassword);
 
     if (!isMatch)
-      throw new HTTPException(401, { message: t("signIn.passwordIncorrect","password incorrect") })
+      throw new HTTPException(401, { message: t("signIn.passwordIncorrect", "password incorrect") })
 
 
     const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
 
     if (!isValid)
-      throw new HTTPException(401, { message: t("emailVerify.needToVerify","you need to verify you account first"), cause: causes.unverified })
+      throw new HTTPException(401, { message: t("emailVerify.needToVerify", "you need to verify you account first"), cause: causes.unverified })
 
 
     const userResults = await db.user.find({ _id })
@@ -164,10 +212,13 @@ export const user = new Hono()
   .post("/ResetPassword", zValidator("form", UserSigninMutationSchema), async (c) => {
 
     const { email, password } = c.req.valid('form')
+    const { locale } = c.get('i18n')
+
+
 
     const { validation: { isValid } } = await db.user.get({ email }, ["validation"])
     if (!isValid)
-      throw new HTTPException(401, { message: t("emailVerify.needToVerify","you need to verify you account first"), cause: causes.unverified })
+      throw new HTTPException(401, { message: t("emailVerify.needToVerify", "you need to verify you account first"), cause: causes.unverified })
 
 
     const hashedPassword = await Bun.password.hash(password, {
@@ -177,14 +228,28 @@ export const user = new Hono()
 
     //todo send email
 
+    const expirationDate = addSeconds(new Date(), verification_code._age).toISOString()
+    const verificationCode = generateRandomDigits(verification_code._length)
+
     await db.user.update({ email }).set({
       hashedPassword,
       validation: {
         isValid: true,
-        expirationDate: addTime(verificationCode._age).toISOString(),
-        verificationCode: generateRandomDigits(verificationCode._length)
+        expirationDate,
+        verificationCode
       }
     })
+
+    const mail = await Mail.sendVerificationText(email, {
+      nickname: '',
+      RanString: customCrypt(verificationCode),
+      e: customCrypt(email),
+      type: 'passReset',
+      userLang: locale,
+    })
+
+    if (!mail.length)
+      throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
 
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
@@ -192,3 +257,16 @@ export const user = new Hono()
 
 
 
+function customCrypt(string: string) {
+  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  const bufferArray = Buffer.from(string).toString('base64url').split('')
+
+  const array = bufferArray.map((e) => `${e}${characters.charAt(Math.floor(Math.random() * 10))}`)
+  return array.join('')
+}
+function CustomDecrypt(string: string) {
+  const CrypteArray = string.split('')
+  const array = CrypteArray.filter((e, i) => i % 2 === 0)
+
+  return Buffer.from(array.join(''), 'base64url').toString('utf-8')
+}

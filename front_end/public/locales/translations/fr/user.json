@@ -19,6 +19,9 @@
 	"youCanLoginNow": "Vous pouvez vous connecter maintenant",
 	"forgotPassword": "mot de passe oublié",
 	"createAccount": "créer un compte",
+	"weakPassWord": "mot de passe pas assez fort",
+	"passWordNoMatch": "Les mots de passe ne correspondent pas",
+	"emailNotValid": "e-mail non valide",
 	"emailVerification": {
 		"nicelyDone": "Excellent travail 👍",
 		"sendEmail": "vérification de courrier électronique",

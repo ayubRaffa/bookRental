@@ -2,31 +2,28 @@ import { addDays, addMonths } from 'date-fns';
 import { Hono } from 'hono'
 import db from './mongodb/db';
 import payPal from "../../api/payPal";
-// import { connectReturnType } from "./mongodb/connexions";
 import { createVerify } from "crypto";
 import crc32 = require('buffer-crc32');
 import {
   HTTPException
 } from 'hono/http-exception'
-// import crc32 from "buffer-crc32"
-// import { crypto } from 'bun';
+import { env } from 'bun';
+import { logger } from "hono/logger"
 
-const WEBHOOK_ID = process.env.WEBHOOK_ID
+const WEBHOOK_ID = env.WEBHOOK_ID
 
 
 const app = new Hono()
 
+app.use("*", logger())
+
 app.use(async (c, next) => {
   try {
-    // getCookieLocale()
     await db.connectToGamesDB()
 
     await next()
     console.count("first")
   } catch (error) {
-    // console.log("🚀 ~ app.use ~ error:", error)
-
-    // Handle other errors
     return c.text('server error', 500);
   }
 
@@ -36,15 +33,13 @@ app.post("/payPalHooks", async (c) => {
   const headers = c.req.header()
   const payload = await c.req.text();
 
-  await verifySignature(payload, headers);
-
-
   const { resource, event_type } = JSON.parse(payload);
 
-  // console.log('Received PayPal webhook event:', { resource, event_type });
-
-
   await db.logs.store({ resource, event_type })
+
+
+
+  await verifySignature(payload, headers);
 
 
   switch (event_type) {
@@ -60,8 +55,9 @@ app.post("/payPalHooks", async (c) => {
     //   break;
 
     case 'PAYMENT.SALE.COMPLETED':
-
-      const { next_billing_time, start_time, id, status, custom_id } = await payPal.subscriptionDetails(resource.billing_agreement_id)
+      const resutls = await payPal.subscription.Details(resource.billing_agreement_id)
+      db.logs.store({ resutls })
+      const { next_billing_time, start_time, id, status, custom_id, } = resutls
       if (custom_id === "subscriptionPayment")
         await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
           status,
@@ -69,7 +65,9 @@ app.post("/payPalHooks", async (c) => {
           expiration_date: addDays(new Date(), 1).toISOString(),
           next_billing_time,
         });
-      else console.error('custom_id error', custom_id)
+      else {
+        await db.logs.store({ custom_id })
+      }
       break;
     default:
       console.log(`Unhandled event type: ${event_type}`);

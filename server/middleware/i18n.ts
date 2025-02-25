@@ -1,19 +1,25 @@
-import i18next from 'i18next';
-/* //! */// @ts-ignore
-import middleWare, { handle } from 'i18next-http-middleware';
-import backend from 'i18next-fs-backend';
+import { defineI18nMiddleware } from "@intlify/hono"
+import ar from "./locales/translations/ar"
+import fr from "./locales/translations/fr"
+import type { Context } from 'hono'
 
-i18next.use(backend).use(middleWare.LanguageDetector).init({
-  supportedLngs: ['ar', 'en', 'fr'],
-  backend: { loadPath: './locales/translations/{{lng}}.json' },
-  detection: {
-    order: ['querystring', 'cookie', 'header'],
-    lookupQuerystring: 'lng',
-    lookupSession: 'lng',
-    lookupPath: 'lng',
-  },
+// import context from "../context"
+// import fr from './middleware/locales/translations/fr'
+// import ar from './middleware/locales/translations/fr'
+
+
+const localeDetector = (ctx: Context): string => {
+  try {
+    return ctx.req.header("cookie")!.split("i18next=")[1]
+  } catch (err) {
+    console.log("🚀 ~ localeDetector ~ err:", err)
+    return "en"
+  }
+}
+
+const i18nMiddleware = defineI18nMiddleware({
+  locale: localeDetector,
+  messages: { ar, fr },
 })
-
-
-export default i18next
+export default i18nMiddleware
 // export { handle ,i18next}

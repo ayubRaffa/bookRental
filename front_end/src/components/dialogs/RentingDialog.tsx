@@ -36,8 +36,6 @@ export function BookRents({ book_id }: {
   const { data, isSuccess } = useQuery(BookDetailsOptions(book_id))
 
   const { data: rentsStats } = useQuery(UserRentingStatsOptions(user.info, true))
-  console.log("🚀 ~ rentsStats:", rentsStats)
-
   const activeAddress = useMemo(() => user.info?.addresses.list.find(e => e.id === user.info?.addresses.active_address), [user.info?.addresses.active_address, user.info?.addresses.list])
   const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
   const bookInHistory = useMemo(() => user.info?.rental_history.find(e => e.bookInfo?.book_id === book_id), [book_id, user.info?.rental_history])
@@ -284,7 +282,6 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
         status: "canceled",
         canceled_on: new Date().toISOString()
       }))
-      console.log("🚀 ~ onSuccess ~ data.swappedWith:", data.swappedWith)
       if (data.swappedWith)
         dispatch!(old => newUserData(old).rentalsHistory(data.swappedWith!))
 
@@ -375,18 +372,13 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
   const navigate = useNavigate()
   const bookRentMutation = useMutation({
     mutationFn: bookRentFn,
-    onSuccess(data, variables) {
+    onSuccess(data) {
       dispatch!(old => newUserData(old).rentalsHistory(data.rent))
       if (data.swappedWith)
         dispatch!(old => newUserData(old).rentalsHistory(data.swappedWith!))
 
       queryClient.invalidateQueries({ queryKey: ["book", book_id], exact: true, })
-
-
-
-    },
-    onError(error) {
-    },
+    }
   })
 
   useEffect(() => {
