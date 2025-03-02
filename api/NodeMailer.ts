@@ -1,15 +1,13 @@
-/* eslint-disable promise/no-promise-in-callback */
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable import/no-unresolved */
-// import createHttpError from 'http-errors';
 import axios from 'axios';
 import { env } from 'bun';
-// import { MAIL_TYPE } from '../types/user.js'
-// import { log } from '../middleWare/Loggers.js';
+import db from '../server/mongo/db';
+import { HonoRequest } from 'hono';
 
-export type MAIL_TYPE = 'signUp' | 'passReset' | 'gameAvailable'
+export type MAIL_TYPE = 'signUp' | 'passReset' | 'bookAvailable'
 
 const mailServer = 'http://localhost:3002/mail' //todo change mail server
+
+const isProduction = env.NODE_ENV === "production"
 
 
 type PARAMS = {
@@ -29,8 +27,7 @@ interface Bdy {
 
 const Mail = {
   sendVerificationText: async (sendTo: string, body: Bdy) => {
-    // log.error(`sendVerificationText sendTo : ${sendTo}`)
-
+    if (!isProduction) return;
     const mail = await axios
       .post(
         `${mailServer}/sendVerificationText`,
@@ -41,62 +38,62 @@ const Mail = {
         return e.data.email as string[]
       })
       .catch((err) => {
-        // log.error(`errr sending email : ${err?.toString()}`)
+        Mail.SendMeUpdates.errorReport(err)
         return []
       })
-    // log.error('Mail.SendMeUpdates.errorReport("mailer not accepted: ', { err });
 
-    // if (!mail) {
-    //   throw createHttpError(500)
-    // }
     return mail
   },
   SendMeUpdates: {
     userRequestedAGame: async (gameId: string) => {
+      if (!isProduction) return;
       await axios
         .post(
           `${mailServer}/SendMeUpdates/userRequestedAGame`,
           { gameId },
         )
         .catch((err) => {
-          // log.error('Mail.SendMeUpdates.errorReport("mailer not accepted: ', { err });
+          Mail.SendMeUpdates.errorReport(err)
         })
     },
     newUser: async (nickname: string, country: string) => {
+      if (!isProduction) return;
       await axios
         .post(
           `${mailServer}/SendMeUpdates/newUser`,
           { nickname, country },
         )
         .catch((err) => {
-          // log.error('Mail.SendMeUpdates.errorReport("mailer not accepted: ', { err });
+          Mail.SendMeUpdates.errorReport(err)
         })
     },
     isValidated: async (userName: string) => {
+      if (!isProduction) return;
       await axios
         .post(
           `${mailServer}/SendMeUpdates/isValidated`,
           { userName },
         )
         .catch((err) => {
-          // log.error('Mail.SendMeUpdates.errorReport("mailer not accepted: ', { err });
+          Mail.SendMeUpdates.errorReport(err)
         })
     },
-    errorReport: (error: string | object, client = false) => {
-      if (env.NODE_ENV === "production")
-        axios
-          .post(
-            `${mailServer}/SendMeUpdates/errorReport`,
-            {
-              ...(client && { client }),
-              text: error.toString(),
-            },
-          )
-          .catch((err) => {
-            // log.error('Mail.SendMeUpdates.errorReport("mailer not accepted: ', { err });
-          })
-      else
+    errorReport: (error: string | object, req?: HonoRequest<any>, client = false) => {
+      if (!isProduction) {
         console.log('error', error)
+        return
+      }
+      axios
+        .post(
+          `${mailServer}/SendMeUpdates/errorReport`,
+          {
+            ...(client && { client }),
+            text: `${JSON.stringify(error)},  req: ${JSON.stringify(req)}`,
+          },
+        )
+        .catch((err) => {
+          db.logs.store(err)
+        })
     },
   },
 }

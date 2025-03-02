@@ -7,10 +7,10 @@ import { env } from 'bun'
 // import { userStoredDataSchema } from '../../schema/user'
 
 const MONGO_DB_URI = env.MONGO_DB_URI
+const bookRentalDb = "bookRentalDb"
 
 const mongo = async () => await MongoClient.connect(`${MONGO_DB_URI}/?retryWrites=true&w=majority&appName=bookRenting`)
 
-const bookRentalDb = "bookRentalDb"
 export const mongoDbClient = async () => (await mongo()).db(bookRentalDb)
 
 
@@ -31,7 +31,9 @@ export async function connect(client: () => Promise<Db>) {
     FavoriteBooks: c.collection("FavoriteBooks"),
     subscriptions: c.collection<SUBSCRIPTION["storedData"]>("subscriptions"),
     genres: c.collection("genres"),
-    waitingList: c.collection("waitingList")
+    waitingList: c.collection("waitingList"),
+    logs: c.collection("logs"),
+
   }
 
 }

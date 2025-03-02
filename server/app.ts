@@ -2,19 +2,16 @@ import { logger } from "hono/logger"
 import { books } from "./routes/books"
 import { Hono } from "hono"
 import context from './context'
-import { jwt } from 'hono/jwt'
 import {
   HTTPException
 } from 'hono/http-exception'
 import db from "./mongo/db"
 import { contributor } from "./routes/contributor"
 import { series } from "./routes/series"
-import { user } from "./routes/user"
 import { subscriptions } from "./routes/subscriptions"
 import { connectReturnType } from "./mongo/connexions";
 import updateUser from "./routes/userController/updateUser"
 import { borrowInfo, rentals } from "./routes/rentals"
-import { causes } from "../utils/constants"
 import copies from "./routes/copies"
 import waitList from "./routes/userController/waitList"
 import bookMarks from "./routes/userController/bookMarks"
@@ -29,9 +26,9 @@ import { subscriber } from "./middleware/subscriber"
 import { authUser } from "./middleware/authUser"
 // define resource schema, as 'en' is master resource schema
 
-const secret = Bun.env.JWT_SECRET!
-
-
+import { cors } from 'hono/cors'
+import googleLogin from "./routes/userLogin/googleLogin"
+import passwordLogin from "./routes/userLogin/passwordLogin"
 export let collections: connectReturnType;
 export let t: TranslationFunction<typeof fr>
 
@@ -42,6 +39,7 @@ app.use("*", logger())
 
 
 app.use('*', i18nMiddleware)
+
 
 
 
@@ -77,6 +75,8 @@ app.use(async (c, next) => {
 
 })
 
+app.use('*', cors())
+
 const apiRoutes = app
   // ! visiter
   .use(defaultLimiter)
@@ -85,7 +85,8 @@ const apiRoutes = app
   .route("/copies", copies)
   .route("/contributor", contributor)
   .route("/series", series)
-  .route("/user", user)
+  .route("/password_login", passwordLogin)
+  .route("/social_login", googleLogin)
   // ! user
   .basePath("/auth")
   .use(authUser)
@@ -102,7 +103,7 @@ const apiRoutes = app
 
 
 app.onError((error, c) => {
-  Mail.SendMeUpdates.errorReport(`${JSON.stringify(error)},  req: ${JSON.stringify(c.req)}`)
+  Mail.SendMeUpdates.errorReport(error, c.req)
 
   if (error instanceof HTTPException) {
     // throw new HTTPException(error.status, { message: `${error.message}::${error.cause || ""}` })

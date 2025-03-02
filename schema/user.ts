@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { InputRegex } from "../utils/utils";
-import { verificationCode } from "../utils/constants";
+import { verification_code } from "../utils/constants";
 import { subscriptionsStoredData } from "./subscription";
 import { rentalsHistoryClient } from "./rentals";
 import { waitListClientSchema } from "./dataStored";
@@ -21,7 +21,9 @@ export const userStoredDataSchema = z.object({
   _id: z.any(),
   email,
   nickname: z.string().optional(),
-  hashedPassword: password,
+  hashedPassword: password.optional(),
+  loginMethod: z.enum(["password", "google", "facebook"]),
+  socialId: z.string().optional(),
   userLang: z.string().optional(),
   readingLanguages: z.string().array().optional(),
   FavBooks: z.string().array().optional(),
@@ -32,12 +34,9 @@ export const userStoredDataSchema = z.object({
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
   }),
-  // subscription_id: z.any(),
   rental_history: rentalsHistoryClient.array(),
   addresses: z.object({
     list: z.object({
-      // compound_code: z.string().optional(),
-      // formatted_address: z.string().optional(),
       id: z.string(),
       street1: z.string().min(5).max(200), //"street adresses, company name",
       street2: z.string().optional().nullable(), //"apartment, suite , unit, building, floor ets",
@@ -57,10 +56,6 @@ export const clientGeolocation = z.object({
   latitude: z.number(),
   longitude: z.number(),
 })
-// export const userClientAdresses = userStoredDataSchema.shape.addresses.shape.list.element
-//   .omit({ city: true, compound_code: true, formatted_address: true })
-//   .merge(clientGeolocation)
-// .merge(z.object({active:z.}))
 
 
 export const userResults = userStoredDataSchema
@@ -70,7 +65,7 @@ export const userResults = userStoredDataSchema
   .merge(z.object({ waitList: waitListClientSchema.array().optional() }))
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
 export const userClientSchema = userResults.merge(z.object({
-  token: z.string(),
+  // token: z.string(),
   rentingStats: z.object({
     concurrentRentes: z.number(),
     rentsInPeriod: z.number()
@@ -104,7 +99,7 @@ export const verifyUserMutationSchema = z.object({
   email: z.string().email({
     message: "email"
   }),
-  verificationCode: z.string().length(verificationCode._length, {
+  verificationCode: z.string().length(verification_code._length, {
     message: "verificationCode"
   })
 })

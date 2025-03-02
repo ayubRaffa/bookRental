@@ -8,7 +8,7 @@ import { email, password, userMutationSchema } from "../../../../schema/user"
 import { Link, useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
-import { SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
+import { GoogleSignUpMutationFn, SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
 import { Section } from "@/components/Section"
@@ -78,7 +78,7 @@ const SignUp = () => {
         <span className={"text-center"}>your gateway to a word of books, delivered to your door.</span>
       </div>
       <Features opacity={'75%'} />
-
+      <SignUpWithGoogle />
       <form
         className={"flex flex-col gap-4"}
         onSubmit={(e) => {
@@ -283,3 +283,28 @@ const SignUp = () => {
 }
 
 export default SignUp
+
+
+
+function SignUpWithGoogle() {
+
+  const mutation = useMutation({
+    mutationFn: GoogleSignUpMutationFn,
+    onSettled(data, error, variables, context) {
+      console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
+
+    },
+
+  })
+
+
+  return (
+    <button onClick={() => {
+      mutation.mutate()
+    }}>
+      <strong>
+        sign up with google
+      </strong>
+    </button>
+  )
+}

@@ -1,34 +1,32 @@
 import { client, f } from "../hcClient";
-import { useMutation, UseMutationOptions } from "@tanstack/react-query";
-import { SERVER_ERROR, USER } from "../../../../@types/types";
-import { useRouteContext } from "@tanstack/react-router";
-import { t } from "i18next";
+import { USER } from "../../../../@types/types";
 
 
 
-
+export const GoogleSignUpMutationFn = () =>
+  f(async () => await client.api.social_login.google.$get({}))
 export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
-  f(async () => await client.api.user["register"].$put({
+  f(async () => await client.api.password_login["register"].$put({
     form: newUser
   }))
 
 export const VerifyUserMutationFn = (newUser: USER["verifyMutation"]) =>
-  f(async () => await client.api.user["verify"].$post({
+  f(async () => await client.api.password_login["verify"].$post({
     form: newUser
   }))
 export const ResendUserMutationFn = (email: string) =>
-  f(async () => await client.api.user["resendValidationEmail"].$post({
+  f(async () => await client.api.password_login["resendValidationEmail"].$post({
     form: { email }
   }))
 
 export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
-  f(async () => await client.api.user["signin"].$post({
+  f(async () => await client.api.password_login["signin"].$post({
     form: user
   }))
 
 
 export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
-  f(async () => await client.api.user["ResetPassword"].$post({
+  f(async () => await client.api.password_login["ResetPassword"].$post({
     form: user
   }))
 
@@ -50,9 +48,9 @@ export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: 
     }
   },
     {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
+      // headers: {
+      // authorization: `Bearer ${token}`
+      // }
     }
   ))
 export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords?: Omit<USER["storedData"]["addresses"]["list"][number], 'city' | 'state'>, token: string, active_Address_id?: string }) => {

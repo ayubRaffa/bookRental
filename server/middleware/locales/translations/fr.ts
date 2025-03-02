@@ -10,7 +10,8 @@ export default {
     "emailNotValid": "e-mail non valide",
     "passwordNotStrong": "Mot de passe pas assez fort",
     "emailNotCorrect": "email incorrect",
-    "validateYourAccount": "vous devez d'abord valider votre compte"
+    "validateYourAccount": "vous devez d'abord valider votre compte",
+    "signInMethodNotValid":"Méthode de connexion non valide",
   },
   "signUp": {
     "nameNotValid": "Le nom n'est pas valide",

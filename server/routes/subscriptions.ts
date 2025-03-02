@@ -1,12 +1,12 @@
 import { zValidator } from "@hono/zod-validator";
-import axios from "axios";
+// import axios from "axios";
 import { HTTPException } from 'hono/http-exception'
 import { Hono } from "hono";
 import { z } from "zod";
 import payPal from "../../api/payPal";
 import db from "../mongo/db";
 import { ObjectId } from "mongodb";
-import { addMonths } from "date-fns";
+// import { addMonths } from "date-fns";
 import { t } from "../app";
 import context from "../context";
 
@@ -33,8 +33,8 @@ export const subscriptions = new Hono<context>()
 
     const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.subscription.create({ email, payPal_plan_id })
 
-    console.log("🚀 ~ .put ~ payPal_subscription_id:", payPal_subscription_id)
-    const upsertedId = await db.subscription.add({
+    // console.log("🚀 ~ .put ~ payPal_subscription_id:", payPal_subscription_id)
+    await db.subscription.add({
       create_time,
       user_id: new ObjectId(_id as string),
       payPal_subscription_id,

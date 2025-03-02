@@ -681,8 +681,8 @@ export default {
 
 
       if (!results?.length) throw new HTTPException(404, { message: t("user.cantFindAccount", "user not found"), cause: causes.not_sign_up })
-      console.log('parsing userClient')
-      userResults.array().parse(results)
+      // console.log('parsing userClient')
+      // userResults.array().parse(results)
       console.log('parsing end')
       return results[0]
     },
@@ -968,6 +968,11 @@ export default {
         { $count: "Total" }
       ]).toArray()
       if (result && result.Total > max) throw new HTTPException(429, { message: t("resource.maxRequests", "max requests reached ") })
+    }
+  },
+  logs: {
+    store: async (data: any) => {
+      await c.logs.insertOne(data)
     }
   }
 }

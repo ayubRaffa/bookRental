@@ -1,28 +1,54 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
-import { userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../schema/user";
+import { userMutationSchema, UserResendEmailMutationSchema, UserSigninMutationSchema, verifyUserMutationSchema } from "../../../schema/user";
 import { HTTPException } from 'hono/http-exception'
 
 import { sign } from 'hono/jwt'
-import db from "../mongo/db";
-import { generateRandomDigits } from "../../utils/utils";
-import { causes, verification_code } from "../../utils/constants";
-import { USER } from "../../@types/types";
+import db from "../../mongo/db";
+import { generateRandomDigits } from "../../../utils/utils";
+import { APP_INFO, causes, verification_code } from "../../../utils/constants";
+import { USER } from "../../../@types/types";
 import { env } from "bun";
-import { t } from "../app";
+import { t } from "../../app";
 import { addSeconds } from "date-fns";
-import Mail from "../../api/NodeMailer";
-import context from "../context";
+import Mail from "../../../api/NodeMailer";
+import context from "../../context";
 // import { addSeconds } from "react-datepicker/dist/date_utils";
-
+import {
+  getCookie,
+  getSignedCookie,
+  setCookie,
+  setSignedCookie,
+  deleteCookie,
+} from 'hono/cookie'
+import { Context } from "hono";
 type payload = {
   // email: string,
   _id: string
   email: string
 }
 
+//todo
+// const session = await createSession(user.id)
 
-const payload = (payload: payload) => ({
+// setCookie(c, SESSION_COOKIE!, session, {
+//   path: '/',
+//   httpOnly: true,
+//   secure: process.env.NODE_ENV === 'production',
+//   sameSite: 'strict',
+//   maxAge: 5 * 60
+// })
+
+export const setHttpOnlyCookie = (c: Context, token: string) => setCookie(c, "Set-Cookie", token, {
+  httpOnly: true,
+  // sameSite: "None",
+  // domain: APP_INFO.domain,
+  maxAge: 1000 * 60,
+  secure: Bun.env.NODE_ENV === "production",
+
+})
+
+export const payload = (payload: payload) => ({
   ...payload,
   exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30, // Token expires in 30 days
   iat: Math.floor(Date.now() / 1000), // Issued at timestamp
@@ -31,7 +57,7 @@ const payload = (payload: payload) => ({
 })
 const secret = Bun.env.JWT_SECRET!
 
-export const user = new Hono<context>()
+export default new Hono<context>()
   .put("/register", zValidator("form", userMutationSchema), async (c) => {
 
     const { email, password, userLang } = c.req.valid('form')
@@ -55,6 +81,7 @@ export const user = new Hono<context>()
       email,
       hashedPassword,
       trust_Level: "pathfinder",
+      loginMethod: "password",
       role: "user",
       userLang,
       addresses: {
@@ -79,7 +106,7 @@ export const user = new Hono<context>()
       userLang: locale || 'en',
     })
 
-    if (mail.length === 0) {
+    if (!mail?.length) {
       await db.user.delete(insertedId.toString())
       throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
     }
@@ -115,21 +142,20 @@ export const user = new Hono<context>()
     ])
 
 
-
     const token = await sign(payload({
       _id: user._id.toString(),
       email: user.email
     }), secret)
 
-    const userClient: USER["client"] = {
-      token,
-      ...user
-    }
+
+    setHttpOnlyCookie(c,token)
+
+    // const userClient: USER["client"] = user
 
     // * notify me
     Mail.SendMeUpdates.isValidated(user.nickname || user.email)
 
-    return c.json(userClient)
+    return c.json(user)
   })
   .post("/resendValidationEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
 
@@ -161,7 +187,7 @@ export const user = new Hono<context>()
       userLang: locale,
     })
 
-    if (!mail.length)
+    if (!mail?.length)
       throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
 
     //todo user resend validation email request notify me
@@ -176,8 +202,10 @@ export const user = new Hono<context>()
     const user = await db.user.get({ email }, ["_id", "hashedPassword"], "shouldExist")
 
 
-
     const { _id, hashedPassword } = user
+
+    if (!hashedPassword)
+      throw new HTTPException(401, { message: t("signIn.signInMethodNotValid", "invalid login method"), cause: causes.not_sign_up })
 
     const isMatch = await Bun.password.verify(password, hashedPassword);
 
@@ -199,15 +227,10 @@ export const user = new Hono<context>()
     }), secret)
 
 
+    setHttpOnlyCookie(c, token)
 
-    // c.header("Set-Cookie", `token=${token};HttpOnly;${env.NODE_ENV !== "dev" ? "Secure" : ""};SameSite=Strict`)
 
-    // console.log("🚀 ~ .post ~ env.NODE_ENV:", env.NODE_ENV)
-
-    return c.json({
-      token,
-      ...userResults,
-    })
+    return c.json(userResults)
   })
   .post("/ResetPassword", zValidator("form", UserSigninMutationSchema), async (c) => {
 
@@ -248,7 +271,7 @@ export const user = new Hono<context>()
       userLang: locale,
     })
 
-    if (!mail.length)
+    if (!mail?.length)
       throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
 
 

@@ -9,10 +9,10 @@ export const client = hc<ApiRoutes>("/", {
   fetch: (req, init) =>
     fetch(req, {
       ...init,
+      credentials: "include",
       // headers: {
-      //   'accept-language': i18next.language,
+
       // }
-      // credentials: "include",
     })
 })
 

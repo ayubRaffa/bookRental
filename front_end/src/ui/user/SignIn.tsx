@@ -42,6 +42,7 @@ const SignIn = () => {
       if (error?.cause === "unverified")
         dispatch!(old => newUserData(old).verify({
           rental_history: [],
+          loginMethod: "password",
           rentingStats: {
             concurrentRentes: 0,
             rentsInPeriod: 0
