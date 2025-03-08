@@ -12,7 +12,7 @@ import { LuLoader } from "react-icons/lu";
 // import { Aside } from '@/ui/Aside';
 import { useEffect, useState } from 'react';
 // import { useUser } from '../lib/user';
-import { LeftAside, RightAside } from '../ui/Aside';
+import { LeftAside } from '../ui/Aside';
 import { TopNavBar } from '../ui/Navbar';
 import { user, useUser } from '@/lib/user';
 import { Page } from '@/components/Page';
@@ -61,6 +61,7 @@ function RootComponent() {
           <RightAside lg />
         </div> */}
 
+        {/* <a href="https://accounts.google.com/o/oauth2/v2/auth?response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fapi%2Fsocial_login%2Fgoogle&client_id=541921346196-2senba0i2p2tjak2i74qppbp4alkk4m4.apps.googleusercontent.com&include_granted_scopes=true&scope=email+profile+openid&state=8lsyaeihnv-5vnptia37ov-pflqzcf6t59">qsdfqsdfqsdfqsdfqs</a> */}
         <Page>
           <Outlet />
         </Page>

@@ -1,6 +1,6 @@
 import "./index.css"
 import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { QueryClient } from '@tanstack/react-query'
+import { QueryClient, useMutation } from '@tanstack/react-query'
 import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
@@ -17,6 +17,7 @@ import i18next from "i18next"
 import { initReactI18next } from "react-i18next"
 import LanguageDetector from 'i18next-browser-languagedetector';
 import HttpApi from 'i18next-http-backend'
+import { UserLogoutMutationFn } from "./lib/userQueries/userMutateOptions"
 
 // import common from '../public/locales/translations/fr/common.json'
 // import User from '../public/locales/translations/fr/user.json'
@@ -72,7 +73,7 @@ i18next
       // })
     },
     react: { useSuspense: false },
-    debug: true,
+    // debug: true,
   });
 
 const queryClient = new QueryClient({
@@ -144,10 +145,21 @@ if (!rootElement.innerHTML) {
 
 function App() {
   const [user, dispatchUser] = useUser();
+  const deleteCookieMutation = useMutation({
+    mutationFn: UserLogoutMutationFn,
+    // onSettled(data, error, variables, context) {
+    //   console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
+    // },
+  })
   useEffect(() => {
-    saveUserData(user)
+    // saveUserData(user)
+    if (user.status === "loggedIn" && !user?.stayedIn) {
+      window.addEventListener("beforeunload", function (_) {
+        deleteCookieMutation.mutate()
+      })
+    }
     router.invalidate()
-  }, [user])
+  }, [deleteCookieMutation, user])
 
 
 

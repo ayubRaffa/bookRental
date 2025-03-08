@@ -43,8 +43,8 @@ function C() {
   //   },
   // })
 
-  // const [, setReRender] = useState(false)
-
+  const [, setReRender] = useState(false)
+  //
   return (
     <Section noWrap title={'subscription plan'} noBorder icon={<FiUnlock />}>
       <div className="pt-12 md:max-w-screen-md">
@@ -53,6 +53,7 @@ function C() {
           {plansInfo.desc[0]}
         </p>
         <Features />
+        <RefreshSubscription setReRender={setReRender}  />
         <Plans />
         <div className="pt-12 px-6">
           <Faq />

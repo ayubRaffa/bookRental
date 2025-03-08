@@ -10,6 +10,7 @@ import { BsFire } from "react-icons/bs"
 import { FaCheck } from "react-icons/fa"
 import { IoIosRadioButtonOff, IoIosRadioButtonOn } from "react-icons/io"
 import { plans } from "../../../utils/constants"
+import { PayPal } from "./PayPalBtn"
 
 const Plans = () => {
   const subscription = useRouteContext({
@@ -157,110 +158,3 @@ const Plans = () => {
 export default Plans
 
 
-function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
-  const navigate = useNavigate()
-
-  const location = useLocation()
-
-  const [user] = useRouteContext({
-    from: "__root__", select(search) {
-      return search.userState
-    },
-  })
-
-
-  const [error, setError] = useState<Error>()
-  if (user.status !== "loggedIn") return (
-    <Link
-      to={'/user/payment'}
-      className={
-        'self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary'
-      }
-    >
-      <strong className={'uppercase'}>sign up</strong>
-    </Link>
-  )
-  if (user.info?.subscription) return (
-    <>
-      <div className="flex items-center gap-3 mb-12">
-        <em className={"err self-start text-sm"}>
-          note:
-        </em>
-        <div className={""}>
-          {polices.subscribe.map((p, i) => (
-            <span className={"text-sm"} key={`polices.subscribe.${i}`}>
-              {p}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className={"max-w-md mx-auto my-4"}>
-        <PayPalButtons
-
-          createSubscription={async () => {
-            try {
-              const { subscription_id } = await UserPlanReviseFn({
-                new_plan_id: payPal_plan_id,
-                subscription_id: user.info!.subscription!.payPal_subscription_id,
-              })
-              return subscription_id
-            } catch (error) {
-              setError(error as Error)
-              return ''
-            }
-          }}
-          onApprove={async (subscription) => {
-            navigate({
-              to: "/user/billing/success/$sub_id",
-              search: { operation: "revise" },
-              params: { sub_id: subscription.subscriptionID! },
-              state: { __tempKey: location.pathname }
-            })
-          }}
-          className={"z-0"}
-          style={{
-            disableMaxWidth: false,
-            shape: 'pill',
-            color: 'silver',
-            layout: 'vertical',
-            label: 'subscribe'
-          }} />
-        {error && <ErrorC error={error} />}
-      </div>
-    </>
-  )
-  return (
-    <div className={"max-w-md mx-auto my-4"}>
-      <PayPalButtons
-
-        createSubscription={async () => {
-          try {
-            const { payPal_subscription_id } = await UserPlanSubscriptionFn({ payPal_plan_id})
-            console.log("payPal_subscription_id:", payPal_subscription_id)
-            return payPal_subscription_id
-          } catch (error) {
-            setError(error as Error)
-            return ''
-          }
-        }}
-        onApprove={async (subscription) => {
-          console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
-          navigate({
-            to: "/user/billing/success/$sub_id",
-            search: { operation: "create" },
-            params: { sub_id: subscription.subscriptionID! },
-            state: { __tempKey: location.pathname }
-          })
-        }}
-        className={"z-0"}
-        style={{
-          disableMaxWidth: false,
-          shape: 'pill',
-          color: 'silver',
-          layout: 'vertical',
-          label: 'subscribe'
-        }} />
-      {error && <ErrorC error={error} />}
-    </div>
-  )
-}

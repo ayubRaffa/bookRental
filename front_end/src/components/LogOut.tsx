@@ -1,11 +1,24 @@
 import { useRouteContext } from "@tanstack/react-router"
 import Dialog from "./dialogs/Dialog"
 import { newUserData } from "@/lib/user"
+import { useMutation } from "@tanstack/react-query"
+import { UserLogoutMutationFn } from "@/lib/userQueries/userMutateOptions"
+import LoaderDiv from "./loadersMaterials/LoaderDiv"
 
 export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: boolean, setSignOutConfirm: React.Dispatch<React.SetStateAction<boolean>> }) {
   const dispatch = useRouteContext({
     from: '__root__', select(search) {
       return search.userState[1]!
+    },
+  })
+
+  const mutation = useMutation({
+    mutationFn: UserLogoutMutationFn,
+    onSuccess(data, variables, context) {
+      dispatch(old => newUserData(old).logout())
+    },
+    onSettled(data, error, variables, context) {
+      console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
     },
   })
 
@@ -18,13 +31,20 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
         </p>
         <div className="flex justify-center gap-6">
           <button
+            disabled={mutation.isPending}
             className="hover:bg-slate-500 border rounded-lg border-black px-6 py-1"
             onClick={() => {
-              dispatch(old => newUserData(old).logout())
-
+              mutation.mutate()
             }}
           >
-            <p>yes</p>
+            {mutation.isPending ? (
+              <>
+                <LoaderDiv loader={"dots"} />
+              </>
+            ) :
+              <>
+                <p>yes</p>
+              </>}
           </button>
 
           <button

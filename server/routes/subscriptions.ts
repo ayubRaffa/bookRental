@@ -12,6 +12,11 @@ import context from "../context";
 
 
 export const subscriptions = new Hono<context>()
+  .get("/user_subscription", async (c) => {
+    const { _id } = c.get("jwtPayload")
+    const subscription = await db.subscription.find({ user_id: _id })
+    return c.json({ subscription })
+  })
   .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c) => {
 
     const { subscription_id } = c.req.valid("param")

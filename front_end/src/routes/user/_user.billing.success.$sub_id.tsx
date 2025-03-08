@@ -42,13 +42,14 @@ function C() {
   const { operation } = useSearch({
     from: "/user/_user/billing/success/$sub_id",
   })
+  console.log("🚀 ~ C ~ operation:", operation)
   const router = useRouter()
   const [user, dispatch] = useRouteContext({
     from: '__root__', select(search) {
       return search.userState
     },
   })
-  // console.log("🚀 ~ C ~ user:", user)
+  console.log("🚀 ~ C ~ user:", user)
   // const { __tempKey } = useLocation().state //todo
   const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
   const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id}))

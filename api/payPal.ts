@@ -59,6 +59,9 @@ interface subscription {
   plan_id: string
   custom_id: string
   plan_overridden?: boolean
+  create_time?: string,
+  update_time?: string,
+
   start_time: string
 }
 interface createSubscription {
@@ -163,9 +166,9 @@ interface reactivate {
 export default {
   subscription: {
     async create({ payPal_plan_id, email }: { payPal_plan_id: string, email: string }) {
-      console.log("🚀 ~ create ~ payPal_plan_id:", payPal_plan_id)
+      // console.log("🚀 ~ create ~ payPal_plan_id:", payPal_plan_id)
       access_token ||= await generateAccessToken()
-      console.log("🚀 ~ .post ~ access_token:", access_token)
+      // console.log("🚀 ~ .post ~ access_token:", access_token)
       return await axios.post<createSubscription>(`${payPalBaseUrl}/v1/billing/subscriptions`,
         {
           "plan_id": payPal_plan_id,
@@ -183,8 +186,8 @@ export default {
             // "locale": "en-US",
             "shipping_preference": "NO_SHIPPING",
             "user_action": "SUBSCRIBE_NOW",
-            "return_url": "http://localhost:5173/",
-            "cancel_url": "http://localhost:5173/"
+            "return_url": "http://localhost:5173/user/plans",
+            "cancel_url": "http://localhost:5173/user/plans"
           }
         },
         {
@@ -222,14 +225,16 @@ export default {
         },
       ).then(res => {
         const d = res.data
-        // await db.logs.store({ res: res.data })
+        // db.logs.store({ res: res.data })
 
         return {
-          custom_id: d.start_time,
-          next_billing_time: d.next_billing_time,
+          custom_id: d.custom_id,
+          next_billing_time: d.billing_info.next_billing_time,
           id: d.id,
           status: d.status,
           plan_id: d.plan_id,
+          update_time: d.update_time,
+          create_time: d.create_time,
           start_time: d.start_time,
           // full_name: d.shipping_address.name.full_nameaccess_token
         }

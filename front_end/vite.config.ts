@@ -13,6 +13,13 @@ export default defineConfig({
     },
   },
   server: {
+    // cors: {
+    //   origin(origin, cb) {
+    //     console.log("🚀 ~ origin ~ cb:", cb)
+    //     console.log("🚀 ~ origin ~ origin:", origin)
+    //     return "*"
+    //   },
+    // },
     watch: {
       usePolling: true // sometimes helps with HMR not triggering on certain file types or systems
     },

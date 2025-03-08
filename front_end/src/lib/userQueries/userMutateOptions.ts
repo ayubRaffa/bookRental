@@ -3,8 +3,8 @@ import { USER } from "../../../../@types/types";
 
 
 
-export const GoogleSignUpMutationFn = () =>
-  f(() => client.api.social_login.google.$get({}))
+export const GoogleSignUpMutationFn = () => f(() => client.api.social_login.google.$get())
+
 export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
   f(() => client.api.password_login["register"].$put({
     form: newUser
@@ -12,23 +12,29 @@ export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
 
 export const VerifyUserMutationFn = (newUser: USER["verifyMutation"]) =>
   f(() => client.api.password_login["verify"].$post({
-    form: newUser
+    json: newUser
   }))
 export const ResendUserMutationFn = (email: string) =>
   f(() => client.api.password_login["resendValidationEmail"].$post({
-    form: { email }
+    json: { email }
   }))
 
 export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
   f(() => client.api.password_login["signin"].$post({
-    form: user
+    json: user
   }))
 
 
 export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
   f(() => client.api.password_login["ResetPassword"].$post({
-    form: user
+    json: user
   }))
+
+  export const UserLogoutMutationFn = () =>
+    f(() => client.api.password_login["logOut"].$post({
+      json: {}
+    }))
+
 
 export const UserDataUpdateMutationFn = ({ user }: { user: Omit<USER["update"], "validation"> }) =>
   f(() => client.api.auth.updateUser.updateInfo.$post({
@@ -63,6 +69,7 @@ export const UserDeleteAdressesMutationFn = ({ id }: { id: string }) =>
 
 
 export const bookRentFn = ({ book_id, swapWith_id, deliveryNote, droppingDate }: { swapWith_id: string | null, droppingDate: string, deliveryNote: string, book_id: string }) => {
+  //todo
   if (!droppingDate) throw new Error("pick a return date")
 
   return f(() => client.api.auth.subscriber.rentals.borrow.$put({

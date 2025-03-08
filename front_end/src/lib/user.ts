@@ -9,14 +9,14 @@ export const saveUserData = (user: user) => {
   else sessionStorage.setItem("USER", string)
 }
 
-const returnUserData = () => {
-  const inLocalStorage = localStorage.getItem('USER')
-  if (inLocalStorage) return JSON.parse(inLocalStorage) as user;
-  const inSessionStorage = sessionStorage.getItem('USER')
-  if (inSessionStorage) return JSON.parse(inSessionStorage) as user;
-  return null
+// const returnUserData = () => {
+//   const inLocalStorage = localStorage.getItem('USER')
+//   if (inLocalStorage) return JSON.parse(inLocalStorage) as user;
+//   const inSessionStorage = sessionStorage.getItem('USER')
+//   if (inSessionStorage) return JSON.parse(inSessionStorage) as user;
+//   return null
 
-}
+// }
 
 export const newUserData = (oldData: user) => ({
   login(userInfo: USER["client"], stayedIn: boolean): user {
@@ -115,7 +115,7 @@ export const newUserData = (oldData: user) => ({
   }
 })
 
-export const user: user = returnUserData() || {
+export const user: user = {
   status: 'visiter',
   stayedIn: false,
   info: undefined,

@@ -180,9 +180,10 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
     </div>
 
   </div>
+  // console.log("🚀 ~ ErrorC ~ error.cause:", error.cause)
 
 
-  if (isInDialog) return (
+  if (error?.cause?.toString().startsWith('Jwt')) return (
     <Dialog show onClose={reset}>
       {error.cause
         ? (error.cause.toString().startsWith('JwtTokenExpired')

@@ -18,6 +18,7 @@ import { ErrorC } from "@/components/errs/ErrorC";
 import { newUserData } from "@/lib/user";
 import { useMutation } from "@tanstack/react-query";
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
+import { SigningWithGoogle } from "./SocialSigning";
 
 
 
@@ -60,11 +61,11 @@ const SignIn = () => {
       password: "",
     },
     onSubmit: async ({ value }) => {
-      await UserSigninMutation.mutateAsync(value)
+      await UserSigninMutation.mutateAsync({ ...value, stayLoggedIn: StayInState[0] })
     },
-    validators: {
-      onChange: UserSigninMutationSchema,
-    },
+    // validators: {
+    //   onChange: UserSigninMutationSchema,
+    // },
     asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })
@@ -81,7 +82,12 @@ const SignIn = () => {
         <span >sign in to continue your reading journey.</span>
       </div>
       <Features opacity={'75%'} />
-
+      <SigningWithGoogle />
+      <div className="overflow-visible h-0 border-t my-8 text-center">
+        <span className={"inline-block -translate-y-1/2 bg-background px-4 opacity-75"}>
+          Or
+        </span>
+      </div>
       <form
         className={"flex flex-col gap-4"}
         onSubmit={(e) => {

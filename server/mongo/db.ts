@@ -608,7 +608,7 @@ export default {
       return user
 
     },
-    find: async ({ _id, email }: { _id?: string, email?: string }) => {
+    data: async ({ _id, email }: { _id?: string, email?: string }) => {
       const results = await c.Users.aggregate<USER["results"]>([
         {
           $match: _id ? {
@@ -686,16 +686,18 @@ export default {
       console.log('parsing end')
       return results[0]
     },
-    Exists: async (email: string, shouldShouldNot: "shouldExist" | "shouldNotExist") => {
+    Exists: async (email: string, shouldShouldNot?: "shouldExist" | "shouldNotExist") => {
       const [user] = await c.Users
         .find({ email })
         .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
         .toArray()
-      if (shouldShouldNot === "shouldExist" && !user)
-        throw new HTTPException(400, { message: t("signIn.emailNotCorrect", "account does not exist"), cause: causes.not_sign_up })
+      if (shouldShouldNot) {
+        if (shouldShouldNot === "shouldExist" && !user)
+          throw new HTTPException(400, { message: t("signIn.emailNotCorrect", "account does not exist"), cause: causes.not_sign_up })
 
-      if (shouldShouldNot === "shouldNotExist" && user)
-        throw new HTTPException(400, { message: "email Already Exist" })
+        if (shouldShouldNot === "shouldNotExist" && user)
+          throw new HTTPException(400, { message: "email Already Exist" })
+      }
       return user
     },
     add: async (newUser: USER["storedData"]) => {

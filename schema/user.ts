@@ -92,23 +92,22 @@ export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
 export const userMutationSchema = z.object({
   email,
   password,
-  userLang: z.string()
+  userLang: z.string(),
   // confirmPassword: password,
 })
 export const verifyUserMutationSchema = z.object({
-  email: z.string().email({
-    message: "email"
-  }),
-  verificationCode: z.string().length(verification_code._length, {
-    message: "verificationCode"
-  })
+  email: z.string().email(),
+  verificationCode: z.string().length(verification_code._length),
+  stayLoggedIn: z.boolean()
+
 })
 export const UserResendEmailMutationSchema = z.object({
   email,
 })
 export const UserSigninMutationSchema = z.object({
   email,
-  password
+  password,
+  stayLoggedIn: z.boolean()
 })
 
 

@@ -10,7 +10,7 @@ import { APP_INFO, causes, verification_code } from "../../../utils/constants";
 import { USER } from "../../../@types/types";
 import { env } from "bun";
 import { t } from "../../app";
-import { addSeconds } from "date-fns";
+import { addDays, addMonths, addSeconds } from "date-fns";
 import Mail from "../../../api/NodeMailer";
 import context from "../../context";
 // import { addSeconds } from "react-datepicker/dist/date_utils";
@@ -22,39 +22,31 @@ import {
   deleteCookie,
 } from 'hono/cookie'
 import { Context } from "hono";
-type payload = {
-  // email: string,
-  _id: string
-  email: string
+
+export const setHttpOnlyCookie = (c: Context, token: string,) => {
+
+  return setCookie(c, "Set-Cookie", token, {
+    httpOnly: true,
+    // sameSite: "None",
+    // domain: APP_INFO.domain,
+    expires: addMonths(new Date(), 2),
+    // maxAge: stayLoggedIn ? 1000 * 60 * 60 * 24 * 7 : 1000 * 60,
+    secure: Bun.env.NODE_ENV === "production",
+
+
+  })
 }
+export const deleteHttpOnlyCookie = (c: Context) => deleteCookie(c, "Set-Cookie")
 
-//todo
-// const session = await createSession(user.id)
-
-// setCookie(c, SESSION_COOKIE!, session, {
-//   path: '/',
-//   httpOnly: true,
-//   secure: process.env.NODE_ENV === 'production',
-//   sameSite: 'strict',
-//   maxAge: 5 * 60
-// })
-
-export const setHttpOnlyCookie = (c: Context, token: string) => setCookie(c, "Set-Cookie", token, {
-  httpOnly: true,
-  // sameSite: "None",
-  // domain: APP_INFO.domain,
-  maxAge: 1000 * 60,
-  secure: Bun.env.NODE_ENV === "production",
-
-})
-
-export const payload = (payload: payload) => ({
-  ...payload,
+export const payload = (_id: string, email: string) => ({
+  _id,
+  email,
   exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30, // Token expires in 30 days
   iat: Math.floor(Date.now() / 1000), // Issued at timestamp
   permissions: ['read', 'write'],// User's permissions
   // nbf:
 })
+
 const secret = Bun.env.JWT_SECRET!
 
 export default new Hono<context>()
@@ -64,12 +56,12 @@ export default new Hono<context>()
 
     const { locale } = c.get('i18n')
 
-    console.log("🚀 ~ .put ~ locale:", locale)
+    // console.log("🚀 ~ .put ~ locale:", locale)
     await db.user.get({ email }, ["_id"], "shouldNotExist")
 
     const hashedPassword = await Bun.password.hash(password, {
       algorithm: "bcrypt",
-      cost: 8, // number between 4-31
+      cost: 6, // number between 4-31
     });
 
     // const verificationCode = generateRandomDigits(verificationCode)
@@ -119,9 +111,9 @@ export default new Hono<context>()
 
     return c.json({ status: "code_sent", email })
   })
-  .post("/verify", zValidator("form", verifyUserMutationSchema), async (c) => {
+  .post("/verify", zValidator("json", verifyUserMutationSchema), async (c) => {
 
-    const { email, verificationCode } = c.req.valid('form')
+    const { email, verificationCode, stayLoggedIn } = c.req.valid('json')
     const { validation } = await db.user.get({ email }, ["validation"])
 
     if (validation.isValid)
@@ -137,18 +129,13 @@ export default new Hono<context>()
 
     const [_, user] = await Promise.all([
       db.user.update({ email }).set({ validation: { isValid: true } }),
-      db.user.find({ email })
+      db.user.data({ email })
 
     ])
 
 
-    const token = await sign(payload({
-      _id: user._id.toString(),
-      email: user.email
-    }), secret)
-
-
-    setHttpOnlyCookie(c,token)
+    const token = await sign(payload(user._id.toString(), user.email), secret)
+    setHttpOnlyCookie(c, token,)//todo stayLoggedIn)
 
     // const userClient: USER["client"] = user
 
@@ -157,9 +144,9 @@ export default new Hono<context>()
 
     return c.json(user)
   })
-  .post("/resendValidationEmail", zValidator("form", UserResendEmailMutationSchema), async (c) => {
+  .post("/resendValidationEmail", zValidator("json", UserResendEmailMutationSchema), async (c) => {
 
-    const { email } = c.req.valid('form')
+    const { email } = c.req.valid('json')
 
     const { locale } = c.get('i18n')
 
@@ -195,9 +182,9 @@ export default new Hono<context>()
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
   })
-  .post("/signin", zValidator("form", UserSigninMutationSchema), async (c) => {
+  .post("/signin", zValidator("json", UserSigninMutationSchema), async (c) => {
 
-    const { email, password } = c.req.valid('form')
+    const { email, password, stayLoggedIn } = c.req.valid('json')
 
     const user = await db.user.get({ email }, ["_id", "hashedPassword"], "shouldExist")
 
@@ -219,22 +206,17 @@ export default new Hono<context>()
       throw new HTTPException(401, { message: t("emailVerify.needToVerify", "you need to verify you account first"), cause: causes.unverified })
 
 
-    const userResults = await db.user.find({ _id })
+    const userResults = await db.user.data({ _id })
 
-    const token = await sign(payload({
-      _id,
-      email
-    }), secret)
-
-
-    setHttpOnlyCookie(c, token)
+    const token = await sign(payload(user._id.toString(), user.email), secret)
+    setHttpOnlyCookie(c, token,)//todo stayLoggedIn)
 
 
     return c.json(userResults)
   })
-  .post("/ResetPassword", zValidator("form", UserSigninMutationSchema), async (c) => {
+  .post("/ResetPassword", zValidator("json", UserSigninMutationSchema), async (c) => {
 
-    const { email, password } = c.req.valid('form')
+    const { email, password } = c.req.valid('json')
     const { locale } = c.get('i18n')
 
 
@@ -276,6 +258,10 @@ export default new Hono<context>()
 
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
+  })
+  .post("/logOut", async (c) => {
+    deleteHttpOnlyCookie(c)
+    return c.json({})
   })
 
 

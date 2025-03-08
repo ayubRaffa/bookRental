@@ -57,12 +57,14 @@ app.post("/payPalHooks", async (c) => {
     case 'PAYMENT.SALE.COMPLETED':
       const resutls = await payPal.subscription.Details(resource.billing_agreement_id)
       db.logs.store({ resutls })
-      const { next_billing_time, start_time, id, status, custom_id, } = resutls
+      const { next_billing_time, start_time, id, status, custom_id, create_time, update_time } = resutls
       if (custom_id === "subscriptionPayment")
         await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
           status,
           //todo change to addMonth
           expiration_date: addDays(new Date(), 1).toISOString(),
+          create_time,
+          update_time,
           next_billing_time,
         });
       else {
