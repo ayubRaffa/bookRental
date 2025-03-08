@@ -43,7 +43,7 @@ export function RefreshSubscription({ setReRender }: { setReRender: React.Dispat
       return search.userState
     },
   })
-  const subscription = useQuery(SubscriptionQueryFn({ subscription_id: user.info?.subscription?._id, token: user.info?.token }))
+  const subscription = useQuery(SubscriptionQueryFn({ subscription_id: user.info?.subscription?._id }))
 
   useEffect(() => {
     dispatch!(old => newUserData(old).info("subscription", subscription.data))

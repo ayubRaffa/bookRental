@@ -13,7 +13,7 @@ import { plans } from "../../../../utils/constants"
 import { UserRentingStatsOptions } from "@/lib/Queries/userQueries"
 import { FaExchangeAlt, FaShippingFast } from "react-icons/fa"
 import { TbTruckReturn } from "react-icons/tb"
-import "react-datepicker/dist/react-datepicker.css";
+// import "react-datepicker/dist/react-datepicker.css";
 import { MdOutlineCollectionsBookmark } from "react-icons/md"
 
 import { add } from "date-fns"
@@ -238,7 +238,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
                     <button
                       className={"flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                       onClick={() => {
-                        bookReturnMutation.mutate({ rent_id, returnDate: date?.toDateString(), token: user.info!.token })
+                        bookReturnMutation.mutate({ rent_id, returnDate: date?.toDateString() })
                       }}>
                       <TbTruckReturn className={"size-6"} />
                       <strong className={" underline  capitalize"}>
@@ -344,7 +344,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
             : CancelBorrowMutation.error
               ? <ErrorC error={CancelBorrowMutation.error} reset={CancelBorrowMutation.reset} />
               : <button className={"underline"} onClick={() =>
-                CancelBorrowMutation.mutate({ rent_id, token: user.info!.token, cancelReason })
+                CancelBorrowMutation.mutate({ rent_id, cancelReason })
               }>
                 <span>
                   cancel now
@@ -509,7 +509,6 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                       onClick={() => {
                         bookRentMutation.mutate({
                           book_id,
-                          token: user.info!.token,
                           deliveryNote,
                           droppingDate: date?.toISOString(),
                           swapWith_id: null
@@ -550,7 +549,6 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                       setSwapWith_title(e.bookInfo!.title)
                       bookRentMutation.mutate({
                         book_id,
-                        token: user.info!.token,
                         deliveryNote,
                         droppingDate: date?.toISOString(),
                         swapWith_id: e._id
@@ -678,7 +676,7 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
                 : <button
                   className={"mx-auto my-4 flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
                   onClick={() => {
-                    joinWaitingListMutation.mutate({ book_id, token: user.info!.token })
+                    joinWaitingListMutation.mutate({ book_id })
                   }}>
                   <IoHourglass className={"size-5"} />
                   <strong className={" underline  capitalize"}>

@@ -2,59 +2,32 @@ import { queryOptions } from "@tanstack/react-query";
 import { client, f } from "../hcClient";
 
 
-export const UserPlanSubscriptionFn = ({ payPal_plan_id, token }: { payPal_plan_id: string, token: string }) =>
-  f(async () => await client.api.auth.subscriptions.create.$put({
+export const UserPlanSubscriptionFn = ({ payPal_plan_id }: { payPal_plan_id: string }) =>
+  f(() => client.api.auth.subscriptions.create.$put({
     json: { payPal_plan_id },
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
-export const pauseSubscriptionFn = ({ token }: { token?: string }) =>
-  f(async () => await client.api.auth.subscriptions.pause.$patch({
-    json: {},
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
-  ))
-export const ReactivateSubscriptionFn = ({ token }: { token?: string }) =>
-  f(async () => await client.api.auth.subscriptions.reactivate.$post({
-    json: {},
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
-  ))
+export const pauseSubscriptionFn = () => f(() => client.api.auth.subscriptions.pause.$patch({
+  json: {},
+}
+))
+export const ReactivateSubscriptionFn = () => f(() => client.api.auth.subscriptions.reactivate.$post({
+  json: {},
+}
+))
 
-export const UserPlanReviseFn = ({ new_plan_id, subscription_id, token }: { subscription_id: string, new_plan_id: string, token: string }) =>
-  f(async () => await client.api.auth.subscriptions.revise.$post({
+export const UserPlanReviseFn = ({ new_plan_id, subscription_id }: { subscription_id: string, new_plan_id: string }) =>
+  f(() => client.api.auth.subscriptions.revise.$post({
     json: { new_plan_id, subscription_id },
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 
-export const SubscriptionQueryFn = ({ subscription_id, token }: { subscription_id: string, token?: string }) =>
+export const SubscriptionQueryFn = ({ subscription_id }: { subscription_id: string }) =>
   queryOptions({
     queryKey: ['Subscription', subscription_id],
-    queryFn: () => f(async () => await client.api.auth.subscriptions[":subscription_id"].$get({
+    queryFn: () => f(() => client.api.auth.subscriptions[":subscription_id"].$get({
       param: { subscription_id },
-    },
-      {
-        headers: {
-          authorization: `Bearer ${token}`
-        }
-      }
+    }
     )),
     enabled: !!subscription_id
   })

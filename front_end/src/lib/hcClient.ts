@@ -1,9 +1,6 @@
 import { ClientResponse, hc } from "hono/client";
 import { type ApiRoutes } from '../../../server/app'
 import { SERVER_ERROR } from "../../../@types/types";
-import { user } from "./user";
-import i18next from "i18next";
-
 
 export const client = hc<ApiRoutes>("/", {
   fetch: (req, init) =>

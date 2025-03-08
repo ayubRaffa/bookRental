@@ -45,7 +45,7 @@ function C() {
     onSuccess: (data) => {
       if (data) {
         dispatch(old => newUserData(old).verify({
-          email: data.email, token: "", addresses: { list: [], active_address: "" }, rental_history: []
+          email: data.email, addresses: { list: [], active_address: "" }, rental_history: [], loginMethod: "password"
         }))
       }
     },
@@ -256,7 +256,7 @@ function C() {
               navigate({ to: "/user/account" })
             }}>
             <small>
-             dont have an account ?
+              dont have an account ?
             </small>
           </button>
         </div>
@@ -265,7 +265,7 @@ function C() {
 
       {
         UserResetPassMutation.isError ? (
-            <ErrorC error={UserResetPassMutation.error} reset={UserResetPassMutation.reset} />
+          <ErrorC error={UserResetPassMutation.error} reset={UserResetPassMutation.reset} />
         ) : <></>
       }
 

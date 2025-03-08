@@ -40,7 +40,7 @@ function C() {
   return (
     <>
       <div className="relative  flex flex-col lg:flex- row flex-wrap lg:items-start items-center gap-x-4 mb-20 pt-6">
-        
+
         <div className={"basis-1/2 grow flex flex-col lg:flex-row self-center"}>
           <div>
             <div className="flex gap-1 items-center justify-center">
@@ -175,8 +175,8 @@ function BookMark({ book_id }: { book_id: string }) {
     <>
       <button onClick={() => {
         if (user.info?.bookMarks?.includes(book_id))
-          removeBookMutation.mutate({ book_id, token: user.info?.token });
-        else saveBookMutation.mutate({ book_id, token: user.info?.token });
+          removeBookMutation.mutate({ book_id });
+        else saveBookMutation.mutate({ book_id });
 
       }}>
         {

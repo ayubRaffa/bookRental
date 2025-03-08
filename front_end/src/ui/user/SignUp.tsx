@@ -20,7 +20,7 @@ import { APP_INFO } from "../../../../utils/constants"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 import { DefaultDialog } from "@/components/dialogs/DefaultDialog"
 import { t } from "i18next"
-
+import { FcGoogle } from "react-icons/fc";
 
 
 
@@ -50,7 +50,7 @@ const SignUp = () => {
             rentsInPeriod: 0
           },
           addresses: { list: [] },
-          token: ""
+          loginMethod: "password"
         }))
       }
     },
@@ -78,7 +78,12 @@ const SignUp = () => {
         <span className={"text-center"}>your gateway to a word of books, delivered to your door.</span>
       </div>
       <Features opacity={'75%'} />
-      <SignUpWithGoogle />
+      <SigningWithGoogle />
+      <div className="overflow-visible h-0 border-t my-8 text-center">
+        <span className={"inline-block -translate-y-1/2 bg-background px-4 opacity-75"}>
+          Or
+        </span>
+      </div>
       <form
         className={"flex flex-col gap-4"}
         onSubmit={(e) => {
@@ -286,25 +291,38 @@ export default SignUp
 
 
 
-function SignUpWithGoogle() {
+function SigningWithGoogle() {
+
+  const [, dispatch] = useRouteContext({
+    from: '__root__',
+    select(search) {
+      return search.userState
+    },
+  })
+
 
   const mutation = useMutation({
     mutationFn: GoogleSignUpMutationFn,
+    onSuccess(data) {
+      dispatch!(old => newUserData(old).login(data, false)) //todo stayedIn))
+    },
     onSettled(data, error, variables, context) {
       console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
-
     },
 
   })
 
 
   return (
-    <button onClick={() => {
-      mutation.mutate()
-    }}>
-      <strong>
-        sign up with google
-      </strong>
-    </button>
+    <div className={"flex justify-center mb-4"}>
+      <button className={"px-2 py-1 rounded-lg flex items-center gap-2 border shadow bg-secondary text-background"} onClick={() => {
+        mutation.mutate()
+      }}>
+        <FcGoogle className={"size-6"} />
+        <span>
+          signing with Google
+        </span>
+      </button>
+    </div>
   )
 }

@@ -202,7 +202,6 @@ function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
               const { subscription_id } = await UserPlanReviseFn({
                 new_plan_id: payPal_plan_id,
                 subscription_id: user.info!.subscription!.payPal_subscription_id,
-                token: user.info!.token!
               })
               return subscription_id
             } catch (error) {
@@ -236,7 +235,7 @@ function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
 
         createSubscription={async () => {
           try {
-            const { payPal_subscription_id } = await UserPlanSubscriptionFn({ payPal_plan_id, token: user.info!.token! })
+            const { payPal_subscription_id } = await UserPlanSubscriptionFn({ payPal_plan_id})
             console.log("payPal_subscription_id:", payPal_subscription_id)
             return payPal_subscription_id
           } catch (error) {

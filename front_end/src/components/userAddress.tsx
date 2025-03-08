@@ -41,7 +41,6 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
           street1: value.street1,
           unit: value.unit
         },
-        token: user.info!.token
       })
     },
     asyncDebounceMs: 500,
@@ -268,7 +267,7 @@ export function DeleteAddress({ id }: { id: string }) {
           <button
             disabled={mutation.isPending}
             onClick={() => {
-              mutation.mutate({ id, token: user.info!.token })
+              mutation.mutate({ id })
             }}
             className={"self-center mt-6 px-10 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
             type="submit" >
@@ -324,7 +323,6 @@ export function AddUserAdresses() {
           street1: value.street,
           unit: value.unit
         },
-        token: user.info!.token
       })
     },
     asyncDebounceMs: 500,
@@ -512,7 +510,7 @@ export function ReplaceAdresse() {
             {user.info?.addresses.list.map(e => {
               return (
                 <button onClick={() => {
-                  mutation.mutate({ active_Address_id: e.id, token: user.info!.token })
+                  mutation.mutate({ active_Address_id: e.id })
                 }}
                   key={`user.info.addresses.${e.id}`}
                   className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>

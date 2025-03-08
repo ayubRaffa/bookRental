@@ -34,19 +34,12 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
   })
   const form = useForm({
     defaultValues: {
-      // phoneNum: user.info?.phoneNum || "",
-      // profile_picture_url: user.info?.profile_picture_url || "",
-      // nickname: user.info?.nickname || "",
-      // userLang: "",
       [fields]: user?.info ? user?.info[fields] : ""
 
     },
     onSubmit: async ({ value }) => {
-      await userUpdateMutation.mutateAsync({ user: value, token: user.info!.token })
+      await userUpdateMutation.mutateAsync({ user: value })
     },
-    // validators: {
-    //   onSubmit: UpdateUserMutationSchema,
-    // },
     asyncDebounceMs: 500,
     validatorAdapter: zodValidator()
   })

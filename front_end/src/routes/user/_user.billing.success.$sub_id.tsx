@@ -32,7 +32,6 @@ export const Route = createFileRoute('/user/_user/billing/success/$sub_id')({
     return queryClient.ensureQueryData(
       SubscriptionQueryFn({
         subscription_id: params.sub_id,
-        token: userState[0].info!.token,
       }),
     )
   },
@@ -52,7 +51,7 @@ function C() {
   // console.log("🚀 ~ C ~ user:", user)
   // const { __tempKey } = useLocation().state //todo
   const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
-  const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id, token: user.info!.token! }))
+  const { data } = useSuspenseQuery(SubscriptionQueryFn({ subscription_id: sub_id}))
 
   useEffect(() => {
     if (data)

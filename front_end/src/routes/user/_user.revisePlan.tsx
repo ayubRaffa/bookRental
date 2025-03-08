@@ -195,7 +195,7 @@ function CancelSub() {
             : mutationPauseSubscription.error
               ? <ErrorC error={mutationPauseSubscription.error} reset={mutationPauseSubscription.reset} />
               : <button className={"underline"} onClick={() =>
-                mutationPauseSubscription.mutate({ token: user.info!.token })
+                mutationPauseSubscription.mutate()
               }>
                 <span>
                   confirm Deactivation
@@ -296,7 +296,7 @@ function ReactivateSub() {
           : mutationReactivateSubscription.error
             ? <ErrorC error={mutationReactivateSubscription.error} reset={mutationReactivateSubscription.reset} />
             : <button className={"underline"} onClick={() =>
-              mutationReactivateSubscription.mutate({ token: user.info!.token })
+              mutationReactivateSubscription.mutate()
             }>
               <span>
                 confirm Reactivation

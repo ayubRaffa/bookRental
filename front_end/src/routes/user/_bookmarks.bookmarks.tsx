@@ -37,7 +37,7 @@ function C() {
             {removeBookMutation.isPending
               ? <LoaderDiv loader={"dots"} accent className={"text-center"} />
               : <button onClick={() => {
-                removeBookMutation.mutate({ book_id: article._id, token: user.info!.token })
+                removeBookMutation.mutate({ book_id: article._id })
               }} className={"underline"}>
                 <small>remove</small>
               </button>}

@@ -47,7 +47,7 @@ const SignIn = () => {
             concurrentRentes: 0,
             rentsInPeriod: 0
           },
-          email: variables.email, token: "",
+          email: variables.email,
           addresses: { list: [] }
         }))
     },

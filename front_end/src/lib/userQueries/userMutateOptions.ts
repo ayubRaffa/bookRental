@@ -4,169 +4,118 @@ import { USER } from "../../../../@types/types";
 
 
 export const GoogleSignUpMutationFn = () =>
-  f(async () => await client.api.social_login.google.$get({}))
+  f(() => client.api.social_login.google.$get({}))
 export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
-  f(async () => await client.api.password_login["register"].$put({
+  f(() => client.api.password_login["register"].$put({
     form: newUser
   }))
 
 export const VerifyUserMutationFn = (newUser: USER["verifyMutation"]) =>
-  f(async () => await client.api.password_login["verify"].$post({
+  f(() => client.api.password_login["verify"].$post({
     form: newUser
   }))
 export const ResendUserMutationFn = (email: string) =>
-  f(async () => await client.api.password_login["resendValidationEmail"].$post({
+  f(() => client.api.password_login["resendValidationEmail"].$post({
     form: { email }
   }))
 
 export const UserSigninMutationFn = (user: USER["signInMutation"]) =>
-  f(async () => await client.api.password_login["signin"].$post({
+  f(() => client.api.password_login["signin"].$post({
     form: user
   }))
 
 
 export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
-  f(async () => await client.api.password_login["ResetPassword"].$post({
+  f(() => client.api.password_login["ResetPassword"].$post({
     form: user
   }))
 
-export const UserDataUpdateMutationFn = ({ token, user }: { user: Omit<USER["update"], "validation">, token: string }) =>
-  f(async () => await client.api.auth.updateUser.updateInfo.$post({
+export const UserDataUpdateMutationFn = ({ user }: { user: Omit<USER["update"], "validation"> }) =>
+  f(() => client.api.auth.updateUser.updateInfo.$post({
     form: user
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
-export const UserAddAddressMutationFn = ({ token, coords, isActive }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id'>, token: string, isActive: boolean }) =>
-  f(async () => await client.api.auth.updateUser.Adresses.add.$put({
+export const UserAddAddressMutationFn = ({ coords, isActive }: { coords: Omit<USER["storedData"]["addresses"]["list"][number], 'id'>, isActive: boolean }) =>
+  f(() => client.api.auth.updateUser.Adresses.add.$put({
     json: {
       address: coords,
       isActive
     }
-  },
-    {
-      // headers: {
-      // authorization: `Bearer ${token}`
-      // }
-    }
+  }
   ))
-export const UserUpdateAdressesMutationFn = ({ token, coords, active_Address_id }: { coords?: Omit<USER["storedData"]["addresses"]["list"][number], 'city' | 'state'>, token: string, active_Address_id?: string }) => {
-  return f(async () => await client.api.auth.updateUser.Adresses.update.$post({
+export const UserUpdateAdressesMutationFn = ({ coords, active_Address_id }: { coords?: Omit<USER["storedData"]["addresses"]["list"][number], 'city' | 'state'>, active_Address_id?: string }) => {
+  return f(() => client.api.auth.updateUser.Adresses.update.$post({
     json: {
       coords,
       active_Address_id
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const UserDeleteAdressesMutationFn = ({ token, id }: { id: string, token: string }) =>
-  f(async () => await client.api.auth.updateUser.Adresses.delete.$delete({
+export const UserDeleteAdressesMutationFn = ({ id }: { id: string }) =>
+  f(() => client.api.auth.updateUser.Adresses.delete.$delete({
     json: {
       id
     }
-  },
-    {
-      headers: {
-        // Credential: "include",
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 
 
 
-export const bookRentFn = ({ token, book_id, swapWith_id, deliveryNote, droppingDate }: { swapWith_id: string | null, droppingDate: string, deliveryNote: string, swap?: boolean, book_id: string, token: string }) => {
+export const bookRentFn = ({ book_id, swapWith_id, deliveryNote, droppingDate }: { swapWith_id: string | null, droppingDate: string, deliveryNote: string, book_id: string }) => {
   if (!droppingDate) throw new Error("pick a return date")
 
-  return f(async () => await client.api.auth.subscriber.rentals.borrow.$put({
+  return f(() => client.api.auth.subscriber.rentals.borrow.$put({
     json: {
       book_id,
       droppingDate,
       deliveryNote,
       swapWith_id
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const bookReturnFn = ({ token, rent_id, returnDate, swap = false }: { rent_id?: string, returnDate: string, swap?: boolean, token: string }) => {
-  return f(async () => await client.api.auth.subscriber.rentals.return.$post({
+export const bookReturnFn = ({ rent_id, returnDate, swap = false }: { rent_id?: string, returnDate: string, swap?: boolean }) => {
+  return f(() => client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,
       rent_id,
       swap
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const CancelBorrowFn = ({ token, rent_id, cancelReason }: { cancelReason: string, rent_id?: string, token: string }) => {
-  return f(async () => await client.api.auth.subscriber.rentals.cancel.$post({
+export const CancelBorrowFn = ({ rent_id, cancelReason }: { cancelReason: string, rent_id?: string }) => {
+  return f(() => client.api.auth.subscriber.rentals.cancel.$post({
     json: {
       rent_id,
       cancelReason
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const JoinWaitLitFn = ({ book_id, token }: { book_id: string, token: string }) => {
-  return f(async () => await client.api.auth.waitList.add.$post({
+export const JoinWaitLitFn = ({ book_id }: { book_id: string }) => {
+  return f(() => client.api.auth.waitList.add.$post({
     json: {
       book_id
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const saveBookFn = ({ book_id, token }: { book_id: string, token?: string }) => {
-  return f(async () => await client.api.auth.bookMarks.add.$post({
+export const saveBookFn = ({ book_id }: { book_id: string }) => {
+  return f(() => client.api.auth.bookMarks.add.$post({
     json: {
       book_id
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
-export const removeBookFn = ({ book_id, token }: { book_id: string, token?: string }) => {
-  return f(async () => await client.api.auth.bookMarks.remove.$delete({
+export const removeBookFn = ({ book_id }: { book_id: string }) => {
+  return f(() => client.api.auth.bookMarks.remove.$delete({
     json: {
       book_id
     }
-  },
-    {
-      headers: {
-        authorization: `Bearer ${token}`
-      }
-    }
+  }
   ))
 }
 
