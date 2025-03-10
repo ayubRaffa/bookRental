@@ -799,11 +799,6 @@ export default {
     find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {
       const results = await c.subscriptions
         .find(payPal_subscription_id ? { payPal_subscription_id } : { user_id: new ObjectId(user_id) })
-        .project<SUBSCRIPTION["results"]>({
-          cancel_time: 0,
-          create_time: 0,
-          user_id: 0
-        })
         .toArray()
       if (!results?.length) throw new HTTPException(404, { message: t("user.noSubscriptionFound", "no subscription were found"), cause: causes.not_subscriber })
       return results[0]

@@ -17,6 +17,7 @@ import { RiLockPasswordFill } from "react-icons/ri"
 import { Features } from '@/ui/ServiceFeatures'
 import { useNavigate } from '@tanstack/react-router'
 import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
+import { RememberMe } from '@/ui/user/SignIn'
 
 export const Route = createFileRoute('/user/resetPassword')({
   beforeLoad({ context: { userState } }) {
@@ -51,6 +52,10 @@ function C() {
     },
   })
 
+  const [ShowPassword, setShowPassword] = useState(false)
+  const StayInState = useState(true)
+
+
   const form = useForm({
     defaultValues: {
       email: "",
@@ -58,11 +63,10 @@ function C() {
       confirmPassword: "",
     },
     onSubmit: async ({ value: { email, password } }) => {
-      await UserResetPassMutation.mutateAsync({ email, password })
+      await UserResetPassMutation.mutateAsync({ email, password, stayLoggedIn: StayInState[0] })
     },
     validatorAdapter: zodValidator()
   })
-  const [ShowPassword, setShowPassword] = useState(false)
 
   return (
     <Section noWrap noBorder title={"password reset"} icon={
@@ -234,6 +238,14 @@ function C() {
           and
           <DefaultDialog name={"Privacy policy"} />
         </em> */}
+        <div className="flex items-center justify-between py-2">
+          <RememberMe StayInState={StayInState} reverse />
+          <Link to={"/user/account"} className={"text-accent underline"}>
+            <small>
+              go back
+            </small>
+          </Link>
+        </div>
         <div className={"flex flex-col items-center gap-2"}>
           <form.Subscribe
             selector={(state) => [state.canSubmit, state.isSubmitting]}

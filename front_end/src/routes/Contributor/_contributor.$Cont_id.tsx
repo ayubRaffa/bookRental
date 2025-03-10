@@ -8,8 +8,9 @@ import { Section } from '@/components/Section'
 import { Fragment } from 'react'
 import { BookArticle } from '@/ui/BookArticle'
 import { FaBook, FaUserCircle } from 'react-icons/fa'
-import { format } from 'date-fns'
-import { baseUrls } from '../../../../utils/constants'
+import { format, formatDate } from 'date-fns'
+import { baseUrls, LANGUAGES } from '../../../../utils/constants'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/Contributor/_contributor/$Cont_id')({
   component: Component,
@@ -33,6 +34,7 @@ export const Route = createFileRoute('/Contributor/_contributor/$Cont_id')({
 })
 
 function Component() {
+  const { i18n: { language } } = useTranslation(["bookInfo"])
   const Cont_id = Route.useParams().Cont_id
   const legacyId = useSearch({
     from: '/Contributor/_contributor/$Cont_id',
@@ -44,6 +46,7 @@ function Component() {
   const { data } = useSuspenseQuery(
     ContributorDetailsOptions(Cont_id, legacyId),
   )
+  // console.log("🚀 ~ Component ~ data:", data.info)
   return (
     <>
       <div className={'flex flex-col gap-6 items-center'}>
@@ -67,10 +70,12 @@ function Component() {
               <small>born</small>
               <span>
                 {data.info?.birthDay
-                  ? format(
+                  ? formatDate(
                     new Date(data.info?.birthDay),
                     'MMM do, yyyy',
-                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                    {
+                      locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+                    },
                   )
                   : '__'}{' '}
               </span>
@@ -82,16 +87,18 @@ function Component() {
                   ? format(
                     new Date(data.info?.deathDate),
                     'MMM do, yyyy',
-                    // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                    {
+                      locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+                    },
                   )
                   : '__'}
               </span>
             </div>
             <div className={'flex flex-col p-1 justify-between items-center '}>
               <small>website</small>
-              <a className={'link inline'} href={data.info?.website || '#'}>
+              <a className={'link inline underline underline-offset-2'} href={data.info?.website || '#'}>
                 {data.info?.website ? (
-                  <span>{data.info?.website.match(/.*?\.\w*\//)}</span>
+                  <em>{data.info?.website.match(/.*?\.\w*\//)}</em>
                 ) : (
                   <>__</>
                 )}

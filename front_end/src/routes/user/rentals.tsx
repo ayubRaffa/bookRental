@@ -1,6 +1,6 @@
 import { Section } from '@/components/Section'
 import { createFileRoute, Link, useRouteContext } from '@tanstack/react-router'
-import { baseUrls } from '../../../../utils/constants'
+import { baseUrls, LANGUAGES } from '../../../../utils/constants'
 import { useMemo, useState } from 'react'
 import { USER } from '../../../../@types/types'
 // import RefreshRentHistory from '@/components/RefreshBtn'
@@ -18,6 +18,7 @@ import {
   TbTruckReturn,
 } from 'react-icons/tb'
 import { RefreshRentHistory } from '@/components/RefreshBtn'
+import { useTranslation } from 'react-i18next'
 export const Route = createFileRoute('/user/rentals')({
   component: C,
 })
@@ -59,7 +60,7 @@ function C() {
             </p>
             <Link
               to={'/user/plans'}
-              state={{ __tempKey: location.pathname }}
+              state={{ __tempKey: "inactiveSub" + location.pathname }}
               className={'underline underline-offset-2 flex gap-2 items-center'}
             >
               <IoIosUnlock className="text-accent" />
@@ -77,6 +78,7 @@ function C() {
 }
 
 function RentsHistory() {
+  const { i18n: { language } } = useTranslation(["rentals"])
   const userHistory = useRouteContext({
     from: '__root__',
     select(search) {
@@ -156,7 +158,8 @@ function RentsHistory() {
                       <span>
                         {e.requested_on &&
                           formatDistanceToNow(e.requested_on!, {
-                            addSuffix: true /* locale */,
+                            addSuffix: true,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                           })}
                       </span>
                     </div>
@@ -166,7 +169,8 @@ function RentsHistory() {
                       <span>
                         {e.droppingDate &&
                           formatDistanceToNow(e.droppingDate, {
-                            addSuffix: true /* locale */,
+                            addSuffix: true,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                           })}
                       </span>
                     </div>
@@ -264,6 +268,7 @@ function RentsHistory() {
                         {e.requested_on &&
                           formatDistanceToNow(e.requested_on!, {
                             addSuffix: true /* locale */,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                           })}
                       </span>
                     </div>
@@ -274,6 +279,8 @@ function RentsHistory() {
                         {e.droppingDate &&
                           formatDistanceToNow(e.droppingDate, {
                             addSuffix: true /* locale */,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+
                           })}
                       </span>
                     </div>
@@ -354,6 +361,7 @@ function RentsHistory() {
                         <span>
                           {e.requested_on &&
                             formatDistanceToNow(e.requested_on!, {
+                              locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                               addSuffix: true /* locale */,
                             })}
                         </span>
@@ -418,6 +426,7 @@ function RentsHistory() {
                       <span>
                         {e.requested_on &&
                           formatDistanceToNow(e.requested_on!, {
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                             addSuffix: true /* locale */,
                           })}
                       </span>

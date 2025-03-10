@@ -2,7 +2,7 @@ import { Section } from '@/components/Section'
 import { formatBytes } from '@/utils/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, Link, useRouteContext, useRouter } from '@tanstack/react-router'
-import { Fragment, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { CiPickerEmpty } from 'react-icons/ci'
 import { MdAccountCircle, MdArrowBackIos } from 'react-icons/md'
@@ -37,6 +37,8 @@ function C() {
   const router = useRouter()
 
   const [signOutConfirm, setSignOutConfirm] = useState(false)
+
+  const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
 
 
   return (
@@ -115,7 +117,7 @@ function C() {
                   {user.info?.subscription ? (
                     <Link to={"/user/revisePlan"}>
                       <em className={"underline"}>
-                        <Trans i18nKey="edit">edit</Trans>
+                        <Trans i18nKey="edit">info/edit</Trans>
                         <BiEdit className={"inline mx-1"} />
                       </em>
                     </Link>
@@ -129,7 +131,7 @@ function C() {
                   )}
 
                 </div>
-                {user.info?.subscription && plans.map((e) => {
+                {/* {user.info?.subscription && plans.map((e) => {
                   if (user.info?.subscription?.payPal_plan_id === e.payPal_plan_id)
                     return (
                       <div className={"px-4"}>
@@ -149,7 +151,6 @@ function C() {
                                 >
                                   {e.label}
                                 </strong>
-                                {/* <small>({e.name})</small> */}
                               </div>
                               <small>
                                 {e.period}
@@ -182,7 +183,24 @@ function C() {
                       </div>
 
                     )
-                })}
+                })} */}
+                {activePlan && <div className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
+                  <div className={'flex gap-2 items-center'}>
+                    <IoIosRadioButtonOn className={'fill-white'} />
+                    <div className={'flex gap-2 items-center'}>
+                      <strong>
+                        {activePlan.label}
+                      </strong>
+                      <small>{activePlan.name}</small>
+                    </div>
+                  </div>
+                  <div className="">
+                    <span className={`font-bold ${user.info!.subscription!.status === "ACTIVE" ? "text-green-500 font-mono" : "text-red-700"}`}>
+                      {user.info!.subscription!.status}
+                    </span>
+                  </div>
+                </div>}
+
               </div>
 
 

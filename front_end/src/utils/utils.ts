@@ -110,7 +110,7 @@ export const dataset = (data: BOOK["details"]["work"]["statsRating"]) => {
 }
 
 
-export function formatBytes({ Bytes, GBytes, t, decimals = 0 }: { Bytes?: number | undefined, GBytes?: number | undefined, t: TFunction, decimals?: number }) {
+export function formatBytes({ Bytes, GBytes, t, decimals = 0 }: { Bytes?: number | undefined, GBytes?: number | undefined, t: TFunction<"user">, decimals?: number }) {
   if ((!GBytes || !+GBytes) && (!Bytes || !+Bytes)) return [' ', '']
 
   const bytes = Bytes || (GBytes as number) * 1_000_000_000 // 1_073_741_824

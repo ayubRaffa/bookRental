@@ -9,6 +9,7 @@ import {
 } from 'hono/http-exception'
 import { env } from 'bun';
 import { logger } from "hono/logger"
+import { plans } from '../../utils/constants';
 
 const WEBHOOK_ID = env.WEBHOOK_ID
 
@@ -35,44 +36,36 @@ app.post("/payPalHooks", async (c) => {
 
   const { resource, event_type } = JSON.parse(payload);
 
-  await db.logs.store({ resource, event_type })
-
+  db.logs.store({ resource, event_type })
 
 
   await verifySignature(payload, headers);
 
 
   switch (event_type) {
-    // case 'BILLING.SUBSCRIPTION.CANCELLED':
-    //   await db.subscription.update({ payPal_subscription_id: resource.id, user_id: resource.custom_id, }).data({
-    //     status: "CANCELLED",
-    //     create_time: resource.create_time,
-    //     payPal_subscription_id: resource.billing_agreement_id,
-    //     cancel_time: new Date().toISOString(),
-    //     start_time: resource.start_time,
-    //     next_billing_time: null,
-    //   })
-    //   break;
 
     case 'PAYMENT.SALE.COMPLETED':
-      const resutls = await payPal.subscription.Details(resource.billing_agreement_id)
-      db.logs.store({ resutls })
-      const { next_billing_time, start_time, id, status, custom_id, create_time, update_time } = resutls
+      const results = await payPal.subscription.Details(resource.billing_agreement_id)
+      db.logs.store({ results })
+      const { next_billing_time, status, custom_id, create_time, update_time, plan_id } = results
+      const periodPayed = plans.find(async (P) => P.id === plan_id)?.period
+      db.logs.store({ periodPayed })
+
       if (custom_id === "subscriptionPayment")
         await db.subscription.update({ payPal_subscription_id: resource.billing_agreement_id, }).data({
           status,
-          //todo change to addMonth
-          expiration_date: addDays(new Date(), 1).toISOString(),
+          //todo change to addMonth and 12 to 7
+          expiration_date: addDays(new Date(), periodPayed === "monthly" ? 1 : 7).toISOString(),
           create_time,
           update_time,
           next_billing_time,
         });
       else {
-        await db.logs.store({ custom_id })
+        db.logs.store({ custom_id })
       }
       break;
     default:
-      console.log(`Unhandled event type: ${event_type}`);
+      db.logs.store({ "Unhandled_event": event_type })
       break;
   }
 

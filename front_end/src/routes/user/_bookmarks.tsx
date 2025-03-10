@@ -31,7 +31,7 @@ function C() {
         </p>
         <Link
           to={'/user/account'}
-          state={{ __tempKey: location.pathname }}
+          state={{ __tempKey: "loggedIn" + location.pathname }}
           className={'underline underline-offset-2 flex gap-2 items-center'}
         >
           <IoIosUnlock className="text-accent" />

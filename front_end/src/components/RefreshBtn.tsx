@@ -74,7 +74,7 @@ export const RefreshRentHistory = ({ autoRefresh, reRender }: { reRender: React.
 //   )
 // }
 
-export const RefreshSubscription = ({ setReRender, autoRefresh }: { autoRefresh: boolean, setReRender: React.Dispatch<React.SetStateAction<boolean>> }) => {
+export const RefreshSubscription = ({ setReRender, autoRefresh }: { autoRefresh?: boolean, setReRender: React.Dispatch<React.SetStateAction<boolean>> }) => {
   const [user, dispatch] = useRouteContext({
     from: '__root__', select(search) {
       return search.userState

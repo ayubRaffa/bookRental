@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { primaryGenres, sortBy } from "../schema/queries"
 import { PLANS } from "../@types/types"
+import { ar, fr, enUS } from 'date-fns/locale'
 
 export const APP_INFO = {
   name: 'chapiterWahr',
@@ -32,18 +33,21 @@ export const LANGUAGES = [
     name: 'English',
     country_code: 'en_US',
     orientation: 'ltr',
+    locale: enUS
   },
   {
     code: 'fr',
     name: 'Français',
     orientation: 'ltr',
     country_code: 'fr_FR',
+    locale: fr
   },
   {
     code: 'ar',
     name: 'العربية',
     orientation: 'rtl',
     country_code: 'ar_AE',
+    locale: ar
   },
 ] as const
 
@@ -260,5 +264,6 @@ export const causes = {
   no_phone_number: "no_phone_number",
   maxBookPMReached: "max_books_per_month_reached",
   //todo frontend
-  maxConcurrentBooks: "max_Concurrent_Books"
+  maxConcurrentBooks: "max_Concurrent_Books",
+  expiredSubscription: "expired_subscription"
 }

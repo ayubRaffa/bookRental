@@ -7,12 +7,12 @@ export const UserPlanSubscriptionFn = ({ payPal_plan_id }: { payPal_plan_id: str
     json: { payPal_plan_id },
   }
   ))
-export const pauseSubscriptionFn = () => f(() => client.api.auth.subscriptions.pause.$patch({
-  json: {},
+export const pauseSubscriptionFn = (subscription_id: string) => f(() => client.api.auth.subscriptions.pause.$patch({
+  json: { subscription_id },
 }
 ))
-export const ReactivateSubscriptionFn = () => f(() => client.api.auth.subscriptions.reactivate.$post({
-  json: {},
+export const ReactivateSubscriptionFn = (subscription_id: string) => f(() => client.api.auth.subscriptions.reactivate.$post({
+  json: { subscription_id },
 }
 ))
 
@@ -38,7 +38,7 @@ export const UserSubscriptionQueryFn = (auto?: boolean) =>
       param: {},
     }
     )),
-    enabled: auto
+    enabled: !!auto
   })
 
 

@@ -15,7 +15,7 @@ export const subscriptions = new Hono<context>()
   .get("/user_subscription", async (c) => {
     const { _id } = c.get("jwtPayload")
     const subscription = await db.subscription.find({ user_id: _id })
-    return c.json({ subscription })
+    return c.json(subscription)
   })
   .get("/:subscription_id", zValidator("param", z.object({ subscription_id: z.string() })), async (c) => {
 
@@ -24,10 +24,10 @@ export const subscriptions = new Hono<context>()
     const { _id, email } = c.get("jwtPayload")
 
     // const results = await payPal.subscriptionDetails(subscription_id)
-    const results = await db.subscription.find({ payPal_subscription_id: subscription_id })
+    const subscription = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
 
-    return c.json(results)
+    return c.json(subscription)
     // await next()
   })
 
@@ -72,45 +72,48 @@ export const subscriptions = new Hono<context>()
     // await next()
   })
 
-  .post("/reactivate", async (c) => {
+  .post("/reactivate", zValidator("json", z.object({ subscription_id: z.string() })), async (c) => {
 
 
-    const subscription = c.get("subscription")
+    const { subscription_id } = c.req.valid("json")
 
-    await payPal.subscription.reactivate(subscription.payPal_subscription_id)
+    await payPal.subscription.reactivate(subscription_id)
 
-    await db.subscription.update({ payPal_subscription_id: subscription.payPal_subscription_id }).data({
-      status: "ACTIVE",
-      activation_date: new Date().toISOString()
-    })
+    // await db.subscription.update({ payPal_subscription_id: subscription_id }).data({
+    //   status: "ACTIVE",
+    //   activation_date: new Date().toISOString()
+    // })
 
-    return c.json({
-      ...subscription,
-      status: "ACTIVE",
-      activation_date: new Date().toISOString()
-    })
+    // return c.json({
+    //   ...subscription,
+    //   status: "ACTIVE",
+    //   activation_date: new Date().toISOString()
+    // })
+
+    return c.json({})
 
   })
 
-  .patch("/pause", async (c) => {
+  .patch("/pause", zValidator("json", z.object({ subscription_id: z.string() })), async (c) => {
 
 
-    const subscription = c.get("subscription")
-
-    await payPal.subscription.pause(subscription.payPal_subscription_id)
+    const { subscription_id } = c.req.valid("json")
 
 
-    await db.subscription.update({ payPal_subscription_id: subscription.payPal_subscription_id }).data({
-      status: "SUSPENDED",
-      suspension_date: new Date().toISOString()
+    await payPal.subscription.pause(subscription_id)
 
-    })
 
-    return c.json({
-      ...subscription,
-      status: "SUSPENDED",
-      suspension_date: new Date().toISOString()
-    })
+    // await db.subscription.update({ payPal_subscription_id: subscription.payPal_subscription_id }).data({
+    //   status: "SUSPENDED",
+    //   suspension_date: new Date().toISOString()
+    // })
+
+    // return c.json({
+    //   ...subscription,
+    //   status: "SUSPENDED",
+    //   suspension_date: new Date().toISOString()
+    // })
+    return c.json({})
 
   })
 

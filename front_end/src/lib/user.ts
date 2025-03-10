@@ -5,18 +5,22 @@ export const useUser = () => useState(user)
 
 export const saveUserData = (user: user) => {
   const string = JSON.stringify(user)
-  if (user.stayedIn) localStorage.setItem("USER", string);
-  else sessionStorage.setItem("USER", string)
+  // if (user.stayedIn)
+  localStorage.setItem("USER", string);
+  // else sessionStorage.setItem("USER", string)
+}
+export const deleteUserData = () => {
+  localStorage.removeItem("USER");
 }
 
-// const returnUserData = () => {
-//   const inLocalStorage = localStorage.getItem('USER')
-//   if (inLocalStorage) return JSON.parse(inLocalStorage) as user;
-//   const inSessionStorage = sessionStorage.getItem('USER')
-//   if (inSessionStorage) return JSON.parse(inSessionStorage) as user;
-//   return null
+const returnUserData = () => {
+  const inLocalStorage = localStorage.getItem('USER')
+  if (inLocalStorage) return JSON.parse(inLocalStorage) as user;
+  const inSessionStorage = sessionStorage.getItem('USER')
+  if (inSessionStorage) return JSON.parse(inSessionStorage) as user;
+  return null
 
-// }
+}
 
 export const newUserData = (oldData: user) => ({
   login(userInfo: USER["client"], stayedIn: boolean): user {
@@ -115,7 +119,7 @@ export const newUserData = (oldData: user) => ({
   }
 })
 
-export const user: user = {
+export const user: user = returnUserData() ||  {
   status: 'visiter',
   stayedIn: false,
   info: undefined,

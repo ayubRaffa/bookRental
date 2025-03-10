@@ -14,6 +14,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
   const navigate = useNavigate()
 
   const location = useLocation()
+  const { __tempKey } = useLocation().state
 
   const [user] = useRouteContext({
     from: "__root__", select(search) {
@@ -79,7 +80,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
               to: "/user/billing/success/$sub_id",
               search: { operation: "revise" },
               params: { sub_id: subscription.subscriptionID! },
-              state: { __tempKey: location.pathname }
+              state: { __tempKey }
             })
           }}
           className={"z-0"}
@@ -114,7 +115,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
             to: "/user/billing/success/$sub_id",
             search: { operation: "create" },
             params: { sub_id: subscription.subscriptionID! },
-            state: { __tempKey: location.pathname }
+            state: { __tempKey }
           })
         }}
         className={"z-0"}

@@ -107,7 +107,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
             <div>
               {error.cause === causes.not_signed_in
                 ? (
-                  <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
+                  <Link to={"/user/account"} state={{ __tempKey: "loggedIn" + location.pathname }}
                     className={"flex gap-2 items-center underline "}>
                     <small>sign in</small>
                     <BiUser />
@@ -117,7 +117,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                   ? (
                     <button onClick={() => {
                       dispatch(old => newUserData(old).visitor())
-                      navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                      navigate({ to: "/user/account", state: { __tempKey: "loggedIn" + location.pathname } })
                     }}
                       className={"flex gap-2 items-center underline "}>
                       <small>sign up</small>
@@ -128,7 +128,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                     ? (
                       <button onClick={() => {
                         dispatch(old => newUserData(old).verify(old.info!))
-                        navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+                        navigate({ to: "/user/account", state: { __tempKey: "loggedIn" + location.pathname } })
                       }}
                         className={"flex gap-2 items-center underline "}>
                         <small>sign up</small>
@@ -136,7 +136,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                       </button>
                     )
                     : error.cause === causes.not_subscriber
-                      ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                      ? <Link to={"/user/plans"} state={{ __tempKey: "inactiveSub" + location.pathname }}
                         className={"flex gap-2 items-center underline "}>
                         <small>
                           subscribe for only {minPlanFee}
@@ -144,35 +144,35 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                         </small>
                         <TiUserAddOutline />
                       </Link>
-                      : error.cause === causes.subscription_inactive
-                        ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                      // : error.cause === causes.subscription_inactive
+                      //   ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+                      //     className={"flex gap-2 items-center underline "}>
+                      //     <small>re-activate subscription</small>
+                      //     <IoPower />
+                      //   </Link>
+                      : error.cause === causes.no_resource
+                        ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
                           className={"flex gap-2 items-center underline "}>
-                          <small>re-activate subscription</small>
-                          <IoPower />
+                          <small>browse collection</small>
+                          <MdOutlineCollectionsBookmark />
                         </Link>
-                        : error.cause === causes.no_resource
-                          ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
+                        : error.cause === causes.maxBookPMReached
+                          ? <Link to={"/user/revisePlan"} state={{ __tempKey: "inactiveSub" + location.pathname }}
                             className={"flex gap-2 items-center underline "}>
-                            <small>browse collection</small>
-                            <MdOutlineCollectionsBookmark />
+                            <small>upgrade your plan to borrow more books</small>
+                            <GiUpgrade />
                           </Link>
-                          : error.cause === causes.maxBookPMReached
-                            ? <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
-                              className={"flex gap-2 items-center underline "}>
-                              <small>upgrade your plan to borrow more books</small>
-                              <GiUpgrade />
-                            </Link>
-                            : error.cause === causes.no_address
+                          : error.cause === causes.no_address
+                            ? <div>
+                              you need to add an address
+                              <AddUserAdresses />
+                            </div>
+                            : error.cause === causes.no_phone_number
                               ? <div>
-                                you need to add an address
-                                <AddUserAdresses />
+                                your need to add phone number
+                                <AddUserInfo fields={"phoneNum"} />
                               </div>
-                              : error.cause === causes.no_phone_number
-                                ? <div>
-                                  your need to add phone number
-                                  <AddUserInfo fields={"phoneNum"} />
-                                </div>
-                                : <></>}
+                              : <></>}
             </div>
           )
           : <></>}
@@ -180,8 +180,6 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
     </div>
 
   </div>
-  // console.log("🚀 ~ ErrorC ~ error.cause:", error.cause)
-
 
   if (error?.cause?.toString().startsWith('Jwt')) return (
     <Dialog show onClose={reset}>
@@ -194,12 +192,12 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
             </div>
             <em>
               <strong className={"err font-extrabold"}>
-                session expired sign in again
+                session expired! please sign in again
               </strong>
             </em>
             <button onClick={() => {
               dispatch(old => newUserData(old).logout())
-              navigate({ to: "/user/account", state: { __tempKey: location.pathname } })
+              navigate({ to: "/user/account", state: { __tempKey: "loggedIn" + location.pathname } })
             }}
               className={"flex gap-2 items-center underline "}>
               <small>sign in now</small>
@@ -215,7 +213,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
               <em className={"err font-extrabold px-4 text-xl"}>
                 you need to sign in first
               </em>
-              <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
+              <Link to={"/user/account"} state={{ __tempKey: "loggedIn" + location.pathname }}
                 className={"flex gap-2 items-center underline "}>
                 <small>sign in</small>
                 <BiUser />
@@ -227,13 +225,30 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
     </Dialog>
   )
 
+  if (error.cause === causes.subscription_inactive) return (
+    <Dialog show onClose={reset}>
+      <div className={"flex gap-6 flex-col py-2 px-4"}>
+        <div className={"flex gap-2 items-center"}>
+          <BiError className={"size-6 text-red-700"} />
+          <span>an error occurred</span>
+        </div>
+        <em className={"err font-extrabold px-4 text-xl"}>
+          {error.message}
+        </em>
+        <Link to={"/user/revisePlan"} state={{ __tempKey: "inactiveSub" + location.pathname }}
+          className={"flex gap-2 items-center underline "}>
+          <small>manage subscription</small>
+          <GiUpgrade />
+        </Link>
+      </div>
+    </Dialog>
+  )
+
   return (
     <div className={"mx-auto"}>
       {Err}
     </div >
   )
 }
-
-
 
 

@@ -26,8 +26,8 @@ function C() {
   const { __tempKey } = useLocation().state
 
   if (user.status === 'loggedIn') {
-    return __tempKey
-      ? <Navigate to={__tempKey} replace />
+    return __tempKey?.startsWith("loggedIn")
+      ? <Navigate to={__tempKey.substring(8)} replace />
       : <div className={"md:max-w-screen-md"}>
         <Outlet />
       </div>

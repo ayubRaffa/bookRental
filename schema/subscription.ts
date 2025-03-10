@@ -17,10 +17,6 @@ export const subscriptionsStoredData = z.object({
 })
 
 
-export const subscriptionsResults = subscriptionsStoredData.omit({
-  cancel_time: true,
-  create_time: true,
-  // user_id: true
-})
+export const subscriptionsResults = subscriptionsStoredData
 
 

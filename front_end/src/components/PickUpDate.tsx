@@ -4,12 +4,16 @@ import { useState } from "react";
 import DatePicker from "react-datepicker";
 import Dialog from "./dialogs/Dialog";
 import { MdDateRange } from "react-icons/md";
+import { LANGUAGES } from "../../../utils/constants";
+import { useTranslation } from "react-i18next";
 
 export function PickUpDate({ date, setDate, type }: {
   date: Date | null
   setDate: React.Dispatch<React.SetStateAction<Date>>
   type: "return" | "borrow"
 }) {
+  const { i18n: { language } } = useTranslation(["rentals"])
+
   const tomorrow = add(new Date(), {
     days: 1,
   })
@@ -22,7 +26,10 @@ export function PickUpDate({ date, setDate, type }: {
       {date ? (
         <>
           <span>
-            {formatDistanceToNow(date, { addSuffix: true, })}
+            {formatDistanceToNow(date, {
+              addSuffix: true,
+              locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+            })}
           </span>
           < button className={"underline"} onClick={() => {
             setShow(true)

@@ -234,7 +234,7 @@ export function LeftNavBar({ setActive }:
             <Trans i18nKey="aside.account">Account</Trans>
           </strong>
         </Link>
-        {!user.info?.subscription ? (
+        {!user.info?.subscription && (
           <Link
             to="/user/plans"
             inactiveProps={{ className: "opacity-75" }}
@@ -244,18 +244,6 @@ export function LeftNavBar({ setActive }:
             <FiUnlock className={"size-5 text-accent stroke"} />
             <strong>
               <Trans i18nKey="aside.plans">Plans</Trans>
-            </strong>
-          </Link>
-        ) : (
-          <Link
-            to="/user/revisePlan"
-            inactiveProps={{ className: "opacity-75" }}
-            activeProps={{ className: "bg-primary rounded " }}
-            className={"flex gap-4 items-center px-1"}
-          >
-            <GiUpgrade className={"size-5 text-accent stroke"} />
-            <strong>
-              <Trans i18nKey="aside.upgrade">Upgrade</Trans>
             </strong>
           </Link>
         )}
@@ -277,7 +265,12 @@ export function LeftNavBar({ setActive }:
 
       <SearchHistory />
       {user.info?.subscription
-        ? <></>
+        ? <Link to={"/user/revisePlan"} className={"flex items-center gap-2 justify-center py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+          <GiUpgrade className={"size-5"} />
+          <strong className={" underline  capitalize"}>
+            <Trans i18nKey="aside.upgrade">Upgrade for more books</Trans>
+          </strong>
+        </Link>
         : user.status === "loggedIn"
           ? <Link to={"/user/plans"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
             <strong className={" underline  uppercase"}>

@@ -5,7 +5,7 @@ import { routeTree } from './routeTree.gen'
 import { createRoot } from 'react-dom/client'
 import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-import { saveUserData, user, useUser } from './lib/user'
+import { deleteUserData, saveUserData, user, useUser } from './lib/user'
 import Pending from './components/pending'
 import { CACHES } from '../../utils/constants'
 import { useEffect } from 'react'
@@ -33,6 +33,8 @@ declare module "i18next" {
       common: typeof import("../public/locales/translations/fr/common.json");
       user: typeof import("../public/locales/translations/fr/user.json")
       bookInfo: typeof import("../public/locales/translations/fr/bookInfo.json")
+      plan: typeof import("../public/locales/translations/fr/plans.json")
+      rentals: typeof import("../public/locales/translations/fr/rentals.json")
       // ns2: typeof ns2;
     };
     // other
@@ -152,9 +154,11 @@ function App() {
     // },
   })
   useEffect(() => {
-    // saveUserData(user)
+    saveUserData(user)
     if (user.status === "loggedIn" && !user?.stayedIn) {
+      // console.count("first")
       window.addEventListener("beforeunload", function (_) {
+        deleteUserData()
         deleteCookieMutation.mutate()
       })
     }

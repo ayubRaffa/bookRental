@@ -44,7 +44,7 @@
 		"rentals": "",
 		"books": "livres",
 		"bookmarks": "mes favoris",
-		"upgrade": "",
+		"upgrade": "mettre à niveau!",
 		"plans": "plans",
 		"limits": "limitations",
 		"limitedTo": "vous êtes limité à seulement",
@@ -166,7 +166,7 @@
 	"refreshPage": "rafraîchir la page",
 	"free": "gratuit",
 	"requestBook": "faire une demande pour le livre",
-	"signUpNow": "Inscrivez-vous!",
+	"signUpNow": "Inscrire!",
 	"subscribe": "s'abonner",
 	"close": "fermer",
 	"edit": "modifier"
