@@ -26,6 +26,7 @@ import UserAddressString from "../address/UserAddressString"
 import { PickUpDate } from "../PickUpDate"
 import { RiArticleLine } from "react-icons/ri"
 import { AddUserInfo } from "../AddUserInfo"
+import { GrTransaction } from "react-icons/gr"
 export function BookRents({ book_id }: {
   book_id: string,
   // swapWith_id?: string
@@ -236,7 +237,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
                     <ErrorC error={bookReturnMutation.error} reset={bookReturnMutation.reset} />
                     :
                     <button
-                      className={"flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                      className={"flex gap-2 items-center primaryBtn"}
                       onClick={() => {
                         bookReturnMutation.mutate({ rent_id, returnDate: date?.toDateString() })
                       }}>
@@ -408,6 +409,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             <div className="">
               <p>
                 expected dropping date
+              //todo
               </p>
             </div>
 
@@ -418,22 +420,21 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             </p>
           }
           <Link className={"underline underline-offset-2 flex gap-2 items-center"}
-            to={"/books/filter"} search={{ sortBy: "recently added" }} state={{ __tempKey: location.pathname }}>
+            to={"/books/filter"} search={{ sortBy: "recently added" }}>
             <GiBookshelf className="text-accent" />
             <em>
               discover latest additions
             </em>
           </Link>
-          <div className={"flex justify-between items-center gap-2 mt-8"}>
-            <Link to={"/user/rentals"} className={"underline flex justify-end items-center gap-2 "}>
-              <span>
-                to rentals section
-              </span>
-            </Link>
-            <b>
-              happy reading
-            </b>
-          </div>
+          <Link to={"/user/rentals"} className={"underline underline-offset-2 flex gap-2 items-center"}>
+            <GrTransaction className={"size-5 text-accent"} />
+            <em>
+              to rentals section
+            </em>
+          </Link>
+          <b >
+            happy reading
+          </b>
         </div>
       </Dialog>)
   }, [bookRentMutation, book_id, navigate, setOnSuccess, swapWith_title, user.info?.rental_history])
@@ -505,7 +506,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                   <ErrorC error={bookRentMutation.error} reset={bookRentMutation.reset} />
                   : user.rentingStats?.concurrentRentes ? <>
                     <button
-                      className={"mx-auto  flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                      className={"mx-auto  flex gap-2 items-center primaryBtn"}
                       onClick={() => {
                         bookRentMutation.mutate({
                           book_id,
@@ -657,7 +658,7 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
       <div>
         {user.status !== "loggedIn"
           ? <Link to={"/user/account"} state={{ __tempKey: location.pathname }}
-            className={"mx-auto my-4 flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+            className={"mx-auto my-4 flex gap-2 items-center primaryBtn"}
           >
             <IoHourglass className={"size-5"} />
             <strong className={" underline  capitalize"}>
@@ -674,7 +675,7 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
               : joinWaitingListMutation.error
                 ? <ErrorC error={joinWaitingListMutation.error} reset={joinWaitingListMutation.reset} />
                 : <button
-                  className={"mx-auto my-4 flex gap-2 items-center px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                  className={"mx-auto my-4 flex gap-2 items-center primaryBtn"}
                   onClick={() => {
                     joinWaitingListMutation.mutate({ book_id })
                   }}>

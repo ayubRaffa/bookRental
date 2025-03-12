@@ -205,7 +205,7 @@ const SignIn = () => {
             children={([canSubmit, isSubmitting]) => (
               <>
                 <button
-                  className={"self-center mt-6 px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
+                  className={"self-center mt-6 primaryBtn"}
                   type="submit" disabled={!canSubmit}>
                   {isSubmitting ? (
                     <LoaderDiv loader={"dots"} />

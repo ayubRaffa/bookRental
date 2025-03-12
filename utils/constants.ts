@@ -5,13 +5,17 @@ import { ar, fr, enUS } from 'date-fns/locale'
 
 export const APP_INFO = {
   name: 'chapiterWahr',
-  domain: 'gamingxdragon',
-  protocol: 'https://',
-  extension: '.com',
+  domain: 'gamingxdragon.com',
+  // protocol: 'https://',
+  // extension: '.com',
   email: 'raffa4991@gmail.com',
   designer: {
     name: 'raffa',
     email: 'raffa4991games@gmail.com',
+  },
+  deliveryAgent: {
+    name: "",
+    email: "idriss4991@live.fr",
   },
   slogan: 'Gaming For All',
   version: '8.7',

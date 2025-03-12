@@ -140,15 +140,16 @@
   }
   h2 {
     font-family: var(--font-head);
-    font-size: clamp(1.3em, calc(1.3em + 2vw), 1.5em);
+    font-size: clamp(1.3em, calc(1.3em + 2vw), 1.7em);
     text-transform: capitalize;
-    font-weight: lighter;
+    /* line-height: 2.4rem; */
+    font-weight: 600;
     letter-spacing: 1px;
   }
   h3 {
     font-family: var(--font-head);
-    font-size: clamp(1.1em, calc(1.1em + 0.6vw), 1.7em);
-    line-height: 2.4rem;
+    font-size: clamp(1.1em, calc(1.1em + 0.6vw), 1.5em);
+    /* line-height: 2.4rem; */
     text-transform: capitalize;
     letter-spacing: var(--font-space-head);
     font-weight: 600;
@@ -268,6 +269,9 @@
     &.active {
       fill: var(--accent);
     }
+  }
+  .primaryBtn {
+    @apply self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary;
   }
   ::-webkit-scrollbar {
     @apply w-2 bg-transparent;

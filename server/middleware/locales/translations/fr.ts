@@ -45,7 +45,7 @@ export default {
     "noAddress": "Aucune adresse fournie",
     "noPhoneNumber": "Aucun numéro de téléphone fourni",
     "noActiveSubscription": "no active subscription",
-    "noSubscriptionFound": "no subscription were found",
+    "noSubscriptionFound": "Pour emprunter des livres, vous aurez besoin d'un abonnement actif. Consultez nos plans et commencez à lire aujourd'hui! ",
     "maxAddresses": "Adresses maximales atteintes, supprimer les adresses non valides ou la mettre à jour",
     "maxSavingBook": "max saves books allowed reached, remove some bookmarks and retry"
     // "verificationCodeExpired":"La vérification par e-mail a expiré. Veuillez demander un nouvel e-mail de vérification"

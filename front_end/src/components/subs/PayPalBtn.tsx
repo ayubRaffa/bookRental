@@ -1,19 +1,13 @@
-import Dialog from "@/components/dialogs/Dialog"
 import { ErrorC } from "@/components/errs/ErrorC"
-import { newUserData } from "@/lib/user"
-import { SubscriptionQueryFn, UserPlanReviseFn, UserPlanSubscriptionFn } from "@/lib/userQueries/paymentsOptions"
+import { UserPlanReviseFn, UserPlanSubscriptionFn } from "@/lib/userQueries/paymentsOptions"
 import { polices } from "@/utils/policis"
 import { PayPalButtons } from "@paypal/react-paypal-js"
-import { useQuery } from "@tanstack/react-query"
-import { Link, useLocation, useNavigate, useRouteContext, useRouter, useSearch } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
-import { MdCelebration } from "react-icons/md"
-import { SiProcesswire } from "react-icons/si"
+import { useLocation, useNavigate, useRouteContext } from "@tanstack/react-router"
+import { useState } from "react"
 
 export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
   const navigate = useNavigate()
 
-  const location = useLocation()
   const { __tempKey } = useLocation().state
 
   const [user] = useRouteContext({
@@ -25,26 +19,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
 
   const [error, setError] = useState<Error>()
 
-  // const [Success, setSuccess] = useState(false)
 
-
-  // if (Success) return (
-  //   <Dialog show={success} setShow={setSuccess}>
-  //     <C sub_id={}/>
-  //   </Dialog>
-  // )
-
-
-  if (user.status !== "loggedIn") return (
-    <Link
-      to={'/user/payment'}
-      className={
-        'self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary'
-      }
-    >
-      <strong className={'uppercase'}>sign up</strong>
-    </Link>
-  )
   if (user.info?.subscription) return (
     <>
       <div className="flex items-center gap-3 mb-12">
@@ -102,7 +77,6 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
         createSubscription={async () => {
           try {
             const { payPal_subscription_id } = await UserPlanSubscriptionFn({ payPal_plan_id })
-            console.log("payPal_subscription_id:", payPal_subscription_id)
             return payPal_subscription_id
           } catch (error) {
             setError(error as Error)
@@ -110,7 +84,6 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
           }
         }}
         onApprove={async (subscription) => {
-          console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
           navigate({
             to: "/user/billing/success/$sub_id",
             search: { operation: "create" },

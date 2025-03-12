@@ -9,6 +9,7 @@ import { ObjectId } from "mongodb";
 // import { RENTALS } from "../../@types/types";
 import db from "../mongo/db";
 import { t } from "../app";
+import Mail from "../../api/NodeMailer";
 
 export const rentals = new Hono<Context>()
   .put(
@@ -32,12 +33,12 @@ export const rentals = new Hono<Context>()
 
       // check if usr didnt reach max allowed books per subscription period
       if (rentsInPeriod >= UserPlan.max_books_per_month)
-        throw new HTTPException(401, { message: t("rentals.maxPerM","max books per month reached"), cause: causes.maxBookPMReached })
+        throw new HTTPException(401, { message: t("rentals.maxPerM", "max books per month reached"), cause: causes.maxBookPMReached })
 
 
       // check if user did not reach max concurrent books, else offer a SWAP operation
       if (concurrentRentes >= UserPlan?.max_concurrent_books) {
-        if (!swapWith_id) throw new HTTPException(401, { message: t("rentals.maxConcurrentBooks","max concurrent books to borrow has been reached,") ,cause:causes.maxConcurrentBooks})
+        if (!swapWith_id) throw new HTTPException(401, { message: t("rentals.maxConcurrentBooks", "max concurrent books to borrow has been reached,"), cause: causes.maxConcurrentBooks })
       }
       //todo swap
 
@@ -83,6 +84,9 @@ export const rentals = new Hono<Context>()
           returnDate: droppingDate,
         })
       }
+      //
+      Mail.userRental(rent_id, "borrow")
+
 
       return c.json({
         rent: {
@@ -108,7 +112,7 @@ export const rentals = new Hono<Context>()
       })
 
     })
-  .post("/return", zValidator("json", z.object({ rent_id: z.string().optional(), returnDate: z.string(), swap: z.boolean() })), async (c) => {
+  .post("/return", zValidator("json", z.object({ rent_id: z.string(), returnDate: z.string(), swap: z.boolean() })), async (c) => {
     const { rent_id, returnDate } = c.req.valid("json")
 
     await db.rentals.update({ _id: rent_id }).data({
@@ -117,14 +121,18 @@ export const rentals = new Hono<Context>()
       returnDate,
     })
 
+    Mail.userRental(rent_id, "return")
+
+
     return c.json({})
 
   })
-  .post("/cancel", zValidator("json", z.object({ cancelReason: z.string(), rent_id: z.string().optional() })), async (c) => {
+  .post("/cancel", zValidator("json", z.object({ cancelReason: z.string(), rent_id: z.string() })), async (c) => {
     const { rent_id, cancelReason } = c.req.valid("json")
+
     const [{ status, copy_id, swapWith_id }] = await db.rentals.getInfo({ _id: rent_id }, ["status", "copy_id", "swapWith_id"])
     if (status !== "pending")
-      throw new HTTPException(403, { message: t("rentals.canNotCancel","operation can not be canceled") })
+      throw new HTTPException(403, { message: t("rentals.canNotCancel", "operation can not be canceled") })
 
     await Promise.all([
       db.rentals.update({ _id: rent_id }).data({
@@ -141,10 +149,6 @@ export const rentals = new Hono<Context>()
     ])
 
 
-
-
-
-
     if (swapWith_id) {
       // update swappedWith book
       await db.rentals.update({ _id: swapWith_id.toString() }).data({
@@ -155,6 +159,9 @@ export const rentals = new Hono<Context>()
       })
 
     }
+
+    Mail.userRental(rent_id, "cancel")
+
 
     return c.json({
       swappedWith: swapWith_id ? {

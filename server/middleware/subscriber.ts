@@ -8,6 +8,7 @@ import { causes } from '../../utils/constants'
 import { t } from '../app'
 import { SUBSCRIPTION } from '../../@types/types'
 import { isPast } from 'date-fns'
+import Mail from '../../api/NodeMailer'
 
 export const subscriber = createMiddleware<context>(async (c, next) => {
   const { _id } = c.get("jwtPayload")
@@ -16,6 +17,7 @@ export const subscriber = createMiddleware<context>(async (c, next) => {
 
   const subscription = await updateUserSubscriptionStatus(await db.subscription.find({ user_id: _id }))
 
+  console.log("🚀 ~ subscriber ~ subscription:", subscription)
 
   if (subscription.status === "ACTIVE") {
     const user = await db.user.get({ _id }, ["addresses", "phoneNum"])
@@ -34,7 +36,7 @@ export const subscriber = createMiddleware<context>(async (c, next) => {
   if (subscription.status === "EXPIRED")
     throw new HTTPException(401, { message: t("//todo", "your subscription has expired! To keep enjoying yor favorite books, please renew or choose a new plan. "), cause: causes.subscription_inactive })
 
-  
+
   throw new HTTPException(403, { message: t("noActiveSubscription", "no active subscription"), cause: causes.subscription_inactive });
 
 })
@@ -45,11 +47,14 @@ async function updateUserSubscriptionStatus(subscription: SUBSCRIPTION["results"
       status: "EXPIRED",
       update_time: new Date().toISOString()
     })
-  }
+    Mail.subscriptions(subscription.payPal_subscription_id, "expired")
 
-  return {
-    ...subscription,
-    status: "EXPIRED" as SUBSCRIPTION["results"]["status"],
-    update_time: new Date().toISOString()
+    return {
+      ...subscription,
+      status: "EXPIRED" as SUBSCRIPTION["results"]["status"],
+      update_time: new Date().toISOString()
+    }
   }
+  return subscription
+
 }

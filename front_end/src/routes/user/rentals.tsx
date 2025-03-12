@@ -328,11 +328,11 @@ function RentsHistory() {
             <Section icon={<MdPendingActions />} title={'pending books'}>
               <>
                 <p className={'text-sm p-2'}>
-                  here, you'll find all the books you've requested that are
+                  {/* here, you'll find all the books you've requested that are
                   currently being processed. Once your request it confirmed, your
                   book will be shipped and on its way o you!
                   <br />
-                  <br />
+                  <br /> */}
                   {/* if you change your mind, you can cancel your request while thee book is still in this stage. keep an eye on your status update to stay informaed about your rentals. */}
                 </p>
                 {history.pending?.map((e) => (
@@ -380,6 +380,10 @@ function RentsHistory() {
                         ) : (
                           ''
                         )}
+                        <b className={'pt-4'}>
+                          "your request is currently being processed. Once your request it confirmed, your
+                          book will be shipped and on its way o you!"
+                        </b>
                         {/* //todo {e.copy_id} */}
                         <button
                           className={'underline text-start '}
@@ -433,7 +437,7 @@ function RentsHistory() {
                     </div>
                     <b className={'pt-4'}>
                       "your book is on its way! Our delivery agency will contact you
-                      soon. Enjoy your read!"
+                      soon. Enjoy your reading!"
                     </b>
                     {e.swapWith_id ? (
                       <div>

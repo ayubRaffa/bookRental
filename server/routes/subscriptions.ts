@@ -9,6 +9,7 @@ import { ObjectId } from "mongodb";
 // import { addMonths } from "date-fns";
 import { t } from "../app";
 import context from "../context";
+import Mail from "../../api/NodeMailer";
 
 
 export const subscriptions = new Hono<context>()
@@ -21,9 +22,6 @@ export const subscriptions = new Hono<context>()
 
     const { subscription_id } = c.req.valid("param")
 
-    const { _id, email } = c.get("jwtPayload")
-
-    // const results = await payPal.subscriptionDetails(subscription_id)
     const subscription = await db.subscription.find({ payPal_subscription_id: subscription_id })
 
 
@@ -39,7 +37,7 @@ export const subscriptions = new Hono<context>()
     const { create_time, id: payPal_subscription_id, status, start_time } = await payPal.subscription.create({ email, payPal_plan_id })
 
     // console.log("🚀 ~ .put ~ payPal_subscription_id:", payPal_subscription_id)
-    await db.subscription.add({
+    const insertedId = await db.subscription.add({
       create_time,
       user_id: new ObjectId(_id as string),
       payPal_subscription_id,
@@ -48,7 +46,7 @@ export const subscriptions = new Hono<context>()
       status,
     })
 
-
+    Mail.subscriptions(insertedId, "created")
 
     return c.json({ payPal_subscription_id })
     // await next()
@@ -66,6 +64,9 @@ export const subscriptions = new Hono<context>()
 
     const reviseSubscription = await payPal.subscription.revise(subscription_id, new_plan_id)
     console.log("🚀 ~ .post ~ reviseSubscription:", reviseSubscription)
+
+    Mail.subscriptions(subscription_id, "revised")
+
 
 
     return c.json({ new_plan_id, subscription_id }, 201)
@@ -90,6 +91,9 @@ export const subscriptions = new Hono<context>()
     //   activation_date: new Date().toISOString()
     // })
 
+    Mail.subscriptions(subscription_id, "reactivated")
+
+
     return c.json({})
 
   })
@@ -113,6 +117,10 @@ export const subscriptions = new Hono<context>()
     //   status: "SUSPENDED",
     //   suspension_date: new Date().toISOString()
     // })
+
+    Mail.subscriptions(subscription_id, "suspended")
+
+
     return c.json({})
 
   })

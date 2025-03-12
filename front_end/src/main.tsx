@@ -19,9 +19,6 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import HttpApi from 'i18next-http-backend'
 import { UserLogoutMutationFn } from "./lib/userQueries/userMutateOptions"
 
-// import common from '../public/locales/translations/fr/common.json'
-// import User from '../public/locales/translations/fr/user.json'
-// import bookInfo from '../public/locales/translations/fr/bookInfo.json'
 
 declare module "i18next" {
   // Extend CustomTypeOptions
@@ -144,19 +141,17 @@ if (!rootElement.innerHTML) {
   )
 }
 
+let isBeforeunloadAttached = false
 
 function App() {
   const [user, dispatchUser] = useUser();
   const deleteCookieMutation = useMutation({
     mutationFn: UserLogoutMutationFn,
-    // onSettled(data, error, variables, context) {
-    //   console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
-    // },
   })
   useEffect(() => {
     saveUserData(user)
-    if (user.status === "loggedIn" && !user?.stayedIn) {
-      // console.count("first")
+    if (!isBeforeunloadAttached && user.status === "loggedIn" && !user?.stayedIn) {
+      isBeforeunloadAttached = true
       window.addEventListener("beforeunload", function (_) {
         deleteUserData()
         deleteCookieMutation.mutate()
@@ -168,15 +163,12 @@ function App() {
 
 
   return (
-    <>
-      {/* {i18next.t("navbar.HOME")} */}
-      <PayPalScriptProvider options={{
-        clientId: "AQXiYwVxwY1VqObtoTXLNLVIqasbzqXHht6q7bLIPWtFh5bZ4OZmkSkBsfR0cv-k1-bJTODA-eqi8QXD",
-        intent: "subscription",
-        vault: "true"
-      }}>
-        <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
-      </PayPalScriptProvider>
-
-    </>)
+    <PayPalScriptProvider options={{
+      clientId: "AQXiYwVxwY1VqObtoTXLNLVIqasbzqXHht6q7bLIPWtFh5bZ4OZmkSkBsfR0cv-k1-bJTODA-eqi8QXD",
+      intent: "subscription",
+      vault: "true"
+    }}>
+      <RouterProvider router={router} context={{ userState: [user, dispatchUser], queryClient }} />
+    </PayPalScriptProvider>
+  )
 }

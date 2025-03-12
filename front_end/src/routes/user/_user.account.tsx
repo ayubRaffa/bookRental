@@ -38,7 +38,7 @@ function C() {
 
   const [signOutConfirm, setSignOutConfirm] = useState(false)
 
-  const activePlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
+  const subscribedPlan = useMemo(() => plans.find(e => e.payPal_plan_id === user.info?.subscription?.payPal_plan_id), [user.info?.subscription?.payPal_plan_id])
 
 
   return (
@@ -124,7 +124,7 @@ function C() {
                   ) : (
                     <Link to={"/user/plans"}>
                       <em className={"underline"}>
-                        choose plan
+                        <strong>choose a subscription plan</strong>
                         <RiContractLine className={"inline mx-1"} />
                       </em>
                     </Link>
@@ -184,21 +184,19 @@ function C() {
 
                     )
                 })} */}
-                {activePlan && <div className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
+                {subscribedPlan && <div className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
                   <div className={'flex gap-2 items-center'}>
                     <IoIosRadioButtonOn className={'fill-white'} />
                     <div className={'flex gap-2 items-center'}>
                       <strong>
-                        {activePlan.label}
+                        {subscribedPlan.label}
                       </strong>
-                      <small>{activePlan.name}</small>
+                      <small>{subscribedPlan.name}</small>
                     </div>
                   </div>
-                  <div className="">
-                    <span className={`font-bold ${user.info!.subscription!.status === "ACTIVE" ? "text-green-500 font-mono" : "text-red-700"}`}>
-                      {user.info!.subscription!.status}
-                    </span>
-                  </div>
+                  <span className={`font-bold ${user.info!.subscription!.status === "ACTIVE" ? "text-green-500 font-mono" : "text-red-700"}`}>
+                    {user.info!.subscription!.status}
+                  </span>
                 </div>}
 
               </div>

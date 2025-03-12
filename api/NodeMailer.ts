@@ -31,7 +31,7 @@ const Mail = {
     const mail = await axios
       .post(
         `${mailServer}/sendVerificationText`,
-        { ...body, email: sendTo },
+        { body, email: sendTo },
       )
       .then((e) => {
         // log.error(`email sent t e.data.email : ${e.data.email}`)
@@ -45,39 +45,39 @@ const Mail = {
     return mail
   },
   SendMeUpdates: {
-    userRequestedAGame: async (gameId: string) => {
+    // userRequestedBook: async (bookInfo: object) => {
+    //   if (!isProduction) return;
+    //   await axios
+    //     .post(
+    //       `${mailServer}/SendMeUpdates/userRequestedAGame`,
+    //       bookInfo,
+    //     )
+    //     .catch((err) => {
+    //       Mail.SendMeUpdates.errorReport(err)
+    //     })
+    // },
+    newUser: async (email: string, validated: boolean) => {
       if (!isProduction) return;
       await axios
         .post(
-          `${mailServer}/SendMeUpdates/userRequestedAGame`,
-          { gameId },
+          `${mailServer}/SendUpdates/newUser`,
+          { email, validated: validated.toString() },
         )
         .catch((err) => {
           Mail.SendMeUpdates.errorReport(err)
         })
     },
-    newUser: async (nickname: string, country: string) => {
-      if (!isProduction) return;
-      await axios
-        .post(
-          `${mailServer}/SendMeUpdates/newUser`,
-          { nickname, country },
-        )
-        .catch((err) => {
-          Mail.SendMeUpdates.errorReport(err)
-        })
-    },
-    isValidated: async (userName: string) => {
-      if (!isProduction) return;
-      await axios
-        .post(
-          `${mailServer}/SendMeUpdates/isValidated`,
-          { userName },
-        )
-        .catch((err) => {
-          Mail.SendMeUpdates.errorReport(err)
-        })
-    },
+    // isValidated: async (userName: string) => {
+    //   if (!isProduction) return;
+    //   await axios
+    //     .post(
+    //       `${mailServer}/SendMeUpdates`,
+    //       { userName },
+    //     )
+    //     .catch((err) => {
+    //       Mail.SendMeUpdates.errorReport(err)
+    //     })
+    // },
     errorReport: (error: string | object, req?: HonoRequest<any>, client = false) => {
       if (!isProduction) {
         console.log('error', error)
@@ -95,6 +95,28 @@ const Mail = {
           db.logs.store(err)
         })
     },
+  },
+  userRental: async (rent_id: string, operation: "return" | "cancel" | "borrow") => {
+    if (!isProduction) return;
+    await axios
+      .post(
+        `${mailServer}/userRental`,
+        { rent_id, operation },
+      )
+      .catch((err) => {
+        Mail.SendMeUpdates.errorReport(err)
+      })
+  },
+  subscriptions: async (subscription_id: string, operation: 'created' | "revised" | "suspended" | 'expired' | "reactivated") => {
+    if (!isProduction) return;
+    await axios
+      .post(
+        `${mailServer}/subscriptions`,
+        { subscription_id, operation },
+      )
+      .catch((err) => {
+        Mail.SendMeUpdates.errorReport(err)
+      })
   },
 }
 

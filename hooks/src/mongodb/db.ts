@@ -46,7 +46,7 @@ export default {
         })
         .toArray()
       if (!results?.length) {
-        console.count("no subscription were found")
+        // console.count("no subscription were found")
         throw new HTTPException(404)
       }
       return results[0]

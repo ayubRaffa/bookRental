@@ -1,21 +1,15 @@
-import { ErrorC } from "@/components/errs/ErrorC"
-import { UserPlanReviseFn, UserPlanSubscriptionFn } from "@/lib/userQueries/paymentsOptions"
-import { polices } from "@/utils/policis"
-import { PayPalButtons } from "@paypal/react-paypal-js"
-import { useMutation } from "@tanstack/react-query"
 import { Link, useRouteContext } from "@tanstack/react-router"
-import { useLocation, useNavigate } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { BsFire } from "react-icons/bs"
 import { FaCheck } from "react-icons/fa"
 import { IoIosRadioButtonOff, IoIosRadioButtonOn } from "react-icons/io"
 import { plans } from "../../../utils/constants"
-import { PayPal } from "./PayPalBtn"
+import { PayPal } from "../components/subs/PayPalBtn"
 
 const Plans = () => {
-  const subscription = useRouteContext({
+  const user = useRouteContext({
     from: "__root__", select(search) {
-      return search.userState[0].info?.subscription
+      return search.userState[0]
     },
   })
   const [Plan, setPlan] = useState<typeof plans[number]>(plans[3])
@@ -30,9 +24,7 @@ const Plans = () => {
       <div className={'flex flex-col gap-8  '}>
         <div className={'mx-6 relative bg-primary rounded-lg'}>
           <div
-            className={
-              ' z-10 gap-4 flex justify-around items-center relative'
-            }
+            className={' z-10 gap-4 flex justify-around items-center relative'}
           >
             <button
               className={`px-4 py-2 basis-1/2 shrink-0 grow-0  ${period === "monthly" ? 'text-primary' : ''}`}
@@ -73,7 +65,7 @@ const Plans = () => {
                     return setPlan(e)
                   }}
                   className={`
-                    ${subscription?.payPal_plan_id === e.payPal_plan_id
+                    ${user.info?.subscription?.payPal_plan_id === e.payPal_plan_id
                       ? "opacity-50 pointer-events-none cursor-none"
                       : e.payPal_plan_id === Plan?.payPal_plan_id
                         ? 'border-2 border-accent'
@@ -147,8 +139,16 @@ const Plans = () => {
             )
           })}
         </div>
-
-        <PayPal payPal_plan_id={Plan.payPal_plan_id} />
+        {(user.status !== "loggedIn") ?
+          <Link
+            to={'/user/payment'}
+            state={{ __tempKey: "loggedIn" + location.pathname }}
+            className={'self-center primaryBtn'}
+          >
+            <strong className={'uppercase'}>sign up</strong>
+          </Link>
+          :
+          <PayPal payPal_plan_id={Plan.payPal_plan_id} />}
       </div>
 
     </>

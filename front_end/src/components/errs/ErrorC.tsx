@@ -1,23 +1,24 @@
-import * as React from 'react'
-
-import { useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query'
+import { useMutation, useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { Link, useLocation, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { GrPowerReset } from "react-icons/gr";
 import { BiError, BiUser } from 'react-icons/bi';
 import { newUserData } from '../../lib/user'
 import Dialog from '../dialogs/Dialog';
 import { SERVER_ERROR, USER } from '../../../../@types/types';
-import { causes, minPlanFee } from '../../../../utils/constants';
-import { IoPower } from 'react-icons/io5';
-import { TiUserAddOutline } from "react-icons/ti";
+import { causes } from '../../../../utils/constants';
 import { MdOutlineCollectionsBookmark } from 'react-icons/md';
 import { FiAlertTriangle } from 'react-icons/fi';
 import { GiUpgrade } from 'react-icons/gi';
 import { AddUserAdresses } from '../userAddress';
 import { AddUserInfo } from '../AddUserInfo';
+import { UserLogoutMutationFn } from '@/lib/userQueries/userMutateOptions';
+import { useEffect } from 'react';
 export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, user?: USER["client"], error: Error | SERVER_ERROR, reset?: () => void }) {
   const router = useRouter()
   const queryClient = useQueryClient()
+  const deleteCookieMutation = useMutation({
+    mutationFn: UserLogoutMutationFn,
+  })
 
   if (error instanceof Error) {
     return (
@@ -48,6 +49,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
           <button
             className="clairCache hidden underline underline-offset-4 items-center gap-2"
             onClick={async () => {
+              deleteCookieMutation.mutate()
               queryClient.clear()
               localStorage.clear()
               sessionStorage.clear()
@@ -71,7 +73,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
     },
   })
   console.log('error.cause', error.cause)
-  React.useEffect(() => {
+  useEffect(() => {
     queryErrorResetBoundary.reset()
   }, [queryErrorResetBoundary])
 
@@ -135,44 +137,29 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                         <BiUser />
                       </button>
                     )
-                    : error.cause === causes.not_subscriber
-                      ? <Link to={"/user/plans"} state={{ __tempKey: "inactiveSub" + location.pathname }}
+                    : error.cause === causes.no_resource
+                      ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
                         className={"flex gap-2 items-center underline "}>
-                        <small>
-                          subscribe for only {minPlanFee}
-                          <>.د.م </>
-                        </small>
-                        <TiUserAddOutline />
+                        <small>browse collection</small>
+                        <MdOutlineCollectionsBookmark />
                       </Link>
-                      // : error.cause === causes.subscription_inactive
-                      //   ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
-                      //     className={"flex gap-2 items-center underline "}>
-                      //     <small>re-activate subscription</small>
-                      //     <IoPower />
-                      //   </Link>
-                      : error.cause === causes.no_resource
-                        ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
+                      : error.cause === causes.maxBookPMReached
+                        ? <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
                           className={"flex gap-2 items-center underline "}>
-                          <small>browse collection</small>
-                          <MdOutlineCollectionsBookmark />
+                          <small>upgrade your plan to borrow more books</small>
+                          <GiUpgrade />
                         </Link>
-                        : error.cause === causes.maxBookPMReached
-                          ? <Link to={"/user/revisePlan"} state={{ __tempKey: "inactiveSub" + location.pathname }}
-                            className={"flex gap-2 items-center underline "}>
-                            <small>upgrade your plan to borrow more books</small>
-                            <GiUpgrade />
-                          </Link>
-                          : error.cause === causes.no_address
+                        : error.cause === causes.no_address
+                          ? <div>
+                            you need to add an address
+                            <AddUserAdresses />
+                          </div>
+                          : error.cause === causes.no_phone_number
                             ? <div>
-                              you need to add an address
-                              <AddUserAdresses />
+                              your need to add phone number
+                              <AddUserInfo fields={"phoneNum"} />
                             </div>
-                            : error.cause === causes.no_phone_number
-                              ? <div>
-                                your need to add phone number
-                                <AddUserInfo fields={"phoneNum"} />
-                              </div>
-                              : <></>}
+                            : <></>}
             </div>
           )
           : <></>}
@@ -235,9 +222,28 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
         <em className={"err font-extrabold px-4 text-xl"}>
           {error.message}
         </em>
-        <Link to={"/user/revisePlan"} state={{ __tempKey: "inactiveSub" + location.pathname }}
+        <Link to={"/user/revisePlan"} state={{ __tempKey: location.pathname }}
           className={"flex gap-2 items-center underline "}>
           <small>manage subscription</small>
+          <GiUpgrade />
+        </Link>
+      </div>
+    </Dialog>
+  )
+
+  if (error.cause === causes.not_subscriber) return (
+    <Dialog show={!!error} onClose={reset}>
+      <div className={"flex gap-6 flex-col py-2 px-4"}>
+        <div className={"flex gap-2 items-center"}>
+          <BiError className={"size-6 text-red-700"} />
+          <span>not a subscriber yet!</span>
+        </div>
+        <em className={"err font-extrabold px-4 text-xl"}>
+          {error.message}
+        </em>
+        <Link to={"/user/plans"} state={{ __tempKey: location.pathname }}
+          className={"flex gap-2 items-center underline "}>
+          <small>subscription now!</small>
           <GiUpgrade />
         </Link>
       </div>

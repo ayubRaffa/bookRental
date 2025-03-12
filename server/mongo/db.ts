@@ -799,8 +799,12 @@ export default {
     find: async ({ user_id, payPal_subscription_id }: { user_id?: string, payPal_subscription_id?: string }) => {
       const results = await c.subscriptions
         .find(payPal_subscription_id ? { payPal_subscription_id } : { user_id: new ObjectId(user_id) })
+        .sort({ create_time: -1 })
         .toArray()
-      if (!results?.length) throw new HTTPException(404, { message: t("user.noSubscriptionFound", "no subscription were found"), cause: causes.not_subscriber })
+
+      // console.log("🚀 ~ find: ~ results:", results)
+
+      if (!results?.length) throw new HTTPException(404, { message: t("user.noSubscriptionFound", "to borrow books, you'll need an active subscription. check out our plans and start reading today! "), cause: causes.not_subscriber })
       return results[0]
     },
     add: async (newSubscription: Partial<SUBSCRIPTION["storedData"]>) => {
