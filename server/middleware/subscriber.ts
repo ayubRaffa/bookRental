@@ -13,31 +13,28 @@ import Mail from '../../api/NodeMailer'
 export const subscriber = createMiddleware<context>(async (c, next) => {
   const { _id } = c.get("jwtPayload")
 
-
-
   const subscription = await updateUserSubscriptionStatus(await db.subscription.find({ user_id: _id }))
 
-  console.log("🚀 ~ subscriber ~ subscription:", subscription)
-
-  if (subscription.status === "ACTIVE") {
-    const user = await db.user.get({ _id }, ["addresses", "phoneNum"])
-    if (!user.addresses?.list?.length)
-      throw new HTTPException(400, { message: t("user.noAddress", "no address provided"), cause: causes.no_address });
-    if (!user.phoneNum)
-      throw new HTTPException(400, { message: t("user.noPhoneNumber", "no phone number provided"), cause: causes.no_phone_number });
-
-
-    c.set("subscription", subscription)
-    return await next();
-  }
   if (subscription.status === "SUSPENDED")
-    throw new HTTPException(401, { message: t("//todo", "your subscription is suspended! please renew your subscription to continue reading"), cause: causes.subscription_inactive })
+    throw new HTTPException(401, { message: t("user.subscriptionSuspended", "your subscription is suspended! please renew your subscription to continue reading"), cause: causes.subscription_inactive })
 
   if (subscription.status === "EXPIRED")
-    throw new HTTPException(401, { message: t("//todo", "your subscription has expired! To keep enjoying yor favorite books, please renew or choose a new plan. "), cause: causes.subscription_inactive })
+    throw new HTTPException(401, { message: t("user.subscriptionExpired", "your subscription has expired! To keep enjoying yor favorite books, please renew or choose a new plan. "), cause: causes.subscription_inactive })
 
 
-  throw new HTTPException(403, { message: t("noActiveSubscription", "no active subscription"), cause: causes.subscription_inactive });
+  if (subscription.status !== "ACTIVE")
+    throw new HTTPException(403, { message: t("user.noActiveSubscription", "no active subscription"), cause: causes.subscription_inactive });
+
+
+  const user = await db.user.get({ _id }, ["addresses", "phoneNum"])
+  if (!user.addresses?.list?.length)
+    throw new HTTPException(400, { message: t("user.noAddress", "no address provided"), cause: causes.no_address });
+  if (!user.phoneNum)
+    throw new HTTPException(400, { message: t("user.noPhoneNumber", "no phone number provided"), cause: causes.no_phone_number });
+
+
+  c.set("subscription", subscription)
+  return await next();
 
 })
 

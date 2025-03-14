@@ -11,7 +11,7 @@ import type { Context } from 'hono'
 const localeDetector = (ctx: Context): string => {
   try {
     const c = ctx.req.header("cookie")!.match(/i18next=[^;]*/)![0].slice(8)
-    console.log("🚀 ~ localeDetector ~ c:", c)
+    // console.log("🚀 ~ localeDetector ~ c:", c)
     return c
   } catch (err) {
     console.log("🚀 ~ localeDetector ~ err:", err)

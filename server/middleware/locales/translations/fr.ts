@@ -47,7 +47,9 @@ export default {
     "noActiveSubscription": "no active subscription",
     "noSubscriptionFound": "Pour emprunter des livres, vous aurez besoin d'un abonnement actif. Consultez nos plans et commencez à lire aujourd'hui! ",
     "maxAddresses": "Adresses maximales atteintes, supprimer les adresses non valides ou la mettre à jour",
-    "maxSavingBook": "max saves books allowed reached, remove some bookmarks and retry"
+    "maxSavingBook": "max saves books allowed reached, remove some bookmarks and retry",
+    "subscriptionSuspended": "Votre abonnement est suspendu! Veuillez renouveler votre abonnement pour continuer à lire",
+    "subscriptionExpired": "Votre abonnement est suspendu! Veuillez renouveler votre abonnement pour continuer à lire",
     // "verificationCodeExpired":"La vérification par e-mail a expiré. Veuillez demander un nouvel e-mail de vérification"
   },
   "resource": {

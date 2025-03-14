@@ -10,34 +10,25 @@ const mailServer = 'http://localhost:3002/mail' //todo change mail server
 const isProduction = env.NODE_ENV === "production"
 
 
-type PARAMS = {
-  e?: string
-  t: MAIL_TYPE
-  userName: string
-  lng: string
-}
 
 interface Bdy {
-  nickname: string
-  RanString: string
-  e: string
-  type: MAIL_TYPE
+  numbers: string
   userLang: string // 'en'|'ar'|'fr'
 }
 
 const Mail = {
   sendVerificationText: async (sendTo: string, body: Bdy) => {
-    if (!isProduction) return;
+    // if (!isProduction) return;
     const mail = await axios
       .post(
         `${mailServer}/sendVerificationText`,
-        { body, email: sendTo },
+        { ...body, email: sendTo },
       )
       .then((e) => {
-        // log.error(`email sent t e.data.email : ${e.data.email}`)
         return e.data.email as string[]
       })
       .catch((err) => {
+        // console.log("🚀 ~ sendVerificationText: ~ err:", err)
         Mail.SendMeUpdates.errorReport(err)
         return []
       })
@@ -56,12 +47,12 @@ const Mail = {
     //       Mail.SendMeUpdates.errorReport(err)
     //     })
     // },
-    newUser: async (email: string, validated: boolean) => {
-      if (!isProduction) return;
+    newUser: async (email: string, validated?: boolean) => {
+      // if (!isProduction) return;
       await axios
         .post(
           `${mailServer}/SendUpdates/newUser`,
-          { email, validated: validated.toString() },
+          { email, validated: validated?.toString() || 'false' },
         )
         .catch((err) => {
           Mail.SendMeUpdates.errorReport(err)
@@ -79,10 +70,10 @@ const Mail = {
     //     })
     // },
     errorReport: (error: string | object, req?: HonoRequest<any>, client = false) => {
-      if (!isProduction) {
-        console.log('error', error)
-        return
-      }
+      // if (!isProduction) {
+      //   console.log('error', error)
+      //   return
+      // }
       axios
         .post(
           `${mailServer}/SendMeUpdates/errorReport`,
@@ -97,7 +88,7 @@ const Mail = {
     },
   },
   userRental: async (rent_id: string, operation: "return" | "cancel" | "borrow") => {
-    if (!isProduction) return;
+    // if (!isProduction) return;
     await axios
       .post(
         `${mailServer}/userRental`,
@@ -108,7 +99,7 @@ const Mail = {
       })
   },
   subscriptions: async (subscription_id: string, operation: 'created' | "revised" | "suspended" | 'expired' | "reactivated") => {
-    if (!isProduction) return;
+    // if (!isProduction) return;
     await axios
       .post(
         `${mailServer}/subscriptions`,

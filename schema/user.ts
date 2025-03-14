@@ -98,7 +98,7 @@ export const userMutationSchema = z.object({
 export const verifyUserMutationSchema = z.object({
   email: z.string().email(),
   verificationCode: z.string().length(verification_code._length),
-  stayLoggedIn: z.boolean()
+  // stayLoggedIn: z.boolean()w
 
 })
 export const UserResendEmailMutationSchema = z.object({

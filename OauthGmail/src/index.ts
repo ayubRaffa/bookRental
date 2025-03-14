@@ -6,36 +6,31 @@ import nodeMailer from './NodeMailer';
 import { zValidator } from '@hono/zod-validator';
 import { z } from 'zod';
 import { PARAMS } from './NodeMailer'
+import { logger } from "hono/logger"
+
+
+
 const app = new Hono()
 
-  .get('/', (c) => {
-    return c.text('Hello Hono!')
-  })
+  .use("*", logger())
 
-  .post('/sendVerificationText', zValidator("json", z.object({ email: z.string(), nickname: z.string(), RanString: z.string(), userLang: z.string(), type: z.string(), e: z.string() })), async (c, next) => {
-    const { email, nickname, RanString, userLang, type, e } = c.req.valid("json")
-    // if (!email || !nickname || !RanString || !userLang || !type || !e) {
-    //   throw new HTTPException(400, { message: "missing data" })
+  .basePath("/mail")
 
-    // }
+  .post('/sendVerificationText', zValidator("json", z.object({ email: z.string(), numbers: z.string(), userLang: z.string(), })), async (c, next) => {
+    const { email, numbers, userLang } = c.req.valid("json")
+
 
     const Mail = await nodeMailer()
-    // * send verification mail
-    const mailer = Mail ? await Mail.sendVerificationText(
+    const mailer = await Mail.sendVerificationText(
       email,
-      RanString,
+      numbers,
       {
-        t: type as PARAMS["t"],
-        e,
-        userName: nickname,
         lng: userLang as PARAMS["lng"] || 'en',
       },
-
-    ) : { accepted: [] }
-    if (mailer.accepted.length === 0) {
+    )
+    if (!mailer.accepted.length)
       throw new HTTPException(400, { message: `mailer not accepted: ${JSON.stringify(mailer)}` })
-      // return res.status(500).send({ error: `mailer not accepted: ${JSON.stringify(mailer)}` })
-    }
+
     return c.json({ email: mailer.accepted })
 
   })
@@ -44,16 +39,11 @@ const app = new Hono()
 
 
     const Mail = await nodeMailer()
-    // * send verification mail
-    const mailer = Mail ? await Mail.SendMeUpdates.userRental(
-      rent_id,
-      operation,
+    const mailer = await Mail.SendMeUpdates.userRental(rent_id, operation,)
 
-    ) : { accepted: [] }
-    if (mailer.accepted.length === 0) {
+    if (!mailer.accepted.length)
       throw new HTTPException(400, { message: `mailer not accepted: ${JSON.stringify(mailer)}` })
-      // return res.status(500).send({ error: `mailer not accepted: ${JSON.stringify(mailer)}` })
-    }
+
     return c.json({ email: mailer.accepted })
 
   })
@@ -62,16 +52,10 @@ const app = new Hono()
 
 
     const Mail = await nodeMailer()
-    // * send verification mail
-    const mailer = Mail ? await Mail.SendMeUpdates.userSubscription(
-      subscription_id,
-      operation,
-
-    ) : { accepted: [] }
-    if (mailer.accepted.length === 0) {
+    const mailer = await Mail.SendMeUpdates.userSubscription(subscription_id, operation)
+    if (!mailer.accepted.length)
       throw new HTTPException(400, { message: `mailer not accepted: ${JSON.stringify(mailer)}` })
-      // return res.status(500).send({ error: `mailer not accepted: ${JSON.stringify(mailer)}` })
-    }
+
     return c.json({ email: mailer.accepted })
 
   })
@@ -80,18 +64,26 @@ const app = new Hono()
 
 
     const Mail = await nodeMailer()
-    // * send verification mail
-    const mailer = Mail ? await Mail.SendMeUpdates.newUser(
-      email,
-      validated,
+    const mailer = await Mail.SendMeUpdates.newUser(email, validated,)
 
-    ) : { accepted: [] }
-    if (mailer.accepted.length === 0) {
+    if (!mailer.accepted.length)
       throw new HTTPException(400, { message: `mailer not accepted: ${JSON.stringify(mailer)}` })
-      // return res.status(500).send({ error: `mailer not accepted: ${JSON.stringify(mailer)}` })
-    }
+
     return c.json({ email: mailer.accepted })
 
   });
 
-export default app
+
+app.onError((error, c) => {
+  console.log('error', error)
+
+  return c.text(error.message, 500)
+
+
+})
+
+
+export default {
+  port: 3002,
+  fetch: app.fetch,
+}

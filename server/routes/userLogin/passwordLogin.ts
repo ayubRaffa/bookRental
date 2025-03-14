@@ -88,32 +88,31 @@ export default new Hono<context>()
 
     })
 
+    // const { locale } = c.get("i18n")
+
     //todo send email with verification cde
     /* // * send verification email */
     const mail = await Mail.sendVerificationText(email, {
-      nickname: '',
-      RanString: customCrypt(verificationCode),
-      e: customCrypt(email),
-      type: 'signUp',
-      userLang: locale || 'en',
+      numbers: verificationCode,// customCrypt(verificationCode),
+      userLang: locale() || 'en',
     })
 
-    if (!mail?.length) {
-      await db.user.delete(insertedId.toString())
-      throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
-    }
+    // if (!mail?.length) {
+    //   await db.user.delete(insertedId.toString())
+    //   throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
+    // }
 
 
     // * notify me
     try {
-      Mail.SendMeUpdates.newUser(email, 'undefined')
+      Mail.SendMeUpdates.newUser(email)
     } catch (error) { /* empty */ }
 
     return c.json({ status: "code_sent", email })
   })
   .post("/verify", zValidator("json", verifyUserMutationSchema), async (c) => {
 
-    const { email, verificationCode, stayLoggedIn } = c.req.valid('json')
+    const { email, verificationCode } = c.req.valid('json')
     const { validation } = await db.user.get({ email }, ["validation"])
 
     if (validation.isValid)
@@ -140,7 +139,7 @@ export default new Hono<context>()
     // const userClient: USER["client"] = user
 
     // * notify me
-    Mail.SendMeUpdates.isValidated(user.nickname || user.email)
+    Mail.SendMeUpdates.newUser(user.nickname || user.email, true)
 
     return c.json(user)
   })
@@ -167,11 +166,8 @@ export default new Hono<context>()
 
     // * send to string to the user via email
     const mail = await Mail.sendVerificationText(email, {
-      nickname: '',
-      RanString: customCrypt(verificationCode),
-      e: customCrypt(email),
-      type: 'signUp',
-      userLang: locale,
+      numbers: verificationCode,
+      userLang: locale(),
     })
 
     if (!mail?.length)
@@ -247,10 +243,10 @@ export default new Hono<context>()
 
     const mail = await Mail.sendVerificationText(email, {
       nickname: '',
-      RanString: customCrypt(verificationCode),
-      e: customCrypt(email),
+      RanString: verificationCode, // customCrypt(verificationCode),
+      e: email, //  customCrypt(email),
       type: 'passReset',
-      userLang: locale,
+      userLang: locale(),
     })
 
     if (!mail?.length)
@@ -266,16 +262,16 @@ export default new Hono<context>()
 
 
 
-function customCrypt(string: string) {
-  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-  const bufferArray = Buffer.from(string).toString('base64url').split('')
+// function customCrypt(string: string) {
+//   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+//   const bufferArray = Buffer.from(string).toString('base64url').split('')
 
-  const array = bufferArray.map((e) => `${e}${characters.charAt(Math.floor(Math.random() * 10))}`)
-  return array.join('')
-}
-function CustomDecrypt(string: string) {
-  const CrypteArray = string.split('')
-  const array = CrypteArray.filter((e, i) => i % 2 === 0)
+//   const array = bufferArray.map((e) => `${e}${characters.charAt(Math.floor(Math.random() * 10))}`)
+//   return array.join('')
+// }
+// function CustomDecrypt(string: string) {
+//   const CrypteArray = string.split('')
+//   const array = CrypteArray.filter((e, i) => i % 2 === 0)
 
-  return Buffer.from(array.join(''), 'base64url').toString('utf-8')
-}
+//   return Buffer.from(array.join(''), 'base64url').toString('utf-8')
+// }

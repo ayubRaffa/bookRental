@@ -198,7 +198,7 @@
   }
   input,
   select {
-    @apply appearance-none border-none outline-none bg-transparent lg:max-w-36 min-w-20;
+    @apply appearance-none border-none outline-none bg-transparent lg:max-w-56 min-w-20;
   }
   em {
     @apply font-mono text-accent;
