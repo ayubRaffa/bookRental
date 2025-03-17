@@ -1,5 +1,5 @@
 import { useForm } from "@tanstack/react-form"
-import { useRouteContext } from "@tanstack/react-router"
+import { useNavigate, useRouteContext } from "@tanstack/react-router"
 import { verifyUserMutationSchema } from "../../../../schema/user"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiUser } from "react-icons/bi"
@@ -17,6 +17,7 @@ import { useMutation } from "@tanstack/react-query"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 
 const Verify = () => {
+  const nav = useNavigate()
   const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState!
@@ -26,12 +27,8 @@ const Verify = () => {
 
   const verifyUserMutation = useMutation({
     mutationFn: VerifyUserMutationFn,
-    onSuccess: (newUser) => {
-      if (dispatch)
-        dispatch((old) => {
-          return newUserData(old).login(newUser, StayInState[0])
-        })
-
+    onSuccess: (data) => {
+      nav({ to: "/user/loginCallback/$tempId", params: { tempId: data.tempId } })
     },
     onSettled(data, error, variables, context) {
       console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)

@@ -50,6 +50,7 @@ export const userStoredDataSchema = z.object({
   profile_picture_url: z.string().optional(),
   bookMarks: z.string().array().optional(),
   trust_Level,
+  tempId: z.string().optional()
 })
 export const clientGeolocation = z.object({
   accuracy: z.number(),
@@ -80,7 +81,8 @@ export const UpdateUserMutationSchema = userStoredDataSchema.pick(
     validation: true,
     profile_picture_url: true,
     userLang: true,
-    phoneNum: true
+    phoneNum: true,
+    tempId: true
   }).partial()
 export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
   email: true,

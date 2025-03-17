@@ -24,7 +24,7 @@ const logo = `${domain}/locales/emailAssets/logo_white.png` //todo
 const favicon = `${domain}/locales/emailAssets/logo_head_45x64.png` //todo
 
 const RedirectUrls = {
-  emailVerification: "/book",
+  // emailVerification: "/book",
   bookPathName: "/book"
 }
 
@@ -84,11 +84,13 @@ export default async function nodeMailer() {
       to: sendTo, // list of receivers
       subject: subjects.VerificationText[Params.lng], // Subject line
       // text: 'Hello',
-      // html: mailHtml(
-      //   `${domain}${RedirectUrls.emailVerification}/${numbers}?${new URLSearchParams(Params)}`,
-      //   Params,
-      // ),
-      html: `${numbers}`//todo
+      html: mailHtml(
+        numbers,
+        {
+          lng: Params.lng,
+          type: "signUp",
+        },
+      ),
     });
 
     return info
@@ -159,7 +161,7 @@ export default async function nodeMailer() {
 
 }
 
-const mailHtml = (href: string, params: PARAMS & { book_id?: string, bookTitle?: string, type: string }) => {
+const mailHtml = (numbers: string, params: PARAMS & { book_id?: string, bookTitle?: string, type: string }) => {
   const { bookTitle, book_id, type } = params
   // const { lng } = params
   const lng = 'en'
@@ -168,15 +170,14 @@ const mailHtml = (href: string, params: PARAMS & { book_id?: string, bookTitle?:
 
   function replace(html: string) {
     return html.replaceAll(/\n\s*/g, ' ')
-      .replaceAll(/{appName}|{logo}|{appDomain}|{extension}|{href}|{userName}|{appEmail}|{favicon}|{bookTitle}|{book_id}/g, (e) => {
+      .replaceAll(/{appName}|{logo}|{appDomain}|{userName}|{appEmail}|{favicon}|{bookTitle}|{book_id}|{numbers}/g, (e) => {
         switch (e) {
           case '{appName}': return appName
           case '{appDomain}': return appDomain
           case '{logo}': return logo
           case '{appEmail}': return appEmail
           case '{userName}': return "reader"
-          case '{href}': return href
-          case '{extension}': return ".com"//todo
+          case '{numbers}': return numbers
           case '{favicon}': return favicon
           case '{bookTitle}': return bookTitle as string
           case '{book_id}': return book_id as string
@@ -192,6 +193,6 @@ const mailHtml = (href: string, params: PARAMS & { book_id?: string, bookTitle?:
     case 'gameAvailable':
       return replace(readFileSync(`../models/${lng}/gameAvailable.html`, 'utf-8'))
     default:
-      return replace(readFileSync(`../models/${lng}/emailConfirm.html`, 'utf-8'))
+      return replace(readFileSync(`./models/${lng}/emailConfirm.html`, 'utf-8'))
   }
 }

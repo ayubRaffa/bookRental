@@ -24,6 +24,7 @@ import { Route as SeriesSeriesImport } from './routes/series/_series'
 import { Route as BooksBooksImport } from './routes/books/_books'
 import { Route as BookBookImport } from './routes/book/_book'
 import { Route as ContributorContributorImport } from './routes/Contributor/_contributor'
+import { Route as UserLoginCallbackTempIdImport } from './routes/user/loginCallback.$tempId'
 import { Route as UserUserRevisePlanImport } from './routes/user/_user.revisePlan'
 import { Route as UserUserPaymentImport } from './routes/user/_user.payment'
 import { Route as UserUserAccountImport } from './routes/user/_user.account'
@@ -137,6 +138,12 @@ const BookBookRoute = BookBookImport.update({
 const ContributorContributorRoute = ContributorContributorImport.update({
   id: '/_contributor',
   getParentRoute: () => ContributorRoute,
+} as any)
+
+const UserLoginCallbackTempIdRoute = UserLoginCallbackTempIdImport.update({
+  id: '/loginCallback/$tempId',
+  path: '/loginCallback/$tempId',
+  getParentRoute: () => UserRoute,
 } as any)
 
 const UserUserRevisePlanRoute = UserUserRevisePlanImport.update({
@@ -404,6 +411,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserUserRevisePlanImport
       parentRoute: typeof UserUserImport
     }
+    '/user/loginCallback/$tempId': {
+      id: '/user/loginCallback/$tempId'
+      path: '/loginCallback/$tempId'
+      fullPath: '/user/loginCallback/$tempId'
+      preLoaderRoute: typeof UserLoginCallbackTempIdImport
+      parentRoute: typeof UserImport
+    }
     '/books/_books/_filters/filter': {
       id: '/books/_books/_filters/filter'
       path: '/filter'
@@ -602,6 +616,7 @@ interface UserRouteChildren {
   UserPlansRoute: typeof UserPlansRoute
   UserRentalsRoute: typeof UserRentalsRoute
   UserResetPasswordRoute: typeof UserResetPasswordRoute
+  UserLoginCallbackTempIdRoute: typeof UserLoginCallbackTempIdRoute
 }
 
 const UserRouteChildren: UserRouteChildren = {
@@ -610,6 +625,7 @@ const UserRouteChildren: UserRouteChildren = {
   UserPlansRoute: UserPlansRoute,
   UserRentalsRoute: UserRentalsRoute,
   UserResetPasswordRoute: UserResetPasswordRoute,
+  UserLoginCallbackTempIdRoute: UserLoginCallbackTempIdRoute,
 }
 
 const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
@@ -633,6 +649,7 @@ export interface FileRoutesByFullPath {
   '/user/account': typeof UserUserAccountRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
+  '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id/': typeof BookBookBookidIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -658,6 +675,7 @@ export interface FileRoutesByTo {
   '/user/account': typeof UserUserAccountRoute
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
+  '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id': typeof BookBookBookidIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -692,6 +710,7 @@ export interface FileRoutesById {
   '/user/_user/account': typeof UserUserAccountRoute
   '/user/_user/payment': typeof UserUserPaymentRoute
   '/user/_user/revisePlan': typeof UserUserRevisePlanRoute
+  '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
   '/book/_book/$book_id/': typeof BookBookBookidIndexRoute
   '/book/_book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -720,6 +739,7 @@ export interface FileRouteTypes {
     | '/user/account'
     | '/user/payment'
     | '/user/revisePlan'
+    | '/user/loginCallback/$tempId'
     | '/books/filter'
     | '/book/$book_id/'
     | '/book/$book_id/quotes/$q_id'
@@ -744,6 +764,7 @@ export interface FileRouteTypes {
     | '/user/account'
     | '/user/payment'
     | '/user/revisePlan'
+    | '/user/loginCallback/$tempId'
     | '/books/filter'
     | '/book/$book_id'
     | '/book/$book_id/quotes/$q_id'
@@ -776,6 +797,7 @@ export interface FileRouteTypes {
     | '/user/_user/account'
     | '/user/_user/payment'
     | '/user/_user/revisePlan'
+    | '/user/loginCallback/$tempId'
     | '/books/_books/_filters/filter'
     | '/book/_book/$book_id/'
     | '/book/_book/$book_id/quotes/$q_id'
@@ -888,7 +910,8 @@ export const routeTree = rootRoute
         "/user/_user",
         "/user/plans",
         "/user/rentals",
-        "/user/resetPassword"
+        "/user/resetPassword",
+        "/user/loginCallback/$tempId"
       ]
     },
     "/user/_bookmarks": {
@@ -966,6 +989,10 @@ export const routeTree = rootRoute
     "/user/_user/revisePlan": {
       "filePath": "user/_user.revisePlan.tsx",
       "parent": "/user/_user"
+    },
+    "/user/loginCallback/$tempId": {
+      "filePath": "user/loginCallback.$tempId.tsx",
+      "parent": "/user"
     },
     "/books/_books/_filters/filter": {
       "filePath": "books/_books._filters.filter.tsx",

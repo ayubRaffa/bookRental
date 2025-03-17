@@ -22,6 +22,7 @@ import {
   deleteCookie,
 } from 'hono/cookie'
 import { Context } from "hono";
+import { verifyUserLimiter } from "../../middleware/rateLimit";
 
 export const setHttpOnlyCookie = (c: Context, token: string,) => {
 
@@ -110,10 +111,10 @@ export default new Hono<context>()
 
     return c.json({ status: "code_sent", email })
   })
-  .post("/verify", zValidator("json", verifyUserMutationSchema), async (c) => {
+  .post("/verify", verifyUserLimiter, zValidator("json", verifyUserMutationSchema), async (c) => {
 
     const { email, verificationCode } = c.req.valid('json')
-    const { validation } = await db.user.get({ email }, ["validation"])
+    const { validation, _id } = await db.user.get({ email }, ["validation"])
 
     if (validation.isValid)
       throw new HTTPException(400, { message: t("emailVerify.alreadyVerified", "account Already verified, you can sign in now 👍"), cause: causes.not_signed_in })
@@ -125,23 +126,21 @@ export default new Hono<context>()
     if (!validation.expirationDate || new Date().toISOString() > validation.expirationDate)
       throw new HTTPException(409, { message: t("emailVerify.emailNoLongerValid", "Email verification expired. Please request a new verification email"), cause: causes.resend_verification_mail })
 
+    const tempId = generateRandomDigits(10)
 
-    const [_, user] = await Promise.all([
-      db.user.update({ email }).set({ validation: { isValid: true } }),
-      db.user.data({ email })
-
-    ])
+    // const [_, user] = await Promise.all([
+    await db.user.update({ email }).set({ validation: { isValid: true }, tempId })
 
 
-    const token = await sign(payload(user._id.toString(), user.email), secret)
-    setHttpOnlyCookie(c, token,)//todo stayLoggedIn)
+    // const token = await sign(payload(_id.toString(), email), secret)
+    // setHttpOnlyCookie(c, token)
 
     // const userClient: USER["client"] = user
 
     // * notify me
-    Mail.SendMeUpdates.newUser(user.nickname || user.email, true)
+    Mail.SendMeUpdates.newUser(email, true)
 
-    return c.json(user)
+    return c.json({ tempId })
   })
   .post("/resendValidationEmail", zValidator("json", UserResendEmailMutationSchema), async (c) => {
 
@@ -174,6 +173,7 @@ export default new Hono<context>()
       throw new HTTPException(500, { message: t('sendEmail.sendEmailError', 'something went wrong when sending email') })
 
     //todo user resend validation email request notify me
+    // Mail.SendMeUpdates.newUser(user.nickname || user.email, true)
 
 
     return c.json({ status: "code_sent", email, sentAt: new Date().toISOString() })
@@ -242,10 +242,9 @@ export default new Hono<context>()
     })
 
     const mail = await Mail.sendVerificationText(email, {
-      nickname: '',
-      RanString: verificationCode, // customCrypt(verificationCode),
-      e: email, //  customCrypt(email),
-      type: 'passReset',
+      numbers: verificationCode, // customCrypt(verificationCode),
+      // e: email, //  customCrypt(email),
+      // type: 'passReset',
       userLang: locale(),
     })
 

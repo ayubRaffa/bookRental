@@ -4,6 +4,9 @@ import { USER } from "../../../../@types/types";
 
 
 export const GoogleSignUpMutationFn = () => f(() => client.api.social_login.google.$get())
+export const callbackSigningMutationFn = (tempId: string) => f(() => client.api.callback[":tempId"].$get({
+  param: { tempId }
+}))
 
 export const SignUpMutationFn = (newUser: USER["signUpMutation"]) =>
   f(() => client.api.password_login["register"].$put({
@@ -30,10 +33,10 @@ export const UserResetPassMutationFn = (user: USER["signInMutation"]) =>
     json: user
   }))
 
-  export const UserLogoutMutationFn = () =>
-    f(() => client.api.password_login["logOut"].$post({
-      json: {}
-    }))
+export const UserLogoutMutationFn = () =>
+  f(() => client.api.password_login["logOut"].$post({
+    json: {}
+  }))
 
 
 export const UserDataUpdateMutationFn = ({ user }: { user: Omit<USER["update"], "validation"> }) =>
@@ -82,7 +85,7 @@ export const bookRentFn = ({ book_id, swapWith_id, deliveryNote, droppingDate }:
   }
   ))
 }
-export const bookReturnFn = ({ rent_id, returnDate, swap = false }: { rent_id?: string, returnDate: string, swap?: boolean }) => {
+export const bookReturnFn = ({ rent_id, returnDate, swap = false }: { rent_id: string, returnDate: string, swap?: boolean }) => {
   return f(() => client.api.auth.subscriber.rentals.return.$post({
     json: {
       returnDate,
@@ -92,7 +95,7 @@ export const bookReturnFn = ({ rent_id, returnDate, swap = false }: { rent_id?: 
   }
   ))
 }
-export const CancelBorrowFn = ({ rent_id, cancelReason }: { cancelReason: string, rent_id?: string }) => {
+export const CancelBorrowFn = ({ rent_id, cancelReason }: { cancelReason: string, rent_id: string }) => {
   return f(() => client.api.auth.subscriber.rentals.cancel.$post({
     json: {
       rent_id,

@@ -54,6 +54,9 @@ const Mail = {
           `${mailServer}/SendUpdates/newUser`,
           { email, validated: validated?.toString() || 'false' },
         )
+        .then((e) => {
+          return e.data.email as string[]
+        })
         .catch((err) => {
           Mail.SendMeUpdates.errorReport(err)
         })
@@ -81,7 +84,9 @@ const Mail = {
             ...(client && { client }),
             text: `${JSON.stringify(error)},  req: ${JSON.stringify(req)}`,
           },
-        )
+        ).then((e) => {
+          return e.data.email as string[]
+        })
         .catch((err) => {
           db.logs.store(err)
         })
@@ -93,7 +98,9 @@ const Mail = {
       .post(
         `${mailServer}/userRental`,
         { rent_id, operation },
-      )
+      ).then((e) => {
+        return e.data.email as string[]
+      })
       .catch((err) => {
         Mail.SendMeUpdates.errorReport(err)
       })
@@ -104,9 +111,13 @@ const Mail = {
       .post(
         `${mailServer}/subscriptions`,
         { subscription_id, operation },
-      )
+      ).then((e) => {
+        // console.log("🚀 ~ ).then ~ e:", e)
+        return e.data.email as string[]
+      })
       .catch((err) => {
-        Mail.SendMeUpdates.errorReport(err)
+        console.log("🚀 ~ subscriptions: ~ err:", err.response)
+        // Mail.SendMeUpdates.errorReport(err)
       })
   },
 }

@@ -50,6 +50,7 @@ const app = new Hono()
   .post('/subscriptions', zValidator("json", z.object({ subscription_id: z.string(), operation: z.string() })), async (c, next) => {
     const { subscription_id, operation } = c.req.valid("json")
 
+    console.log("🚀 ~ .post ~ subscription_id:", subscription_id)
 
     const Mail = await nodeMailer()
     const mailer = await Mail.SendMeUpdates.userSubscription(subscription_id, operation)

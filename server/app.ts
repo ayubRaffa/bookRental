@@ -29,6 +29,7 @@ import { authUser } from "./middleware/authUser"
 import { cors } from 'hono/cors'
 import googleLogin from "./routes/userLogin/googleLogin"
 import passwordLogin from "./routes/userLogin/passwordLogin"
+import callback from "./routes/userLogin/callback"
 export let collections: connectReturnType;
 export let t: TranslationFunction<typeof fr>
 
@@ -87,6 +88,7 @@ const apiRoutes = app
   .route("/series", series)
   .route("/password_login", passwordLogin)
   .route("/social_login", googleLogin)
+  .route("/callback", callback)
   // ! user
   .basePath("/auth")
   .use(authUser)

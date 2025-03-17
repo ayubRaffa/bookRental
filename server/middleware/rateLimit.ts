@@ -19,6 +19,10 @@ const Wm = {
     window: 60 * 1000, // * 1 minute
     max: 5,
   },
+  verifyUser: {
+    window: 60 * 1000 * 10, // * 1 minute
+    max: 5,
+  },
   // requests: {
   //   window: 7 * 24 * 60 * 60 * 1000, // * 7 days
   //   max: 3,
@@ -37,6 +41,18 @@ export const defaultLimiter = rateLimiter<context>({
     const _id = c?.get("jwtPayload")?._id
     if (_id) return _id
 
+    const agent = c.req.header('User-Agent')
+    const address = c.get("clientAddress")
+
+    return `${address}.${agent}`
+  },
+
+})
+export const verifyUserLimiter = rateLimiter<context>({
+  windowMs: Wm.verifyUser.window,
+  limit: Wm.verifyUser.max,
+  message: () => t('rateLimit.default', "Too many requests, please wait for a few minutes and try again"),
+  keyGenerator: (c) => {
     const agent = c.req.header('User-Agent')
     const address = c.get("clientAddress")
 

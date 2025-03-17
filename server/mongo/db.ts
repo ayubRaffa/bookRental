@@ -608,14 +608,13 @@ export default {
       return user
 
     },
-    data: async ({ _id, email }: { _id?: string, email?: string }) => {
+    data: async ({ _id, email, tempId }: { tempId?: string, _id?: string, email?: string }) => {
       const results = await c.Users.aggregate<USER["results"]>([
         {
           $match: _id ? {
             "_id": new ObjectId(_id)
-          } : {
-            email
-          }
+          } : email ? { email }
+            : { tempId }
         },
         {
           $lookup: {
@@ -686,19 +685,13 @@ export default {
       console.log('parsing end')
       return results[0]
     },
-    Exists: async (email: string, shouldShouldNot?: "shouldExist" | "shouldNotExist") => {
+    Exists: async (email: string) => {
       const [user] = await c.Users
         .find({ email })
-        .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1, hashedPassword: 1 })
+        .project<Pick<USER["storedData"], "hashedPassword" | "_id">>({ _id: 1 })
         .toArray()
-      if (shouldShouldNot) {
-        if (shouldShouldNot === "shouldExist" && !user)
-          throw new HTTPException(400, { message: t("signIn.emailNotCorrect", "account does not exist"), cause: causes.not_sign_up })
 
-        if (shouldShouldNot === "shouldNotExist" && user)
-          throw new HTTPException(400, { message: "email Already Exist" })
-      }
-      return user
+      return !!user
     },
     add: async (newUser: USER["storedData"]) => {
       const { insertedId } = await c.Users.insertOne(newUser)
@@ -710,10 +703,12 @@ export default {
       if (!deletedCount) throw new HTTPException(500)
       return true
     },
-    update: ({ email, _id, address_id, rental_book_id }: { rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
+    update: ({ email, _id, address_id, rental_book_id, tempId }: { tempId?: string, rental_book_id?: string, email?: string, _id?: string, address_id?: string }) => {
       let filter: any = _id
         ? { _id: new ObjectId(_id) }
-        : { email }
+        : email
+          ? { email }
+          : { tempId }
       if (address_id) filter = { ...filter, "addresses.list.id": address_id }
       if (rental_book_id) filter = { ...filter, "rental_history": rental_book_id }
 

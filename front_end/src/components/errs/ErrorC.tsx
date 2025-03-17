@@ -140,7 +140,7 @@ export function ErrorC({ error, reset, isInDialog }: { isInDialog?: boolean, use
                     : error.cause === causes.no_resource
                       ? <Link to={"/books/filter"} state={{ __tempKey: location.pathname }}
                         className={"flex gap-2 items-center underline "}>
-                        <small>browse collection</small>
+                        <small>explore collection</small>
                         <MdOutlineCollectionsBookmark />
                       </Link>
                       : error.cause === causes.maxBookPMReached

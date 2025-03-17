@@ -3,9 +3,11 @@ import { primaryGenres, sortBy } from "../schema/queries"
 import { PLANS } from "../@types/types"
 import { ar, fr, enUS } from 'date-fns/locale'
 
+const isProduction = import.meta.env.PROD
+console.log("🚀 ~ isProduction:", isProduction)
 export const APP_INFO = {
   name: 'chapiterWahr',
-  domain: 'gamingxdragon.com',
+  domain: isProduction ? 'chapiterWahr.com' : "localhost:5173",
   // protocol: 'https://',
   // extension: '.com',
   email: 'raffa4991@gmail.com',
