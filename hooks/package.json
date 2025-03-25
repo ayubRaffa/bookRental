@@ -4,11 +4,13 @@
     "dev": "bun run --hot src/app.ts"
   },
   "dependencies": {
+    "@hono/zod-validator": "^0.4.3",
     "buffer-crc32": "^1.0.0",
     "crypto": "^1.0.1",
     "date-fns": "^4.1.0",
     "hono": "^4.7.1",
-    "mongodb": "^6.13.0"
+    "mongodb": "^6.13.0",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@types/bun": "latest"

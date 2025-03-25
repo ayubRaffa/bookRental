@@ -28,7 +28,7 @@ export const userStoredDataSchema = z.object({
   readingLanguages: z.string().array().optional(),
   FavBooks: z.string().array().optional(),
   phoneNum: z.string().optional(),
-  role: z.enum(["user", "admin"]).optional(),
+  role: z.enum(["user", "admin", "agent"]),
   validation: z.object({
     isValid: z.boolean(),
     verificationCode: z.string().optional(),

@@ -23,6 +23,7 @@ import { Route as UserBookmarksImport } from './routes/user/_bookmarks'
 import { Route as SeriesSeriesImport } from './routes/series/_series'
 import { Route as BooksBooksImport } from './routes/books/_books'
 import { Route as BookBookImport } from './routes/book/_book'
+import { Route as AgentAgentImport } from './routes/agent/_agent'
 import { Route as ContributorContributorImport } from './routes/Contributor/_contributor'
 import { Route as UserLoginCallbackTempIdImport } from './routes/user/loginCallback.$tempId'
 import { Route as UserUserRevisePlanImport } from './routes/user/_user.revisePlan'
@@ -46,6 +47,7 @@ const UserImport = createFileRoute('/user')()
 const SeriesImport = createFileRoute('/series')()
 const BooksImport = createFileRoute('/books')()
 const BookImport = createFileRoute('/book')()
+const AgentImport = createFileRoute('/agent')()
 const ContributorImport = createFileRoute('/Contributor')()
 
 // Create/Update Routes
@@ -71,6 +73,12 @@ const BooksRoute = BooksImport.update({
 const BookRoute = BookImport.update({
   id: '/book',
   path: '/book',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AgentRoute = AgentImport.update({
+  id: '/agent',
+  path: '/agent',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -133,6 +141,11 @@ const BooksBooksRoute = BooksBooksImport.update({
 const BookBookRoute = BookBookImport.update({
   id: '/_book',
   getParentRoute: () => BookRoute,
+} as any)
+
+const AgentAgentRoute = AgentAgentImport.update({
+  id: '/_agent',
+  getParentRoute: () => AgentRoute,
 } as any)
 
 const ContributorContributorRoute = ContributorContributorImport.update({
@@ -256,6 +269,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/Contributor'
       preLoaderRoute: typeof ContributorContributorImport
       parentRoute: typeof ContributorRoute
+    }
+    '/agent': {
+      id: '/agent'
+      path: '/agent'
+      fullPath: '/agent'
+      preLoaderRoute: typeof AgentImport
+      parentRoute: typeof rootRoute
+    }
+    '/agent/_agent': {
+      id: '/agent/_agent'
+      path: '/agent'
+      fullPath: '/agent'
+      preLoaderRoute: typeof AgentAgentImport
+      parentRoute: typeof AgentRoute
     }
     '/book': {
       id: '/book'
@@ -484,6 +511,16 @@ const ContributorRouteWithChildren = ContributorRoute._addFileChildren(
   ContributorRouteChildren,
 )
 
+interface AgentRouteChildren {
+  AgentAgentRoute: typeof AgentAgentRoute
+}
+
+const AgentRouteChildren: AgentRouteChildren = {
+  AgentAgentRoute: AgentAgentRoute,
+}
+
+const AgentRouteWithChildren = AgentRoute._addFileChildren(AgentRouteChildren)
+
 interface BookBookBookidRouteChildren {
   BookBookBookidIndexRoute: typeof BookBookBookidIndexRoute
   BookBookBookidQuotesQidRoute: typeof BookBookBookidQuotesQidRoute
@@ -633,6 +670,7 @@ const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/Contributor': typeof ContributorContributorRouteWithChildren
+  '/agent': typeof AgentAgentRoute
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
@@ -660,6 +698,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/Contributor': typeof ContributorContributorRouteWithChildren
+  '/agent': typeof AgentAgentRoute
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
@@ -688,6 +727,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/Contributor': typeof ContributorRouteWithChildren
   '/Contributor/_contributor': typeof ContributorContributorRouteWithChildren
+  '/agent': typeof AgentRouteWithChildren
+  '/agent/_agent': typeof AgentAgentRoute
   '/book': typeof BookRouteWithChildren
   '/book/_book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
@@ -723,6 +764,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/Contributor'
+    | '/agent'
     | '/book'
     | '/books'
     | '/series'
@@ -749,6 +791,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/Contributor'
+    | '/agent'
     | '/book'
     | '/books'
     | '/series'
@@ -775,6 +818,8 @@ export interface FileRouteTypes {
     | '/'
     | '/Contributor'
     | '/Contributor/_contributor'
+    | '/agent'
+    | '/agent/_agent'
     | '/book'
     | '/book/_book'
     | '/books'
@@ -809,6 +854,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContributorRoute: typeof ContributorRouteWithChildren
+  AgentRoute: typeof AgentRouteWithChildren
   BookRoute: typeof BookRouteWithChildren
   BooksRoute: typeof BooksRouteWithChildren
   SeriesRoute: typeof SeriesRouteWithChildren
@@ -819,6 +865,7 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContributorRoute: ContributorRouteWithChildren,
+  AgentRoute: AgentRouteWithChildren,
   BookRoute: BookRouteWithChildren,
   BooksRoute: BooksRouteWithChildren,
   SeriesRoute: SeriesRouteWithChildren,
@@ -840,6 +887,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/Contributor",
+        "/agent",
         "/book",
         "/books",
         "/series",
@@ -862,6 +910,16 @@ export const routeTree = rootRoute
       "children": [
         "/Contributor/_contributor/$Cont_id"
       ]
+    },
+    "/agent": {
+      "filePath": "agent",
+      "children": [
+        "/agent/_agent"
+      ]
+    },
+    "/agent/_agent": {
+      "filePath": "agent/_agent.tsx",
+      "parent": "/agent"
     },
     "/book": {
       "filePath": "book",

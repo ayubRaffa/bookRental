@@ -62,7 +62,7 @@ export const rentals = new Hono<Context>()
           copy_id: new ObjectId(copy_id.toString()),
           // subscription_period: monthly_period,
           // rentalDate: new Date().toISOString(),
-          droppingDate,
+          dropping_Date_requested: droppingDate,
           reader_id: new ObjectId(_id.toString() as string),
           swapWith_id,
           deliveryNote
@@ -79,7 +79,7 @@ export const rentals = new Hono<Context>()
         // update swappedWith book
         await db.rentals.update({ _id: swapWith_id }).data({
           status: "returning",
-          requestReturn_on: new Date().toISOString(),
+          request_Return_on: new Date().toISOString(),
           swapWith_id: rent_id,
           returnDate: droppingDate,
         })
@@ -117,7 +117,7 @@ export const rentals = new Hono<Context>()
 
     await db.rentals.update({ _id: rent_id }).data({
       status: "returning",
-      requestReturn_on: new Date().toISOString(),
+      request_Return_on: new Date().toISOString(),
       returnDate,
     })
 
@@ -138,7 +138,7 @@ export const rentals = new Hono<Context>()
       db.rentals.update({ _id: rent_id }).data({
         status: "canceled",
         canceled_on: new Date().toISOString(),
-        droppingDate: undefined,
+        dropping_Date_requested: undefined,
         deliveryNote: undefined,
         requested_on: undefined,
         cancelReason
@@ -153,7 +153,7 @@ export const rentals = new Hono<Context>()
       // update swappedWith book
       await db.rentals.update({ _id: swapWith_id.toString() }).data({
         status: "reading",
-        requestReturn_on: undefined,
+        dropping_Date_requested: undefined,
         swapWith_id: undefined,
         returnDate: undefined,
       })

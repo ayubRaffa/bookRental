@@ -11,6 +11,7 @@ import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
 import { collections as c, t } from "../app";
 import { causes } from "../../utils/constants";
+import { UserRental_agent } from "../../schema/rentals";
 
 // let c: connectReturnType
 // const collation = {
@@ -673,7 +674,8 @@ export default {
           $project: {
             hashedPassword: 0,
             validation: 0,
-            trust_Level: 0
+            trust_Level: 0,
+            tempId: 0,
           }
         }
       ]).toArray()
@@ -969,6 +971,46 @@ export default {
   logs: {
     store: async (data: any) => {
       await c.logs.insertOne(data)
+    }
+  },
+  agents: {
+    rents: async (_id?: string) => {
+      const result = await c.Rentals.aggregate<RENTALS["agent"]>([
+        {
+          ...(_id && {
+            $match: {
+              _id: new ObjectId(_id)
+            }
+          })
+        },
+        {
+          $match: {
+            status: { $in: ["pending", "delivering", "returning"] }
+          }
+        },
+        {
+          $lookup: {
+            from: "Users",
+            localField: "reader_id",
+            foreignField: "_id",
+            as: "user",
+            pipeline: [
+              {
+                $project: {
+                  _id: 1,
+                  addresses: 1,
+                  email: 1,
+                  phoneNum: 1,
+                },
+              },
+            ],
+          },
+        },
+      ]).toArray()
+
+      UserRental_agent.array().parse(result)
+
+      return result
     }
   }
 }

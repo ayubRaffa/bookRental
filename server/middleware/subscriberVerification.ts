@@ -10,7 +10,7 @@ import { SUBSCRIPTION } from '../../@types/types'
 import { isPast } from 'date-fns'
 import Mail from '../../api/NodeMailer'
 
-export const subscriber = createMiddleware<context>(async (c, next) => {
+export default createMiddleware<context>(async (c, next) => {
   const { _id } = c.get("jwtPayload")
 
   const subscription = await updateUserSubscriptionStatus(await db.subscription.find({ user_id: _id }))

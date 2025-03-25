@@ -5,7 +5,7 @@ import {
 } from 'hono/http-exception'
 import db from "../../mongo/db";
 import { sign } from "hono/jwt";
-import { payload, setHttpOnlyCookie } from "./passwordLogin";
+// import { payload, setHttpOnlyCookie } from "./passwordLogin";
 import { APP_INFO, causes } from "../../../utils/constants";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";

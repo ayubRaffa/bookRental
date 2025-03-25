@@ -37,14 +37,10 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
               mutation.mutate()
             }}
           >
-            {mutation.isPending ? (
-              <>
-                <LoaderDiv loader={"dots"} />
-              </>
-            ) :
-              <>
-                <p>yes</p>
-              </>}
+            {mutation.isPending
+              ? <LoaderDiv loader={"dots"} />
+              : <p>yes</p>
+            }
           </button>
 
           <button

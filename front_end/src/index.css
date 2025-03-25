@@ -273,6 +273,9 @@
   .primaryBtn {
     @apply self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary;
   }
+  .secondaryBtn{
+    @apply underline underline-offset-2 font-mono text-accent
+  }
   ::-webkit-scrollbar {
     @apply w-2 bg-transparent;
   }

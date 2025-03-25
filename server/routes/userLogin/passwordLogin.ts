@@ -39,9 +39,10 @@ export const setHttpOnlyCookie = (c: Context, token: string,) => {
 }
 export const deleteHttpOnlyCookie = (c: Context) => deleteCookie(c, "Set-Cookie")
 
-export const payload = (_id: string, email: string) => ({
+export const payload = (_id: string, email: string, role: string) => ({
   _id,
   email,
+  role,
   exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30, // Token expires in 30 days
   iat: Math.floor(Date.now() / 1000), // Issued at timestamp
   permissions: ['read', 'write'],// User's permissions
@@ -70,7 +71,7 @@ export default new Hono<context>()
     const expirationDate = addSeconds(new Date(), verification_code._age).toISOString()
     const verificationCode = generateRandomDigits(verification_code._length)
 
-    const insertedId = await db.user.add({
+    await db.user.add({
       email,
       hashedPassword,
       trust_Level: "pathfinder",
@@ -204,7 +205,7 @@ export default new Hono<context>()
 
     const userResults = await db.user.data({ _id })
 
-    const token = await sign(payload(user._id.toString(), user.email), secret)
+    const token = await sign(payload(user._id.toString(), user.email, user.role), secret)
     setHttpOnlyCookie(c, token,)//todo stayLoggedIn)
 
 

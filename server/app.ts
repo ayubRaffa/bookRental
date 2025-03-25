@@ -22,7 +22,7 @@ import { secureHeaders } from 'hono/secure-headers'
 import { getConnInfo } from "hono/bun"
 import i18nMiddleware from "./middleware/i18n"
 import Mail from "../api/NodeMailer"
-import { subscriber } from "./middleware/subscriber"
+import subscriberVerification from "./middleware/subscriberVerification"
 import { authUser } from "./middleware/authUser"
 // define resource schema, as 'en' is master resource schema
 
@@ -30,6 +30,8 @@ import { cors } from 'hono/cors'
 import googleLogin from "./routes/userLogin/googleLogin"
 import passwordLogin from "./routes/userLogin/passwordLogin"
 import callback from "./routes/userLogin/callback"
+import agents from "./routes/agents"
+import agentsVerification from "./middleware/agentsVerification"
 export let collections: connectReturnType;
 export let t: TranslationFunction<typeof fr>
 
@@ -99,9 +101,12 @@ const apiRoutes = app
   .route("/subscriptions", subscriptions)
   .route("/borrowInfo", borrowInfo)
   // ! subscriber
-  .basePath("/subscriber")
-  .use(subscriber)
-  .route("/rentals", rentals)
+  .use("/subscriber", subscriberVerification)
+  .route("/subscriber/rentals", rentals)
+  // ! agents
+  .basePath("agent")
+  .use(agentsVerification)
+  .route("/rents", agents)
 
 
 app.onError((error, c) => {

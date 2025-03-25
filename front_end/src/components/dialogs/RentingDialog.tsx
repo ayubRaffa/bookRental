@@ -155,8 +155,9 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
     onSuccess(_, variables) {
       dispatch!(old => newUserData(old).rentalsHistory({
         status: "returning",
-        returnDate: variables.returnDate,
-        requestReturn_on: new Date().toISOString()
+        return_Date: variables.returnDate,
+        request_Return_on: new Date().toISOString(),
+        // requestReturn_on: ""
       }))
 
     },

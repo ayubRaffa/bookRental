@@ -167,8 +167,8 @@ function RentsHistory() {
                       <small>delivered in</small>
                       <small>:</small>
                       <span>
-                        {e.droppingDate &&
-                          formatDistanceToNow(e.droppingDate, {
+                        {e.dropping_Date_requested &&
+                          formatDistanceToNow(e.dropping_Date_requested, {
                             addSuffix: true,
                             locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                           })}
@@ -276,8 +276,8 @@ function RentsHistory() {
                       <small>delivered in</small>
                       <small>:</small>
                       <span>
-                        {e.droppingDate &&
-                          formatDistanceToNow(e.droppingDate, {
+                        {e.dropping_Date_requested &&
+                          formatDistanceToNow(e.dropping_Date_requested, {
                             addSuffix: true /* locale */,
                             locale: LANGUAGES.find((e) => (e.code === language))?.locale,
 
@@ -461,6 +461,75 @@ function RentsHistory() {
               ))}
             </Section>
           )}
+          {history.returning && (
+            <Section icon={<TbTruckReturn />} title={'return requests'}>
+              {history.returning?.map((e) => (
+                <div
+                  key={`user.info?.rental_history.${e._id}`}
+                  className={'flex gap-3'}
+                >
+                  <div>
+                    <img
+                      className="rounded-l rounded-r-lg w-32  "
+                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
+                      alt={e.bookInfo?.title}
+                      loading="lazy"
+                      sizes="(max-width:680px) 40vw, 23vw"
+                    />
+                    <span>{e.bookInfo?.title}</span>
+                  </div>
+                  <div className={'flex gap-2 flex-col py-4'}>
+                    <div className={'flex  gap-2'}>
+                      <small>status</small>
+                      <small>:</small>
+                      <em>returning ...</em>
+                    </div>
+                    <div className={'flex gap-2'}>
+                      <small>requested in</small>
+                      <small>:</small>
+                      <span>
+                        {e.requested_on &&
+                          formatDistanceToNow(e.requested_on, {
+                            addSuffix: true,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+                          })}
+                      </span>
+                    </div>
+                    <div className={'flex gap-2'}>
+                      <small>delivered in</small>
+                      <small>:</small>
+                      <span>
+                        {e.dropping_Date_requested &&
+                          formatDistanceToNow(e.dropping_Date_requested, {
+                            addSuffix: true,
+                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+                          })}
+                      </span>
+                    </div>
+                    <b className={"pt-4"}>
+                      "get your book ready! Our delivery agency will contact you soon. good reading!"
+                    </b>
+                    {e.swapWith_id ? (
+                      <>
+                        <em>
+                          waiting for the exchange with the book:{' '}
+                          {
+                            userHistory?.find((e) => e._id === e.swapWith_id)
+                              ?.bookInfo?.title
+                          }
+                        </em>
+                      </>
+                    ) : (
+                      <div className={'py-6'}>
+
+                      </div>
+                    )}
+                    {/* //todo {e.copy_id} */}
+                  </div>
+                </div>
+              ))}
+            </Section>
+          )}
 
           {book_id && (
             <BorrowDialogContainer
@@ -477,3 +546,6 @@ function RentsHistory() {
     </>
   )
 }
+
+
+

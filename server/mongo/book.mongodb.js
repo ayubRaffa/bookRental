@@ -10,50 +10,28 @@ const { pipeline } = require("zod")
 use("bookRentalDb")
 
 // Search for documents in the current collection.
-db.getCollection("Books").aggregate([
+db.getCollection("Rentals").aggregate([
   {
     $match: {
-      _id: new ObjectId("674b5c766c23cd39b495ff2c"),
+      _id: new ObjectId("67d073f1460d01bce5f5d14a"),
     },
   },
   {
     $lookup: {
-      from: "BookCopies",
-      localField: "_id",
-      foreignField: "book_id",
-      as: "copy",
-    },
-  },
-  {
-    $unwind: {
-      path: "$copy",
-    },
-  },
-  {
-    $lookup: {
-      from: "Rentals",
-      localField: "copy._id",
-      foreignField: "copy_id",
-      as: "unavailableCopies",
+      from: "Users",
+      localField: "reader_id",
+      foreignField: "_id",
+      as: "user",
       pipeline: [
         {
-          $match: {
-            status: { $in: ["delivering", "reading", "pending", "returning"] },
+          $project: {
+            _id: 1,
+            addresses: 1,
+            email: 1,
+            phoneNum: 1,
           },
         },
       ],
     },
   },
-  // {
-  //   $unwind: {
-  //     path: "$unavailableCopies",
-  //   },
-  // },
-  // {
-  //   $match: {
-  //     unavailableCopies: { $exists: false },
-  //   },
-  // },
 ])
-
-// db.getCollection("Books").find({}).projection({})

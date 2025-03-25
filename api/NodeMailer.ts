@@ -92,7 +92,7 @@ const Mail = {
         })
     },
   },
-  userRental: async (rent_id: string, operation: "return" | "cancel" | "borrow") => {
+  userRental: async (rent_id: string, operation: "return" | "cancel" | "borrow" | "swap") => {
     // if (!isProduction) return;
     await axios
       .post(

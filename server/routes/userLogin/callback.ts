@@ -21,7 +21,7 @@ export default new Hono()
 
     await db.user.update({ tempId }).set({ tempId: "" })
 
-    const token = await sign(payload(tempId.toString(), userResults.email), secret)
+    const token = await sign(payload(tempId.toString(), userResults.email, userResults.role), secret)
     setHttpOnlyCookie(c, token)
 
     return c.json(userResults)
