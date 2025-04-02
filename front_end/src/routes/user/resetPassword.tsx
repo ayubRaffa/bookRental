@@ -18,6 +18,7 @@ import { Features } from '@/ui/ServiceFeatures'
 import { useNavigate } from '@tanstack/react-router'
 import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
 import { RememberMe } from '@/ui/user/SignIn'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/user/resetPassword')({
   beforeLoad({ context: { userState } }) {
@@ -33,7 +34,7 @@ export const Route = createFileRoute('/user/resetPassword')({
 
 
 function C() {
-  // const { i18n: { language } } = useTranslation()
+  const { t } = useTranslation(["user", "translation"])
   const navigate = useNavigate()
   const dispatch = useRouteContext({
     from: '__root__',
@@ -46,7 +47,11 @@ function C() {
     onSuccess: (data) => {
       if (data) {
         dispatch(old => newUserData(old).verify({
-          email: data.email, addresses: { list: [], active_address: "" }, rental_history: [], loginMethod: "password"
+          email: data.email,
+          addresses: { list: [], active_address: "" },
+          rental_history: [],
+          loginMethod: "password",
+          role: "user"
         }))
       }
     },
@@ -73,8 +78,16 @@ function C() {
       <RiLockPasswordFill />
     } >
       <div className={"flex flex-col gap-2 items-center"}>
-        <h3 >unlock Endless Stories!</h3>
-        <span className={"text-center"}>your gateway to a word of books, delivered to your door.</span>
+        <h3 >
+          {
+            t("header.resetPass")
+          }
+        </h3>
+        <span className={"text-center"}>
+          {
+            t("subHeader.resetPass")
+          }
+        </span>
       </div>
       <Features opacity={'75%'} />
 
@@ -87,7 +100,9 @@ function C() {
         }}
       >
         <small className={"px-3"}>
-          enter your email and a new password and remember to save it
+          {
+            t("resetPassword.enterEmailAndPass")
+          }
         </small>
         <div className='bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
           <form.Field
@@ -101,10 +116,13 @@ function C() {
                 <label htmlFor="email" className="flex gap-3 items-center p-2 " >
                   <BiUser className="text-2xl md:text-3xl shrink-0 fill-white" />
                   <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex gap-2 items-baseline">
                       <small>
-                        Email:
+                        {
+                          t("email")
+                        }
                       </small>
+                      <small>:</small>
                     </div>
                     <input
                       type="email"
@@ -143,9 +161,14 @@ function C() {
                   <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
 
                   <div className={"flex flex-col grow relative"}>
-                    <small>
-                      new password:
-                    </small>
+                    <div className={"flex gap-2"}>
+                      <small>
+                        {
+                          t("resetPassword.newPass")
+                        }
+                      </small>
+                      <small>:</small>
+                    </div>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
@@ -201,8 +224,11 @@ function C() {
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
-                        confirm new Password:
+                        {
+                          t("resetPassword.repeatNewPassword")
+                        }
                       </small>
+                      <small>:</small>
                     </div>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
@@ -242,7 +268,9 @@ function C() {
           <RememberMe StayInState={StayInState} reverse />
           <Link to={"/user/account"} className={"text-accent underline"}>
             <small>
-              go back
+              {
+                t("emailVerification.rollBack")
+              }
             </small>
           </Link>
         </div>
@@ -256,7 +284,11 @@ function C() {
                 {isSubmitting ? (
                   <LoaderDiv loader={"dots"} />
                 ) : (
-                  <strong className='rounded p-0.5 underline'>send</strong>
+                  <strong className='rounded p-0.5 underline'>
+                    {
+                      t("translation:send")
+                    }
+                  </strong>
                 )}
               </button>
             )}
@@ -268,7 +300,9 @@ function C() {
               navigate({ to: "/user/account" })
             }}>
             <small>
-              dont have an account ?
+              {
+                t("dontHaveAccount")
+              }
             </small>
           </button>
         </div>

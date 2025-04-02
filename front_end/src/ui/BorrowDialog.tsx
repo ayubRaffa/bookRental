@@ -2,7 +2,9 @@ import { BookRents } from "@/components/dialogs/RentingDialog"
 import { RefreshRentHistory } from "@/components/RefreshBtn"
 // import RefreshRentHistory from "@/components/RefreshBtn"
 import { Link } from "@tanstack/react-router"
+import { t } from "i18next"
 import { useState } from "react"
+import { Trans } from "react-i18next"
 import { BsBookmarks } from "react-icons/bs"
 import { GiBookshelf } from "react-icons/gi"
 import { GrTransaction } from "react-icons/gr"
@@ -31,7 +33,7 @@ export function BorrowDialog({ setActive, book_id, className }:
               }}
               className=" flex gap-3 items-center">
               <TfiClose className="size-6" />
-              <span>close</span>
+              <span><Trans i18nKey="close">close</Trans></span>
             </button>
             {/* //* logo */}
             <div className="">
@@ -42,7 +44,7 @@ export function BorrowDialog({ setActive, book_id, className }:
           <div className="border-b-2 lg:hidden" />
           {/* //todo */}
           <div className={"flex items-center gap-2 "}>
-            <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize py- "
+            <nav className="flex items-end flex-wrap  gap-x-4 py-4 [&>a]:capitalize "
             >
               <Link
                 to="/user/rentals"
@@ -51,7 +53,9 @@ export function BorrowDialog({ setActive, book_id, className }:
                 activeProps={{ className: "bg-primary rounded " }}
               >
                 <strong>
-                  rentals
+                  {
+                    t("aside.rentals")
+                  }
                 </strong>
                 <GrTransaction className={"size-5 text-accent"} />
               </Link>
@@ -62,20 +66,18 @@ export function BorrowDialog({ setActive, book_id, className }:
                 activeProps={{ className: "bg-primary rounded " }}
               >
                 <strong>
-                  bookmarks
+                  {
+                    t("aside.bookmarks")
+                  }
                 </strong>
                 <BsBookmarks className={"size-5 text-accent"} />
               </Link>
             </nav>
-            {/* <div className={'flex justify-end'}>
-              <RefreshRentHistory />
-            </div> */}
           </div>
-          {/* <Features /> */}
-          {
-            book_id && <BookRents book_id={book_id}/*  swapWith_id={swapWith_id}  */ />
-          }
 
+          {
+            book_id && <BookRents book_id={book_id} />
+          }
 
         </div>
         <button

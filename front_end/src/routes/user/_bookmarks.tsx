@@ -26,7 +26,7 @@ function C() {
       >
         <GiBookmarklet className={'size-20  opacity-50'} />
         <p className={'text-center'}>
-          sign up now, and save your books to your bookmarks and find them here
+          sign up now, to save your books to your bookmarks and find them here
           anytime!
         </p>
         <Link

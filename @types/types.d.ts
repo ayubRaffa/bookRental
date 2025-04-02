@@ -2,9 +2,9 @@ import { z } from "zod"
 import { CopiesSchema, bookDetailsSchema, bookQuoteSchema, bookReviewsSchema, bookSchema, bookSeriesSchema, ContributorSchema, seriesSchema, workSchema, waitListSchema, waitListClientSchema } from "../schema/dataStored"
 import { ArticleBooksSchema, ArticleContributorSchema, ArticleSeriesSchema, BookFastSearchSchema, BookFullDetailsSchema, contributorFastSearchSchema, ContributorFullDetailsSchema, ContributorScrapedInfoSchema, seriesFastSearchSchema, seriesFullDetailSchema } from "../schema/dbResults"
 import { searchParamsObjectSchema, SearchQuerySchema } from "../schema/queries"
-import { clientGeolocation, clientUpdateUserMutationSchema, UpdateUserMutationSchema, userClientSchema, userMutationSchema, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "../schema/user"
+import { clientGeolocation, clientUpdateUserMutationSchema, rentalsHistoryClient, UpdateUserMutationSchema, userClientSchema, userMutationSchema, UserRental_agent, userResults, UserSigninMutationSchema, userStoredDataSchema, verifyUserMutationSchema } from "../schema/user"
 import { subscriptionsResults, subscriptionsStoredData } from "../schema/subscription"
-import { rentalsColl, rentalsHistoryClient, UserRental_agent } from "../schema/rentals"
+import { rentalsColl } from "../schema/rentals"
 
 export interface BOOK {
   storedData: z.infer<typeof bookSchema>

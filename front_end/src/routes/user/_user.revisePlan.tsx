@@ -3,7 +3,7 @@ import Plans from '@/ui/Plans'
 import { createFileRoute, redirect, useRouteContext } from '@tanstack/react-router'
 import { FiUnlock } from 'react-icons/fi'
 import { IoIosRadioButtonOn } from 'react-icons/io'
-import { LANGUAGES, plans, plansInfo } from '../../../../utils/constants'
+import { LANGUAGES, plans } from '../../../../utils/constants'
 import { GiUpgrade } from 'react-icons/gi'
 import { useMemo, useState } from 'react'
 import { RefreshRentHistory, RefreshSubscription } from '@/components/RefreshBtn'
@@ -11,6 +11,8 @@ import { formatDistance, formatDistanceToNow } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { CancelSub } from '@/components/subs/cancelSub'
 import { ReactivateSub } from '@/components/subs/reactivateSub'
+// import { t } from 'i18next'
+// import { plansInfo } from '@/utils/consts'
 
 
 export const Route = createFileRoute('/user/_user/revisePlan')({
@@ -22,7 +24,7 @@ export const Route = createFileRoute('/user/_user/revisePlan')({
 
 
 function C() {
-  const { i18n: { language } } = useTranslation(["plan"])
+  const { i18n: { language }, t } = useTranslation(["plans"])
   const [, setReRender] = useState(false)
 
 
@@ -39,16 +41,25 @@ function C() {
     <Section noWrap title={'upgrade/downgrade plan'} noBorder icon={<FiUnlock />}>
       <div className="lg:max-w-lg md:min-w-[40re m]  mx-auto">
         {/* //todo */}
-        <h1 className="text-center">{plansInfo.slogans[0]}</h1>
+        <h1 className="text-center">{
+          t("plans:slogans.4")
+        }</h1>
         <p className="text-center  self-center pb-2">
-          {plansInfo.desc[1]}
+          {
+            t("plans:desc.3")
+          }
         </p>
         <RefreshSubscription setReRender={setReRender} />
         <div className={"flex flex-col items-stretch gap-12"}>
           {subscribedPlan && <div>
-            <small className={"px-5"}>
-              current plan:
-            </small>
+            <div className={"flex gap-2"}>
+              <small className={"px-5"}>
+                {
+                  t("currentPlan")
+                }
+              </small>
+              <small>:</small>
+            </div>
             {subscription?.status === "ACTIVE"
               ?
               <div>
@@ -71,7 +82,11 @@ function C() {
                 <div className={"px-8 py-2"}>
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
-                      <small>monthly fee</small>
+                      <small>
+                        {
+                          t("monthlyFee")
+                        }
+                      </small>
                       <small>:</small>
                       <div className={"self-e nd"}>
                         <em
@@ -80,11 +95,20 @@ function C() {
                           {subscribedPlan.monthFee}
                           <>.د.م </>
                         </em>
-                        <small>/ month</small>
+                        <small>/</small>
+                        <small>
+                          {
+                            t("month")
+                          }
+                        </small>
                       </div>
                     </div>
                     <div className={"flex gap-2 items-center"}>
-                      <small>period</small>
+                      <small>
+                        {
+                          t("period")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {subscribedPlan.period}
@@ -93,12 +117,20 @@ function C() {
                   </div>
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
-                      <small>max book/month</small>
+                      <small>
+                        {
+                          t("MaxPerMonth")
+                        }
+                      </small>
                       <small>:</small>
                       <em>{subscribedPlan.max_books_per_month}</em>
                     </div>
                     <div className={"flex gap-2 items-center"}>
-                      <small>max concurrent books to borrow</small>
+                      <small>
+                        {
+                          t("maxConcurrent")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {subscribedPlan.max_concurrent_books}
@@ -108,7 +140,11 @@ function C() {
 
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     {subscription?.start_date && <div className={"flex gap-2 items-center"}>
-                      <small>start date</small>
+                      <small>
+                        {
+                          t("startDate")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {formatDistance(new Date(), new Date(subscription.expiration_date),
@@ -116,7 +152,11 @@ function C() {
                       </em>
                     </div>}
                     {subscription?.expiration_date && <div className={"flex gap-2 items-center"}>
-                      <small>expiration date</small>
+                      <small>
+                        {
+                          t("expDate")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {formatDistanceToNow(new Date(subscription.expiration_date),
@@ -124,7 +164,11 @@ function C() {
                       </em>
                     </div>}
                     {subscription?.next_billing_time && <div className={"flex gap-2 items-center"}>
-                      <small>next billing date</small>
+                      <small>
+                        {
+                          t("nextBillingDate")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {formatDistanceToNow(new Date(subscription.next_billing_time),
@@ -132,7 +176,11 @@ function C() {
                       </em>
                     </div>}
                     {subscription?.suspension_date && <div className={"flex gap-2 items-center"}>
-                      <small>suspension date</small>
+                      <small>
+                        {
+                          t("susDate")
+                        }
+                      </small>
                       <small>:</small>
                       <em>
                         {subscription.suspension_date}
@@ -143,16 +191,28 @@ function C() {
               </div>
               : <div className={"px-8 py-2"}>
                 <em>
-                  <strong className={"err"}>no active subscription</strong>
+                  <strong className={"err"}>
+                    {
+                      t("noActiveSub")
+                    }
+                  </strong>
                 </em>
                 <div className={""}>
                   <div className={"flex gap-2 items-center"}>
-                    <small>subscription plan</small>
+                    <small>
+                      {
+                        t("subPlan")
+                      }
+                    </small>
                     <small>:</small>
                     <span>{subscribedPlan.label}</span>
                   </div>
                   <div className={"flex gap-2 items-center"}>
-                    <small>subscription status</small>
+                    <small>
+                      {
+                        t("subStatus")
+                      }
+                    </small>
                     <small>:</small>
                     <em>
                       {subscription?.status}
@@ -169,7 +229,11 @@ function C() {
 
           <div className="relative h-0.5 my-12  bg-secondary opacity-50">
             <div className={"absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-background"}>
-              <span>upgrade to plan</span>
+              <span>
+                {
+                  t("upgradePlan")
+                }
+              </span>
               <GiUpgrade className={"scale-125 rotate-180 size-12 opacity-50 text-center mx-auto"} />
             </div>
           </div>

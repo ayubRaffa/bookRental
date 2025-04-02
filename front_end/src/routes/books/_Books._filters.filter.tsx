@@ -9,6 +9,7 @@ import { ErrorC } from '@/components/errs/ErrorC'
 import { TfiArrowRight } from 'react-icons/tfi'
 import { Section } from '@/components/Section'
 import { GiBookshelf } from 'react-icons/gi'
+import { t } from 'i18next'
 
 export const Route = createFileRoute('/books/_books/_filters/filter')({
   component: Component,
@@ -79,7 +80,11 @@ function Component() {
         {hasNextPage && (
           <>
             {isFetchingNextPage ? (
-              <span>loading next page</span>
+              <span>
+                {
+                t("books:loadingNextPage")
+                }
+              </span>
             ) : (
               <button
                 type="button"
@@ -88,10 +93,12 @@ function Component() {
                   void fetchNextPage()
                 }}
               >
-                <small>fetch next page</small>
+                <small>
+                  {
+                  t("books:fetchNextPage")
+                  }
+                </small>
                 <TfiArrowRight className="size-3" />
-                {/* <LuArrowRightCircle />
-                  <LuArrowRightSquare /> */}
               </button>
             )}
           </>

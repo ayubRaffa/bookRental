@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { userClientSchema } from "./user";
 
 const status = z.enum(["pending", "delivering", "canceled", "reading", "returned", "returning"])
 
@@ -25,15 +24,6 @@ export const rentalsColl = z.object({
   deliveryNote: z.string(),
 })
 
-export const rentalsHistoryClient = rentalsColl.omit({
-  deliveryNote: true,
-  reader_id: true
-})
-export const UserRental_agent = rentalsColl.merge(z.object({
-  user: z.object({
-    _id: z.any(),
-    addresses: userClientSchema.shape.addresses,
-    email: z.string(),
-    phoneNum: z.string(),
-  })
-}))
+
+
+

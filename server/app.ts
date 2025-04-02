@@ -22,7 +22,7 @@ import { secureHeaders } from 'hono/secure-headers'
 import { getConnInfo } from "hono/bun"
 import i18nMiddleware from "./middleware/i18n"
 import Mail from "../api/NodeMailer"
-import subscriberVerification from "./middleware/subscriberVerification"
+import { subscriberVerification } from "./middleware/subscriberVerification"
 import { authUser } from "./middleware/authUser"
 // define resource schema, as 'en' is master resource schema
 
@@ -101,7 +101,8 @@ const apiRoutes = app
   .route("/subscriptions", subscriptions)
   .route("/borrowInfo", borrowInfo)
   // ! subscriber
-  .use("/subscriber", subscriberVerification)
+  .use("/subscriber")
+  .use(subscriberVerification)
   .route("/subscriber/rentals", rentals)
   // ! agents
   .basePath("agent")

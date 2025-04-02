@@ -4,6 +4,7 @@ import { newUserData } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
 import { UserLogoutMutationFn } from "@/lib/userQueries/userMutateOptions"
 import LoaderDiv from "./loadersMaterials/LoaderDiv"
+import { t } from "i18next"
 
 export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: boolean, setSignOutConfirm: React.Dispatch<React.SetStateAction<boolean>> }) {
   const dispatch = useRouteContext({
@@ -27,7 +28,9 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
 
       <div className={" flex flex-col gap-3 "}>
         <p>
-          are you sure you wanna sign out ?
+          {
+            t("user:signOutConfirm")
+          }
         </p>
         <div className="flex justify-center gap-6">
           <button
@@ -39,7 +42,9 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
           >
             {mutation.isPending
               ? <LoaderDiv loader={"dots"} />
-              : <p>yes</p>
+              : <p>{
+                t("yes")
+              }</p>
             }
           </button>
 
@@ -47,7 +52,9 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
             className="hover:bg-slate-500 border rounded-lg border-black px-6 py-1"
             onClick={() => { setSignOutConfirm(false) }}
           >
-            <p>no</p>
+            <p>{
+              t("no")
+            }</p>
           </button>
         </div>
       </div>

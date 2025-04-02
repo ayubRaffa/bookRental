@@ -12,12 +12,15 @@ import { useEffect } from 'react'
 import { GiBookmark, GiBookshelf } from 'react-icons/gi'
 import { PiSealCheck } from 'react-icons/pi'
 import { APP_INFO } from '../../../../utils/constants'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/user/loginCallback/$tempId')({
   component: C,
 })
 
 function C() {
+  useTranslation(["user"])
+
   const tempId = Route.useParams().tempId
   const [user, dispatch] = useRouteContext({
     from: '__root__',
@@ -28,15 +31,6 @@ function C() {
 
   const callbackSignInMutation = useMutation({
     mutationFn: callbackSigningMutationFn,
-    onSettled(data, error, variables, context) {
-      console.log(
-        '🚀 ~ onSettled ~ data, error, variables, context:',
-        data,
-        error,
-        variables,
-        context,
-      )
-    },
     onSuccess(data, variables, context) {
       dispatch!((old) => newUserData(old).login(data, true))
     },
@@ -67,7 +61,7 @@ function C() {
             className={'underline underline-offset-2 flex gap-2 items-center'}
             to={'/books/filter'}
             replace
-            search={{ sortBy: 'recently added' }}
+            search={{ sortBy: 'recently-added' }}
             state={{ __tempKey: location.pathname }}
           >
             <GiBookshelf className="text-accent" />

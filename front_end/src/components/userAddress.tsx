@@ -11,6 +11,7 @@ import { z } from "zod"
 import { FaTimes } from "react-icons/fa"
 import Checkbox from "./CheckBox"
 import LoaderDiv from "./loadersMaterials/LoaderDiv"
+import { t } from "i18next"
 
 export function UpdateAddress({ street1, unit, id }: { street1: string, unit: string, id: string }) {
   const [user, dispatch] = useRouteContext({
@@ -57,7 +58,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
       }}>
         <em className={"text-accent"}>
           <small>
-            update
+            {
+              t("update")
+            }
           </small>
         </em>
       </button>
@@ -70,7 +73,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
             form.handleSubmit()
           }}
         >
-          <span>update address</span>
+          <span>{
+            t("user:address.ua")
+          }</span>
           <div className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
             <form.Field
               name="street1"
@@ -82,10 +87,13 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                   <label htmlFor="street" className="flex gap-3 items-center p-2 " >
                     <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
                     <div className={"flex flex-col grow"}>
-                      <div className="flex justify-between items-baseline">
+                      <div className="flex gap-2 items-baseline">
                         <small>
-                          street address:
+                          {
+                            t("user:address.sa")
+                          }
                         </small>
+                        <small>:</small>
                       </div>
                       <input
                         type="text"
@@ -121,9 +129,14 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                   <label htmlFor="unit" className="flex gap-3 items-center p-2" >
                     <BiBuilding className="text-2xl md:text-3xl shrink-0 " />
                     <div className={"flex flex-col grow relative"}>
-                      <small>
-                        unit:
-                      </small>
+                      <div className={"flex gap-2"}>
+                        <small>
+                          {
+                            t("user:address.unit")
+                          }
+                        </small>
+                        <small>:</small>
+                      </div>
                       <input
                         type={'text'}
                         placeholder='apartment, suite, unit, building, floor, hotel, etc'
@@ -151,7 +164,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
             <div className="flex items-center justify-between py-2">
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
-                  set as active address
+                  {
+                    t("user:address.saa")
+                  }
                 </span>
               </Checkbox>
             </div>
@@ -170,7 +185,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                       <LoaderDiv loader={"dots"} />
                     ) : (
                       <strong className='rounded p-0.5 underline'>
-                        update
+                        {
+                          t("update")
+                        }
                       </strong>
                     )}
                   </button>
@@ -215,7 +232,9 @@ export function DeleteAddress({ id }: { id: string }) {
           setShow(true)
       }}>
         <em className={"text-accent"}>
-          <small>delete</small>
+          <small>{
+            t("delete")
+          }</small>
         </em>
       </button>
       <Dialog show={show} setShow={setShow}>
@@ -223,7 +242,9 @@ export function DeleteAddress({ id }: { id: string }) {
           <div
             className={"flex flex-col items-stretch gap-4"}
           >
-            <span>delete address</span>
+            <span>{
+              t("user:address.d")
+            }</span>
             {user.info?.addresses.list.map(e => {
               return e.id === id && (
                 <div key={`user.info.addresses.${e.id}`} className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
@@ -232,8 +253,11 @@ export function DeleteAddress({ id }: { id: string }) {
                     <div className={"flex flex-col grow"}>
                       <div className="flex justify-between items-baseline">
                         <small>
-                          street address:
+                          {
+                            t("user:address.sa")
+                          }
                         </small>
+                        <small>:</small>
                       </div>
                       <p className={"max-w-96"}>
                         {e.street1}
@@ -244,9 +268,14 @@ export function DeleteAddress({ id }: { id: string }) {
                   <label htmlFor="unit" className="flex gap-3 items-center p-2" >
                     <BiBuilding className="text-2xl md:text-3xl shrink-0 " />
                     <div className={"flex flex-col grow relative"}>
-                      <small>
-                        unit:
-                      </small>
+                      <div className={"flex gap-2"}>
+                        <small>
+                          {
+                            t("user:address.unit")
+                          }
+                        </small>
+                        <small>:</small>
+                      </div>
                       <p className={"max-w-96"}>
                         {e.unit}
                       </p>
@@ -256,7 +285,9 @@ export function DeleteAddress({ id }: { id: string }) {
                   <div className="flex items-center justify-between py-2">
                     {user.info?.addresses.active_address === id ? (
                       <strong className={"text-accent"}>
-                        active address
+                        {
+                          t("user:address.aa")
+                        }
                       </strong>
                     ) : ""}
                   </div>
@@ -273,13 +304,10 @@ export function DeleteAddress({ id }: { id: string }) {
             type="submit" >
             <strong className='rounded p-0.5 underline'>
               {mutation.isPending ? (
-                <>
-                  <LoaderDiv loader={"dots"} />
-                </>
+                <LoaderDiv loader={"dots"} />
               ) :
-                <>
-                  delete adresse
-                </>}
+                t("user:address.d")
+              }
             </strong>
 
           </button>
@@ -339,7 +367,9 @@ export function AddUserAdresses() {
       }}>
         <em className={"text-accent"}>
           <small>
-            add+
+            {
+              t("add+")
+            }
           </small>
         </em>
       </button>
@@ -352,7 +382,9 @@ export function AddUserAdresses() {
             form.handleSubmit()
           }}
         >
-          <span>add new address</span>
+          <span>{
+            t("user:address.ana")
+          }</span>
           <div className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
             <form.Field
               name="street"
@@ -364,10 +396,13 @@ export function AddUserAdresses() {
                   <label htmlFor="street" className="flex gap-3 items-center p-2 " >
                     <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
                     <div className={"flex flex-col grow"}>
-                      <div className="flex justify-between items-baseline">
+                      <div className="flex gap-2 items-baseline">
                         <small>
-                          street address:
+                          {
+                            t("user:address.sa")
+                          }
                         </small>
+                        <small>:</small>
                       </div>
                       <input
                         type="text"
@@ -403,9 +438,14 @@ export function AddUserAdresses() {
                   <label htmlFor="unit" className="flex gap-3 items-center p-2" >
                     <BiBuilding className="text-2xl md:text-3xl shrink-0 " />
                     <div className={"flex flex-col grow relative"}>
-                      <small>
-                        unit:
-                      </small>
+                      <div className={"flex gap-2"}>
+                        <small>
+                          {
+                            t("user:address.unit")
+                          }
+                        </small>
+                        <small>:</small>
+                      </div>
                       <input
                         type={'text'}
                         placeholder='apartment, suite, unit, building, floor, hotel, etc'
@@ -433,7 +473,9 @@ export function AddUserAdresses() {
             <div className="flex items-center justify-between py-2">
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
-                  set as active address
+                  {
+                    t("user:address.saa")
+                  }
                 </span>
               </Checkbox>
             </div>
@@ -452,7 +494,9 @@ export function AddUserAdresses() {
                       <LoaderDiv loader={"dots"} />
                     ) : (
                       <strong className='rounded p-0.5 underline'>
-                        add adresse
+                        {
+                          t("user:address.add")
+                        }
                       </strong>
                     )}
                   </button>
@@ -498,7 +542,9 @@ export function ReplaceAdresse() {
           setShow(true)
       }}>
         <em className={"text-accent"}>
-          <small>replace</small>
+          <small>{
+            t("user:address.replace")
+          }</small>
         </em>
       </button>
       <Dialog show={show} setShow={setShow}>
@@ -506,7 +552,9 @@ export function ReplaceAdresse() {
           <div
             className={"flex flex-col items-stretch gap-4"}
           >
-            <span>delete address</span>
+            <span>{
+              t("user:address.d")
+            }</span>
             {user.info?.addresses.list.map(e => {
               return (
                 <button onClick={() => {
@@ -517,10 +565,13 @@ export function ReplaceAdresse() {
                   <label htmlFor="street" className="flex gap-3 items-center p-2 " >
                     <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
                     <div className={"flex flex-col grow"}>
-                      <div className="flex justify-between items-baseline">
+                      <div className="flex gap-2 items-baseline">
                         <small>
-                          street address:
+                          {
+                            t("user:address.sa")
+                          }
                         </small>
+                        <small>:</small>
                       </div>
                       <p className={"max-w-96"}>
                         {e.street1}
@@ -531,9 +582,14 @@ export function ReplaceAdresse() {
                   <label htmlFor="unit" className="flex gap-3 items-center p-2" >
                     <BiBuilding className="text-2xl md:text-3xl shrink-0 " />
                     <div className={"flex flex-col grow relative"}>
-                      <small>
-                        unit:
-                      </small>
+                      <div className={"flex gap-2"}>
+                        <small>
+                          {
+                            t("user:address.unit")
+                          }
+                        </small>
+                        <small>:</small>
+                      </div>
                       <p className={"max-w-96"}>
                         {e.unit}
                       </p>
@@ -543,7 +599,9 @@ export function ReplaceAdresse() {
                   <div className="flex items-center justify-between py-2">
                     {mutation.isPending ? <LoaderDiv loader={"dots"} /> : user.info?.addresses.active_address === e.id ? (
                       <strong className={"text-accent"}>
-                        active address
+                        {
+                          t("user:address.aa")
+                        }
                       </strong>
                     ) : ""}
                   </div>

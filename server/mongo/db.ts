@@ -7,11 +7,12 @@ import { ObjectId } from "mongodb";
 import { ArticleBooksSchema, BookFullDetailsSchema, ContributorFullDetailsSchema } from "../../schema/dbResults";
 import { InputRegex } from "../../utils/utils";
 import { BOOK, CONTRIBUTOR, COPIES, PARAMS, RENTALS, SEARCH_RESULTS, SERIES, SUBSCRIPTION, USER } from "../../@types/types";
-import { userClientSchema, userResults } from "../../schema/user";
+// import { userClientSchema, userResults } from "../../schema/user";
 import { password } from "bun";
 import { collections as c, t } from "../app";
 import { causes } from "../../utils/constants";
-import { UserRental_agent } from "../../schema/rentals";
+import { UserRental_agent } from "../../schema/user";
+// import { UserRental_agent } from "../../schema/rentals";
 
 // let c: connectReturnType
 // const collation = {
@@ -95,13 +96,13 @@ export default {
       let { copyCondition, format, inLang, isCopyAvailable, primaryGenres, sortBy, subGenres, value_level, PageNum = 1, numPages } = query
       const skip = (limit) * (PageNum - 1)
       const sortBPipeline =
-        sortBy === "most reviewed"
+        sortBy === "most-reviewed"
           ? { "details.reviewsCount": -1 }
           : sortBy === "rating"
             ? { "details.work.statsRating.averageRating": -1 }
-            : sortBy === "most read"
+            : sortBy === "most-read"
               ? { "numTimeRented": -1 }
-              : sortBy === "book pages"
+              : sortBy === "book-pages"
                 ? { "details.numPages": -1 }
                 : { "addedDate": 1 }
 
@@ -765,10 +766,10 @@ export default {
 
       }
       const rentalHistory = {
-        async add(v: USER["storedData"]["rental_history"][number]) {
+        async add(v: USER["client"]["rental_history"][number]) {
           updateFn({ $addToSet: { "rental_history": v } })
         },
-        async update(v: Partial<USER["storedData"]["rental_history"][number]>) {
+        async update(v: Partial<USER["client"]["rental_history"][number]>) {
           if (v.status)
             updateFn({ $set: { "rental_history.$.status": v.status } });
           if (v.copy_id)
@@ -990,7 +991,7 @@ export default {
         },
         {
           $lookup: {
-            from: "Users",
+            from: c.Users.collectionName,
             localField: "reader_id",
             foreignField: "_id",
             as: "user",
@@ -1006,8 +1007,27 @@ export default {
             ],
           },
         },
+        {
+          $lookup: {
+            from: c.Rentals.collectionName,
+            localField: "swapWith_id",
+            foreignField: "_id",
+            as: "swapWith",
+            // pipeline: [
+            //   {
+            //     $project: {
+            //       _id: 1,
+            //       addresses: 1,
+            //       email: 1,
+            //       phoneNum: 1,
+            //     },
+            //   },
+            // ],
+          },
+        },
       ]).toArray()
 
+      console.log("🚀 ~ rents: ~ result:", result)
       UserRental_agent.array().parse(result)
 
       return result

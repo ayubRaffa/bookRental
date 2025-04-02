@@ -1,7 +1,8 @@
-import { ErrorC } from '@/components/errs/ErrorC'
+// import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
-import { FaArrowLeft, FaBook } from 'react-icons/fa'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
+import { FaBook } from 'react-icons/fa'
 
 export const Route = createFileRoute('/book/_book')({
   component: Component,
@@ -9,6 +10,7 @@ export const Route = createFileRoute('/book/_book')({
 
 
 function Component() {
+  useTranslation(["bookInfo"])
   return (
     <Section
       noBorder

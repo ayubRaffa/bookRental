@@ -11,7 +11,7 @@ export const primaryGenres = z.enum(["Non-Fiction", "Fiction", "Classic", "Young
 
 export const bookFormat = z.union([z.literal("paperback"), /* z.literal("kindle edition"), */ z.literal("mass market paperback"), z.literal("hardcover"), z.literal("large print")]).nullable()
 export const inLanguage = z.union([z.literal("Arabic"), z.literal("French"), z.literal("English")])
-export const sortBy = z.enum(["rating", "most reviewed", "most read", "recently added", "book pages"])
+export const sortBy = z.enum(["rating", "most-reviewed", "most-read", "recently-added", "book-pages"])
 export const recommandationsSchema = z.enum(["popular-now", "recently-added", "for-you", "best-seller", "Top-10's"]).nullable()
 
 
@@ -27,7 +27,7 @@ export const searchParamsObjectSchema = z.object({
   value_level: fallback(book_Value_level.optional(), 1),
   copyCondition: fallback(copyCondition.array().optional(), []),
   isCopyAvailable: fallback(z.boolean().optional(), false),
-  sortBy: fallback(sortBy.optional(), "recently added")
+  sortBy: fallback(sortBy.optional(), "recently-added")
 })
 
 export const SearchQuerySchema = z.object({

@@ -12,6 +12,7 @@ import {
   useRouteContext,
 } from '@tanstack/react-router'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/user/_user')({
   component: C,
@@ -22,15 +23,21 @@ export const Route = createFileRoute('/user/_user')({
 })
 
 function C() {
+  useTranslation(["user"])
+
   const user = useLoaderData({ from: '/user/_user' })
   const { __tempKey } = useLocation().state
 
+
+
   if (user.status === 'loggedIn') {
-    return __tempKey?.startsWith("loggedIn")
-      ? <Navigate to={__tempKey.substring(8)} replace />
-      : <div className={"md:max-w-screen-md"}>
-        <Outlet />
-      </div>
+    return user.info?.role === "agent"
+      ? <Navigate to={"/agent/rents"} replace />
+      : __tempKey?.startsWith("loggedIn")
+        ? <Navigate to={__tempKey.substring(8)} replace />
+        : <div className={"md:max-w-screen-md"}>
+          <Outlet />
+        </div>
   }
   return (
     <div className={"sm:max-w-screen-sm mx-auto "}>

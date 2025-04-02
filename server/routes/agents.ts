@@ -5,9 +5,10 @@ import { z } from "zod";
 import { RENTALS } from "../../@types/types";
 
 export default new Hono()
-  .get("/", async (c) => {
+  .get("/:rent_id", zValidator("param", z.object({ rent_id: z.string().optional() })), async (c) => {
+    const { rent_id } = c.req.valid("param")
 
-    const AllRents = await db.agents.rents()
+    const AllRents = await db.agents.rents(rent_id)
 
     return c.json(AllRents)
   })

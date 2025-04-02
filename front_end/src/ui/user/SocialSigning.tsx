@@ -1,5 +1,6 @@
 import { GoogleSignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
 import { useMutation } from "@tanstack/react-query"
+import { t } from "i18next"
 import { FcGoogle } from "react-icons/fc"
 
 export function SigningWithGoogle({ title }: { title?: string }) {
@@ -22,7 +23,7 @@ export function SigningWithGoogle({ title }: { title?: string }) {
       }>
         <FcGoogle className={"size-6"} />
         <span>
-          {title || <>signing with Google</>}
+          {title || t("user:signInWithGoogle")}
         </span>
       </button>
     </div>

@@ -4,6 +4,7 @@ import { UserSubscriptionQueryFn } from "@/lib/userQueries/paymentsOptions"
 import { useQuery } from "@tanstack/react-query"
 import { useRouteContext, } from "@tanstack/react-router"
 import { useEffect, } from "react"
+import { Trans } from "react-i18next"
 import { IoMdRefresh } from "react-icons/io"
 
 export const RefreshRentHistory = ({ autoRefresh, reRender }: { reRender: React.Dispatch<React.SetStateAction<boolean>>, autoRefresh?: boolean }) => {
@@ -64,7 +65,7 @@ export const RefreshSubscription = ({ setReRender, auto }: { auto?: boolean, set
         className={"flex gap-2 items-center underline underline-offset-2"}>
         <IoMdRefresh className={`${isFetching ? "animate-spin" : ""} size-5`} />
         <small>
-          refresh
+          <Trans i18nKey="refresh">refresh</Trans>
         </small>
       </button>
     </div>

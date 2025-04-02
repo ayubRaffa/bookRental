@@ -24,13 +24,13 @@ export const Route = createFileRoute('/user/_user/account')({
 
 
 function C() {
-  const { t } = useTranslation("user")
+  const { t } = useTranslation(["user"])
   const [user] = useRouteContext({
     from: '__root__', select(search) {
       return search.userState
     },
   })
-  console.log("🚀 ~ C ~ user:", user)
+
 
   const { size: localStorageSize } = new Blob(Object.values(sessionStorage))
   const queryClient = useQueryClient()
@@ -57,7 +57,9 @@ function C() {
               {/* // * user info */}
               <div className="flex justify-between items-center px-2">
                 <small className="text-slate-500">
-                  <Trans ns="user" i18nKey="userInfo.userInfo">user info</Trans>
+                  {
+                  t("userInfo.userInfo")
+                  }
                 </small>
                 <button>
                 </button>
@@ -65,21 +67,27 @@ function C() {
               <div className="pb-2 px-4 flex flex-col items-stretch gap-2">
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
-                    <Trans ns="user" i18nKey="name">name</Trans>
+                    {
+                    t("name")
+                    }
                   </small>
                   <span>:</span>
                   <AddUserInfo fields={"nickname"} />
                 </div>
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
-                    <Trans ns="user" i18nKey="email">Email </Trans>
+                    {
+                    t("email")
+                    }
                   </small>
                   <span>:</span>
                   <em>{`"${user.info?.email}"`}</em>
                 </div>
                 <div className="flex items-center gap-2 px-0.5 py-1">
                   <small>
-                    <Trans ns="user" i18nKey="password">password </Trans>
+                    {
+                    t("password")
+                    }
                   </small>
                   <span>:</span>
                   <em>&quot;####&quot;</em>
@@ -87,7 +95,9 @@ function C() {
                 <div className="px-0.5 py-1">
                   <div className={"flex items-center gap-2 "}>
                     <small>
-                      <Trans ns="user" i18nKey="phoneNum">phone number </Trans>
+                      {
+                      t("phoneNum")
+                      }
                     </small>
                     <span>:</span>
                     <AddUserInfo fields={"phoneNum"} />
@@ -96,7 +106,9 @@ function C() {
                 </div>
                 <div className="flex items-center gap-2 px-0.5">
                   <small>
-                    <Trans ns="user" i18nKey="addresses">addresses </Trans>
+                    {
+                    t("address.addresses")
+                    }
                   </small>
                   <span>:</span>
                   <AddUserAdresses />
@@ -111,20 +123,26 @@ function C() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2 px-0.5 pt-6 pb-1">
                   <small>
-                    subscription
+                    {
+                    t("subscription.sub")
+                    }
                   </small>
                   <span>:</span>
                   {user.info?.subscription ? (
                     <Link to={"/user/revisePlan"}>
                       <em className={"underline"}>
-                        <Trans i18nKey="edit">info/edit</Trans>
+                        {
+                        t("subscription.info/edit")
+                        }
                         <BiEdit className={"inline mx-1"} />
                       </em>
                     </Link>
                   ) : (
                     <Link to={"/user/plans"}>
                       <em className={"underline"}>
-                        <strong>choose a subscription plan</strong>
+                        <strong>{
+                        t("subscription.choose")
+                        }</strong>
                         <RiContractLine className={"inline mx-1"} />
                       </em>
                     </Link>
@@ -227,8 +245,9 @@ function C() {
                     }, 500);
                   }}
                 >
-                  <Trans ns="user" i18nKey="clairCache">clear cache</Trans>
-                  {/* <MdClearAll className="inline" /> */}
+                  {
+                  t("clairCache")
+                  }
                   <CiPickerEmpty className="inline" />
                 </button>
               </div>
@@ -243,7 +262,9 @@ function C() {
                 onClick={() => { setSignOutConfirm(true) }}
               >
                 <small>
-                  <Trans ns="user" i18nKey="logout">log out</Trans>
+                  {
+                  t("logout")
+                  }
                 </small>
               </button>
             )}

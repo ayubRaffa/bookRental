@@ -24,14 +24,16 @@ declare module "i18next" {
   // Extend CustomTypeOptions
   interface CustomTypeOptions {
     // custom namespace type, if you changed it
-    defaultNS: "common";
+    // defaultNS: "common";
+
     // custom resources type
     resources: {
-      common: typeof import("../public/locales/translations/fr/common.json");
-      user: typeof import("../public/locales/translations/fr/user.json")
-      bookInfo: typeof import("../public/locales/translations/fr/bookInfo.json")
-      plan: typeof import("../public/locales/translations/fr/plans.json")
-      rentals: typeof import("../public/locales/translations/fr/rentals.json")
+      translation: typeof import("../public/locales/translations/en/translation.json")
+      user: typeof import("../public/locales/translations/en/user.json")
+      bookInfo: typeof import("../public/locales/translations/en/bookInfo.json")
+      plans: typeof import("../public/locales/translations/en/plans.json")
+      rentals: typeof import("../public/locales/translations/en/rentals.json")
+      books: typeof import("../public/locales/translations/en/books.json")
       // ns2: typeof ns2;
     };
     // other
@@ -55,9 +57,9 @@ i18next
   .use(initReactI18next)
   .use(LanguageDetector)
   .init({
-    defaultNS: "common",
+    // defaultNS: "translation",
     supportedLngs: ['en', 'fr', 'ar'],
-    // fallbackLng: 'en',
+    fallbackLng: 'fr',
     // keySeparator: false,
     detection: {
       order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],

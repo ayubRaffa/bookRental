@@ -2,8 +2,9 @@ import { z } from "zod";
 import { InputRegex } from "../utils/utils";
 import { verification_code } from "../utils/constants";
 import { subscriptionsStoredData } from "./subscription";
-import { rentalsHistoryClient } from "./rentals";
+// import { rentalsHistoryClient } from "./rentals";
 import { waitListClientSchema } from "./dataStored";
+import { rentalsColl } from "./rentals";
 
 export const password = z.string().regex(InputRegex("password"), {
   message: "user:weakPassWord"
@@ -34,7 +35,6 @@ export const userStoredDataSchema = z.object({
     verificationCode: z.string().optional(),
     expirationDate: z.string().optional()
   }),
-  rental_history: rentalsHistoryClient.array(),
   addresses: z.object({
     list: z.object({
       id: z.string(),
@@ -58,20 +58,40 @@ export const clientGeolocation = z.object({
   longitude: z.number(),
 })
 
+export const rentalsHistoryClient = rentalsColl.omit({
+  deliveryNote: true,
+  reader_id: true
+})
 
 export const userResults = userStoredDataSchema
+
   .merge(z.object({
+    rental_history: rentalsHistoryClient.array(),
     subscription: subscriptionsStoredData.omit({ cancel_time: true, create_time: true, }).optional(),
   }))
   .merge(z.object({ waitList: waitListClientSchema.array().optional() }))
   .omit({ hashedPassword: true, validation: true, trust_Level: true })
+
+
+
 export const userClientSchema = userResults.merge(z.object({
-  // token: z.string(),
+  rental_history: rentalsHistoryClient.array(),
   rentingStats: z.object({
     concurrentRentes: z.number(),
     rentsInPeriod: z.number()
   }).optional()
 }))
+
+export const UserRental_agent = rentalsColl.merge(z.object({
+  user: z.object({
+    _id: z.any(),
+    addresses: userClientSchema.shape.addresses,
+    email: z.string(),
+    phoneNum: z.string(),
+  }),
+  swapWith: rentalsColl,
+}))
+
 
 export const UpdateUserMutationSchema = userStoredDataSchema.pick(
   {
@@ -84,6 +104,8 @@ export const UpdateUserMutationSchema = userStoredDataSchema.pick(
     phoneNum: true,
     tempId: true
   }).partial()
+
+  
 export const clientUpdateUserMutationSchema = UpdateUserMutationSchema.omit({
   email: true,
   hashedPassword: true,

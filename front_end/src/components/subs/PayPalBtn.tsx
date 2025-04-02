@@ -3,6 +3,7 @@ import { UserPlanReviseFn, UserPlanSubscriptionFn } from "@/lib/userQueries/paym
 import { polices } from "@/utils/policis"
 import { PayPalButtons } from "@paypal/react-paypal-js"
 import { useLocation, useNavigate, useRouteContext } from "@tanstack/react-router"
+import { t } from "i18next"
 import { useState } from "react"
 
 export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
@@ -24,8 +25,11 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
     <>
       <div className="flex items-center gap-3 mb-12">
         <em className={"err self-start text-sm"}>
-          note:
+          {
+            t("note")
+          }
         </em>
+        <small>:</small>
         <div className={""}>
           {polices.subscribe.map((p, i) => (
             <span className={"text-sm"} key={`polices.subscribe.${i}`}>
@@ -50,7 +54,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
             }
           }}
           onApprove={async (subscription) => {
-            console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
+            // console.log("🚀 ~ onApprove={ ~ subscription:", subscription)
             navigate({
               to: "/user/billing/success/$sub_id",
               search: { operation: "revise" },
@@ -103,106 +107,3 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
     </div>
   )
 }
-
-
-// function C({ sub_id }: { sub_id: string }) {
-//   // const navigate = useNavigate()
-//   const { operation } = useSearch({
-//     from: "/user/_user/billing/success/$sub_id",
-//   })
-//   console.log("🚀 ~ C ~ operation:", operation)
-//   const router = useRouter()
-//   const [user, dispatch] = useRouteContext({
-//     from: '__root__', select(search) {
-//       return search.userState
-//     },
-//   })
-//   console.log("🚀 ~ C ~ user:", user)
-//   // const { __tempKey } = useLocation().state //todo
-//   // const { sub_id } = useParams({ from: "/user/_user/billing/success/$sub_id" })
-//   const { data } = useQuery(SubscriptionQueryFn({ subscription_id: sub_id }))
-
-//   useEffect(() => {
-//     if (data)
-//       dispatch!(old => newUserData(old).info("subscription", data))
-//   }, [data, dispatch])
-
-
-//   return (
-//     <div>
-//       {user.info?.subscription?.status === "ACTIVE"
-//         ? (
-//           <div className={"flex flex-col gap-10"}>
-//             <div>
-//               <h3 className={"flex items-center gap-2 "}>
-//                 congratulations!<MdCelebration className={"fill-accent text-4xl"} />
-//               </h3>
-//               <span>
-//                 subscription was successfully registered
-//               </span>
-//               {operation === "create"
-//                 ? <p className={"py-6"}>
-//                   thank you for Subscribing to our service{/* //todo */}[plan]!
-//                   we're thrilled to have you onboard. Enjoy exploring our collection of books.
-//                   if you have any question, feel free to reach out to us.
-//                 </p>
-//                 : <p className={"py-6"}>
-//                   your subscription has been successfully upgraded/downgraded to the your chosen plan
-//                   you can now enjoy all the features of this plan
-//                 </p>}
-
-//               <small>
-//                 happy reading!
-//                 <br />
-//               </small>
-//             </div>
-//             <div className={"mt-6 text-accent flex gap-4 items-center justify-between"}>
-//               {/* //todo plan_id*/}
-//               {/* <Link
-//                 to={"/user/plans/$plan_id"}
-//                 params={{ plan_id: user.info?.subscription.plan_id }}
-//                 className={"flex gap-2 items-center underline"}>
-//                 <span>
-//                   explore benefits
-//                 </span>
-//                 <SiBookstack className={"text-accent"} />
-//               </Link> */}
-//               {/* {__tempKey ? (
-//                 <Link
-//                   to={__tempKey} className={"flex flex-nowrap gap-2 items-center underline"}>
-//                   <span>
-//                     back from where i came
-//                   </span>
-//                   <GrPowerReset />
-//                 </Link>
-//               ) : <></>} */}
-//             </div>
-//           </div>
-//         )
-//         : user.info?.subscription?.status === "APPROVAL_PENDING"
-//           ? (
-//             <div>
-//               <h4 className={"flex items-center gap-2 "}>
-//                 subscription is being processed! <SiProcesswire />
-//               </h4>
-//               <p className={"py-4"}>
-//                 your subscription is currently being processed and is awaiting approval.
-//               </p>
-//               <p className={"py-4"}>
-//                 please retry after a couple of seconds
-//               </p>
-//               <button
-//                 className={"py-1 px-4 bg-accent text-primary"}
-//                 onClick={() => {
-//                   router.invalidate()
-//                 }}>
-//                 <span>
-//                   retry now!
-//                 </span>
-//               </button>
-//             </div>
-//           )
-//           : <></>}
-//     </div>
-//   )
-// }

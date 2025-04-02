@@ -10,6 +10,7 @@ const userAdresses = new Hono()
 
     const { address, isActive } = c.req.valid('json')
     const { unit, city, state, street1, street2 } = address
+    console.log(" ~ .put ~ address:", address)
     const { _id, email } = c.get("jwtPayload")
 
     // let addresses;
@@ -24,7 +25,7 @@ const userAdresses = new Hono()
 
     const addressNewId = new ObjectId().toString()
 
-    await db.user.update({ _id }).address.add({
+    const id = await db.user.update({ _id }).address.add({
       id: addressNewId,
       city,
       street1,
@@ -34,6 +35,7 @@ const userAdresses = new Hono()
       // compound_code: addresses.addresses.plus_code.compound_code,
       // formatted_address: addresses.results[0].formatted_address,
     }, isActive)
+    console.log("🚀 ~ id ~ id:", id)
 
 
     return c.json({ id: addressNewId }, 200)

@@ -1,11 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { FaShareAlt, FaStar } from 'react-icons/fa';
-import { formatDistance } from 'date-fns';
-import { IoBookmark } from 'react-icons/io5';
-import { ReadNow } from '@/components/CTA';
 import { baseUrls } from '../../../utils/constants';
 import { BOOK } from '../../../@types/types';
 import { LuCheckCircle, LuXCircle } from 'react-icons/lu';
+import { t } from 'i18next';
 
 
 export function BookArticle({ book, contributor_id }: { contributor_id?: string, book: BOOK["article"] }) {
@@ -16,8 +14,14 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
         className="relative [&_svg]:text-accent-light "
       >
         {book.details?.bookSeries?.position ? (
-          <div className=''>
-            <small>position: {book.details.bookSeries.position}</small>
+          <div className='flex gap-2'>
+            <small>
+              {
+                t("books:position")
+              }
+            </small>
+            <small>:</small>
+            <span>{book.details.bookSeries.position}</span>
           </div>
         ) : <></>}
 
@@ -104,19 +108,25 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
             </div> */}
             {book.isCopyAvailable ? (
               <>
-                <span className="text-accent">available</span>
+                <span className="text-accent">
+                  {
+                    t("books:available")
+                  }
+                </span>
                 <LuCheckCircle className="text-accent  size-5" />
               </>
             ) : (
               <div className={"flex flex-col gap-2 justify-center items-center"}>
                 <div className={"flex gap-2 items-center"}>
                   <LuXCircle className='stroke-teint' />
-                  <span className={"text-teint"}>unavailable</span>
+                  <span className={"text-teint"}>
+                    {
+                      t("books:unavailable")
+                    }
+                  </span>
                 </div>
-                {/* <span className='text-teint  underline underline-offset-2'>join list</span> */}
               </div>
             )}
-            {/* <ReadNow _id={book._id} bookAvailable={book.isCopyAvailable} /> */}
           </div>
 
         </Link>

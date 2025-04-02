@@ -15,6 +15,8 @@ import { ErrorC } from "@/components/errs/ErrorC"
 import { newUserData } from "@/lib/user"
 import { useMutation } from "@tanstack/react-query"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
+import { t } from "i18next"
+// import { useTranslation } from "react-i18next"
 
 const Verify = () => {
   const nav = useNavigate()
@@ -30,12 +32,9 @@ const Verify = () => {
     onSuccess: (data) => {
       nav({ to: "/user/loginCallback/$tempId", params: { tempId: data.tempId } })
     },
-    onSettled(data, error, variables, context) {
-      console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
-
-    },
   })
 
+  // const { t } = useTranslation(["user"])
 
 
   const form = useForm({
@@ -61,11 +60,15 @@ const Verify = () => {
     }>
       <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
         <h4 className="text-teint flex gap-2 items-center">
-          nicely done <FaThumbsUp />
+          {
+            t("user:emailVerification.nicelyDone")
+          } <FaThumbsUp />
         </h4>
         <div>
           <p>
-            an email was sent to
+            {
+              t("user:emailVerification.emailSentTo")
+            }
             <a href="mailto:" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 focus:opacity-75">
               <span className="px-1 text-accent">
                 {' "'}
@@ -76,7 +79,9 @@ const Verify = () => {
             .
           </p>
           <p>
-            check your inbox and verify your account
+            {
+              t("user:emailVerification.checkAccount")
+            }
           </p>
         </div>
         <form
@@ -96,9 +101,14 @@ const Verify = () => {
                     <BiUser className="text-2xl md:text-3xl shrink-0 fill-white" />
                     <div className={"flex flex-col grow"}>
                       <div className="flex justify-between items-baseline">
-                        <small>
-                          Code:
-                        </small>
+                        <div className={"flex gap-2"}>
+                          <small>
+                            {
+                              t("user:emailVerification.code")
+                            }
+                          </small>
+                          <small>:</small>
+                        </div>
                       </div>
                       <input
                         type="text"
@@ -130,7 +140,11 @@ const Verify = () => {
                     {(verifyUserMutation.isPending) ? (
                       <LoaderDiv loader={"dots"} />
                     ) : (
-                      <small className='rounded p-0.5'>send</small>
+                      <small className='rounded p-0.5'>
+                        {
+                          t("send")
+                        }
+                      </small>
                     )}
                   </button>
                   {/* <button type="reset" onClick={() => form.reset()}>
@@ -149,10 +163,21 @@ const Verify = () => {
           <RememberMe StayInState={StayInState} />
           <div className="relative mt-5">
             <small className="">
-              couldn&apos;t find the email?
+              {
+                t("user:emailVerification.didntFindEmail")
+              }
               <br />
-              check the spam inbox, then click <span className={"bg"}>&quot;report not spam&quot;</span>
             </small>
+            <small>
+              {
+                t("user:emailVerification.checkSpamInbox")
+              }
+            </small>
+            <span className={"bg"}>
+              {
+                t("user:emailVerification.reportNotSpam")
+              }
+            </span>
 
           </div>
 
@@ -162,7 +187,9 @@ const Verify = () => {
               dispatch!(old => newUserData(old).logout())
             }}>
             <small>
-              start over !
+              {
+                t("user:emailVerification.startOver")
+              }
             </small>
           </button>
 
@@ -174,6 +201,7 @@ const Verify = () => {
 }
 
 export default Verify
+
 
 
 function ResendEmail() {
@@ -219,8 +247,18 @@ function ResendEmail() {
         : !CanResend
           ? (
             <div className={"flex gap-2 justify-between"}>
-              <small className={"text-accent"}>email sent </small>
-              <small className={"px-4"}>send again in {30 - DiffInSecond} </small>
+              <small className={"text-accent"}>
+                {
+                  t("user:emailVerification.emailSent")
+                }
+              </small>
+
+              <div className={"flex gap-2"}>
+                <small className={"px-4"}>
+                  send again in
+                </small>
+                {30 - DiffInSecond}
+              </div>
             </div>
           )
           : (
@@ -232,7 +270,9 @@ function ResendEmail() {
                 }}
               >
                 <small>
-                  send code again
+                  {
+                    t("user:emailVerification.sendCodeAgain")
+                  }
                 </small>
               </button>
             </>

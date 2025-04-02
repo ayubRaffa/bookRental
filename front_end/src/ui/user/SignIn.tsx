@@ -2,7 +2,7 @@ import { UserSigninMutationFn } from "@/lib/userQueries/userMutateOptions";
 import { useForm } from "@tanstack/react-form";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-form-adapter";
-import { email, password, UserSigninMutationSchema } from "../../../../schema/user";
+import { email, password } from "../../../../schema/user";
 import { MdPassword } from "react-icons/md";
 import { FaTimes } from "react-icons/fa";
 import { BiCheck, BiShow } from "react-icons/bi";
@@ -19,6 +19,7 @@ import { newUserData } from "@/lib/user";
 import { useMutation } from "@tanstack/react-query";
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv";
 import { SigningWithGoogle } from "./SocialSigning";
+import { t } from "i18next";
 
 
 
@@ -49,7 +50,8 @@ const SignIn = () => {
             rentsInPeriod: 0
           },
           email: variables.email,
-          addresses: { list: [] }
+          addresses: { list: [] },
+          role: "user"
         }))
     },
   })
@@ -78,14 +80,20 @@ const SignIn = () => {
       <GiArchiveRegister />
     } >
       <div className={"flex flex-col gap-2 items-center"}>
-        <h3 >welcome back!</h3>
-        <span >sign in to continue your reading journey.</span>
+        <h3 >{
+          t("header")
+        }</h3>
+        <span >{
+          t("user:subHeader")
+        }</span>
       </div>
       <Features opacity={'75%'} />
       <SigningWithGoogle />
       <div className="overflow-visible h-0 border-t my-8 text-center">
         <span className={"inline-block -translate-y-1/2 bg-background px-4 opacity-75"}>
-          Or
+          {
+            t("or")
+          }
         </span>
       </div>
       <form
@@ -108,10 +116,13 @@ const SignIn = () => {
                 <label htmlFor="email" className="flex items-center gap-3 p-2" >
                   <TfiEmail className="fill-white md:text-3xl shrink-0 text-2xl" />
                   <div className={"flex flex-col grow"}>
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex gap-2 items-baseline ">
                       <small>
-                        Email:
+                        {
+                          t("email")
+                        }
                       </small>
+                      <small>:</small>
                     </div>
                     <input
                       type="email"
@@ -152,9 +163,14 @@ const SignIn = () => {
                 <label htmlFor="password" className="flex items-center gap-3 p-2" >
                   <MdPassword className="md:text-3xl shrink-0 fill-white text-2xl" />
                   <div className={"flex flex-col grow relative"}>
-                    <small>
-                      Password:
-                    </small>
+                    <div className={"flex gap-2"}>
+                      <small>
+                        {
+                          t("password")
+                        }
+                      </small>
+                      <small>:</small>
+                    </div>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
@@ -194,7 +210,9 @@ const SignIn = () => {
             <RememberMe StayInState={StayInState} reverse />
             <Link to={"/user/resetPassword"} className={"text-accent underline"}>
               <small>
-                forgot password
+                {
+                  t("forgotPassword")
+                }
               </small>
             </Link>
           </div>
@@ -211,7 +229,9 @@ const SignIn = () => {
                     <LoaderDiv loader={"dots"} />
                   ) : (
                     <strong className='rounded p-0.5 underline'>
-                      sign in
+                      {
+                        t("user:signIn")
+                      }
                     </strong>
                   )}
                 </button>
@@ -227,7 +247,9 @@ const SignIn = () => {
               dispatch!(old => newUserData(old).visitor())
             }}>
             <small>
-              dont have an account ?
+              {
+                t("dontHaveAccount")
+              }
             </small>
           </button>
         </div>
@@ -256,10 +278,14 @@ export function RememberMe({ StayInState, reverse }: { reverse?: boolean, StayIn
     >
       <div className={"flex flex-col"}>
         <span className={"text-sm"}>
-          keep me logged in.
+          {
+            t("user:rememberMe")
+          }
         </span>
         <small>
-          check only if using a personal device.
+          {
+            t("user:checkOnlyIfPersonal")
+          }
         </small>
       </div>
     </Checkbox>

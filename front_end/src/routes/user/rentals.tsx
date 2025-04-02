@@ -19,6 +19,7 @@ import {
 } from 'react-icons/tb'
 import { RefreshRentHistory } from '@/components/RefreshBtn'
 import { useTranslation } from 'react-i18next'
+// import { t } from 'i18next'
 export const Route = createFileRoute('/user/rentals')({
   component: C,
 })
@@ -78,7 +79,7 @@ function C() {
 }
 
 function RentsHistory() {
-  const { i18n: { language } } = useTranslation(["rentals"])
+  const { i18n: { language }, t } = useTranslation(["rentals"])
   const userHistory = useRouteContext({
     from: '__root__',
     select(search) {
@@ -115,7 +116,11 @@ function RentsHistory() {
           }
         >
           <TbBooksOff className={'size-20  opacity-50'} />
-          <p className={'text-center'}>borrow your first book now!</p>
+          <p className={"text-center"}>
+            {
+              t("byfbn")
+            }
+          </p>
           <Link
             to={'/books/filter'}
             state={{ __tempKey: location.pathname }}
@@ -123,7 +128,11 @@ function RentsHistory() {
           >
             <MdOutlineCollectionsBookmark className="text-accent" />
             <em>
-              <span>browse collection</span>
+              <span>
+                {
+                  t("browseCollection")
+                }
+              </span>
             </em>
           </Link>
         </div>
@@ -148,12 +157,16 @@ function RentsHistory() {
                   </div>
                   <div className={'flex gap-2 flex-col py-4'}>
                     <div className={'flex  gap-2'}>
-                      <small>status</small>
+                      <small>{
+                        t("status")
+                      }</small>
                       <small>:</small>
-                      <em>reading ...</em>
+                      <em>{e.status} ...</em>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>requested in</small>
+                      <small>{
+                        t("requestedIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.requested_on &&
@@ -164,7 +177,9 @@ function RentsHistory() {
                       </span>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>delivered in</small>
+                      <small>{
+                        t("deliveredIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.dropping_Date_requested &&
@@ -174,43 +189,36 @@ function RentsHistory() {
                           })}
                       </span>
                     </div>
-                    {/* <b className={"pt-4"}>
-                    "your book is on its way! Our delivery agency wll contact you soon. Enjoy your read!"
-                  </b> */}
                     {e.swapWith_id ? (
-                      <>
-                        <em>
-                          waiting for the exchange with the book:{' '}
-                          {
-                            userHistory?.find((e) => e._id === e.swapWith_id)
-                              ?.bookInfo?.title
-                          }
-                        </em>
-
-                        {/* <BorrowDialogContainer
-                      btn={false}
-                      active={swapWithDialog}
-                      setActive={setSwapWithDialog}
-                      book_id={userHistory.find(
-                        (e) => e._id === e.swapWith_id,
-                      )?.bookInfo?.book_id}
-                    // swapWith_id={e.bookInfo?.book_id}
-                    /> */}
-                      </>
+                      <em>
+                        {
+                          t("wftewtb;")
+                        }
+                        {
+                          userHistory?.find((e) => e._id === e.swapWith_id)
+                            ?.bookInfo?.title
+                        }
+                      </em>
                     ) : (
                       <div className={'py-6'}>
                         <small>
                           {/* //todo */}
-                          finished reading ?
+                          {
+                            t("finishedReading?")
+                          }
                         </small>
                         <ul className={'list-inside list-disc px-4'}>
                           <li>
                             <Link
                               className={'underline underline-offset-2 text-accent'}
                               to="/books/filter"
-                              search={{ sortBy: 'recently added' }}
+                              search={{ sortBy: 'recently-added' }}
                             >
-                              <span>exchange for another, explore new books</span>
+                              <span>
+                                {
+                                  t("efaenb")
+                                }
+                              </span>
                             </Link>
                           </li>
                           <li>
@@ -221,7 +229,11 @@ function RentsHistory() {
                               }}
                               className={'py-2 underline underline-offset-2'}
                             >
-                              <small>return book</small>
+                              <small>
+                                {
+                                  t("returnBook")
+                                }
+                              </small>
                             </button>
                           </li>
                         </ul>
@@ -229,13 +241,6 @@ function RentsHistory() {
                     )}
                     {/* //todo {e.copy_id} */}
                   </div>
-                  {/* <BorrowDialogContainer
-                active={ReturnBookDialog}
-                setActive={setReturnBookDialog}
-                btn={false}
-                book_id={e.bookInfo?.book_id}
-              // swapWith_id={e.swapWith_id}
-              /> */}
                 </div>
               ))}
             </Section>
@@ -259,10 +264,12 @@ function RentsHistory() {
                     <div className={'flex  gap-2'}>
                       <small>status</small>
                       <small>:</small>
-                      <em>returned ...</em>
+                      <em>{e.status} ...</em>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>requested in</small>
+                      <small>{
+                        t("requestedIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.requested_on &&
@@ -273,7 +280,9 @@ function RentsHistory() {
                       </span>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>delivered in</small>
+                      <small>{
+                        t("deliveredIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.dropping_Date_requested &&
@@ -293,7 +302,11 @@ function RentsHistory() {
                       setBook_id(e.bookInfo?.book_id)
                     }}
                   >
-                    <span>want to read it again ?</span>
+                    <span>
+                      {
+                        t("readAgain")
+                      }
+                    </span>
                   </button>
                 </div>
               ))}
@@ -314,8 +327,25 @@ function RentsHistory() {
                     />
                     <span>{e.bookInfo?.title}</span>
                   </div>
+                  <div className={'flex gap-2'}>
+                    <small>{
+                      t("requestedIn")
+                    }</small>
+                    <small>:</small>
+                    <span>
+                      {e.requested_on &&
+                        formatDistanceToNow(e.requested_on!, {
+                          addSuffix: true,
+                          locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+                        })}
+                    </span>
+                  </div>
                   <div>
-                    <small>canceled on</small>
+                    <small>
+                      {
+                        t("canceledOn")
+                      }
+                    </small>
                     <small>:</small>
                     <span>{e.canceled_on}</span>
                   </div>
@@ -352,24 +382,36 @@ function RentsHistory() {
                     </div>
                     <div className={'flex gap-4 flex-col py-4'}>
                       <div className={'flex items-center gap-2'}>
-                        <small>status :</small>
-                        <em>pending ...</em>
+                        <div className={"flex gap-2"}>
+                          <small>
+                            {
+                              t("status")
+                            }
+                          </small>
+                          <small>:</small>
+                        </div>
+                        <em>{e.status} ...</em>
                       </div>
                       <div className={'flex gap-2'}>
-                        <small>requested in</small>
+                        <small>{
+                          t("requestedIn")
+                        }</small>
                         <small>:</small>
                         <span>
                           {e.requested_on &&
                             formatDistanceToNow(e.requested_on!, {
+                              addSuffix: true,
                               locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                              addSuffix: true /* locale */,
                             })}
                         </span>
                       </div>
                       <div className={'py-6'}>
                         {e.swapWith_id ? (
                           <em>
-                            waiting for the exchange with book:
+                            {
+                              t("rentals:wftewtb;")
+                            }
+                            {":"}
                             <strong>
                               {
                                 userHistory?.find((p) => p._id === e.swapWith_id)
@@ -381,8 +423,9 @@ function RentsHistory() {
                           ''
                         )}
                         <b className={'pt-4'}>
-                          "your request is currently being processed. Once your request it confirmed, your
-                          book will be shipped and on its way o you!"
+                          {
+                            t("requestBeingProcessed")
+                          }
                         </b>
                         {/* //todo {e.copy_id} */}
                         <button
@@ -392,7 +435,11 @@ function RentsHistory() {
                             setBook_id(e.bookInfo?.book_id)
                           }}
                         >
-                          <small>cancel request</small>
+                          <small>
+                            {
+                              t("cancelReq")
+                            }
+                          </small>
                         </button>
                       </div>
                     </div>
@@ -421,35 +468,51 @@ function RentsHistory() {
                   </div>
                   <div className={'flex gap-2 flex-col py-4'}>
                     <div className={'flex items-center gap-2'}>
-                      <small>status :</small>
-                      <em>delivering ...</em>
+                      <div className={"flex gap-2"}>
+                        <small>
+                          {
+                            t("status")
+                          }
+                        </small>
+                        <small>:</small>
+                      </div>
+                      <em>{e.status} ...</em>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>requested in</small>
+                      <small>{
+                        t("requestedIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.requested_on &&
                           formatDistanceToNow(e.requested_on!, {
+                            addSuffix: true,
                             locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                            addSuffix: true /* locale */,
                           })}
                       </span>
                     </div>
                     <b className={'pt-4'}>
-                      "your book is on its way! Our delivery agency will contact you
-                      soon. Enjoy your reading!"
+                      {
+                        t("bookOnItsWay")
+                      }
                     </b>
                     {e.swapWith_id ? (
                       <div>
                         <em>
-                          requested to swap with :{' '}
+                          {
+                            t("rtsw")
+                          }:{' '}
                           {
                             userHistory?.find((p) => p._id === e.swapWith_id)
                               ?.bookInfo?.title
                           }
                         </em>
                         <em className={'px-4'}>
-                          <small>exchange at delivery</small>
+                          <small>
+                            {
+                              t("ead")
+                            }
+                          </small>
                         </em>
                       </div>
                     ) : (
@@ -482,21 +545,25 @@ function RentsHistory() {
                     <div className={'flex  gap-2'}>
                       <small>status</small>
                       <small>:</small>
-                      <em>returning ...</em>
+                      <em>{e.status} ...</em>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>requested in</small>
+                      <small>{
+                        t("requestedIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.requested_on &&
-                          formatDistanceToNow(e.requested_on, {
+                          formatDistanceToNow(e.requested_on!, {
                             addSuffix: true,
                             locale: LANGUAGES.find((e) => (e.code === language))?.locale,
                           })}
                       </span>
                     </div>
                     <div className={'flex gap-2'}>
-                      <small>delivered in</small>
+                      <small>{
+                        t("deliveredIn")
+                      }</small>
                       <small>:</small>
                       <span>
                         {e.dropping_Date_requested &&
@@ -507,22 +574,20 @@ function RentsHistory() {
                       </span>
                     </div>
                     <b className={"pt-4"}>
-                      "get your book ready! Our delivery agency will contact you soon. good reading!"
-                    </b>
-                    {e.swapWith_id ? (
-                      <>
-                        <em>
-                          waiting for the exchange with the book:{' '}
-                          {
-                            userHistory?.find((e) => e._id === e.swapWith_id)
-                              ?.bookInfo?.title
-                          }
-                        </em>
-                      </>
-                    ) : (
-                      <div className={'py-6'}>
-
-                      </div>
+                      {
+                        t("rentals:gybr!")
+                      }  </b>
+                    {e.swapWith_id && (
+                      <em>
+                        {
+                        t("wftewtb;")
+                        }
+                        {' : '}
+                        {
+                          userHistory?.find((e) => e._id === e.swapWith_id)
+                            ?.bookInfo?.title
+                        }
+                      </em>
                     )}
                     {/* //todo {e.copy_id} */}
                   </div>

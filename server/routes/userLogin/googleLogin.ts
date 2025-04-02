@@ -24,7 +24,6 @@ export default new Hono()
     async (c, next) => {
       // start oauth flow
       const redirectUri = `${APP_INFO.domain}${OauthCallBackPath}?redirect=${encodeURIComponent(c.req.path)}`;
-      console.log("🚀 ~ redirectUri:", redirectUri)
       const oauth = googleAuth({
         client_id,
         client_secret,
@@ -38,7 +37,6 @@ export default new Hono()
       // const googleToken = c.get('token')
       // const grantedScopes = c.get('granted-scopes')
       const userGoogle = c.get('user-google')
-      console.log("🚀 ~ userGoogle:", userGoogle)
       //todo googleToken
 
       if (!userGoogle?.email)

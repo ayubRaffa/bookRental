@@ -14,7 +14,7 @@ import { Outlet } from '@tanstack/react-router'
 import { TfiAngleDown } from 'react-icons/tfi'
 import Checkbox from '@/components/CheckBox'
 import { FiFilter, FiSliders } from 'react-icons/fi'
-import { Fragment, useState } from 'react'
+import { Fragment } from 'react'
 import { FiltersApplied } from '@/ui/FiltersApplied'
 import { Section } from '@/components/Section'
 import { LuBookCopy, LuBookOpen, LuLanguages } from 'react-icons/lu'
@@ -23,20 +23,28 @@ import { MdOutlineCategory } from 'react-icons/md'
 import { FaSortAmountDownAlt } from 'react-icons/fa'
 import { newUserData } from '@/lib/user'
 import { PARAMS } from '../../../../@types/types'
-import { PrimaryGenresData, sorting } from '../../../../utils/constants'
-import { BsBookmarkStar } from 'react-icons/bs'
-import i18next from 'i18next'
 import { useTranslation } from 'react-i18next'
+import { z } from 'zod'
+import { primaryGenres, sortBy as sb } from '../../../../schema/queries'
+import { t } from 'i18next'
+
+export const sorting: z.infer<typeof sb>[] = [
+  "most-read",
+  "most-reviewed",
+  "rating",
+  "recently-added",
+  // "book-pages"
+]
 
 export const Route = createFileRoute('/books/_books/_filters')({
   component: C,
-  loader({ context: { queryClient, userState } }) {
+  loader({ context: { queryClient } }) {
     return queryClient.ensureQueryData(GenresOptions())
   },
 })
 
 function C() {
-  const [t] = useTranslation()
+  const [t] = useTranslation(["translation", "books"])
   const navigate = useNavigate()
   const {
     subGenres,
@@ -58,28 +66,31 @@ function C() {
       return search.userState!
     },
   })
-  // const [fold, setFold] = useState(false)
-  // console.log('user?.preferences.primaryGenres', user.preferences?.primaryGenres)
+
+
 
   return (
     <>
-    {/* {t("")} */}
       <div className="flex gap-2 items-center self-center">
         <MdOutlineCategory />
-        <small>categories.</small>
+        <small>
+          {
+            t("books:categories")
+          }
+        </small>
       </div>
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {PrimaryGenresData.map((e) => (
+        {t("books:PrimaryGenresData", { returnObjects: true }).map((e) => (
           <button
-            className={` flex flex-col ${user?.preferences?.primaryGenres.includes(e.id)
-              ? 'activeFilter2 '
-              : 'border-border [&>.name]:text-accent'
-              }
-                      border-b rounded-md  shadow-sm p-3`}
+            className={` flex flex-col border-b rounded-md  shadow-sm p-3
+              ${user?.preferences?.primaryGenres.includes(e.id as z.infer<typeof primaryGenres>[0])
+                ? 'activeFilter2 '
+                : 'border-border [&>.name]:text-accent'
+              }`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
               if (dispatch)
-                dispatch(old => newUserData(old).preference("primaryGenres", e.id))
+                dispatch(old => newUserData(old).preference("primaryGenres", e.id as z.infer<typeof primaryGenres>[0]))
             }}
           >
             <strong className="name">{e.name}</strong>
@@ -98,42 +109,45 @@ function C() {
           <div className="flex justify-between items-start gap-4">
             <div className="flex items-center gap-2">
               <FiFilter />
-              <strong>filter :</strong>
+              <div className={"flex gap-2"}>
+                <strong>
+                  {
+                    t("books:filter")
+                  }
+                </strong>
+                <small>:</small>
+              </div>
             </div>
             <div className="flex items-center gap-6">
               <Link className="underline-offset-2 underline" to="/books/filter">
-                <small>reset filters</small>
+                <small>
+                  {
+                    t("books:resetFilter")
+                  }
+                </small>
               </Link>
-              {/* <button
-                onClick={() => {
-                  setFold(true)
-                }}
-                className="underline underline-offset-2"
-              >
-                <small>close</small>
-              </button> */}
             </div>
           </div>
 
           <div className="flex flex-col gap-4 px-4  ">
             {[
               [
-                'Language',
+                t("books:language"),
                 <LuLanguages />,
                 <InLangSelecting inLang={inLang} />,
               ],
               [
-                'Genres',
+                t("books:Genres"),
                 <TbCategory2 />,
                 <GenresSelecting subGenres={subGenres} />,
               ],
               [
-                'Copy Condition',
+                t("books:copyCondition"),
                 <LuBookCopy />,
                 <CCSelecting copyCondition={copyCondition} />,
               ],
               [
-                'Number of Pages',
+                t("books:numOfPages"),
                 <LuBookOpen />,
                 <PageNumSelecting numPages={numPages} />,
               ],
@@ -158,12 +172,18 @@ function C() {
                 })
               }}
             >
-              <span>only available books</span>
+              <span>{
+                t("books:onlyAvailableBooks")
+              }</span>
             </Checkbox>
             <div className="flex flex-col gap-1 mt-6">
               <div className={"flex gap-2 items-start"}>
                 <FaSortAmountDownAlt />
-                <small className="">sort by</small>
+                <small className="">
+                  {
+                    t("books:sortBy")
+                  }
+                </small>
               </div>
               <select
                 className="px-3 py-2 text-sm bg-accent text-primary rounded-lg"
@@ -173,7 +193,7 @@ function C() {
                     to: '/books/filter',
                     search: (search) => ({
                       ...search,
-                      sortBy: e.target.value as (typeof sorting)[0],
+                      sortBy: e.target.value as z.infer<typeof sb>,
                     }),
                   })
                 }}
@@ -182,7 +202,7 @@ function C() {
                 {/* <option value="default" className="cursor-wait invisible hidden">___</option> */}
                 {sorting.map((ar) => (
                   <option value={ar} className="text-sm" key={ar}>
-                    {ar}
+                    {t(`books:sorting.${ar}`)}
                   </option>
                 ))}
               </select>
@@ -256,7 +276,9 @@ function InLangSelecting({
           to="/books/filter"
         >
           <small className={inLang?.includes(g) ? 'activeFilter' : ''}>
-            {g}
+            {
+              t(`books:inLang.${g}`)
+            }
           </small>
         </Link>
       ))}
@@ -294,7 +316,9 @@ function CCSelecting({
           to="/books/filter"
         >
           <small className={copyCondition?.includes(g) ? 'activeFilter' : ''}>
-            {g}
+            {
+              t(`books:copyConditions.${g}`)
+            }
           </small>
         </Link>
       ))}
@@ -306,12 +330,7 @@ function PageNumSelecting({
 }: {
   numPages: PARAMS["filtersQuery"]['numPages'] | undefined
 }) {
-  const data = [
-    [25, 'less than 25 pages'],
-    [100, 'up to 100 page'],
-    [500, 'between 100 and 500'],
-    [1000, '1000 page or more'],
-  ] as const
+  const data = [25, 100, 500, 1000] as const
 
   return (
     <div className="flex flex-wrap gap-2 px-4">
@@ -322,13 +341,15 @@ function PageNumSelecting({
           search={(s) => {
             return {
               ...s,
-              numPages: numPages !== g[0] ? g[0] : undefined,
+              numPages: numPages !== g ? g : undefined,
             }
           }}
           to="/books/filter"
         >
-          <small className={numPages === g[0] ? 'activeFilter' : ''}>
-            {g[1]}
+          <small className={numPages === g ? 'activeFilter' : ''}>
+            {
+              t(`books:PageNumSelecting.${g}`)
+            }
           </small>
         </Link>
       ))}

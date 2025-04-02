@@ -5,7 +5,8 @@ import DatePicker from "react-datepicker";
 import Dialog from "./dialogs/Dialog";
 import { MdDateRange } from "react-icons/md";
 import { LANGUAGES } from "../../../utils/constants";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
+import { t } from "i18next";
 
 export function PickUpDate({ date, setDate, type }: {
   date: Date | null
@@ -35,7 +36,9 @@ export function PickUpDate({ date, setDate, type }: {
             setShow(true)
           }}>
             <em>
-              change
+              {
+                t("change")
+              }
             </em>
           </button >
         </>
@@ -44,7 +47,9 @@ export function PickUpDate({ date, setDate, type }: {
           setShow(true)
         }}>
           <em>
-            {type === "return" ? <>select return date</> : <>select borrow date</>}
+            {type === "return"
+              ? t("rentals:srd")
+              : t("rentals:sdd")}
           </em>
         </button >
       </>
@@ -52,17 +57,23 @@ export function PickUpDate({ date, setDate, type }: {
       <Dialog show={show} setShow={setShow}>
         <div>
           <span>
-            {type === "return" ? <>choose when you prefer to return the book</> : <>choose when you prefer to receive the book</>}
+            {type === "return"
+              ? t("rentals:cwypReturn")
+              : t("rentals:cwyptReceive")}
           </span>
           <div className={"flex gap-4 flex-wrap py-4 items-center"}>
             <small>
-              {type === "return" ? <>return book</> : <>deliver book</>}
+              {type === "return"
+                ? t("rentals:returnBook")
+                : t("rentals:deliverBook")}
 
             </small>
             <button className={`text-background rounded px-2 ${date?.toDateString() === tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
               setDate(tomorrow)
             }}>
-              tomorrow
+              {
+                t("rentals:tomorrow")
+              }
             </button>
             <small>
               or
@@ -70,10 +81,14 @@ export function PickUpDate({ date, setDate, type }: {
             <button className={`text-background rounded px-2 ${date?.toDateString() === nextDate?.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
               setDate(nextDate)
             }}>
-              the next date
+              {
+                t("rentals:tnd")
+              }
             </button>
             <small>
-              or select a pickup date
+              {
+                t("rentals:osapd")
+              }
             </small>
             <label htmlFor="datePicker" className={"flex gap-2 items-center "}>
               <DatePicker

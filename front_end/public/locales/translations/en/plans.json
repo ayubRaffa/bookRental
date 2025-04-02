@@ -1,0 +1,84 @@
+{
+  "header": "subscription plans",
+  "slogans": {
+    "1": "books delivered, dreams unlocked",
+    "2": "discover, read, repeat - join now",
+    "3": "unlimited stories, one simple subscription",
+    "4": "your Reading journey, your way!",
+    "5": "start your risk-free subscription plan",
+    "6": "no need to buy books, or read on a screen",
+    "7": "real books, real pages--just rent and read!",
+    "8": "paper over pixels--borrow books, embrace the experience.",
+    "9": "Own the story, not the book--rent, read, and return",
+    "10": "why buy or stare at screens? rent real books, read with ease!"
+  },
+  "desc": {
+    "1": "Discover the joy of reading with flexible plans tailored to your pace. Enjoy a world of stories delivered to your door—subscribe today and start your next adventure!",
+    "2": "Discover endless adventures, knowledge, and inspiration with our book rental plans. Choose a subscription that fits your reading habits and enjoy access to a wide selection of books delivered right to your doorstep. From casual readers to avid book lovers, there’s a plan for everyone. Join now and start your journey through the pages of your next favorite story!",
+    "3": "upgrade or downgrade your subscription plan effortlessly. whether you're looking for more books to dive into or prefer to keep it simple  we make it easy to adjust your plan to fit your lifestyle. explore new possibilities today!",
+    "4": "take control of your book rental experience. Switch between plans to match your reading habits--whether you're and occasional reader or a book enthusiast, we've got the perfect plan for you. adjust anytime and keep your journey going"
+  },
+  "FAskedQ": "frequently asked questions",
+  "faq": [
+    {
+      "q": "What happens if I don't pay my subscription fees?",
+      "a": "If you miss a payment, your account will be temporarily suspended until the outstanding balance is cleared. During suspension, you won’t be able to rent books or access certain features."
+    },
+    {
+      "q": "can i cancel my subscription at any time? and how",
+      "a": "Absolutely! You can cancel your subscription anytime, no questions asked. We aim to offer flexibility and ensure your experience is hassle- free. you Just need to go to the subscription section and click “Cancel.” If you need assistance, feel free to contact our support team."
+    },
+    {
+      "q": "What happens if I don’t return a book on time?",
+      "a": "In case of loss or significant damage, you may be charged a replacement fee based on the book’s level (Quartz, Sapphire, Diamond)."
+    },
+    {
+      "q": "Can I cancel a rental request?",
+      "a": "Yes, you can cancel a rental request if your status is \"waiting\" (before the book is shipped). Once the book is out for delivery, the request cannot be canceled."
+    },
+    {
+      "q": "What if I lose or damage a book?",
+      "a": "In case of loss or significant damage, you may be charged a replacement fee based on the book’s level (Quartz, Sapphire, Diamond)."
+    },
+    {
+      "q": "Are there any hidden fees?",
+      "a": "No hidden fees. The price you see is the price you pay. Shipping is free, and there are no late fees or penalties since there are no due dates."
+    }
+  ],
+  "highlightFeatures": [
+    {
+      "Icon": "FaShippingFast",
+      "feature": "free shipping",
+      "desc": "We’ve got you covered—literally! Enjoy free shipping on all your rentals, so you can focus on what matters most: diving into your next great read. No hidden fees, no surprises—just convenience delivered to your doorstep."
+    },
+    {
+      "Icon": "RiInfinityLine",
+      "feature": "No Due Dates",
+      "desc": "Take your time. With no due dates, you can enjoy your books at your own pace, without the pressure of deadlines. Whether you’re a fast reader or someone who likes to savor every page, we’ve got you covered."
+    },
+    {
+      "Icon": "BiLogOut",
+      "feature": "Cancel Anytime",
+      "desc": "We believe in flexibility. That’s why you can cancel your subscription anytime—no questions asked. Whether you’re traveling, taking a break, or simply need a pause, we make it easy for you to manage your subscription."
+    }
+  ],
+  "currentPlan": "current plan",
+  "monthlyFee": "monthly fee",
+  "month": "month",
+  "period": "period",
+  "MaxPerMonth": "max book/month",
+  "maxConcurrent": "max concurrent books to borrow",
+  "startDate": "start day",
+  "expDate": "expiration date",
+  "nextBillingDate": "next billing date",
+  "susDate": "suspension date",
+  "noActiveSub": "no active subscription",
+  "subPlan": "subscription plan",
+  "subStatus": "subscription status",
+  "upgradePlan": "upgrade to plan",
+  "payMonthly": "pay monthly",
+  "payYearly": "pay yearly",
+  "20off": "20% off",
+  "selectPlan": "select plan",
+  "features": "features"
+}

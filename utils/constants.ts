@@ -4,7 +4,7 @@ import { PLANS } from "../@types/types"
 import { ar, fr, enUS } from 'date-fns/locale'
 
 const isProduction = import.meta.env.PROD
-console.log("🚀 ~ isProduction:", isProduction)
+// console.log("🚀 ~ isProduction:", isProduction)
 export const APP_INFO = {
   name: 'chapiterWahr',
   domain: isProduction ? 'chapiterWahr.com' : "localhost:5173",
@@ -58,61 +58,6 @@ export const LANGUAGES = [
 ] as const
 
 
-
-export const sorting: z.infer<typeof sortBy>[] = [
-  "most read",
-  "most reviewed",
-  "rating",
-  "recently added"
-
-]
-
-
-export const PrimaryGenresData: {
-  id: z.infer<typeof primaryGenres>[0],
-  name: string,
-  guid: string,
-  desc: string
-}[] = [{
-  id: "Fiction",
-  name: "beyond reality",
-  guid: "If you love exploring worlds beyond reality and letting your imagination roam freely, fiction is your realm. Ideal for those seeking epic adventures, intriguing characters, and captivating storytelling.",
-  desc: "Dive into worlds beyond imagination, where every page takes you deeper into adventures, mysteries, and realms unknown. Lose yourself in tales where anything is possible"
-},
-{
-  id: "Non-Fiction",
-  name: "True Chronicles",
-  guid: "Curious about real-life stories, knowledge, and personal growth? Non-fiction brings the world’s truths to your fingertips, offering insights into history, science, and inspirational lives",
-  desc: "Discover the real stories that shape our world. From inspiring biographies to groundbreaking explorations, these books bring the truth to life in fascinating detail"
-}
-    ,
-{
-  id: "Crime & Mystery",
-  name: "Under the Shadows",
-  guid: "Are you a puzzle solver at heart? If you crave suspense, twists, and unraveling mysteries, this genre will keep you on the edge of your seat. Perfect for those drawn to the thrill of discovery",
-  desc: "Step into the dark side, where secrets unravel, and mysteries beg to be solved. Perfect for those who love suspense, thrilling twists, and the thrill of the unknown"
-}
-    ,
-{
-  id: "Drama",
-  name: "Heartfelt Tales",
-  guid: "Love stories that touch the soul? Drama dives deep into life’s highs and lows, offering emotionally rich narratives that reflect the beauty and struggle of the human experience",
-  desc: "Immerse yourself in tales of love, loss, and everything in between. These stories capture the essence of human emotion and the complexity of life’s most compelling moments"
-}
-    ,
-{
-  id: "Young-readers",
-  name: "Young Explorers",
-  guid: "For young explorers ready to go on fun-filled adventures! This genre sparks curiosity and imagination, making reading an exciting journey of discovery",
-  desc: "Adventure is calling, young explorer! Unlock new worlds and meet heroes like you—brave, curious, and ready for anything"
-}
-    ,
-{
-  id: "Children's-literatures",
-  name: "Bright Beginnings",
-  guid: "Perfect for the youngest dreamers, these stories bring magic, joy, and a sense of wonder. They’re all about sparking little imaginations and opening doors to enchanted worlds",
-  desc: "Where magic lives and wonder thrives! A collection of tales that enchant, inspire, and bring joy to little ones ready to explore the world of books"
-}]
 
 export const plans: PLANS[] = [
   {
@@ -226,24 +171,7 @@ export const plans: PLANS[] = [
 ]
 export const minPlanFee = 55
 
-export const plansInfo = {
-  slogans: [
-    "your Reading journey, your way!",
-    "more books, less hassle",
-    "start your risk-free subscription plan",
-    "no need to buy books, or read on a screen",
-    "real books, real pages--just rent and read!",
-    "paper over pixels--borrow books, embrace the experience.",
-    "Own the story, not the book--rent, read, and return",
-    "why buy or stare at screens? rent real books, read with ease!"
-  ],
-  desc: [
-    "upgrade or downgrade your subscription plan effortlessly. whether you're looking for more books to dive into or prefer to keep it simple \
-    we make it easy to adjust your plan to fit your lifestyle. explore new possibilities today!",
-    "take control of your book rental experience. Switch between plans to match your reading habits--whether you're and occasional reader or a book enthusiast,\
-    we've got the perfect plan for you. adjust anytime and keep your journey going"
-  ],
-}
+
 
 export const baseUrls = {
   profileImageUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com",

@@ -1,25 +1,14 @@
 import {
-  ErrorComponent,
-  Link,
   Outlet,
   createRootRouteWithContext,
   useRouterState,
 } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/router-devtools'
-// import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClient } from '@tanstack/react-query'
-import { LuLoader } from "react-icons/lu";
-// import { Aside } from '@/ui/Aside';
 import { useEffect, useState } from 'react';
-// import { useUser } from '../lib/user';
 import { LeftAside } from '../ui/Aside';
 import { TopNavBar } from '../ui/Navbar';
 import { user, useUser } from '@/lib/user';
 import { Page } from '@/components/Page';
-import { CiAlignRight } from 'react-icons/ci';
-import { plansInfo } from '../../../utils/constants';
-// import Navbar from '@/ui/Navbar';
-// import { useUser } from '@/lib/user';
 
 export interface Context {
   queryClient: QueryClient,

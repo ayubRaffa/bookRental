@@ -3,13 +3,13 @@ import { zodValidator } from "@tanstack/zod-form-adapter"
 import { BiCheck, BiShow, BiUser } from "react-icons/bi"
 import { FaTimes } from "react-icons/fa"
 import { GiArchiveRegister } from "react-icons/gi"
-import { email, password, userMutationSchema } from "../../../../schema/user"
+import { email, password } from "../../../../schema/user"
 // import { signUpMutationFn } from "@/lib/userMutateOptions"
-import { Link, useRouteContext } from "@tanstack/react-router"
+import { useRouteContext } from "@tanstack/react-router"
 import { MdPassword } from "react-icons/md"
 import { BsEyeSlash } from "react-icons/bs"
-import { GoogleSignUpMutationFn, SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
-import { useTranslation } from "react-i18next"
+import { SignUpMutationFn } from "@/lib/userQueries/userMutateOptions"
+import { Trans, useTranslation } from "react-i18next"
 import { useState } from "react"
 import { Section } from "@/components/Section"
 import { Features } from "../ServiceFeatures"
@@ -19,16 +19,14 @@ import { useMutation } from "@tanstack/react-query"
 import { APP_INFO } from "../../../../utils/constants"
 import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 import { DefaultDialog } from "@/components/dialogs/DefaultDialog"
-import { t } from "i18next"
-import { FcGoogle } from "react-icons/fc";
+// import { t } from "i18next"
 import { SigningWithGoogle } from "./SocialSigning"
 
 
 
 const SignUp = () => {
-  // const navigate = useNavigate()
-  // const router = useRouter()
-  const { i18n: { language } } = useTranslation(["user"])
+
+  const { i18n: { language }, t } = useTranslation(["user"])
 
 
 
@@ -51,7 +49,8 @@ const SignUp = () => {
             rentsInPeriod: 0
           },
           addresses: { list: [] },
-          loginMethod: "password"
+          loginMethod: "password",
+          role: "user"
         }))
       }
     },
@@ -105,10 +104,13 @@ const SignUp = () => {
                 <label htmlFor="email" className="flex gap-3 items-center p-2 " >
                   <BiUser className="text-2xl md:text-3xl shrink-0 fill-white" />
                   <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex gap-2 items-baseline ">
                       <small>
-                        Email:
+                        {
+                          t("user:email")
+                        }
                       </small>
+                      <small>:</small>
                     </div>
                     <input
                       type="email"
@@ -150,9 +152,14 @@ const SignUp = () => {
                   <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
 
                   <div className={"flex flex-col grow relative"}>
-                    <small>
-                      Password:
-                    </small>
+                    <div className={"flex gap-2"}>
+                      <small>
+                        {
+                          t("password")
+                        }
+                      </small>
+                      <small>:</small>
+                    </div>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
                       placeholder='password...'
@@ -209,10 +216,13 @@ const SignUp = () => {
                 <label htmlFor="confirmPassword" className="flex gap-3 items-center p-2  rounded-lg" >
                   <MdPassword className="text-2xl md:text-3xl shrink-0 fill-white" />
                   <div className={"flex flex-col grow"}>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex gap-2 items-baseline">
                       <small>
-                        confirm Password:
+                        {
+                          t("repeatPassword")
+                        }
                       </small>
+                      <small>:</small>
                     </div>
                     <input
                       type={ShowPassword ? 'text' : 'password'}
@@ -242,10 +252,11 @@ const SignUp = () => {
           {/*  /* //todo terms & policies  */}
         </div>
         <em className={"text-xs px-8 py-4 text-current"}>
-          {APP_INFO.name} users your personal information to create your account, communicate with you, process your transactions with us,
-          and provide you with our products and services. by continuing, you agree to our
+          {
+            t("policy", { name: "APP_INFO.name" })
+          }
           <DefaultDialog name={"Terms of use"} />
-          and
+          {t("and")}
           <DefaultDialog name={"Privacy policy"} />
         </em>
         <div className={"flex flex-col items-center gap-2"}>
@@ -259,7 +270,11 @@ const SignUp = () => {
                 {isSubmitting ? (
                   <LoaderDiv loader={"dots"} />
                 ) : (
-                  <strong className='rounded p-0.5 underline'>join now</strong>
+                  <strong className='rounded p-0.5 underline'>
+                    {
+                    t("joinNow")
+                    }
+                  </strong>
                 )}
               </button>
             )}
@@ -270,7 +285,9 @@ const SignUp = () => {
               dispatch!(old => newUserData(old).logout())
             }}>
             <small>
-              already  have an account ?
+              {
+              t("haveAnAccount")
+              }
             </small>
           </button>
         </div>

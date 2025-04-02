@@ -1,22 +1,22 @@
 import { FaTimes } from 'react-icons/fa'
-import { CiUser } from "react-icons/ci";
-import { TfiAlignLeft, TfiAngleDoubleDown, TfiAngleDoubleUp, TfiClose } from 'react-icons/tfi';
+import { TfiAlignLeft, TfiAngleDoubleUp, TfiClose } from 'react-icons/tfi';
 import { Link, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FastSearchOptions } from '@/lib/Queries/booksQueries';
 import { Fragment, useEffect, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
-import { baseUrls, plans, plansInfo } from '../../../utils/constants';
+import { baseUrls } from '../../../utils/constants';
 import Searchbox from './Searchbox';
 import { GiBookshelf, GiUpgrade } from 'react-icons/gi';
-import { BiHome, BiUser } from 'react-icons/bi';
+import { BiUser } from 'react-icons/bi';
 import { FiUnlock } from 'react-icons/fi';
-import { LuBookMarked } from 'react-icons/lu';
 import { SearchHistory } from './SearchHistory';
 import { GrTransaction } from 'react-icons/gr';
 import { BsBookmarks } from 'react-icons/bs';
 import LanguageBtn from '@/components/LanguageBtn';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
+import { t } from 'i18next';
+// import { plansInfo } from '@/utils/consts';
 
 export const TopNavBar = ({ active, setActive }: {
   active: boolean, setActive: React.Dispatch<React.SetStateAction<boolean>>
@@ -325,7 +325,9 @@ export function RightNavBar({ setActive }:
       <div className="border-b-2 lg:hidden" />
 
       <h4 className={"lg:max-w-32 lg:text- py-2  capitalize italic text-teint underline underline-offset-8 font-ex trabold"}>
-        {plansInfo.slogans[4]}
+        {
+          t("plans:slogans.7")
+        }
       </h4>
 
       <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize "
@@ -349,7 +351,7 @@ export function RightNavBar({ setActive }:
           activeProps={{ className: "bg-primary rounded " }}
         >
           <strong>
-            bookmarks
+            <Trans i18nKey="aside.bookmarks">bookmarks</Trans>
           </strong>
           <BsBookmarks className={"size-5 text-accent"} />
         </Link>

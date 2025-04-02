@@ -34,9 +34,11 @@ import { Route as SeriesSeriesSeriesidImport } from './routes/series/_series.$se
 import { Route as BooksBooksSearchImport } from './routes/books/_books.search'
 import { Route as BooksBooksFiltersImport } from './routes/books/_books._filters'
 import { Route as BookBookBookidImport } from './routes/book/_book.$book_id'
+import { Route as AgentAgentRentsImport } from './routes/agent/_agent.rents'
 import { Route as ContributorContributorContidImport } from './routes/Contributor/_contributor.$Cont_id'
 import { Route as BookBookBookidIndexImport } from './routes/book/_book.$book_id.index'
 import { Route as BooksBooksFiltersFilterImport } from './routes/books/_books._filters.filter'
+import { Route as AgentAgentRentRentidImport } from './routes/agent/_agent.rent.$rent_id'
 import { Route as UserUserBillingSuccessSubidImport } from './routes/user/_user.billing.success.$sub_id'
 import { Route as BookBookBookidReviewsLegacyidImport } from './routes/book/_book.$book_id.reviews.$legacy_id'
 import { Route as BookBookBookidQuotesQidImport } from './routes/book/_book.$book_id.quotes.$q_id'
@@ -206,6 +208,12 @@ const BookBookBookidRoute = BookBookBookidImport.update({
   getParentRoute: () => BookBookRoute,
 } as any)
 
+const AgentAgentRentsRoute = AgentAgentRentsImport.update({
+  id: '/rents',
+  path: '/rents',
+  getParentRoute: () => AgentAgentRoute,
+} as any)
+
 const ContributorContributorContidRoute =
   ContributorContributorContidImport.update({
     id: '/$Cont_id',
@@ -223,6 +231,12 @@ const BooksBooksFiltersFilterRoute = BooksBooksFiltersFilterImport.update({
   id: '/filter',
   path: '/filter',
   getParentRoute: () => BooksBooksFiltersRoute,
+} as any)
+
+const AgentAgentRentRentidRoute = AgentAgentRentRentidImport.update({
+  id: '/rent/$rent_id',
+  path: '/rent/$rent_id',
+  getParentRoute: () => AgentAgentRoute,
 } as any)
 
 const UserUserBillingSuccessSubidRoute =
@@ -382,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContributorContributorContidImport
       parentRoute: typeof ContributorContributorImport
     }
+    '/agent/_agent/rents': {
+      id: '/agent/_agent/rents'
+      path: '/rents'
+      fullPath: '/agent/rents'
+      preLoaderRoute: typeof AgentAgentRentsImport
+      parentRoute: typeof AgentAgentImport
+    }
     '/book/_book/$book_id': {
       id: '/book/_book/$book_id'
       path: '/$book_id'
@@ -444,6 +465,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/user/loginCallback/$tempId'
       preLoaderRoute: typeof UserLoginCallbackTempIdImport
       parentRoute: typeof UserImport
+    }
+    '/agent/_agent/rent/$rent_id': {
+      id: '/agent/_agent/rent/$rent_id'
+      path: '/rent/$rent_id'
+      fullPath: '/agent/rent/$rent_id'
+      preLoaderRoute: typeof AgentAgentRentRentidImport
+      parentRoute: typeof AgentAgentImport
     }
     '/books/_books/_filters/filter': {
       id: '/books/_books/_filters/filter'
@@ -511,12 +539,26 @@ const ContributorRouteWithChildren = ContributorRoute._addFileChildren(
   ContributorRouteChildren,
 )
 
+interface AgentAgentRouteChildren {
+  AgentAgentRentsRoute: typeof AgentAgentRentsRoute
+  AgentAgentRentRentidRoute: typeof AgentAgentRentRentidRoute
+}
+
+const AgentAgentRouteChildren: AgentAgentRouteChildren = {
+  AgentAgentRentsRoute: AgentAgentRentsRoute,
+  AgentAgentRentRentidRoute: AgentAgentRentRentidRoute,
+}
+
+const AgentAgentRouteWithChildren = AgentAgentRoute._addFileChildren(
+  AgentAgentRouteChildren,
+)
+
 interface AgentRouteChildren {
-  AgentAgentRoute: typeof AgentAgentRoute
+  AgentAgentRoute: typeof AgentAgentRouteWithChildren
 }
 
 const AgentRouteChildren: AgentRouteChildren = {
-  AgentAgentRoute: AgentAgentRoute,
+  AgentAgentRoute: AgentAgentRouteWithChildren,
 }
 
 const AgentRouteWithChildren = AgentRoute._addFileChildren(AgentRouteChildren)
@@ -670,7 +712,7 @@ const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/Contributor': typeof ContributorContributorRouteWithChildren
-  '/agent': typeof AgentAgentRoute
+  '/agent': typeof AgentAgentRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
@@ -680,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
+  '/agent/rents': typeof AgentAgentRentsRoute
   '/book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
@@ -688,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
+  '/agent/rent/$rent_id': typeof AgentAgentRentRentidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id/': typeof BookBookBookidIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -698,7 +742,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/Contributor': typeof ContributorContributorRouteWithChildren
-  '/agent': typeof AgentAgentRoute
+  '/agent': typeof AgentAgentRouteWithChildren
   '/book': typeof BookBookRouteWithChildren
   '/books': typeof BooksBooksFiltersRouteWithChildren
   '/series': typeof SeriesSeriesRouteWithChildren
@@ -708,6 +752,7 @@ export interface FileRoutesByTo {
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to': typeof HowToIndexRoute
   '/Contributor/$Cont_id': typeof ContributorContributorContidRoute
+  '/agent/rents': typeof AgentAgentRentsRoute
   '/books/search': typeof BooksBooksSearchRoute
   '/series/$series_id': typeof SeriesSeriesSeriesidRoute
   '/user/bookmarks': typeof UserBookmarksBookmarksRoute
@@ -715,6 +760,7 @@ export interface FileRoutesByTo {
   '/user/payment': typeof UserUserPaymentRoute
   '/user/revisePlan': typeof UserUserRevisePlanRoute
   '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
+  '/agent/rent/$rent_id': typeof AgentAgentRentRentidRoute
   '/books/filter': typeof BooksBooksFiltersFilterRoute
   '/book/$book_id': typeof BookBookBookidIndexRoute
   '/book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -728,7 +774,7 @@ export interface FileRoutesById {
   '/Contributor': typeof ContributorRouteWithChildren
   '/Contributor/_contributor': typeof ContributorContributorRouteWithChildren
   '/agent': typeof AgentRouteWithChildren
-  '/agent/_agent': typeof AgentAgentRoute
+  '/agent/_agent': typeof AgentAgentRouteWithChildren
   '/book': typeof BookRouteWithChildren
   '/book/_book': typeof BookBookRouteWithChildren
   '/books': typeof BooksRouteWithChildren
@@ -743,6 +789,7 @@ export interface FileRoutesById {
   '/user/resetPassword': typeof UserResetPasswordRoute
   '/how-to/': typeof HowToIndexRoute
   '/Contributor/_contributor/$Cont_id': typeof ContributorContributorContidRoute
+  '/agent/_agent/rents': typeof AgentAgentRentsRoute
   '/book/_book/$book_id': typeof BookBookBookidRouteWithChildren
   '/books/_books/_filters': typeof BooksBooksFiltersRouteWithChildren
   '/books/_books/search': typeof BooksBooksSearchRoute
@@ -752,6 +799,7 @@ export interface FileRoutesById {
   '/user/_user/payment': typeof UserUserPaymentRoute
   '/user/_user/revisePlan': typeof UserUserRevisePlanRoute
   '/user/loginCallback/$tempId': typeof UserLoginCallbackTempIdRoute
+  '/agent/_agent/rent/$rent_id': typeof AgentAgentRentRentidRoute
   '/books/_books/_filters/filter': typeof BooksBooksFiltersFilterRoute
   '/book/_book/$book_id/': typeof BookBookBookidIndexRoute
   '/book/_book/$book_id/quotes/$q_id': typeof BookBookBookidQuotesQidRoute
@@ -774,6 +822,7 @@ export interface FileRouteTypes {
     | '/user/resetPassword'
     | '/how-to'
     | '/Contributor/$Cont_id'
+    | '/agent/rents'
     | '/book/$book_id'
     | '/books/search'
     | '/series/$series_id'
@@ -782,6 +831,7 @@ export interface FileRouteTypes {
     | '/user/payment'
     | '/user/revisePlan'
     | '/user/loginCallback/$tempId'
+    | '/agent/rent/$rent_id'
     | '/books/filter'
     | '/book/$book_id/'
     | '/book/$book_id/quotes/$q_id'
@@ -801,6 +851,7 @@ export interface FileRouteTypes {
     | '/user/resetPassword'
     | '/how-to'
     | '/Contributor/$Cont_id'
+    | '/agent/rents'
     | '/books/search'
     | '/series/$series_id'
     | '/user/bookmarks'
@@ -808,6 +859,7 @@ export interface FileRouteTypes {
     | '/user/payment'
     | '/user/revisePlan'
     | '/user/loginCallback/$tempId'
+    | '/agent/rent/$rent_id'
     | '/books/filter'
     | '/book/$book_id'
     | '/book/$book_id/quotes/$q_id'
@@ -834,6 +886,7 @@ export interface FileRouteTypes {
     | '/user/resetPassword'
     | '/how-to/'
     | '/Contributor/_contributor/$Cont_id'
+    | '/agent/_agent/rents'
     | '/book/_book/$book_id'
     | '/books/_books/_filters'
     | '/books/_books/search'
@@ -843,6 +896,7 @@ export interface FileRouteTypes {
     | '/user/_user/payment'
     | '/user/_user/revisePlan'
     | '/user/loginCallback/$tempId'
+    | '/agent/_agent/rent/$rent_id'
     | '/books/_books/_filters/filter'
     | '/book/_book/$book_id/'
     | '/book/_book/$book_id/quotes/$q_id'
@@ -919,7 +973,11 @@ export const routeTree = rootRoute
     },
     "/agent/_agent": {
       "filePath": "agent/_agent.tsx",
-      "parent": "/agent"
+      "parent": "/agent",
+      "children": [
+        "/agent/_agent/rents",
+        "/agent/_agent/rent/$rent_id"
+      ]
     },
     "/book": {
       "filePath": "book",
@@ -1008,6 +1066,10 @@ export const routeTree = rootRoute
       "filePath": "Contributor/_contributor.$Cont_id.tsx",
       "parent": "/Contributor/_contributor"
     },
+    "/agent/_agent/rents": {
+      "filePath": "agent/_agent.rents.tsx",
+      "parent": "/agent/_agent"
+    },
     "/book/_book/$book_id": {
       "filePath": "book/_book.$book_id.tsx",
       "parent": "/book/_book",
@@ -1051,6 +1113,10 @@ export const routeTree = rootRoute
     "/user/loginCallback/$tempId": {
       "filePath": "user/loginCallback.$tempId.tsx",
       "parent": "/user"
+    },
+    "/agent/_agent/rent/$rent_id": {
+      "filePath": "agent/_agent.rent.$rent_id.tsx",
+      "parent": "/agent/_agent"
     },
     "/books/_books/_filters/filter": {
       "filePath": "books/_books._filters.filter.tsx",

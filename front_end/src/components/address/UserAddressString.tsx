@@ -1,6 +1,7 @@
 import { useRouteContext } from "@tanstack/react-router"
 import { USER } from "../../../../@types/types"
 import { useMemo } from "react"
+import { t } from "i18next"
 
 const UserAddressString = ({ address, className = "" }: { className?: string, address?: USER["client"]["addresses"]["list"][number] }) => {
   const info = useRouteContext({
@@ -9,7 +10,10 @@ const UserAddressString = ({ address, className = "" }: { className?: string, ad
     },
   })
   const a = useMemo(() => address || info?.addresses.list.find((e) => e.id === info?.addresses.active_address), [info, address])
-  if (!a) return <>no address defined</>
+  if (!a) return <>{
+    t("rentals:noAddress")
+  }</>
+  
   return (
     <div className={`${className} flex gap-2 flex-wrap`}>
       <small> {a.unit},</small>

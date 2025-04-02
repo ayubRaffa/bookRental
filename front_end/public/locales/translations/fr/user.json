@@ -1,15 +1,17 @@
 {
-	"rememberMe": "se souvenir de moi pendant 30 jours",
+	"header": "content de te revoir!",
+	"rememberMe": "Rester connecté",
+	"checkOnlyIfPersonal": "check only if using a personal device.",
 	"logout": "déconnexion",
 	"signIn": "se connecter",
 	"signUp": "s'inscrire",
 	"resetPass": "réinitialisation mot de pass",
 	"logIn": "log in",
 	"phoneNum": "num de téléphone",
-	"addresses": "adresses",
 	"age": "âge",
 	"email": "email",
 	"name": "nom",
+	"or": "ou",
 	"myName": "mon nom",
 	"password": "mot de passe",
 	"notRequired": "pas obligatoire",
@@ -18,21 +20,27 @@
 	"congrats": "Félicitations 👍 vous avez été inscrit avec succès",
 	"youCanLoginNow": "Vous pouvez vous connecter maintenant",
 	"forgotPassword": "mot de passe oublié",
-	"createAccount": "créer un compte",
+	"dontHaveAccount": "Je n'ai pas de compte!",
 	"weakPassWord": "mot de passe pas assez fort",
 	"passWordNoMatch": "Les mots de passe ne correspondent pas",
 	"emailNotValid": "e-mail non valide",
 	"emailVerification": {
 		"nicelyDone": "Excellent travail 👍",
 		"sendEmail": "vérification de courrier électronique",
-		"emailSent": "Courriel envoyé à",
+		"emailSentTo": "Courriel envoyé à",
+		"emailSent": "Email a été envoyé",
 		"checkAccount": "Vérifiez votre boîte de réception",
 		"cantFindEmail": "Je n'ai pas trouvé le courrier.",
 		"didntFindEmail": "si vous n'avez pas trouvé l'e-mail",
-		"checkSpamInbox": "vérifier la boîte de réception des pourriels, puis cliquer sur \"report not spam\"",
+		"checkSpamInbox": "vérifier la boîte de réception des pourriels, puis cliquer sur ",
+		"reportNotSpam": "\"report not spam\"",
 		"sendYouAnother": "On t'en envoie un autre",
 		"isBeingProcessed": "La demande est en cours de traitement",
-		"rollBack": "rollBack"
+		"rollBack": "rollBack",
+		"code": "code",
+		"startOver": "recommencer",
+		"sendCodeAgain": "Envoyer le code à nouveau",
+		"sendAgainIn": "envoyer à nouveau en "
 	},
 	"dataSaver": "économiseur de données",
 	"checkTheBox": "Commutez à la donnée-épargne - images en basse résolution! ",
@@ -64,5 +72,23 @@
 		"success": "votre rapport a été soumis avec succès..<br/>Nous nous occuperons de cette question dès que possible"
 	},
 	"clairCache": "vider le cache",
-	"cacheSize": "taille du cache :"
+	"cacheSize": "taille du cache :",
+	"address": {
+		"addresses": "adresses",
+		"d": "delete address",
+		"sa": "street address",
+		"unit": "unit",
+		"aa": "active address",
+		"replace": "replace",
+		"saa": "set as active address",
+		"ua": "update address",
+		"ana": "add new address",
+		"add": "add address"
+	},
+	"subscription": {
+		"sub": "subscription",
+		"info/edit": "info/edit",
+		"choose": "choose a subscription plan"
+	},
+	"signOutConfirm": "are you sure you wanna sign out ?"
 }

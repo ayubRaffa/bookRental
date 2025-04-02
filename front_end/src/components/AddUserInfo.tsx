@@ -8,6 +8,7 @@ import { useState } from "react"
 import { clientUpdateUserMutationSchema } from "../../../schema/user"
 import { USER } from "../../../@types/types"
 import LoaderDiv from "./loadersMaterials/LoaderDiv"
+import { Trans } from "react-i18next"
 
 export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }) {
   const [show, setShow] = useState(false)
@@ -57,7 +58,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
           }}>
             <em className={"text-accent"}>
               <small>
-                update
+                <Trans i18nKey="update">update</Trans>
               </small>
             </em>
           </button>
@@ -68,7 +69,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
             setShow(true)
         }}>
           <em className={"text-accent"}>
-            add+
+            <Trans i18nKey="add+">add+</Trans>
           </em>
         </button>
       )}
@@ -136,7 +137,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
                     <LoaderDiv loader={"dots"} accent className={"size-3"} />
                   ) : (
                     <small className='underline'>
-                      send
+                      <Trans i18nKey="send">send</Trans>
                     </small>
                   )}
                 </button>
@@ -144,7 +145,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
                   setShow(false)
                 }}>
                   <small>
-                    cancel
+                    <Trans i18nKey="cancel">cancel</Trans>
                   </small>
                 </button>
                 {/* <button type="reset" onClick={() => form.reset()}>
