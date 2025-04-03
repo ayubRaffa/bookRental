@@ -74,9 +74,7 @@ function C() {
       <div className="flex gap-2 items-center self-center">
         <MdOutlineCategory />
         <small>
-          {
-            t('books:categories')
-          }
+          {t('books:categories')}
         </small>
       </div>
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -111,9 +109,7 @@ function C() {
               <FiFilter />
               <div className={"flex gap-2"}>
                 <strong>
-                  {
-                    t('books:filter')
-                  }
+                  {t('books:filter')}
                 </strong>
                 <small>:</small>
               </div>
@@ -121,9 +117,7 @@ function C() {
             <div className="flex items-center gap-6">
               <Link className="underline-offset-2 underline" to="/books/filter">
                 <small>
-                  {
-                    t('books:resetFilter')
-                  }
+                  {t('books:resetFilter')}
                 </small>
               </Link>
             </div>
@@ -172,17 +166,13 @@ function C() {
                 })
               }}
             >
-              <span>{
-                t('books:onlyAvailableBooks')
-              }</span>
+              <span>{t('books:onlyAvailableBooks')}</span>
             </Checkbox>
             <div className="flex flex-col gap-1 mt-6">
               <div className={"flex gap-2 items-start"}>
                 <FaSortAmountDownAlt />
                 <small className="">
-                  {
-                    t('books:sortBy')
-                  }
+                  {t('books:sortBy')}
                 </small>
               </div>
               <select
@@ -276,8 +266,7 @@ function InLangSelecting({
           to="/books/filter"
         >
           <small className={inLang?.includes(g) ? "activeFilter" : ""}>
-            {
-              t(`books:inLang.${g}`)
+            {t(`books:inLang.${g}`)
             }
           </small>
         </Link>
@@ -316,8 +305,7 @@ function CCSelecting({
           to="/books/filter"
         >
           <small className={copyCondition?.includes(g) ? "activeFilter" : ""}>
-            {
-              t(`books:copyConditions.${g}`)
+            {t(`books:copyConditions.${g}`)
             }
           </small>
         </Link>
@@ -347,8 +335,7 @@ function PageNumSelecting({
           to="/books/filter"
         >
           <small className={numPages === g ? "activeFilter" : ""}>
-            {
-              t(`books:PageNumSelecting.${g}`)
+            {t(`books:PageNumSelecting.${g}`)
             }
           </small>
         </Link>

@@ -19,8 +19,7 @@ export const FilterResults = () => {
           <Fragment key={`GamesData?.pages_${group.nextPage}`}>
             <div >
               <small>
-                {
-                  t("books:books")
+                {t("books:books")
                 }
               </small>
               <div className={"articlesContainer"}>
@@ -45,15 +44,13 @@ export const FilterResults = () => {
           >
             {isFetchingNextPage ? (
               <div>
-                {
-                  t("books:loadingNextPage")
+                {t("books:loadingNextPage")
                 }
               </div>
             )
               :
               <div>
-                {
-                  t("books:fetchNextPage")
+                {t("books:fetchNextPage")
                 }
               </div>
             }

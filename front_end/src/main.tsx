@@ -1,22 +1,22 @@
 import "./index.css"
-import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { QueryClient, useMutation } from '@tanstack/react-query'
-import { routeTree } from './routeTree.gen'
-import { createRoot } from 'react-dom/client'
-import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
-import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-import { deleteUserData, saveUserData, user, useUser } from './lib/user'
-import Pending from './components/pending'
-import { CACHES } from '../../utils/constants'
-import { useEffect } from 'react'
-import { ErrorC } from './components/errs/ErrorC'
-import NotFoundC from './components/errs/NotFoundC'
+import { RouterProvider, createRouter } from "@tanstack/react-router"
+import { QueryClient, useMutation } from "@tanstack/react-query"
+import { routeTree } from "./routeTree.gen"
+import { createRoot } from "react-dom/client"
+import { persistQueryClient, removeOldestQuery, PersistQueryClientProvider } from "@tanstack/react-query-persist-client"
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister"
+import { deleteUserData, saveUserData, user, useUser } from "./lib/user"
+import Pending from "./components/pending"
+import { CACHES } from "../../utils/constants"
+import { useEffect } from "react"
+import { ErrorC } from "./components/errs/ErrorC"
+import NotFoundC from "./components/errs/NotFoundC"
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
-import { SERVER_ERROR } from '../../@types/types'
+import { SERVER_ERROR } from "../../@types/types"
 import i18next from "i18next"
 import { initReactI18next } from "react-i18next"
-import LanguageDetector from 'i18next-browser-languagedetector';
-import HttpApi from 'i18next-http-backend'
+import LanguageDetector from "i18next-browser-languagedetector";
+import HttpApi from "i18next-http-backend"
 import { UserLogoutMutationFn } from "./lib/userQueries/userMutateOptions"
 
 
@@ -34,20 +34,21 @@ declare module "i18next" {
       plans: typeof import("../public/locales/translations/en/plans.json")
       rentals: typeof import("../public/locales/translations/en/rentals.json")
       books: typeof import("../public/locales/translations/en/books.json")
-      howTo: typeof import("../public/locales/translations/en/howTo.json")
+      consts: typeof import("../public/locales/translations/en/consts.json")
+      // howTo: typeof import("../public/locales/translations/en/howTo.json")
       // ns2: typeof ns2;
     };
     // other
   }
 }
 
-declare module '@tanstack/react-query' {
+declare module "@tanstack/react-query" {
   interface Register {
     defaultError: SERVER_ERROR
   }
 }
 // Register things for type safety
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router
   }
@@ -59,19 +60,19 @@ i18next
   .use(LanguageDetector)
   .init({
     // defaultNS: "translation",
-    supportedLngs: ['en', 'fr', 'ar'],
-    fallbackLng: 'fr',
+    supportedLngs: ["en", "fr", "ar"],
+    fallbackLng: "fr",
     // keySeparator: false,
     detection: {
-      order: ['path', 'querystring', 'sessionStorage', 'localStorage', 'navigator'],
-      caches: ['sessionStorage', 'localStorage', 'cookie', 'header'],
-      // lookupQuerystring: 'lang',
+      order: ["path", "querystring", "sessionStorage", "localStorage", "navigator"],
+      caches: ["sessionStorage", "localStorage", "cookie", "header"],
+      // lookupQuerystring: "lang",
     },
-    load: 'currentOnly',
+    load: "currentOnly",
     backend: {
-      loadPath: '/locales/translations/{{lng}}/{{ns}}.json',
+      loadPath: "/locales/translations/{{lng}}/{{ns}}.json",
       // customHeaders: (lng) => ({
-      //   'Accept-language': lng,
+      //   "Accept-language": lng,
       // })
     },
     react: { useSuspense: false },

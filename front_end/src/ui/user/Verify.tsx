@@ -55,20 +55,16 @@ const Verify = () => {
     validatorAdapter: zodValidator()
   })
   return (
-    <Section noWrap title={"email verification"} icon={
+    <Section noWrap title={t('user:emailVerification.emailVerification')} icon={
       <TfiEmail />
     }>
       <div className="flex flex-col gap-6 p-4 border rounded-lg border-slate-400 border-opacity-20">
         <h4 className="text-teint flex gap-2 items-center">
-          {
-            t("user:emailVerification.nicelyDone")
-          } <FaThumbsUp />
+          {t('user:emailVerification.nicelyDone')} <FaThumbsUp />
         </h4>
         <div>
           <p>
-            {
-              t("user:emailVerification.emailSentTo")
-            }
+            {t('user:emailVerification.emailSentTo')}
             <a href="mailto:" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 focus:opacity-75">
               <span className="px-1 text-accent">
                 {' "'}
@@ -79,9 +75,7 @@ const Verify = () => {
             .
           </p>
           <p>
-            {
-              t("user:emailVerification.checkAccount")
-            }
+            {t('user:emailVerification.checkAccount')}
           </p>
         </div>
         <form
@@ -92,7 +86,7 @@ const Verify = () => {
             form.handleSubmit()
           }}
         >
-          <div className='py-1 px-2 bg-primary flex justify-between gap-2 items-center rounded-lg'>
+          <div className="py-1 px-2 bg-primary flex justify-between gap-2 items-center rounded-lg">
             <form.Field
               name="verificationCode"
               children={(field) => {
@@ -103,22 +97,20 @@ const Verify = () => {
                       <div className="flex justify-between items-baseline">
                         <div className={"flex gap-2"}>
                           <small>
-                            {
-                              t("user:emailVerification.code")
-                            }
+                            {t('user:emailVerification.code')}
                           </small>
                           <small>:</small>
                         </div>
                       </div>
                       <input
                         type="text"
-                        placeholder='6 digits code...'
+                        placeholder={t('user:emailVerification.verificationDigits')}
                         id={"Code"}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className='bg-transparent w-full text-lg text-start  '
+                        className="bg-transparent w-full text-lg text-start"
                       />
                       {field.state.meta.isTouched && field.state.meta.errors.length ? (
                         <small>{field.state.meta.errors.join(',')}</small>
@@ -140,10 +132,8 @@ const Verify = () => {
                     {(verifyUserMutation.isPending) ? (
                       <LoaderDiv loader={"dots"} />
                     ) : (
-                      <small className='rounded p-0.5'>
-                        {
-                          t("send")
-                        }
+                      <small className="rounded p-0.5">
+                        {t('send')}
                       </small>
                     )}
                   </button>
@@ -163,20 +153,14 @@ const Verify = () => {
           <RememberMe StayInState={StayInState} />
           <div className="relative mt-5">
             <small className="">
-              {
-                t("user:emailVerification.didntFindEmail")
-              }
+              {t('user:emailVerification.didntFindEmail')}
               <br />
             </small>
             <small>
-              {
-                t("user:emailVerification.checkSpamInbox")
-              }
+              {t('user:emailVerification.checkSpamInbox')}
             </small>
             <span className={"bg"}>
-              {
-                t("user:emailVerification.reportNotSpam")
-              }
+              {t('user:emailVerification.reportNotSpam')}
             </span>
 
           </div>
@@ -187,9 +171,7 @@ const Verify = () => {
               dispatch!(old => newUserData(old).logout())
             }}>
             <small>
-              {
-                t("user:emailVerification.startOver")
-              }
+              {t('user:emailVerification.startOver')}
             </small>
           </button>
 
@@ -248,14 +230,12 @@ function ResendEmail() {
           ? (
             <div className={"flex gap-2 justify-between"}>
               <small className={"text-accent"}>
-                {
-                  t("user:emailVerification.emailSent")
-                }
+                {t('user:emailVerification.emailSent')}
               </small>
 
               <div className={"flex gap-2"}>
                 <small className={"px-4"}>
-                  send again in
+                  {t('user:emailVerification.sendAgainIn')}
                 </small>
                 {30 - DiffInSecond}
               </div>
@@ -270,9 +250,7 @@ function ResendEmail() {
                 }}
               >
                 <small>
-                  {
-                    t("user:emailVerification.sendCodeAgain")
-                  }
+                  {t('user:emailVerification.sendCodeAgain')}
                 </small>
               </button>
             </>

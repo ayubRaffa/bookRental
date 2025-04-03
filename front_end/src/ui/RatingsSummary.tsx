@@ -16,8 +16,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
             <strong className="px-2">{d.percent}</strong>
             {' % '}
             <p>
-              {
-                t("bookInfo:stats.summary.s1")
+              {t("bookInfo:stats.summary.s1")
               }
             </p>
           </>
@@ -30,8 +29,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 {' % '}
               </strong>
               <p>
-                {
-                  t("bookInfo:stats.summary.s2")
+                {t("bookInfo:stats.summary.s2")
                 }
               </p>
             </>
@@ -42,8 +40,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  {
-                    t("bookInfo:stats.summary.s3")
+                  {t("bookInfo:stats.summary.s3")
                   }
                 </p>
               </>
@@ -53,8 +50,7 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  {
-                    t("bookInfo:stats.summary.s4")
+                  {t("bookInfo:stats.summary.s4")
                   }
                 </p>
               </>

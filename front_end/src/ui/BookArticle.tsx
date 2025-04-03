@@ -16,8 +16,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
         {book.details?.bookSeries?.position ? (
           <div className='flex gap-2'>
             <small>
-              {
-                t("articles.position")
+              {t("articles.position")
               }
             </small>
             <small>:</small>
@@ -109,8 +108,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
             {book.isCopyAvailable ? (
               <>
                 <span className="text-accent">
-                  {
-                    t("books:available")
+                  {t("books:available")
                   }
                 </span>
                 <LuCheckCircle className="text-accent  size-5" />
@@ -120,8 +118,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
                 <div className={"flex gap-2 items-center"}>
                   <LuXCircle className='stroke-teint' />
                   <span className={"text-teint"}>
-                    {
-                      t("books:unavailable")
+                    {t("books:unavailable")
                     }
                   </span>
                 </div>

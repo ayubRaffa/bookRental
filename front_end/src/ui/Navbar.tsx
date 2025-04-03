@@ -325,8 +325,7 @@ export function RightNavBar({ setActive }:
       <div className="border-b-2 lg:hidden" />
 
       <h4 className={"lg:max-w-32 lg:text- py-2  capitalize italic text-teint underline underline-offset-8 font-ex trabold"}>
-        {
-          t("plans:slogans.7")
+        {t("plans:slogans.7")
         }
       </h4>
 

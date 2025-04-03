@@ -1,11 +1,21 @@
 {
-	"header": "content de te revoir!",
+	"header": {
+		"signIn": "content de te revoir!",
+		"resetPass": "unlock Endless Stories!",
+		"signUp": "unlock Endless Stories!"
+	},
+	"subHeader": {
+		"signIn": "sign in to continue your reading journey.",
+		"resetPass": "your gateway to a word of books, delivered to your door.",
+		"signUp": "your gateway to a word of books, delivered to your door."
+	},
+	"userAccount": "user account",
+	"passwordReset": "password reset",
 	"rememberMe": "Rester connecté",
 	"checkOnlyIfPersonal": "check only if using a personal device.",
 	"logout": "déconnexion",
 	"signIn": "se connecter",
 	"signUp": "s'inscrire",
-	"resetPass": "réinitialisation mot de pass",
 	"logIn": "log in",
 	"phoneNum": "num de téléphone",
 	"age": "âge",
@@ -24,7 +34,20 @@
 	"weakPassWord": "mot de passe pas assez fort",
 	"passWordNoMatch": "Les mots de passe ne correspondent pas",
 	"emailNotValid": "e-mail non valide",
+	"signInWithGoogle": "signing with Google",
+	"policy": "{{appName}} uses your personal information to create your account, communicate with you, process your transactions with us, and provide you with our products and services. by continuing, you agree to our",
+	"and": "and",
+	"joinNow": "rejoindre maintenant",
+	"resetPassword": {
+		"resetPass": "réinitialisation mot de pass",
+		"enterEmailAndPass": "enter your email and a new password and remember to saved",
+		"newPass": "new password",
+		"repeatNewPassword": "repeat the new password"
+	},
+	"newInput": "new input",
 	"emailVerification": {
+		"verificationDigits": "6 digits code...",
+		"emailVerification": "email Verification",
 		"nicelyDone": "Excellent travail 👍",
 		"sendEmail": "vérification de courrier électronique",
 		"emailSentTo": "Courriel envoyé à",
@@ -77,13 +100,17 @@
 		"addresses": "adresses",
 		"d": "delete address",
 		"sa": "street address",
+		"P,O": "street adresse, P,O. box, company name, c/o",
 		"unit": "unit",
+		"asubfhe": "apartment, suite, unit, building, floor, hotel, etc",
 		"aa": "active address",
 		"replace": "replace",
 		"saa": "set as active address",
 		"ua": "update address",
 		"ana": "add new address",
-		"add": "add address"
+		"add": "add address",
+		"street1": "street1",
+		"street2": "street2"
 	},
 	"subscription": {
 		"sub": "subscription",

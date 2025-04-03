@@ -10,9 +10,7 @@ const UserAddressString = ({ address, className = "" }: { className?: string, ad
     },
   })
   const a = useMemo(() => address || info?.addresses.list.find((e) => e.id === info?.addresses.active_address), [info, address])
-  if (!a) return <>{
-    t('rentals:noAddress')
-  }</>
+  if (!a) return <>{t('rentals:noAddress')}</>
 
   return (
     <div className={`${className} flex gap-2 flex-wrap`}>

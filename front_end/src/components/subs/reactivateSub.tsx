@@ -38,9 +38,7 @@ export function ReactivateSub() {
       }} className={"underline self-center mx-auto my-2"}>
         <strong>
           <em>
-            {
-              t('plans:reactiveSub.reactivateReq')
-            }
+            {t('plans:reactiveSub.reactivateReq')}
           </em>
         </strong>
       </button>
@@ -50,15 +48,11 @@ export function ReactivateSub() {
             <div className={"flex gap-2"}>
               <FiAlertCircle className={"text-green-700 size-10"} />
               <h3>
-                {
-                  t('plans:reactiveSub.reactivateReq')
-                }
+                {t('plans:reactiveSub.reactivateReq')}
               </h3>
             </div>
             <h4 className={"flex gap-2 items-center py-2"}>
-              {
-                t('plans:reactiveSub.why')
-              }
+              {t('plans:reactiveSub.why')}
             </h4>
             {t('plans:reactiveSub.reason', { returnObjects: true })?.map((e) => {
               return (
@@ -78,16 +72,12 @@ export function ReactivateSub() {
             <em className={"flex gap-2"}>
               <strong>
 
-                {
-                  t('note')
-                }
+                {t('note')}
               </strong>
               <small>:</small>
             </em>
             <span>
-              {
-                t('plans:reactiveSub.note')
-              }
+              {t('plans:reactiveSub.note')}
             </span>
           </div>
           {mutationReactivateSubscription.isPending
@@ -99,9 +89,7 @@ export function ReactivateSub() {
               }>
                 <strong>
                   <em>
-                    {
-                      t('plans:reactiveSub.confirm')
-                    }
+                    {t('plans:reactiveSub.confirm')}
                   </em>
                 </strong>
               </button>}
@@ -117,21 +105,15 @@ export function ReactivateSub() {
           <div className={"flex gap-2"}>
             <PiSealCheck className={"text-green-700 size-10"} />
             <h3>
-              {
-                t('plans:reactiveSub.isActiveAgain')
-              }
+              {t('plans:reactiveSub.isActiveAgain')}
             </h3>
           </div>
           <h4>
-            {
-              t('plans:reactiveSub.youCanRentNow')
-            }
+            {t('plans:reactiveSub.youCanRentNow')}
           </h4>
           <Link to={"/user/bookmarks"}>
             <span>
-              {
-                t('plans:toBookMarks')
-              }
+              {t('plans:toBookMarks')}
             </span>
           </Link>
         </div>

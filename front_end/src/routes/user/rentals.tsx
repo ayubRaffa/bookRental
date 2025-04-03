@@ -46,9 +46,7 @@ function C() {
       {/* {user.info?.rental_history[0]._id} */}
       <div className=" flex flex-col gap-6">
         <h1 className="self-center">
-          {
-            t('rentals:rentsHistory')
-          }
+          {t('rentals:rentsHistory')}
         </h1>
         <p className="text-center  self-center">
           <Trans i18nKey='rentals:subHeader' components={{ br: <br /> }}></Trans>
@@ -61,9 +59,7 @@ function C() {
           >
             <GiSecretBook className={"size-20  opacity-50"} />
             <p className={"text-center"}>
-              {
-                t('rentals:onesSubscribed')
-              }
+              {t('rentals:onesSubscribed')}
             </p>
             <Link
               to={"/user/plans"}
@@ -73,9 +69,7 @@ function C() {
               <IoIosUnlock className="text-accent" />
               <em>
                 <span>
-                  {
-                    t('rentals:subscribeNow')
-                  }
+                  {t('rentals:subscribeNow')}
                 </span>
               </em>
             </Link>
@@ -126,9 +120,7 @@ function RentsHistory() {
         >
           <TbBooksOff className={"size-20  opacity-50"} />
           <p className={"text-center"}>
-            {
-              t('rentals:byfbn')
-            }
+            {t('rentals:byfbn')}
           </p>
           <Link
             to={"/books/filter"}
@@ -138,9 +130,7 @@ function RentsHistory() {
             <MdOutlineCollectionsBookmark className="text-accent" />
             <em>
               <span>
-                {
-                  t('browseCollection')
-                }
+                {t('browseCollection')}
               </span>
             </em>
           </Link>
@@ -155,9 +145,7 @@ function RentsHistory() {
                     <div className={"py-4"}>
                       <small>
                         {/* //todo */}
-                        {
-                          t('rentals:finishedReading?')
-                        }
+                        {t('rentals:finishedReading?')}
                       </small>
                       <ul className={"list-inside list-disc px-4"}>
                         <li>
@@ -167,9 +155,7 @@ function RentsHistory() {
                             search={{ sortBy: "recently-added" }}
                           >
                             <span>
-                              {
-                                t('rentals:efaenb')
-                              }
+                              {t('rentals:efaenb')}
                             </span>
                           </Link>
                         </li>
@@ -182,9 +168,7 @@ function RentsHistory() {
                             className={"py-2 underline underline-offset-2"}
                           >
                             <small>
-                              {
-                                t('rentals:returnBook')
-                              }
+                              {t('rentals:returnBook')}
                             </small>
                           </button>
                         </li>
@@ -209,9 +193,7 @@ function RentsHistory() {
                         }}
                       >
                         <span>
-                          {
-                            t('rentals:readAgain')
-                          }
+                          {t('rentals:readAgain')}
                         </span>
                       </button>
                     </div>
@@ -228,9 +210,7 @@ function RentsHistory() {
                   <RentInf rent={e}>
                     <div className={"py-4"}>
                       <small>
-                        {
-                          t('rentals:canceledOn')
-                        }
+                        {t('rentals:canceledOn')}
                       </small>
                       <small>:</small>
                       <span>{e.canceled_on}</span>
@@ -250,9 +230,7 @@ function RentsHistory() {
                       <div className={"py-4"}>
                         {e.swapWith_id ? (
                           <em>
-                            {
-                              t('rentals:wftewtb;')
-                            }
+                            {t('rentals:wftewtb;')}
                             {":"}
                             <strong>
                               {
@@ -265,9 +243,7 @@ function RentsHistory() {
                           <></>
                         )}
                         <b className={"pt-4"}>
-                          {
-                            t('rentals:requestBeingProcessed')
-                          }
+                          {t('rentals:requestBeingProcessed')}
                         </b>
                         <button
                           className={"underline text-start "}
@@ -277,9 +253,7 @@ function RentsHistory() {
                           }}
                         >
                           <small>
-                            {
-                              t('rentals:cancelReq')
-                            }
+                            {t('rentals:cancelReq')}
                           </small>
                         </button>
                       </div>
@@ -298,16 +272,12 @@ function RentsHistory() {
                   <RentInf rent={e}>
                     <div className={"py-4"}>
                       <b className={"pt-4"}>
-                        {
-                          t('rentals:bookOnItsWay')
-                        }
+                        {t('rentals:bookOnItsWay')}
                       </b>
                       {e.swapWith_id ? (
                         <div>
                           <em>
-                            {
-                              t('rentals:rtsw')
-                            }
+                            {t('rentals:rtsw')}
                             {" : "}
                             {
                               userHistory?.find((p) => p._id === e.swapWith_id)
@@ -316,9 +286,7 @@ function RentsHistory() {
                           </em>
                           <em className={"px-4"}>
                             <small>
-                              {
-                                t('rentals:ead')
-                              }
+                              {t('rentals:ead')}
                             </small>
                           </em>
                         </div>
@@ -338,15 +306,11 @@ function RentsHistory() {
                   <RentInf rent={e}>
                     <div className={"py-4"}>
                       <b className={"pt-4"}>
-                        {
-                          t('rentals:gybr!')
-                        }
+                        {t('rentals:gybr!')}
                       </b>
                       {e.swapWith_id && (
                         <em>
-                          {
-                            t('rentals:wftewtb;')
-                          }
+                          {t('rentals:wftewtb;')}
                           {" : "}
                           {
                             userHistory?.find((e) => e._id === e.swapWith_id)
@@ -395,22 +359,17 @@ function RentInf({ rent, children }: { children: JSX.Element | JSX.Element[] | s
       </div>
       <div className={"flex gap-2 flex-col py-4"}>
         <div className={"flex  gap-2"}>
-          <small>{
-            t('status')
-          }</small>
+          <small>{t('status')}</small>
           <small>:</small>
           <em>
-            {
-              t(`RentalStatus.${rent.status}`)
+            {t(`RentalStatus.${rent.status}`)
             }
           </em>
         </div>
         {rent.requested_on ?
           <div className={"flex gap-4"}>
             <div className="flex gap-2">
-              <small>{
-                t('rentals:requestedIn')
-              }</small>
+              <small>{t('rentals:requestedIn')}</small>
               <small>:</small>
             </div>
             <span>
@@ -424,9 +383,7 @@ function RentInf({ rent, children }: { children: JSX.Element | JSX.Element[] | s
         {rent.status === "delivering" && rent.dropping_Date_requested ?
           <div className={"flex gap-4"}>
             <div className="flex gap-2">
-              <small>{
-                t('rentals:deliveredIn')
-              }</small>
+              <small>{t('rentals:deliveredIn')}</small>
               <small>:</small>
             </div>
             <span>
@@ -440,9 +397,7 @@ function RentInf({ rent, children }: { children: JSX.Element | JSX.Element[] | s
         {rent.canceled_on ?
           <div className={"flex gap-4"}>
             <div className="flex gap-2">
-              <small>{
-                t('rentals:canceledOn')
-              }</small>
+              <small>{t('rentals:canceledOn')}</small>
               <small>:</small>
             </div>
             <span>
@@ -456,9 +411,7 @@ function RentInf({ rent, children }: { children: JSX.Element | JSX.Element[] | s
         {rent.status === "returning" ?
           <div className={"flex gap-4"}>
             <div className="flex gap-2">
-              <small>{
-                t('rentals:returnDate')
-              }</small>
+              <small>{t('rentals:returnDate')}</small>
               <small>:</small>
             </div>
             <span>

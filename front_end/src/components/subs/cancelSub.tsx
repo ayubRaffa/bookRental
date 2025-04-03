@@ -39,9 +39,7 @@ export function CancelSub() {
         setShow((e) => (!e))
       }} className={"underline self-center mx-auto"}>
         <small>
-          {
-            t('cancelSub.cancel/pause')
-          }
+          {t('cancelSub.cancel/pause')}
         </small>
       </button>
       <Dialog show={Show} setShow={setShow}>
@@ -49,21 +47,15 @@ export function CancelSub() {
           <div className={"flex gap-2"}>
             <FiAlertCircle className={"text-red-700 size-10"} />
             <h3>
-              {
-                t('cancelSub.areYouSure')
-              }
+              {t('cancelSub.areYouSure')}
             </h3>
           </div>
           <h4 className={"flex gap-2 items-center py-2"}>
-            {
-              t('cancelSub.whatIf')
-            }
+            {t('cancelSub.whatIf')}
           </h4>
           <div className={"flex gap-2"}>
             <small>
-              {
-                t('features')
-              }
+              {t('features')}
             </small>
             <small>:</small>
           </div>
@@ -86,9 +78,7 @@ export function CancelSub() {
         <div className="border-y" />
         <div>
           <h4 className={"flex gap-2 items-center py-2"}>
-            {
-              t('cancelSub.WedeLoveToNowWhy')
-            }
+            {t('cancelSub.WedeLoveToNowWhy')}
           </h4>
           <div>
             {t('plans:cancelSub.reason', { returnObjects: true }).map((e) => (
@@ -132,9 +122,7 @@ export function CancelSub() {
                 mutationPauseSubscription.mutate(user.info!.subscription!.payPal_subscription_id)
               }>
                 <span>
-                  {
-                    t('plans:cancelSub.confirme')
-                  }
+                  {t('plans:cancelSub.confirme')}
                 </span>
               </button>}
 
@@ -145,21 +133,15 @@ export function CancelSub() {
           <div className={"flex gap-2"}>
             <PiSealCheck className={"text-green-700 size-10"} />
             <h3>
-              {
-                t('plans:cancelSub.successfullyDisabled')
-              }
+              {t('plans:cancelSub.successfullyDisabled')}
             </h3>
           </div>
           <h4>
-            {
-              t('cancelSub.reactiveAnytime')
-            }
+            {t('cancelSub.reactiveAnytime')}
           </h4>
           <Link to={"/user/account"}>
             <span>
-              {
-                t('backToAccount')
-              }
+              {t('backToAccount')}
             </span>
           </Link>
         </div>

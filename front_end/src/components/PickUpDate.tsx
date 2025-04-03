@@ -36,9 +36,7 @@ export function PickUpDate({ date, setDate, type }: {
             setShow(true)
           }}>
             <em>
-              {
-                t('change')
-              }
+              {t('change')}
             </em>
           </button >
         </>
@@ -71,9 +69,7 @@ export function PickUpDate({ date, setDate, type }: {
             <button className={`text-background rounded px-2 ${date?.toDateString() === tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
               setDate(tomorrow)
             }}>
-              {
-                t('rentals:tomorrow')
-              }
+              {t('rentals:tomorrow')}
             </button>
             <small>
               or
@@ -81,14 +77,10 @@ export function PickUpDate({ date, setDate, type }: {
             <button className={`text-background rounded px-2 ${date?.toDateString() === nextDate?.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
               setDate(nextDate)
             }}>
-              {
-                t('rentals:tnd')
-              }
+              {t('rentals:tnd')}
             </button>
             <small>
-              {
-                t('rentals:osapd')
-              }
+              {t('rentals:osapd')}
             </small>
             <label htmlFor="datePicker" className={"flex gap-2 items-center "}>
               <DatePicker

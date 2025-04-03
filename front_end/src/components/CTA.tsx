@@ -38,9 +38,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
           <div className={"flex gap-2 items-center"}>
             <LuXCircle className='stroke-teint' />
             <span className={"text-teint"}>
-              {
-                t('translation:articles.unavailable')
-              }
+              {t('translation:articles.unavailable')}
             </span>
           </div>
           {/* <span className='text-teint  underline underline-offset-2'>join list</span> */}
@@ -52,26 +50,20 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
           <div className="link bg-primary text-teint flex gap-2 items-center px-3 py-0.5 rounded-md ">
             <MdOutlinePendingActions />
             <h4 className=' uppercase'>
-              {
-                t('RentalStatus.pending')
-              }</h4>
+              {t('RentalStatus.pending')}</h4>
           </div>
         </button>
       ) : status === "returned" ? (
         <div className="link bg-primary text-teint flex gap-2 items-center px-3 py-0.5 rounded-md">
           <LuBookOpenCheck className='fill-teint' />
           <span className={"text-teint uppercase"}>
-            {
-              t('RentalStatus.returned')
-            }
+            {t('RentalStatus.returned')}
           </span>
           <button type="button" onClick={() => {
             setShow(true)
           }}>
             <span className="text-xs text-teint underline underline-offset-2">
-              {
-                t('rentals:readAgain')
-              }
+              {t('rentals:readAgain')}
             </span>
           </button>
         </div>
@@ -81,9 +73,7 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
           <TbTruckReturn className='fill-teint' />
           {/* <span className={"text-teint uppercase"}>finished</span> */}
           <span className="text-xs text-teint underline underline-offset-2">
-            {
-              t('rentals:returnBook')
-            }
+            {t('rentals:returnBook')}
           </span>
         </div>
       ) : <>
@@ -95,17 +85,13 @@ export const ReadNow = ({ _id, bookAvailable }: { bookAvailable: boolean, _id: s
           }} >
           <div className={"flex "}>
             <strong className="text-accent-light underline capitalize">
-              {
-                t('translation:articles.available')
-              }
+              {t('translation:articles.available')}
             </strong>
             <LuCheckCircle className="text-accent  size-5" />
           </div>
           {/* <PiBookOpenText className={"size-6"} /> */}
           <small className=''>
-            {
-            t('rentals:borrowCopy')
-            }
+            {t('rentals:borrowCopy')}
           </small>
         </button>
 

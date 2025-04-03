@@ -16,9 +16,7 @@ function Component() {
     >
       <div className=" flex flex-col gap-6">
         <h1 className="self-center">
-          {
-            t('header.filter&sort')
-          }
+          {t('header.filter&sort')}
         </h1>
         <p className="text-center  self-center">
           <Trans

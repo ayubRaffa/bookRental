@@ -76,8 +76,7 @@ function BookStats({ ratings }: { ratings: BOOK["details"]["work"]["statsRating"
     <div className=" h-80 flex flex-col-reverse md:flex-row items-center w-full gap-6 px-4">
       <div className="basis-1/3 grow-0 flex flex-col gap-3">
         <span className="text-secondary-foreground uppercase">
-          {
-          t("bookInfo:charts.ratingCounts")
+          {t("bookInfo:charts.ratingCounts")
           }
           :
           {' '}

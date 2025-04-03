@@ -28,9 +28,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
 
       <div className={" flex flex-col gap-3 "}>
         <p>
-          {
-            t('user:signOutConfirm')
-          }
+          {t('user:signOutConfirm')}
         </p>
         <div className="flex justify-center gap-6">
           <button
@@ -42,9 +40,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
           >
             {mutation.isPending
               ? <LoaderDiv loader={"dots"} />
-              : <p>{
-                t('yes')
-              }</p>
+              : <p>{t('yes')}</p>
             }
           </button>
 
@@ -52,9 +48,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
             className="hover:bg-slate-500 border rounded-lg border-black px-6 py-1"
             onClick={() => { setSignOutConfirm(false) }}
           >
-            <p>{
-              t('no')
-            }</p>
+            <p>{t('no')}</p>
           </button>
         </div>
       </div>

@@ -25,9 +25,7 @@ export function PayPal({ payPal_plan_id }: { payPal_plan_id: string }) {
     <>
       <div className="flex items-center gap-3 mb-12">
         <em className={"err self-start text-sm"}>
-          {
-            t('note')
-          }
+          {t('note')}
         </em>
         <small>:</small>
         <div className={""}>

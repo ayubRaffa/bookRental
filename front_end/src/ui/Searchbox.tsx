@@ -77,8 +77,7 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
                   <LoaderDiv loader={"bars"} className={"w-5 "} accent />
                 ) : (
                   <small className='rounded p-0.5'>
-                    {
-                    t("search")
+                    {t("search")
                     }
                   </small>
                 )}

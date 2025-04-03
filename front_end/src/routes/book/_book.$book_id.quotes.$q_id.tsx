@@ -40,9 +40,7 @@ function Component() {
                 <RiDoubleQuotesR className={'self-end size-3 shrink-0'} />
               </div>
               <small className={'self-end'}>{e.likeCount}
-                {
-                  t('bookInfo:likes')
-                }
+                {t('bookInfo:likes')}
               </small>
             </div>
           ) : (

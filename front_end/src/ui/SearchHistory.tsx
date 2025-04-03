@@ -17,8 +17,7 @@ export function SearchHistory() {
     <div>
       <div className={"flex gap-2 justify-between"}>
         <small>
-          {
-            t("aside.history")
+          {t("aside.history")
           }
         </small>
         <button
@@ -29,8 +28,7 @@ export function SearchHistory() {
           }}
         >
           <small>
-            {
-              t("clearAll")
+            {t("clearAll")
             }
           </small>
           <MdOutlineDeleteSweep className="" />

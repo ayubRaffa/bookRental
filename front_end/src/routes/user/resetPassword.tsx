@@ -74,19 +74,15 @@ function C() {
   })
 
   return (
-    <Section noWrap noBorder title={"password reset"} icon={
+    <Section noWrap noBorder title={t("user:passwordReset")} icon={
       <RiLockPasswordFill />
     } >
       <div className={"flex flex-col gap-2 items-center"}>
         <h3 >
-          {
-            t("header.resetPass")
-          }
+          {t('header.resetPass')}
         </h3>
         <span className={"text-center"}>
-          {
-            t("subHeader.resetPass")
-          }
+          {t('subHeader.resetPass')}
         </span>
       </div>
       <Features opacity={'75%'} />
@@ -100,11 +96,9 @@ function C() {
         }}
       >
         <small className={"px-3"}>
-          {
-            t("resetPassword.enterEmailAndPass")
-          }
+          {t('resetPassword.enterEmailAndPass')}
         </small>
-        <div className='bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
+        <div className="bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg">
           <form.Field
             name="email"
             validators={{
@@ -118,15 +112,14 @@ function C() {
                   <div className={"flex flex-col grow"}>
                     <div className="flex gap-2 items-baseline">
                       <small>
-                        {
-                          t("email")
+                        {t("email")
                         }
                       </small>
                       <small>:</small>
                     </div>
                     <input
                       type="email"
-                      placeholder='email...'
+                      placeholder="email..."
                       autoComplete={"email"}
                       id={"email"}
                       name={field.name}
@@ -163,8 +156,7 @@ function C() {
                   <div className={"flex flex-col grow relative"}>
                     <div className={"flex gap-2"}>
                       <small>
-                        {
-                          t("resetPassword.newPass")
+                        {t('resetPassword.newPass')
                         }
                       </small>
                       <small>:</small>
@@ -178,7 +170,7 @@ function C() {
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className=' bg-transparent w-full text-start '
+                      className=" bg-transparent w-full text-start "
                     />
                     <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={(e) => {
                       setShowPassword((e) => !e)
@@ -224,15 +216,14 @@ function C() {
                   <div className={"flex flex-col grow"}>
                     <div className="flex justify-between items-baseline">
                       <small>
-                        {
-                          t("resetPassword.repeatNewPassword")
+                        {t('resetPassword.repeatNewPassword')
                         }
                       </small>
                       <small>:</small>
                     </div>
                     <input
-                      type={ShowPassword ? 'text' : 'password'}
-                      placeholder='confirmPassword...'
+                      type={ShowPassword ? "text" : "password"}
+                      placeholder="confirmPassword..."
                       autoComplete="new-password"
                       id={"confirmPassword"}
                       name={field.name}
@@ -268,8 +259,7 @@ function C() {
           <RememberMe StayInState={StayInState} reverse />
           <Link to={"/user/account"} className={"text-accent underline"}>
             <small>
-              {
-                t("emailVerification.rollBack")
+              {t('emailVerification.rollBack')
               }
             </small>
           </Link>
@@ -284,9 +274,8 @@ function C() {
                 {isSubmitting ? (
                   <LoaderDiv loader={"dots"} />
                 ) : (
-                  <strong className='rounded p-0.5 underline'>
-                    {
-                      t("translation:send")
+                  <strong className="rounded p-0.5 underline">
+                    {t('translation:send')
                     }
                   </strong>
                 )}
@@ -300,8 +289,7 @@ function C() {
               navigate({ to: "/user/account" })
             }}>
             <small>
-              {
-                t("dontHaveAccount")
+              {t('dontHaveAccount')
               }
             </small>
           </button>

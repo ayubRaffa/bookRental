@@ -9,6 +9,7 @@ import { clientUpdateUserMutationSchema } from "../../../schema/user"
 import { USER } from "../../../@types/types"
 import LoaderDiv from "./loadersMaterials/LoaderDiv"
 import { Trans } from "react-i18next"
+import { t } from "i18next"
 
 export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }) {
   const [show, setShow] = useState(false)
@@ -87,7 +88,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
           form.handleSubmit()
         }}
       >
-        <div className=' bg-primary flex gap-2  py-1 px-2 rounded-lg'>
+        <div className=" bg-primary flex gap-2  py-1 px-2 rounded-lg">
           <form.Field
             name={fields}
             validators={{
@@ -101,7 +102,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
 
                     <input
                       type={inputs[fields].input}
-                      placeholder='new input'
+                      placeholder={t('user:newInput')}
                       id={fields}
                       name={field.name}
                       value={field.state.value}
@@ -109,7 +110,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
                         // setShow(false)
                       }}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start'
+                      className="bg-transparent w-full text-start"
                     />
                     {/* <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em> */}
                   </div>
@@ -136,7 +137,7 @@ export function AddUserInfo({ fields }: { fields: (keyof USER["clientUpdate"]) }
                   {isSubmitting ? (
                     <LoaderDiv loader={"dots"} accent className={"size-3"} />
                   ) : (
-                    <small className='underline'>
+                    <small className="underline">
                       <Trans i18nKey="send">send</Trans>
                     </small>
                   )}

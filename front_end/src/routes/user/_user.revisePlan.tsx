@@ -41,12 +41,10 @@ function C() {
     <Section noWrap title={'upgrade/downgrade plan'} noBorder icon={<FiUnlock />}>
       <div className="lg:max-w-lg md:min-w-[40re m]  mx-auto">
         {/* //todo */}
-        <h1 className="text-center">{
-          t("plans:slogans.4")
+        <h1 className="text-center">{t("plans:slogans.4")
         }</h1>
         <p className="text-center  self-center pb-2">
-          {
-            t("plans:desc.3")
+          {t("plans:desc.3")
           }
         </p>
         <RefreshSubscription setReRender={setReRender} />
@@ -54,8 +52,7 @@ function C() {
           {subscribedPlan && <div>
             <div className={"flex gap-2"}>
               <small className={"px-5"}>
-                {
-                  t("currentPlan")
+                {t("currentPlan")
                 }
               </small>
               <small>:</small>
@@ -83,8 +80,7 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("monthlyFee")
+                        {t("monthlyFee")
                         }
                       </small>
                       <small>:</small>
@@ -97,16 +93,14 @@ function C() {
                         </em>
                         <small>/</small>
                         <small>
-                          {
-                            t("month")
+                          {t("month")
                           }
                         </small>
                       </div>
                     </div>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("period")
+                        {t("period")
                         }
                       </small>
                       <small>:</small>
@@ -118,8 +112,7 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("MaxPerMonth")
+                        {t("MaxPerMonth")
                         }
                       </small>
                       <small>:</small>
@@ -127,8 +120,7 @@ function C() {
                     </div>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("maxConcurrent")
+                        {t("maxConcurrent")
                         }
                       </small>
                       <small>:</small>
@@ -141,8 +133,7 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     {subscription?.start_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("startDate")
+                        {t("startDate")
                         }
                       </small>
                       <small>:</small>
@@ -153,8 +144,7 @@ function C() {
                     </div>}
                     {subscription?.expiration_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("expDate")
+                        {t("expDate")
                         }
                       </small>
                       <small>:</small>
@@ -165,8 +155,7 @@ function C() {
                     </div>}
                     {subscription?.next_billing_time && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("nextBillingDate")
+                        {t("nextBillingDate")
                         }
                       </small>
                       <small>:</small>
@@ -177,8 +166,7 @@ function C() {
                     </div>}
                     {subscription?.suspension_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {
-                          t("susDate")
+                        {t("susDate")
                         }
                       </small>
                       <small>:</small>
@@ -192,16 +180,14 @@ function C() {
               : <div className={"px-8 py-2"}>
                 <em>
                   <strong className={"err"}>
-                    {
-                      t("noActiveSub")
+                    {t("noActiveSub")
                     }
                   </strong>
                 </em>
                 <div className={""}>
                   <div className={"flex gap-2 items-center"}>
                     <small>
-                      {
-                        t("subPlan")
+                      {t("subPlan")
                       }
                     </small>
                     <small>:</small>
@@ -209,8 +195,7 @@ function C() {
                   </div>
                   <div className={"flex gap-2 items-center"}>
                     <small>
-                      {
-                        t("subStatus")
+                      {t("subStatus")
                       }
                     </small>
                     <small>:</small>
@@ -230,8 +215,7 @@ function C() {
           <div className="relative h-0.5 my-12  bg-secondary opacity-50">
             <div className={"absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-background"}>
               <span>
-                {
-                  t("upgradePlan")
+                {t("upgradePlan")
                 }
               </span>
               <GiUpgrade className={"scale-125 rotate-180 size-12 opacity-50 text-center mx-auto"} />

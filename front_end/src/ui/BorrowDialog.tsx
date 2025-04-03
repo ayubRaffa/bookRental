@@ -53,8 +53,7 @@ export function BorrowDialog({ setActive, book_id, className }:
                 activeProps={{ className: "bg-primary rounded " }}
               >
                 <strong>
-                  {
-                    t("aside.rentals")
+                  {t("aside.rentals")
                   }
                 </strong>
                 <GrTransaction className={"size-5 text-accent"} />
@@ -66,8 +65,7 @@ export function BorrowDialog({ setActive, book_id, className }:
                 activeProps={{ className: "bg-primary rounded " }}
               >
                 <strong>
-                  {
-                    t("aside.bookmarks")
+                  {t("aside.bookmarks")
                   }
                 </strong>
                 <BsBookmarks className={"size-5 text-accent"} />

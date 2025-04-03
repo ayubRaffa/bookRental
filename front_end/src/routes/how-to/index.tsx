@@ -14,14 +14,10 @@ function C() {
   return (
     <div className="mx-6 lg:mx-32">
       <h2 className={"text-center"}>
-        {
-          t('howTo:h1')
-        }
+        {t('howTo:h1')}
       </h2>
       <p className={"text-center"}>
-        {
-          t('howTo:desc')
-        }
+        {t('howTo:desc')}
       </p>
       <div className="py-[10vw] flex flex-col gap-6">
         {t('howTo:steps', { returnObjects: true }).map((e, i) => (

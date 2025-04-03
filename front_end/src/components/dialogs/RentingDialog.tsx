@@ -187,9 +187,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
               to={"/books/filter"} search={{ sortBy: "recently-added" }} state={{ __tempKey: location.pathname }}>
               <GiBookshelf className="text-accent" />
               <em>
-                {
-                  t('rentals:latestAdditions')
-                }
+                {t('rentals:latestAdditions')}
               </em>
             </Link>
             <Link to={"/user/rentals"} className={"underline flex justify-end items-center gap-2 mt-8"}>
@@ -207,9 +205,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
       <div>
         <div className={"flex items-center gap-2 "}>
           <small>
-            {
-              t('rentals:phoneNumber')
-            }
+            {t('rentals:phoneNumber')}
           </small>
           <span>:</span>
           <AddUserInfo fields={"phoneNum"} />
@@ -223,9 +219,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
         </div>
         <div className="flex items-center gap-2 px-0.5">
           <small>
-            {
-              t('rentals:droppingAddress')
-            }
+            {t('rentals:droppingAddress')}
           </small>
           <span>:</span>
           <AddUserAdresses />
@@ -253,9 +247,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
                       }}>
                       <TbTruckReturn className={"size-6"} />
                       <strong className={" underline  capitalize"}>
-                        {
-                          t('rentals:returnBook')
-                        }
+                        {t('rentals:returnBook')}
                       </strong>
                     </button>
                 }
@@ -272,9 +264,7 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
             : (
               <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
                 <strong className={" underline  capitalize"}>
-                  {
-                    t('rentals:sighUpToBorrow')
-                  }
+                  {t('rentals:sighUpToBorrow')}
                 </strong>
               </Link>
             )}
@@ -319,9 +309,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
           </em>
         </div>
         <p className={"px-3"}>
-          {
-            t('rentals:received&Pending')
-          }
+          {t('rentals:received&Pending')}
         </p>
         {CancelBorrowMutation.isPending
           ? (<LoaderDiv loader={"dots"} accent />)
@@ -333,18 +321,14 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
                   setShowCancelDialog(true)
                 }}>
                 <small>
-                  {
-                    t('rentals:cancelReq')
-                  }
+                  {t('rentals:cancelReq')}
                 </small>
               </button>
             )}
       </div>
       <Dialog show={ShowCancelDialog} setShow={setShowCancelDialog} >
         <div className={"flex flex-col gap-3"}>
-          {
-            t('rentals:whyCancelReq')
-          }
+          {t('rentals:whyCancelReq')}
           <textarea
             cols={100}
             rows={3}
@@ -353,7 +337,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
             }}
             className="basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6"
 
-            placeholder={" why would you like to cancel your book request?"}
+            placeholder={t('rentals:whyCancel')}
             defaultValue={cancelReason}
           >
           </textarea>
@@ -365,9 +349,7 @@ function PendingRequest({ rent_id }: { rent_id: string }) {
                 CancelBorrowMutation.mutate({ rent_id, cancelReason })
               }>
                 <span>
-                  {
-                    t('rentals:cancelNow')
-                  }
+                  {t('rentals:cancelNow')}
                 </span>
               </button>}
         </div>
@@ -411,24 +393,18 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
           <div className={"flex gap-2"}>
             <PiSealCheck className={"text-green-700 size-10"} />
             <h3>
-              {
-                t('rentals:nicelyDone')
-              }
+              {t('rentals:nicelyDone')}
             </h3>
           </div>
           <h4 className={"flex gap-2 items-center py-2"}>
-            {
-              t('rentals:SuccessfullyBorrowed')
-            } : {user.info?.rental_history.find((e) => e.bookInfo?.book_id === book_id)?.bookInfo?.title}
+            {t('rentals:SuccessfullyBorrowed')} : {user.info?.rental_history.find((e) => e.bookInfo?.book_id === book_id)?.bookInfo?.title}
           </h4>
 
           <div className={"p-4"}>
             <div >
               <div>
                 <p>
-                  {
-                    t('rentals:copyWillSentTo')
-                  }
+                  {t('rentals:copyWillSentTo')}
                 </p>
                 <small>:</small>
               </div>
@@ -437,9 +413,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             <div className="">
               <div className={"flex gap-2"}>
                 <p>
-                  {
-                    t('rentals:expectedDroppingDate')
-                  }
+                  {t('rentals:expectedDroppingDate')}
                 </p>
                 <small>:</small>
               </div>
@@ -456,23 +430,17 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             to={"/books/filter"} search={{ sortBy: "recently-added" }}>
             <GiBookshelf className="text-accent" />
             <em>
-              {
-                t('rentals:latestAdditions')
-              }
+              {t('rentals:latestAdditions')}
             </em>
           </Link>
           <Link to={"/user/rentals"} className={"underline underline-offset-2 flex gap-2 items-center"}>
             <GrTransaction className={"size-5 text-accent"} />
             <em>
-              {
-                t('rentals:rentPage')
-              }
+              {t('rentals:rentPage')}
             </em>
           </Link>
           <b >
-            {
-              t('rentals:happyReading')
-            }
+            {t('rentals:happyReading')}
           </b>
         </div>
       </Dialog>)
@@ -487,18 +455,14 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
       <div className={"flex flex-col gap-2 "}>
         <div className={"flex items-center gap-2 "}>
           <small>
-            {
-              t('rentals:phoneNumber')
-            }
+            {t('rentals:phoneNumber')}
           </small>
           <span>:</span>
           <AddUserInfo fields={"phoneNum"} />
         </div>
         <div className="flex items-center gap-2 px-0.5">
           <small>
-            {
-              t('rentals:borrowDate')
-            }
+            {t('rentals:borrowDate')}
           </small>
           <span>:</span>
           <PickUpDate type={"borrow"} date={date} setDate={setDate} />
@@ -517,9 +481,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
         ) : ""}
         <div className="flex items-center gap-2 px-0.5 flex-wrap">
           <small>
-            {
-              t('rentals:deliveryNote')
-            }
+            {t('rentals:deliveryNote')}
           </small>
           <span>:</span>
           <textarea
@@ -566,25 +528,19 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                   </> : !user.info.rental_history.find(e => e.status === "reading") && <>
                     <div className={"flex flex-col gap-2"}>
                       <em>
-                        {
-                          t('rentals:waitUntil')
-                        }
+                        {t('rentals:waitUntil')}
                       </em>
                       <div className={"flex justify-between items-center gap-2"}>
                         <Link to={"/user/rentals"} className={"underline flex gap-2 items-center grow basis-0"}>
                           <span>
-                            {
-                              t('rentals:rentPage')
-                            }
+                            {t('rentals:rentPage')}
                           </span>
                           <FaExchangeAlt className={"text-accent"} />
                         </Link>
                         <Link to={"/user/revisePlan"} className={"underline flex gap-2 items-center grow basis-0"}>
                           <RiArticleLine className={"text-accent size-7"} />
                           <span>
-                            {
-                              t('rentals:upgradeForMore')
-                            }
+                            {t('rentals:upgradeForMore')}
                           </span>
                         </Link>
                       </div>
@@ -607,9 +563,7 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
                     <GiCardExchange className={"size-5"} />
                     <em>
                       <strong className={" underline  capitalize"}>
-                        {
-                          t('rentals:swapWith')
-                        } :{e.bookInfo?.title}
+                        {t('rentals:swapWith')} :{e.bookInfo?.title}
                       </strong>
                     </em>
                   </button>
@@ -622,17 +576,13 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
           : user.status === "loggedIn"
             ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
               <strong className={" underline  capitalize"}>
-                {
-                  t('rentals:subToBorrow')
-                }
+                {t('rentals:subToBorrow')}
               </strong>
             </Link>
             : (
               <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
                 <strong className={" underline  capitalize"}>
-                  {
-                    t('rentals:sighUpToBorrow')
-                  }
+                  {t('rentals:sighUpToBorrow')}
                 </strong>
               </Link>
             )}
@@ -646,9 +596,7 @@ function DeliveringBook() {
   return (
     <div>
       <em>
-        {
-          t('rentals:beingDelivered')
-        }
+        {t('rentals:beingDelivered')}
       </em>
     </div>
   )
@@ -660,41 +608,29 @@ function ReturningBook() {
       <div className={"flex gap-2 justify-between"}>
         <div className={"flex gap-2"}>
           <small>
-            {
-              t('status')
-            }
+            {t('status')}
           </small>
           <small>:</small>
         </div>
         <em>
-          {
-            t('rentals:returning')
-          }
+          {t('rentals:returning')}
         </em>
       </div>
       <div>
         <p>
-          {
-            t('rentals:weHaveReceivedBookReturn')
-          }
+          {t('rentals:weHaveReceivedBookReturn')}
         </p>
         <strong className={"flex gap-2 items-center"}>
-          {
-            t('greatWork')
-          } <IoThumbsUpSharp />
+          {t('greatWork')} <IoThumbsUpSharp />
         </strong>
       </div>
       <div>
         <p>
-          {
-            t('rentals:readyNextRead?')
-          }
+          {t('rentals:readyNextRead?')}
         </p>
         <Link to={"/books/filter"}
           className={"flex gap-2 items-center underline "}>
-          <small>{
-            t('browseCollection')
-          }</small>
+          <small>{t('browseCollection')}</small>
           <MdOutlineCollectionsBookmark />
         </Link>
       </div>
@@ -724,9 +660,7 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
     <div className={"flex flex-col gap-y-12 items-center"}>
 
       <p>
-        {
-          t('rentals:bookUnavailable')
-        }
+        {t('rentals:bookUnavailable')}
       </p>
       <div>
         {user.status !== "loggedIn"
@@ -735,17 +669,13 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
           >
             <IoHourglass className={"size-5"} />
             <strong className={" underline  capitalize"}>
-              {
-                t('rentals:signUpToJoinList')
-              }
+              {t('rentals:signUpToJoinList')}
             </strong>
           </Link>
           : user.info?.waitList?.find(e => e.book_id === book_id)
             ? <>
               <p className={"p-4"}>
-                {
-                  t('rentals:addedToList')
-                }
+                {t('rentals:addedToList')}
               </p>
             </> : joinWaitingListMutation.isPending
               ? <LoaderDiv loader={"dots"} accent />
@@ -758,9 +688,7 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
                   }}>
                   <IoHourglass className={"size-5"} />
                   <strong className={" underline  capitalize"}>
-                    {
-                      t('rentals:joinList')
-                    }
+                    {t('rentals:joinList')}
                   </strong>
                 </button>
         }

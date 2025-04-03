@@ -10,11 +10,11 @@ import { FiUnlock } from 'react-icons/fi'
 import { TfiAngleRight } from 'react-icons/tfi'
 
 
-export const Route = createFileRoute('/user/plans')({
+export const Route = createFileRoute("/user/plans")({
   beforeLoad({ context: { userState } }) {
     if (userState[0].info?.subscription)
       throw redirect({
-        to: '/user/revisePlan',
+        to: "/user/revisePlan",
         replace: true,
 
       })
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/user/plans')({
 })
 
 function C() {
-  useTranslation(["plans"])
+  useTranslation(["plans", "consts"])
 
   const [, setReRender] = useState(false)
 
@@ -33,14 +33,10 @@ function C() {
     <Section noWrap title={t('plans:title')} noBorder icon={<FiUnlock />}>
       <div className="pt-12 md:max-w-screen-md">
         <h1 className="text-center">
-          {
-            t('plans:slogans.1')
-          }
+          {t('consts:slogans.1')}
         </h1>
         <p className="text-center  self-center pb-2">
-          {
-            t('plans:desc.1')
-          }
+          {t('consts:desc.1')}
         </p>
         <Features />
         <RefreshSubscription setReRender={setReRender} />
@@ -56,12 +52,12 @@ function C() {
 
 export function Faq() {
   const [Unfold, setUnfold] = useState(-1)
+  const f = t('consts:faq', { returnObjects: true })
+
   return (
     <>
-      <span>{
-        t('plans:FAskedQ')
-      }</span>
-      {t('plans:faq', { returnObjects: true }).map((e, i) => {
+      <span>{t('consts:FAskedQ')}</span>
+      {typeof f === "object" && f?.map((e, i) => {
         return (
           <div key={`faq.${e.q}`} className={'my-2 py-4 px-2'}>
             <button

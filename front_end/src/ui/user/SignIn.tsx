@@ -76,24 +76,18 @@ const SignIn = () => {
 
 
   return (
-    <Section noWrap noBorder title={"sign in"} icon={
+    <Section noWrap noBorder title={t('user:signIn')} icon={
       <GiArchiveRegister />
     } >
       <div className={"flex flex-col gap-2 items-center"}>
-        <h3 >{
-          t("header")
-        }</h3>
-        <span >{
-          t("user:subHeader")
-        }</span>
+        <h3 >{t('user:header.signIn')}</h3>
+        <span >{t('user:subHeader.signIn')}</span>
       </div>
-      <Features opacity={'75%'} />
+      <Features opacity={"75%"} />
       <SigningWithGoogle />
       <div className="overflow-visible h-0 border-t my-8 text-center">
         <span className={"inline-block -translate-y-1/2 bg-background px-4 opacity-75"}>
-          {
-            t("or")
-          }
+          {t('or')}
         </span>
       </div>
       <form
@@ -104,7 +98,7 @@ const SignIn = () => {
           form.handleSubmit()
         }}
       >
-        <div className=' bg-primary even:[&>*]:bg-background  even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
+        <div className="bg-primary even:[&>*]:bg-background  even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg">
           <form.Field
             name="email"
             validators={{
@@ -118,22 +112,20 @@ const SignIn = () => {
                   <div className={"flex flex-col grow"}>
                     <div className="flex gap-2 items-baseline ">
                       <small>
-                        {
-                          t("email")
-                        }
+                        {t("email")}
                       </small>
                       <small>:</small>
                     </div>
                     <input
                       type="email"
                       autoComplete="email"
-                      placeholder='email...'
+                      placeholder="email..."
                       id={"email"}
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='text-start w-full bg-transparent'
+                      className="text-start w-full bg-transparent"
                     />
                     <em className={"err"}>
                       {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
@@ -165,15 +157,14 @@ const SignIn = () => {
                   <div className={"flex flex-col grow relative"}>
                     <div className={"flex gap-2"}>
                       <small>
-                        {
-                          t("password")
+                        {t("password")
                         }
                       </small>
                       <small>:</small>
                     </div>
                     <input
-                      type={ShowPassword ? 'text' : 'password'}
-                      placeholder='password...'
+                      type={ShowPassword ? "text" : "password"}
+                      placeholder="password..."
                       autoComplete={"current-password"}
                       id={"password"}
                       name={field.name}
@@ -210,9 +201,7 @@ const SignIn = () => {
             <RememberMe StayInState={StayInState} reverse />
             <Link to={"/user/resetPassword"} className={"text-accent underline"}>
               <small>
-                {
-                  t("forgotPassword")
-                }
+                {t('forgotPassword')}
               </small>
             </Link>
           </div>
@@ -228,10 +217,8 @@ const SignIn = () => {
                   {isSubmitting ? (
                     <LoaderDiv loader={"dots"} />
                   ) : (
-                    <strong className='rounded p-0.5 underline'>
-                      {
-                        t("user:signIn")
-                      }
+                    <strong className="rounded p-0.5 underline">
+                      {t("user:signIn")}
                     </strong>
                   )}
                 </button>
@@ -247,9 +234,7 @@ const SignIn = () => {
               dispatch!(old => newUserData(old).visitor())
             }}>
             <small>
-              {
-                t("dontHaveAccount")
-              }
+              {t('dontHaveAccount')}
             </small>
           </button>
         </div>
@@ -278,14 +263,10 @@ export function RememberMe({ StayInState, reverse }: { reverse?: boolean, StayIn
     >
       <div className={"flex flex-col"}>
         <span className={"text-sm"}>
-          {
-            t("user:rememberMe")
-          }
+          {t('user:rememberMe')}
         </span>
         <small>
-          {
-            t("user:checkOnlyIfPersonal")
-          }
+          {t('user:checkOnlyIfPersonal')}
         </small>
       </div>
     </Checkbox>

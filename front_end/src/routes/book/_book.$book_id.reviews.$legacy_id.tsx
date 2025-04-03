@@ -44,9 +44,7 @@ function Component() {
             <div className="rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b">
               <div className={"flex gap-2"}>
                 <small>
-                  {
-                    t('bookInfo:review')
-                  }
+                  {t('bookInfo:review')}
                 </small>
                 <small>{i + 1}</small>
               </div>
@@ -64,9 +62,7 @@ function Component() {
                   }}
                 >
                   <small className="underline">
-                    {
-                      t('bookInfo:readMore')
-                    }
+                    {t('bookInfo:readMore')}
                   </small>
                 </button>
               ) : (

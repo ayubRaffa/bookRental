@@ -21,6 +21,7 @@
   "returnDate": "return date",
   "srd": "select return date",
   "sdd": "select dropping date",
+  "whyCancel":"why would you like to cancel your book request?",
   "cwypReturn": "choose when you prefer to return the book",
   "cwyptReceive": "choose when you prefer to receive the book",
   "returnBook": "return book",

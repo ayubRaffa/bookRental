@@ -15,6 +15,7 @@ import { newUserData } from '@/lib/user'
 import { removeBookFn, saveBookFn } from '@/lib/userQueries/userMutateOptions'
 import LoaderDiv from '@/components/loadersMaterials/LoaderDiv'
 import { useTranslation } from 'react-i18next'
+import { t } from 'i18next'
 
 export const Route = createFileRoute('/book/_book/$book_id')({
   component: C,
@@ -75,7 +76,7 @@ function C() {
                 <h2 className="font-bold">{book.details.title}</h2>
                 {contributors.map((e, i) => (
                   <div key={`secondaryContributors_${e.details[0]._id}`}>
-                    {i === 0 ? <small>by</small> : <small>and</small>}
+                    {i === 0 ? <small>by</small> : <small>{t('and')}</small>}
                     <Link
                       to="/Contributor/$Cont_id"
                       params={{ Cont_id: e.details[0]._id.toString() }}
@@ -94,19 +95,14 @@ function C() {
                   {Intl.NumberFormat(language, {
                     maximumSignificantDigits: 3,
                   }).format(book.details.work.statsRating.ratingsCount)}{' '}
-                  ratings
+                  {t('bookInfo:rating')}
                 </small>
-                {/* <div>{data.isCopyAvailable ? (
-                  <span className='text-accent'>available</span>
-                ) : (
-                  <span className='text-destructive'>not available</span>
-                )}</div> */}
                 -
                 <small>
                   {Intl.NumberFormat(language, {
                     maximumSignificantDigits: 3,
                   }).format(book.details.reviewsCount)}{' '}
-                  reviews
+                  {t('bookInfo:sections.reviews')}
                 </small>
               </div>
               {book.series.map((e) => (
@@ -124,7 +120,12 @@ function C() {
                     >
                       <span>{e.title}</span>
                     </Link>
-                    <small className="px-1">({e.worksLength} books) </small>
+                    <div className={"flex gap-2"}>
+                      (
+                      <small className="px-1">{e.worksLength}</small>
+                      <small className="px-1">{t('bookInfo:books')}</small>
+                      )
+                    </div>
                   </div>
                 </div>
               ))}

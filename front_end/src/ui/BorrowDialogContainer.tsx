@@ -42,8 +42,7 @@ function BorrowDialogContainer({ active, setActive, book_id, btn = true }: {
         setActive(true)
       }} className={"flex gap-2 items-center fixed z-[140] bottom-5 right-5 rounded-full bg-primary p-3 border border-white"}>
         <h3 className={"text-teint capitalize"}>
-          {
-            t("rentals:borrowCopy")
+          {t("rentals:borrowCopy")
           }
         </h3>
         <FaShippingFast className={"size-8 fill-teint"} />

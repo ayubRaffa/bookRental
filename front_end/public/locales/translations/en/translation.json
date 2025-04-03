@@ -1,19 +1,6 @@
 {
 	"languages": "langues",
-	"game": "le jeu",
-	"APP_INFO": {
-		"slogan": "jeux pour tous"
-	},
-	"navbar": {
-		"HOME": "accueil"
-	},
 	"index": {
-		"swipers": {
-			"rating": "meilleurs jeux",
-			"mostWanted": "les plus recherchées",
-			"date": "dernières sorties",
-			"topDeals": "meilleures offres sur internet"
-		},
 		"updates": "nouvelles versions",
 		"MostRecent": "plus récentes",
 		"upComing": "prochain crossover",
@@ -41,36 +28,18 @@
 	"aside": {
 		"home": "page d'accueil",
 		"account": "compte",
-		"rentals": "",
-		"books": "livres",
-		"bookmarks": "mes favoris",
-		"upgrade": "mettre à niveau!",
+		"rentals": "rentals",
+		"books": "books",
+		"bookmarks": "bookmarks",
+		"upgrade": "upgrade",
 		"plans": "plans",
-		"limits": "limitations",
-		"limitedTo": "vous êtes limité à seulement",
-		"Downloads": "téléchargements",
-		"remains": "restants",
-		"willResetAt": "Réinitialiser après",
-		"signUpToDownload": "inscrivez-vous",
+		"limits": "limits",
+		"limitedTo": "you are limited to only",
+		"remains": "remains",
 		"history": "historique des recherches",
-		"goUp": "remonter"
+		"goUp": "go up"
 	},
-	"specs": {
-		"gb": "gb",
-		"popUpTitle": "Ajuster les spécifications de votre ordinateur vous permettra de filtrer et de vérifier si votre appareil peut lancer le jeu",
-		"graphicCard": "carte graphique",
-		"memory": "mémoire vive",
-		"hardDrive": "disque dur",
-		"processor": "processeur",
-		"os": "os",
-		"architecture": "architecture",
-		"needToBeLoggedIn": "Vous devez vous connecter pour activer cette fonctionnalité",
-		"loadMore": "Chargez plus",
-		"selectFromList": "Sélectionnez votre appareil dans cette liste",
-		"deviceType": "Type d’appareil",
-		"laptop": "laptop",
-		"deskTop": "deskTop"
-	},
+
 	"RentalStatus": {
 		"pending": "pending...",
 		"delivering": "delivering...",
@@ -145,17 +114,16 @@
 	"copyLink": "Copier le lien",
 	"loading": "chargement",
 	"back": "retour",
-	"download": "télécharger",
 	"loadingComp": "chargement des composants",
 	"disclaimer": "attention",
 	"allMatchingResults": "Tous les résultats correspondants",
-	"toDownloadPage": "à la page de téléchargement",
 	"clearAll": "Effacer tout",
 	"cancel": "Annuler",
 	"now": "maintenant",
 	"search": "recherche",
 	"submit": "soumettre",
 	"or": "ou",
+	"and": "and",
 	"done": "ok",
 	"clear": "effacer",
 	"refresh": "rafraîchir",
@@ -171,13 +139,13 @@
 	"close": "fermer",
 	"change": "change",
 	"edit": "modifier",
-	"update": "//todo",
-	"add+": "//todo",
-	"send": "//todo",
-	"active": "//todo",
-	"delete": "//todo",
-	"status": "//todo",
-	"greatWork": "//todo",
-	"note": "",
+	"update": "update",
+	"add+": "add+",
+	"send": "send",
+	"active": "active",
+	"delete": "delete",
+	"status": "status",
+	"greatWork": "great work",
+	"note": "note",
 	"browseCollection": "browse collection"
 }

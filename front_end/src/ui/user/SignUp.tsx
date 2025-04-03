@@ -70,14 +70,14 @@ const SignUp = () => {
   const [ShowPassword, setShowPassword] = useState(false)
 
   return (
-    <Section noWrap noBorder title={"sign Up"} icon={
+    <Section noWrap noBorder title={t('user:signUp')} icon={
       <GiArchiveRegister />
     } >
       <div className={"flex flex-col gap-2 items-center"}>
-        <h3 >unlock Endless Stories!</h3>
-        <span className={"text-center"}>your gateway to a word of books, delivered to your door.</span>
+        <h3 >{t('header.signUp')}</h3>
+        <span className={"text-center"}>{t('subHeader.signUp')}</span>
       </div>
-      <Features opacity={'75%'} />
+      <Features opacity={"75%"} />
       <SigningWithGoogle />
       <div className="overflow-visible h-0 border-t my-8 text-center">
         <span className={"inline-block -translate-y-1/2 bg-background px-4 opacity-75"}>
@@ -92,7 +92,7 @@ const SignUp = () => {
           form.handleSubmit()
         }}
       >
-        <div className='bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg'>
+        <div className="bg-primary even:[&>*]:bg-background even:[&>*]:rounded-lg flex flex-col gap-2  py-1 px-2 rounded-lg">
           <form.Field
             name="email"
             validators={{
@@ -106,26 +106,24 @@ const SignUp = () => {
                   <div className={"flex flex-col grow"}>
                     <div className="flex gap-2 items-baseline ">
                       <small>
-                        {
-                          t("user:email")
-                        }
+                        {t('user:email')}
                       </small>
                       <small>:</small>
                     </div>
                     <input
                       type="email"
-                      placeholder='email...'
+                      placeholder="email..."
                       autoComplete={"email"}
                       id={"email"}
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start '
+                      className="bg-transparent w-full text-start "
                     />
                     <em className={"err"}>
                       {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
-                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "email not valid")}
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", 'email not valid')}
                     </em>
                   </div>
                   {!field.state.meta.isTouched ? (
@@ -154,22 +152,21 @@ const SignUp = () => {
                   <div className={"flex flex-col grow relative"}>
                     <div className={"flex gap-2"}>
                       <small>
-                        {
-                          t("password")
+                        {t('password')
                         }
                       </small>
                       <small>:</small>
                     </div>
                     <input
-                      type={ShowPassword ? 'text' : 'password'}
-                      placeholder='password...'
+                      type={ShowPassword ? "text" : "password"}
+                      placeholder="password..."
                       autoComplete={"new-password"}
                       id={"password"}
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className=' bg-transparent w-full text-start '
+                      className="bg-transparent w-full text-start"
                     />
                     <button type="button" tabIndex={-1} className="absolute right-0 top-1/2 " onClick={() => {
                       setShowPassword((e) => !e)
@@ -180,7 +177,7 @@ const SignUp = () => {
                     </button>
                     <em className={"err"}>
                       {field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.toString()
-                        && t(field.state.meta.errorMap.onBlur?.toString() || "", "password not strong enough")}
+                        && t(field.state.meta.errorMap.onBlur?.toString() || "", 'password not strong enough')}
                     </em>
                   </div>
                   {!field.state.meta.isTouched ? (
@@ -218,22 +215,20 @@ const SignUp = () => {
                   <div className={"flex flex-col grow"}>
                     <div className="flex gap-2 items-baseline">
                       <small>
-                        {
-                          t("repeatPassword")
-                        }
+                        {t('repeatPassword')}
                       </small>
                       <small>:</small>
                     </div>
                     <input
-                      type={ShowPassword ? 'text' : 'password'}
-                      placeholder='confirmPassword...'
+                      type={ShowPassword ? "text" : "password"}
+                      placeholder="confirmPassword..."
                       autoComplete="new-password"
                       id={"confirmPassword"}
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      className='bg-transparent w-full text-start '
+                      className="bg-transparent w-full text-start "
                     />
                     <em className={"err"}>{field.state.meta.isTouched && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                   </div>
@@ -252,11 +247,9 @@ const SignUp = () => {
           {/*  /* //todo terms & policies  */}
         </div>
         <em className={"text-xs px-8 py-4 text-current"}>
-          {
-            t("policy", { name: "APP_INFO.name" })
-          }
+          {t('policy', { name: APP_INFO.name })}
           <DefaultDialog name={"Terms of use"} />
-          {t("and")}
+          {t('and')}
           <DefaultDialog name={"Privacy policy"} />
         </em>
         <div className={"flex flex-col items-center gap-2"}>
@@ -270,10 +263,8 @@ const SignUp = () => {
                 {isSubmitting ? (
                   <LoaderDiv loader={"dots"} />
                 ) : (
-                  <strong className='rounded p-0.5 underline'>
-                    {
-                    t("joinNow")
-                    }
+                  <strong className="rounded p-0.5 underline">
+                    {t('joinNow')}
                   </strong>
                 )}
               </button>
@@ -285,9 +276,7 @@ const SignUp = () => {
               dispatch!(old => newUserData(old).logout())
             }}>
             <small>
-              {
-              t("haveAnAccount")
-              }
+              {t('haveAnAccount')}
             </small>
           </button>
         </div>

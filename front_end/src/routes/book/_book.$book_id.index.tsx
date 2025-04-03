@@ -52,9 +52,7 @@ function C() {
               }}
             >
               <small>
-                {
-                  t('bookInfo:readMore')
-                }
+                {t('bookInfo:readMore')}
               </small>
             </button>
           </div>
@@ -67,9 +65,7 @@ function C() {
         <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
           <div className="col-span-1">
             <small>
-              {
-                t('bookInfo:languages')
-              }
+              {t('bookInfo:languages')}
             </small>
           </div>
           <div className="col-span-2">
@@ -88,9 +84,7 @@ function C() {
           </div>
           <div className="col-span-1">
             <small>
-              {
-                t('bookInfo:genres')
-              }
+              {t('bookInfo:genres')}
             </small>
           </div>
           <div className="col-span-2 flex flex-wrap gap-x-2 gap-y-1">
@@ -110,9 +104,7 @@ function C() {
           </div>
           <div className="col-span-1">
             <small>
-              {
-                t('bookInfo:numOfPages')
-              }
+              {t('bookInfo:numOfPages')}
             </small>
           </div>
           <div className="col-span-2">
@@ -120,9 +112,7 @@ function C() {
           </div>
           <div className="col-span-1">
             <small>
-              {
-                t('bookInfo:releaseDate')
-              }
+              {t('bookInfo:releaseDate')}
             </small>
           </div>
           <div className="col-span-2">
@@ -146,7 +136,7 @@ function C() {
           <Section
             to
             wrapped
-            title={'reviews'}
+            title={t('bookInfo:review')}
             icon={<MdOutlineRateReview />}
           />
         </Link>

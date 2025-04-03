@@ -22,14 +22,12 @@ export function SimilarBooks({ id }: { id: string }) {
         <>
           <div className="flex justify-between items-center">
             <small className="p-2">
-              {
-              t("bookInfo:youMayLikeAlso")
-              }
+              {t('bookInfo:youMayLikeAlso')}
             </small>
           </div>
           <div
             onWheel={(e) => {
-              e.currentTarget.scrollBy({ top: 0, left: e.deltaY, behavior: 'smooth' })
+              e.currentTarget.scrollBy({ top: 0, left: e.deltaY, behavior: "smooth" })
             }}
             className="overscroll-none no-scrollBar flex-nowrap absolute flex justify-start w-full h-64 gap-3 overflow-x-scroll overflow-y-hidden"
           >
