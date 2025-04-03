@@ -4,6 +4,7 @@ import { useState } from "react"
 import { MdOutlineDeleteSweep } from "react-icons/md"
 import { BOOK } from "../../../@types/types"
 import { baseUrls } from "../../../utils/constants"
+import { t } from "i18next"
 
 export function SearchHistory() {
   const queryClient = useQueryClient()
@@ -16,7 +17,9 @@ export function SearchHistory() {
     <div>
       <div className={"flex gap-2 justify-between"}>
         <small>
-          history
+          {
+            t("aside.history")
+          }
         </small>
         <button
           className={'flex items-center gap-2 opacity-50 hover:opacity-100 '}
@@ -26,7 +29,9 @@ export function SearchHistory() {
           }}
         >
           <small>
-            clear all
+            {
+              t("clearAll")
+            }
           </small>
           <MdOutlineDeleteSweep className="" />
         </button>

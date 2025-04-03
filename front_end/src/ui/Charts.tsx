@@ -3,6 +3,7 @@ import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer } from 
 import RatingsSummary from './RatingsSummary';
 import { dataset } from '@/utils/utils';
 import { BOOK } from '../../../@types/types';
+import { t } from 'i18next';
 
 
 
@@ -39,7 +40,6 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
             ))}
           </Bar>
 
-          {/* @ts-expect-error ___  */}
           <XAxis dataKey="title" />
           <Tooltip
             payload={[{ name: 'percent', color: 'blue', dataKey: 'percent', stroke: '#fff', value: 'percent' }]}
@@ -52,7 +52,6 @@ function Chart({ data }: { data: ReturnType<typeof dataset> }) {
           {/* <Bar dataKey="percent" fill="#8884d8" activeBar={<Rectangle fill="pink" stroke="blue" />} /> */}
           {/* <Bar dataKey="count" fill="#82ca9d" activeBar={<Rectangle fill="gold" stroke="purple" />} /> */}
 
-          {/*  @ts-expect-error ___  */}
           <YAxis dataKey="count">
             {/* <Label style={{ fontSize: '.8rem', translate: '-10px 0px' }} value={'ratings'}  offset={-15} angle={-90} /> */}
           </YAxis>
@@ -77,7 +76,9 @@ function BookStats({ ratings }: { ratings: BOOK["details"]["work"]["statsRating"
     <div className=" h-80 flex flex-col-reverse md:flex-row items-center w-full gap-6 px-4">
       <div className="basis-1/3 grow-0 flex flex-col gap-3">
         <span className="text-secondary-foreground uppercase">
-          rating counts
+          {
+          t("bookInfo:charts.ratingCounts")
+          }
           :
           {' '}
           {ratings.ratingsCount}

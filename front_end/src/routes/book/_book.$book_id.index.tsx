@@ -10,6 +10,10 @@ import { format } from 'date-fns'
 import { TbQuotes } from 'react-icons/tb'
 import { ErrorC } from '@/components/errs/ErrorC'
 import { BookDetailsOptions } from '@/lib/Queries/booksQueries'
+import { t } from 'i18next'
+import { useTranslation } from 'react-i18next'
+import { LANGUAGES } from '../../../../utils/constants'
+
 
 export const Route = createFileRoute('/book/_book/$book_id/')({
   component: C,
@@ -17,6 +21,7 @@ export const Route = createFileRoute('/book/_book/$book_id/')({
 
 function C() {
   // const queryClient = useQueryClient()
+  const { i18n: { language } } = useTranslation(["bookInfo"])
   const [showDialog, setShowDialog] = useState(false)
 
   const { book_id } = useParams({
@@ -46,7 +51,11 @@ function C() {
                 setShowDialog(true)
               }}
             >
-              <small>read more</small>
+              <small>
+                {
+                  t('bookInfo:readMore')
+                }
+              </small>
             </button>
           </div>
         </Section>
@@ -57,7 +66,11 @@ function C() {
       <Section background icon={<FiInfo />} title="details">
         <div className="grid grid-cols-3 gap-x-10 gap-y-2 px-4 py-">
           <div className="col-span-1">
-            <small>language</small>
+            <small>
+              {
+                t('bookInfo:languages')
+              }
+            </small>
           </div>
           <div className="col-span-2">
             <Link
@@ -74,7 +87,11 @@ function C() {
             <span>{book.details.isbn || book.details.isbn || '__'}</span>
           </div>
           <div className="col-span-1">
-            <small>genres</small>
+            <small>
+              {
+                t('bookInfo:genres')
+              }
+            </small>
           </div>
           <div className="col-span-2 flex flex-wrap gap-x-2 gap-y-1">
             {/* <span>{new Intl.ListFormat("en", {
@@ -92,13 +109,21 @@ function C() {
             ))}
           </div>
           <div className="col-span-1">
-            <small>number of pages</small>
+            <small>
+              {
+                t('bookInfo:numOfPages')
+              }
+            </small>
           </div>
           <div className="col-span-2">
             <span>{book.details.numPages || '__'}</span>
           </div>
           <div className="col-span-1">
-            <small>publication date</small>
+            <small>
+              {
+                t('bookInfo:releaseDate')
+              }
+            </small>
           </div>
           <div className="col-span-2">
             <span>
@@ -106,7 +131,7 @@ function C() {
                 ? format(
                   new Date(book.details.publicationTime),
                   'MMM do, yyyy',
-                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  { locale: LANGUAGES.find((e) => e.code === language)?.locale },
                 )
                 : '__'}
             </span>
@@ -128,7 +153,7 @@ function C() {
       ) : (
         ''
       )}
-      <Section wrapped background title="ratings" icon={<FiBarChart />}>
+      <Section wrapped background title={t('bookInfo:sections.ratings')} icon={<FiBarChart />}>
         <BookStats ratings={book.details.work.statsRating} />
       </Section>
       {/* //todo quotes count > 0 */}
@@ -137,13 +162,13 @@ function C() {
           to={'/book/$book_id/quotes/$q_id'}
           params={{ book_id: book._id, q_id: book.details.quotesUrl }}
         >
-          <Section to wrapped title={'Quotes'} icon={<TbQuotes />} />
+          <Section to wrapped title={t("bookInfo:sections.quotes")} icon={<TbQuotes />} />
         </Link>
       ) : (
         <></>
       )}
 
-      <Dialog title="description" show={showDialog} setShow={setShowDialog}>
+      <Dialog title={t('bookInfo:sections.description')} show={showDialog} setShow={setShowDialog}>
         <p
           className=""
           dangerouslySetInnerHTML={{

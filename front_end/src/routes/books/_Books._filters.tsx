@@ -36,7 +36,7 @@ export const sorting: z.infer<typeof sb>[] = [
   // "book-pages"
 ]
 
-export const Route = createFileRoute('/books/_books/_filters')({
+export const Route = createFileRoute("/books/_books/_filters")({
   component: C,
   loader({ context: { queryClient } }) {
     return queryClient.ensureQueryData(GenresOptions())
@@ -75,17 +75,17 @@ function C() {
         <MdOutlineCategory />
         <small>
           {
-            t("books:categories")
+            t('books:categories')
           }
         </small>
       </div>
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {t("books:PrimaryGenresData", { returnObjects: true }).map((e) => (
+        {t('books:PrimaryGenresData', { returnObjects: true }).map((e) => (
           <button
             className={` flex flex-col border-b rounded-md  shadow-sm p-3
               ${user?.preferences?.primaryGenres.includes(e.id as z.infer<typeof primaryGenres>[0])
-                ? 'activeFilter2 '
-                : 'border-border [&>.name]:text-accent'
+                ? "activeFilter2 "
+                : "border-border [&>.name]:text-accent"
               }`}
             key={`primaryGenres_${e.id}`}
             onClick={() => {
@@ -101,7 +101,7 @@ function C() {
         ))}
       </section>
       <Section
-        title="sort and Filter"
+        title={t('books:sections.sort&filter')}
         wrapped
         icon={<FiSliders className="opacity-50" />}
       >
@@ -112,7 +112,7 @@ function C() {
               <div className={"flex gap-2"}>
                 <strong>
                   {
-                    t("books:filter")
+                    t('books:filter')
                   }
                 </strong>
                 <small>:</small>
@@ -122,7 +122,7 @@ function C() {
               <Link className="underline-offset-2 underline" to="/books/filter">
                 <small>
                   {
-                    t("books:resetFilter")
+                    t('books:resetFilter')
                   }
                 </small>
               </Link>
@@ -132,22 +132,22 @@ function C() {
           <div className="flex flex-col gap-4 px-4  ">
             {[
               [
-                t("books:language"),
+                t('books:language'),
                 <LuLanguages />,
                 <InLangSelecting inLang={inLang} />,
               ],
               [
-                t("books:Genres"),
+                t('books:Genres'),
                 <TbCategory2 />,
                 <GenresSelecting subGenres={subGenres} />,
               ],
               [
-                t("books:copyCondition"),
+                t('books:copyCondition'),
                 <LuBookCopy />,
                 <CCSelecting copyCondition={copyCondition} />,
               ],
               [
-                t("books:numOfPages"),
+                t('books:numOfPages'),
                 <LuBookOpen />,
                 <PageNumSelecting numPages={numPages} />,
               ],
@@ -156,7 +156,7 @@ function C() {
                 <div className="flex gap-1 items-center px-2">
                   {e[1]}
                   <span>{e[0]}</span>
-                  <TfiAngleDown className="size-3 opa" />
+                  <TfiAngleDown className="size-3" />
                 </div>
                 {e[2]}
               </Fragment>
@@ -167,13 +167,13 @@ function C() {
               active={!!isCopyAvailable}
               onChange={() => {
                 navigate({
-                  to: '/books/filter',
+                  to: "/books/filter",
                   search: (s) => ({ ...s, isCopyAvailable: !isCopyAvailable }),
                 })
               }}
             >
               <span>{
-                t("books:onlyAvailableBooks")
+                t('books:onlyAvailableBooks')
               }</span>
             </Checkbox>
             <div className="flex flex-col gap-1 mt-6">
@@ -181,7 +181,7 @@ function C() {
                 <FaSortAmountDownAlt />
                 <small className="">
                   {
-                    t("books:sortBy")
+                    t('books:sortBy')
                   }
                 </small>
               </div>
@@ -190,7 +190,7 @@ function C() {
                 value={sortBy}
                 onChange={(e) => {
                   navigate({
-                    to: '/books/filter',
+                    to: "/books/filter",
                     search: (search) => ({
                       ...search,
                       sortBy: e.target.value as z.infer<typeof sb>,
@@ -238,7 +238,7 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
           }}
           to="/books/filter"
         >
-          <small className={subGenres?.includes(g) ? 'activeFilter' : ''}>
+          <small className={subGenres?.includes(g) ? "activeFilter" : ""}>
             {g}
           </small>
         </Link>
@@ -249,12 +249,12 @@ function GenresSelecting({ subGenres }: { subGenres: string[] | undefined }) {
 function InLangSelecting({
   inLang,
 }: {
-  inLang: PARAMS["filtersQuery"]['inLang'] | undefined
+  inLang: PARAMS["filtersQuery"]["inLang"] | undefined
 }) {
   const data: typeof inLang = [
-    'Arabic',
-    'English',
-    'French',
+    "Arabic",
+    "English",
+    "French",
   ] as const
 
   return (
@@ -275,7 +275,7 @@ function InLangSelecting({
           }}
           to="/books/filter"
         >
-          <small className={inLang?.includes(g) ? 'activeFilter' : ''}>
+          <small className={inLang?.includes(g) ? "activeFilter" : ""}>
             {
               t(`books:inLang.${g}`)
             }
@@ -288,13 +288,13 @@ function InLangSelecting({
 function CCSelecting({
   copyCondition,
 }: {
-  copyCondition: PARAMS["filtersQuery"]['copyCondition'] | undefined
+  copyCondition: PARAMS["filtersQuery"]["copyCondition"] | undefined
 }) {
   const data: typeof copyCondition = [
-    'like-new',
-    'new',
-    'ok',
-    'worn',
+    "like-new",
+    "new",
+    "ok",
+    "worn",
   ] as const
 
   return (
@@ -315,7 +315,7 @@ function CCSelecting({
           }}
           to="/books/filter"
         >
-          <small className={copyCondition?.includes(g) ? 'activeFilter' : ''}>
+          <small className={copyCondition?.includes(g) ? "activeFilter" : ""}>
             {
               t(`books:copyConditions.${g}`)
             }
@@ -328,7 +328,7 @@ function CCSelecting({
 function PageNumSelecting({
   numPages,
 }: {
-  numPages: PARAMS["filtersQuery"]['numPages'] | undefined
+  numPages: PARAMS["filtersQuery"]["numPages"] | undefined
 }) {
   const data = [25, 100, 500, 1000] as const
 
@@ -346,7 +346,7 @@ function PageNumSelecting({
           }}
           to="/books/filter"
         >
-          <small className={numPages === g ? 'activeFilter' : ''}>
+          <small className={numPages === g ? "activeFilter" : ""}>
             {
               t(`books:PageNumSelecting.${g}`)
             }

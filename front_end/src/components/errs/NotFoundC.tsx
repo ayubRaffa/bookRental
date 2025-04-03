@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router"
+import { t } from "i18next"
 import { BiHome } from "react-icons/bi"
 import { RxReset } from "react-icons/rx"
 
@@ -11,19 +12,29 @@ const NotFoundC = () => {
       <div className="border-l bg-destructive"></div>
       <div className={"flex flex-col gap-2 items-stretch "}>
         <strong className={"err text-xl"}>
-          this page page does not exist
+          {
+            t('error.RouteError')
+          }
         </strong>
         <div className={"flex gap-2 justify-between items-center"}>
           <div className={"flex gap-2 items-center"}>
             <RxReset />
             <Link to=".." className={"underline"}>
-              <span>go back</span>
+              <span>
+                {
+                  t('back')
+                }
+              </span>
             </Link>
           </div>
           <div className={"flex gap-2 items-center"}>
             <BiHome />
             <Link to="/" className={" underline"}>
-              <span>Start Over</span>
+              <span>
+                {
+                  t('error.startOver')
+                }
+              </span>
             </Link>
           </div>
         </div>

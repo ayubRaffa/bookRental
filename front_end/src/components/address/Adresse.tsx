@@ -34,7 +34,7 @@ export function Address({ address, active_address_id }: { active_address_id?: st
           {active_address_id === address.id ? (
             <strong className={"text-accent "}>
               {
-              t("active")
+              t('active')
               }
             </strong>
           ) : (

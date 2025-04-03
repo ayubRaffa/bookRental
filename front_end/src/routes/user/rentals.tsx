@@ -18,13 +18,18 @@ import {
   TbTruckReturn,
 } from 'react-icons/tb'
 import { RefreshRentHistory } from '@/components/RefreshBtn'
-import { useTranslation } from 'react-i18next'
-// import { t } from 'i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { t } from 'i18next'
+import { Fragment } from 'react'
+
+
 export const Route = createFileRoute('/user/rentals')({
   component: C,
 })
 
 function C() {
+  useTranslation(["rentals"])
+
   const userInfo = useRouteContext({
     from: '__root__',
     select(search) {
@@ -35,38 +40,43 @@ function C() {
     <Section
       noWrap
       noBorder
-      title={'rentals'}
+      title={t('rentals:header')}
       icon={<CgArrowsExchangeAlt />}
     >
       {/* {user.info?.rental_history[0]._id} */}
       <div className=" flex flex-col gap-6">
-        <h1 className="self-center">rents history</h1>
+        <h1 className="self-center">
+          {
+            t('rentals:rentsHistory')
+          }
+        </h1>
         <p className="text-center  self-center">
-          track all your rented books in one place.
-          <br />
-          here, you can see your curent rentals, returns, and your renting
-          history.
-          <br />
-          Stay updated on pending requests, active reads, and past rentals.
+          <Trans i18nKey='rentals:subHeader' components={{ br: <br /> }}></Trans>
         </p>
         {!userInfo?.subscription?._id ? (
           <div
             className={
-              'flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8'
+              "flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8"
             }
           >
-            <GiSecretBook className={'size-20  opacity-50'} />
-            <p className={'text-center'}>
-              once you subscribe, all your book rentals will be displayed here!
+            <GiSecretBook className={"size-20  opacity-50"} />
+            <p className={"text-center"}>
+              {
+                t('rentals:onesSubscribed')
+              }
             </p>
             <Link
-              to={'/user/plans'}
+              to={"/user/plans"}
               state={{ __tempKey: "inactiveSub" + location.pathname }}
-              className={'underline underline-offset-2 flex gap-2 items-center'}
+              className={"underline underline-offset-2 flex gap-2 items-center"}
             >
               <IoIosUnlock className="text-accent" />
               <em>
-                <span>subscribe now</span>
+                <span>
+                  {
+                    t('rentals:subscribeNow')
+                  }
+                </span>
               </em>
             </Link>
           </div>
@@ -79,7 +89,6 @@ function C() {
 }
 
 function RentsHistory() {
-  const { i18n: { language }, t } = useTranslation(["rentals"])
   const userHistory = useRouteContext({
     from: '__root__',
     select(search) {
@@ -112,25 +121,25 @@ function RentsHistory() {
       {!Object.values(history).find((e) => !!e) ? (
         <div
           className={
-            'flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8'
+            "flex flex-col gap-4 justify-center items-center mx-auto max-w-sm py-8"
           }
         >
-          <TbBooksOff className={'size-20  opacity-50'} />
+          <TbBooksOff className={"size-20  opacity-50"} />
           <p className={"text-center"}>
             {
-              t("byfbn")
+              t('rentals:byfbn')
             }
           </p>
           <Link
-            to={'/books/filter'}
+            to={"/books/filter"}
             state={{ __tempKey: location.pathname }}
-            className={'underline underline-offset-2 flex gap-2 items-center'}
+            className={"underline underline-offset-2 flex gap-2 items-center"}
           >
             <MdOutlineCollectionsBookmark className="text-accent" />
             <em>
               <span>
                 {
-                  t("browseCollection")
+                  t('browseCollection')
                 }
               </span>
             </em>
@@ -139,277 +148,110 @@ function RentsHistory() {
       ) :
         <>
           {history.reading && (
-            <Section icon={<BiBookReader />} title={'books reading'}>
+            <Section icon={<BiBookReader />} title={t('rentals:sections.reading')}>
               {history.reading?.map((e) => (
-                <div
-                  key={`user.info?.rental_history.${e._id}`}
-                  className={'flex gap-3'}
-                >
-                  <div>
-                    <img
-                      className="rounded-l rounded-r-lg w-32  "
-                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                      alt={e.bookInfo?.title}
-                      loading="lazy"
-                      sizes="(max-width:680px) 40vw, 23vw"
-                    />
-                    <span>{e.bookInfo?.title}</span>
-                  </div>
-                  <div className={'flex gap-2 flex-col py-4'}>
-                    <div className={'flex  gap-2'}>
-                      <small>{
-                        t("status")
-                      }</small>
-                      <small>:</small>
-                      <em>{e.status} ...</em>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("requestedIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.requested_on &&
-                          formatDistanceToNow(e.requested_on!, {
-                            addSuffix: true,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("deliveredIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.dropping_Date_requested &&
-                          formatDistanceToNow(e.dropping_Date_requested, {
-                            addSuffix: true,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    {e.swapWith_id ? (
-                      <em>
+                <Fragment key={`user.info?.rental_history.${e._id}`}                >
+                  <RentInf rent={e} >
+                    <div className={"py-4"}>
+                      <small>
+                        {/* //todo */}
                         {
-                          t("wftewtb;")
+                          t('rentals:finishedReading?')
                         }
-                        {
-                          userHistory?.find((e) => e._id === e.swapWith_id)
-                            ?.bookInfo?.title
-                        }
-                      </em>
-                    ) : (
-                      <div className={'py-6'}>
-                        <small>
-                          {/* //todo */}
-                          {
-                            t("finishedReading?")
-                          }
-                        </small>
-                        <ul className={'list-inside list-disc px-4'}>
-                          <li>
-                            <Link
-                              className={'underline underline-offset-2 text-accent'}
-                              to="/books/filter"
-                              search={{ sortBy: 'recently-added' }}
-                            >
-                              <span>
-                                {
-                                  t("efaenb")
-                                }
-                              </span>
-                            </Link>
-                          </li>
-                          <li>
-                            <button
-                              onClick={() => {
-                                setBook_id(e.bookInfo?.book_id)
-                                setRentsDialogContainer(true)
-                              }}
-                              className={'py-2 underline underline-offset-2'}
-                            >
-                              <small>
-                                {
-                                  t("returnBook")
-                                }
-                              </small>
-                            </button>
-                          </li>
-                        </ul>
-                      </div>
-                    )}
-                    {/* //todo {e.copy_id} */}
-                  </div>
-                </div>
+                      </small>
+                      <ul className={"list-inside list-disc px-4"}>
+                        <li>
+                          <Link
+                            className={"underline underline-offset-2 text-accent"}
+                            to="/books/filter"
+                            search={{ sortBy: "recently-added" }}
+                          >
+                            <span>
+                              {
+                                t('rentals:efaenb')
+                              }
+                            </span>
+                          </Link>
+                        </li>
+                        <li>
+                          <button
+                            onClick={() => {
+                              setBook_id(e.bookInfo?.book_id)
+                              setRentsDialogContainer(true)
+                            }}
+                            className={"py-2 underline underline-offset-2"}
+                          >
+                            <small>
+                              {
+                                t('rentals:returnBook')
+                              }
+                            </small>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </RentInf>
+                </Fragment>
               ))}
             </Section>
           )}
 
           {history.returned && (
-            <Section icon={<TbTruckReturn />} title={'finished reading books'}>
+            <Section icon={<TbTruckReturn />} title={t('rentals:sections.finished')}>
               {history.returned?.map((e) => (
-                <div key={`user.info?.rental_history.${e._id}`}>
-                  <div>
-                    <img
-                      className="rounded-l rounded-r-lg w-32  "
-                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                      alt={e.bookInfo?.title}
-                      loading="lazy"
-                      sizes="(max-width:680px) 40vw, 23vw"
-                    />
-                    <span>{e.bookInfo?.title}</span>
-                  </div>
-                  <div className={'flex gap-2 flex-col py-4'}>
-                    <div className={'flex  gap-2'}>
-                      <small>status</small>
-                      <small>:</small>
-                      <em>{e.status} ...</em>
+                <Fragment key={`user.info?.rental_history.${e._id}`}>
+                  <RentInf rent={e}>
+                    <div className={"py-4"}>
+                      <button
+                        onClick={() => {
+                          setRentsDialogContainer(true)
+                          setBook_id(e.bookInfo?.book_id)
+                        }}
+                      >
+                        <span>
+                          {
+                            t('rentals:readAgain')
+                          }
+                        </span>
+                      </button>
                     </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("requestedIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.requested_on &&
-                          formatDistanceToNow(e.requested_on!, {
-                            addSuffix: true /* locale */,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("deliveredIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.dropping_Date_requested &&
-                          formatDistanceToNow(e.dropping_Date_requested, {
-                            addSuffix: true /* locale */,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-
-                          })}
-                      </span>
-                    </div>
-
-                    {/* //todo {e.copy_id} */}
-                  </div>
-                  <button
-                    onClick={() => {
-                      setRentsDialogContainer(true)
-                      setBook_id(e.bookInfo?.book_id)
-                    }}
-                  >
-                    <span>
-                      {
-                        t("readAgain")
-                      }
-                    </span>
-                  </button>
-                </div>
+                  </RentInf>
+                </Fragment>
               ))}
             </Section>
           )}
 
           {history.canceled && (
-            <Section icon={<TbClockCancel />} title={'canceled requests'}>
+            <Section icon={<TbClockCancel />} title={t('rentals:sections.canceled')}>
               {history.canceled?.map((e) => (
-                <div key={`user.info?.rental_history.${e._id}`}>
-                  <div>
-                    <img
-                      className="rounded-l rounded-r-lg  w-full h-full shadow-2xl shadow-accent-light "
-                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                      alt={e.bookInfo?.title}
-                      loading="lazy"
-                      sizes="(max-width:680px) 90vw, 33vw"
-                    />
-                    <span>{e.bookInfo?.title}</span>
-                  </div>
-                  <div className={'flex gap-2'}>
-                    <small>{
-                      t("requestedIn")
-                    }</small>
-                    <small>:</small>
-                    <span>
-                      {e.requested_on &&
-                        formatDistanceToNow(e.requested_on!, {
-                          addSuffix: true,
-                          locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                        })}
-                    </span>
-                  </div>
-                  <div>
-                    <small>
-                      {
-                        t("canceledOn")
-                      }
-                    </small>
-                    <small>:</small>
-                    <span>{e.canceled_on}</span>
-                  </div>
-                </div>
+                <Fragment key={`user.info?.rental_history.${e._id}`}>
+                  <RentInf rent={e}>
+                    <div className={"py-4"}>
+                      <small>
+                        {
+                          t('rentals:canceledOn')
+                        }
+                      </small>
+                      <small>:</small>
+                      <span>{e.canceled_on}</span>
+                    </div>
+                  </RentInf>
+                </Fragment>
               ))}
             </Section>
           )}
 
           {history.pending && (
-            <Section icon={<MdPendingActions />} title={'pending books'}>
+            <Section icon={<MdPendingActions />} title={t('rentals:sections.pending')}>
               <>
-                <p className={'text-sm p-2'}>
-                  {/* here, you'll find all the books you've requested that are
-                  currently being processed. Once your request it confirmed, your
-                  book will be shipped and on its way o you!
-                  <br />
-                  <br /> */}
-                  {/* if you change your mind, you can cancel your request while thee book is still in this stage. keep an eye on your status update to stay informaed about your rentals. */}
-                </p>
                 {history.pending?.map((e) => (
-                  <div
-                    key={`user.info?.rental_history.${e._id}`}
-                    className={'flex gap-3'}
-                  >
-                    <div>
-                      <img
-                        className="rounded-l rounded-r-lg w-32  "
-                        src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                        alt={e.bookInfo?.title}
-                        loading="lazy"
-                        sizes="(max-width:680px) 40vw, 23vw"
-                      />
-                      <span>{e.bookInfo?.title}</span>
-                    </div>
-                    <div className={'flex gap-4 flex-col py-4'}>
-                      <div className={'flex items-center gap-2'}>
-                        <div className={"flex gap-2"}>
-                          <small>
-                            {
-                              t("status")
-                            }
-                          </small>
-                          <small>:</small>
-                        </div>
-                        <em>{e.status} ...</em>
-                      </div>
-                      <div className={'flex gap-2'}>
-                        <small>{
-                          t("requestedIn")
-                        }</small>
-                        <small>:</small>
-                        <span>
-                          {e.requested_on &&
-                            formatDistanceToNow(e.requested_on!, {
-                              addSuffix: true,
-                              locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                            })}
-                        </span>
-                      </div>
-                      <div className={'py-6'}>
+                  <Fragment key={`user.info?.rental_history.${e._id}`}   >
+                    <RentInf rent={e}>
+                      <div className={"py-4"}>
                         {e.swapWith_id ? (
                           <em>
                             {
-                              t("rentals:wftewtb;")
+                              t('rentals:wftewtb;')
                             }
                             {":"}
                             <strong>
@@ -420,16 +262,15 @@ function RentsHistory() {
                             </strong>
                           </em>
                         ) : (
-                          ''
+                          <></>
                         )}
-                        <b className={'pt-4'}>
+                        <b className={"pt-4"}>
                           {
-                            t("requestBeingProcessed")
+                            t('rentals:requestBeingProcessed')
                           }
                         </b>
-                        {/* //todo {e.copy_id} */}
                         <button
-                          className={'underline text-start '}
+                          className={"underline text-start "}
                           onClick={() => {
                             setRentsDialogContainer(true)
                             setBook_id(e.bookInfo?.book_id)
@@ -437,161 +278,85 @@ function RentsHistory() {
                         >
                           <small>
                             {
-                              t("cancelReq")
+                              t('rentals:cancelReq')
                             }
                           </small>
                         </button>
                       </div>
-                    </div>
-                  </div>
+                    </RentInf>
+
+                  </Fragment>
                 ))}
               </>
             </Section>
           )}
 
           {history.delivering && (
-            <Section icon={<TbTruckDelivery />} title={'now delivering books'}>
+            <Section icon={<TbTruckDelivery />} title={t('rentals:sections.delivering')}>
               {history.delivering?.map((e) => (
-                <div
-                  className={'flex gap-3'}
-                  key={`user.info?.rental_history.${e._id}`}
-                >
-                  <div>
-                    <img
-                      className="rounded-l rounded-r-lg w-32  "
-                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                      alt={e.bookInfo?.title}
-                      loading="lazy"
-                      sizes="(max-width:680px) 40vw, 23vw"
-                    />
-                    <span>{e.bookInfo?.title}</span>
-                  </div>
-                  <div className={'flex gap-2 flex-col py-4'}>
-                    <div className={'flex items-center gap-2'}>
-                      <div className={"flex gap-2"}>
-                        <small>
-                          {
-                            t("status")
-                          }
-                        </small>
-                        <small>:</small>
-                      </div>
-                      <em>{e.status} ...</em>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("requestedIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.requested_on &&
-                          formatDistanceToNow(e.requested_on!, {
-                            addSuffix: true,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    <b className={'pt-4'}>
-                      {
-                        t("bookOnItsWay")
-                      }
-                    </b>
-                    {e.swapWith_id ? (
-                      <div>
-                        <em>
-                          {
-                            t("rtsw")
-                          }:{' '}
-                          {
-                            userHistory?.find((p) => p._id === e.swapWith_id)
-                              ?.bookInfo?.title
-                          }
-                        </em>
-                        <em className={'px-4'}>
-                          <small>
+                <Fragment key={`user.info?.rental_history.${e._id}`}  >
+                  <RentInf rent={e}>
+                    <div className={"py-4"}>
+                      <b className={"pt-4"}>
+                        {
+                          t('rentals:bookOnItsWay')
+                        }
+                      </b>
+                      {e.swapWith_id ? (
+                        <div>
+                          <em>
                             {
-                              t("ead")
+                              t('rentals:rtsw')
                             }
-                          </small>
-                        </em>
-                      </div>
-                    ) : (
-                      ''
-                    )}
-                    {/* //todo {e.copy_id} */}
-                  </div>
-                </div>
+                            {" : "}
+                            {
+                              userHistory?.find((p) => p._id === e.swapWith_id)
+                                ?.bookInfo?.title
+                            }
+                          </em>
+                          <em className={"px-4"}>
+                            <small>
+                              {
+                                t('rentals:ead')
+                              }
+                            </small>
+                          </em>
+                        </div>
+                      ) : (
+                        <></>
+                      )}
+                    </div>
+                  </RentInf>
+                </Fragment>
               ))}
             </Section>
           )}
           {history.returning && (
-            <Section icon={<TbTruckReturn />} title={'return requests'}>
+            <Section icon={<TbTruckReturn />} title={t('rentals:sections.returning')}>
               {history.returning?.map((e) => (
-                <div
-                  key={`user.info?.rental_history.${e._id}`}
-                  className={'flex gap-3'}
-                >
-                  <div>
-                    <img
-                      className="rounded-l rounded-r-lg w-32  "
-                      src={`${baseUrls.imageUrl}${e.bookInfo?.imageUrl}`}
-                      alt={e.bookInfo?.title}
-                      loading="lazy"
-                      sizes="(max-width:680px) 40vw, 23vw"
-                    />
-                    <span>{e.bookInfo?.title}</span>
-                  </div>
-                  <div className={'flex gap-2 flex-col py-4'}>
-                    <div className={'flex  gap-2'}>
-                      <small>status</small>
-                      <small>:</small>
-                      <em>{e.status} ...</em>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("requestedIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.requested_on &&
-                          formatDistanceToNow(e.requested_on!, {
-                            addSuffix: true,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    <div className={'flex gap-2'}>
-                      <small>{
-                        t("deliveredIn")
-                      }</small>
-                      <small>:</small>
-                      <span>
-                        {e.dropping_Date_requested &&
-                          formatDistanceToNow(e.dropping_Date_requested, {
-                            addSuffix: true,
-                            locale: LANGUAGES.find((e) => (e.code === language))?.locale,
-                          })}
-                      </span>
-                    </div>
-                    <b className={"pt-4"}>
-                      {
-                        t("rentals:gybr!")
-                      }  </b>
-                    {e.swapWith_id && (
-                      <em>
+                <Fragment key={`user.info?.rental_history.${e._id}`} >
+                  <RentInf rent={e}>
+                    <div className={"py-4"}>
+                      <b className={"pt-4"}>
                         {
-                        t("wftewtb;")
+                          t('rentals:gybr!')
                         }
-                        {' : '}
-                        {
-                          userHistory?.find((e) => e._id === e.swapWith_id)
-                            ?.bookInfo?.title
-                        }
-                      </em>
-                    )}
-                    {/* //todo {e.copy_id} */}
-                  </div>
-                </div>
+                      </b>
+                      {e.swapWith_id && (
+                        <em>
+                          {
+                            t('rentals:wftewtb;')
+                          }
+                          {" : "}
+                          {
+                            userHistory?.find((e) => e._id === e.swapWith_id)
+                              ?.bookInfo?.title
+                          }
+                        </em>
+                      )}
+                    </div>
+                  </RentInf>
+                </Fragment>
               ))}
             </Section>
           )}
@@ -612,5 +377,106 @@ function RentsHistory() {
   )
 }
 
+
+function RentInf({ rent, children }: { children: JSX.Element | JSX.Element[] | string, rent: USER['client']['rental_history'][number] }) {
+  const { i18n: { language } } = useTranslation(["rentals"])
+
+  return (
+    <div className={"flex gap-3"}>
+      <div>
+        <img
+          className="rounded-l rounded-r-lg w-32  "
+          src={`${baseUrls.imageUrl}${rent.bookInfo?.imageUrl}`}
+          alt={rent.bookInfo?.title}
+          loading="lazy"
+          sizes="(max-width:680px) 40vw, 23vw"
+        />
+        <span>{rent.bookInfo?.title}</span>
+      </div>
+      <div className={"flex gap-2 flex-col py-4"}>
+        <div className={"flex  gap-2"}>
+          <small>{
+            t('status')
+          }</small>
+          <small>:</small>
+          <em>
+            {
+              t(`RentalStatus.${rent.status}`)
+            }
+          </em>
+        </div>
+        {rent.requested_on ?
+          <div className={"flex gap-4"}>
+            <div className="flex gap-2">
+              <small>{
+                t('rentals:requestedIn')
+              }</small>
+              <small>:</small>
+            </div>
+            <span>
+              {formatDistanceToNow(rent.requested_on!, {
+                addSuffix: true,
+                locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+              })}
+            </span>
+          </div>
+          : ''}
+        {rent.status === "delivering" && rent.dropping_Date_requested ?
+          <div className={"flex gap-4"}>
+            <div className="flex gap-2">
+              <small>{
+                t('rentals:deliveredIn')
+              }</small>
+              <small>:</small>
+            </div>
+            <span>
+              {formatDistanceToNow(rent.dropping_Date_requested!, {
+                addSuffix: true,
+                locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+              })}
+            </span>
+          </div>
+          : ''}
+        {rent.canceled_on ?
+          <div className={"flex gap-4"}>
+            <div className="flex gap-2">
+              <small>{
+                t('rentals:canceledOn')
+              }</small>
+              <small>:</small>
+            </div>
+            <span>
+              {formatDistanceToNow(rent.canceled_on!, {
+                addSuffix: true,
+                locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+              })}
+            </span>
+          </div>
+          : ''}
+        {rent.status === "returning" ?
+          <div className={"flex gap-4"}>
+            <div className="flex gap-2">
+              <small>{
+                t('rentals:returnDate')
+              }</small>
+              <small>:</small>
+            </div>
+            <span>
+              {formatDistanceToNow(rent.returnDate!, {
+                addSuffix: true,
+                locale: LANGUAGES.find((e) => (e.code === language))?.locale,
+              })}
+            </span>
+          </div>
+          : ''}
+        <div className={"flex gap-2 flex-col py-4"}>
+          {children}
+        </div>
+      </div>
+      {/* //todo {e.copy_id} */}
+
+    </div>
+  )
+}
 
 

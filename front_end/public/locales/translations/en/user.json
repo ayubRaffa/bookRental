@@ -93,13 +93,17 @@
 		"addresses": "adresses",
 		"d": "delete address",
 		"sa": "street address",
+		"P,O": "street adresse, P,O. box, company name, c/o",
 		"unit": "unit",
+		"asubfhe": "apartment, suite, unit, building, floor, hotel, etc",
 		"aa": "active address",
 		"replace": "replace",
 		"saa": "set as active address",
 		"ua": "update address",
 		"ana": "add new address",
-		"add": "add address"
+		"add": "add address",
+		"street1": "street1",
+		"street2": "street2"
 	},
 	"subscription": {
 		"sub": "subscription",

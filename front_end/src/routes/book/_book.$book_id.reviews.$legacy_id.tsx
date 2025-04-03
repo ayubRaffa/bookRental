@@ -1,11 +1,11 @@
 import Dialog from '@/components/dialogs/Dialog'
-import { ErrorC } from '@/components/errs/ErrorC'
 import { Section } from '@/components/Section'
 import { BookReviewsOptions } from '@/lib/Queries/booksQueries'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useParams } from '@tanstack/react-router'
-/* //! */ // @ts-expect-error require
+// /* //! */ // @ts-expect-error
 import DOMPurify from 'dompurify'
+import { t } from 'i18next'
 import { useState } from 'react'
 import { FaStar } from 'react-icons/fa'
 import { MdOutlineRateReview } from 'react-icons/md'
@@ -36,13 +36,20 @@ function Component() {
       <Section
         wrapped={false}
         back={{ book_id }}
-        title={'reviews'}
+        title={t('bookInfo:sections.reviews')}
         icon={<MdOutlineRateReview />}
       >
         <>
           {data?.map((e, i) => (
             <div className="rounded-md py-1 px-2 mx-2 my-6 bg- primary flex flex-col flex-wrap gap-x-2 border-b">
-              <small>review {i + 1}</small>
+              <div className={"flex gap-2"}>
+                <small>
+                  {
+                    t('bookInfo:review')
+                  }
+                </small>
+                <small>{i + 1}</small>
+              </div>
               <q
                 className={`max-h-40 overflow-hidden `}
                 dangerouslySetInnerHTML={{
@@ -56,7 +63,11 @@ function Component() {
                     setUnFold(i + 1)
                   }}
                 >
-                  <small className="underline">... read more</small>
+                  <small className="underline">
+                    {
+                      t('bookInfo:readMore')
+                    }
+                  </small>
                 </button>
               ) : (
                 ''
@@ -70,7 +81,7 @@ function Component() {
           ))}
           {UnFold ? (
             <Dialog
-              title="book review"
+              title={t('bookInfo:bookReview')}
               show={!!UnFold}
               setShowIndex={setUnFold}
             >

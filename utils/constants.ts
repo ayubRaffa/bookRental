@@ -1,7 +1,7 @@
 import { z } from "zod"
 import { primaryGenres, sortBy } from "../schema/queries"
 import { PLANS } from "../@types/types"
-import { ar, fr, enUS } from 'date-fns/locale'
+import { ar, fr, enUS as en } from 'date-fns/locale'
 
 const isProduction = import.meta.env.PROD
 // console.log("🚀 ~ isProduction:", isProduction)
@@ -39,7 +39,7 @@ export const LANGUAGES = [
     name: 'English',
     country_code: 'en_US',
     orientation: 'ltr',
-    locale: enUS
+    locale: en
   },
   {
     code: 'fr',

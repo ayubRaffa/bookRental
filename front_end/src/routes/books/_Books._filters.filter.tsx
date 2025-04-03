@@ -82,7 +82,7 @@ function Component() {
             {isFetchingNextPage ? (
               <span>
                 {
-                t("books:loadingNextPage")
+                t('books:loadingNextPage')
                 }
               </span>
             ) : (
@@ -95,7 +95,7 @@ function Component() {
               >
                 <small>
                   {
-                  t("books:fetchNextPage")
+                  t('books:fetchNextPage')
                   }
                 </small>
                 <TfiArrowRight className="size-3" />

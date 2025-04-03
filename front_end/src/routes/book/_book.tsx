@@ -10,12 +10,12 @@ export const Route = createFileRoute('/book/_book')({
 
 
 function Component() {
-  useTranslation(["bookInfo"])
+  const { t } = useTranslation(["bookInfo"])
   return (
     <Section
       noBorder
       noWrap
-      title="book info"
+      title={ t('bookInfo:BookInfo')}
       icon={<FaBook className="opacity-50" />}
     >
       <Outlet />

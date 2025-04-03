@@ -1,9 +1,8 @@
 import { dataset } from '@/utils/utils'
+import { t } from 'i18next'
 import { memo } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
 
 function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
-  // useTranslation(['gameDetails'])
 
   const d = data.sort((a, b) => b.count - a.count)[0]
 
@@ -17,7 +16,9 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
             <strong className="px-2">{d.percent}</strong>
             {' % '}
             <p>
-              <Trans ns="gameDetails" i18nKey="stats.summary.s1">of readers find this book exceptional</Trans>
+              {
+                t("bookInfo:stats.summary.s1")
+              }
             </p>
           </>
         )
@@ -29,7 +30,9 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 {' % '}
               </strong>
               <p>
-                <Trans ns="gameDetails" i18nKey="stats.summary.s2">of readers do recommend this book </Trans>
+                {
+                  t("bookInfo:stats.summary.s2")
+                }
               </p>
             </>
           )
@@ -39,7 +42,9 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  <Trans ns="gameDetails" i18nKey="stats.summary.s3">of readers find this book  average</Trans>
+                  {
+                    t("bookInfo:stats.summary.s3")
+                  }
                 </p>
               </>
             )
@@ -48,7 +53,9 @@ function RatingsSummary({ data }: { data: ReturnType<typeof dataset> }) {
                 <strong className="px-2">{d.percent}</strong>
                 {' % '}
                 <p>
-                  <Trans ns="gameDetails" i18nKey="stats.summary.s4">of readers didn&apos;t like this book</Trans>
+                  {
+                    t("bookInfo:stats.summary.s4")
+                  }
                 </p>
               </>
             )}

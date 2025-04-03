@@ -2,6 +2,7 @@ import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
 import { zodValidator } from "@tanstack/zod-form-adapter"
+import { t } from "i18next"
 import { memo } from "react"
 import { CiSearch } from "react-icons/ci"
 import { z } from "zod"
@@ -75,7 +76,11 @@ const Searchbox = memo(({ setString }: { setString: React.Dispatch<React.SetStat
                 {isSubmitting ? (
                   <LoaderDiv loader={"bars"} className={"w-5 "} accent />
                 ) : (
-                  <small className='rounded p-0.5'>search</small>
+                  <small className='rounded p-0.5'>
+                    {
+                    t("search")
+                    }
+                  </small>
                 )}
               </button>
             )}

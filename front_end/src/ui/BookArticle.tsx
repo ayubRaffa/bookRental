@@ -17,7 +17,7 @@ export function BookArticle({ book, contributor_id }: { contributor_id?: string,
           <div className='flex gap-2'>
             <small>
               {
-                t("books:position")
+                t("articles.position")
               }
             </small>
             <small>:</small>

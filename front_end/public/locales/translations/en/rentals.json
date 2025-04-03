@@ -1,5 +1,19 @@
 {
+  "header": "rentals",
+  "rentsHistory": "rents history",
+  "subHeader": "track all your rented books in one place. <br /> here, you can see your curent rentals, returns, and your renting history. <br /> Stay updated on pending requests, active reads, and past rentals.",
+  "sections": {
+    "reading": "books reading",
+    "finished": "finished reading books",
+    "canceled": "canceled requests",
+    "pending": "pending requested",
+    "delivering": "now delivering books",
+    "returning": "return requests"
+  },
+  "onesSubscribed": "once you subscribe, all your book rentals will be displayed here!",
+  "subscribeNow": "subscribe now",
   "niceReading": "nice reading!",
+  "nicelyDone": "nicely done!",
   "odawcysftr": "Our delivery agency will contact you soon for the return",
   "rentPage": "to rentals page",
   "trp": "to rentals page",
@@ -36,6 +50,10 @@
   "sighUpToBorrow": "sign up to borrow a copy now !",
   "beingDelivered": "the book is being delivered...",
   "returning": "returning ...",
+  "SuccessfullyBorrowed": "you have successfully borrowed",
+  "expectedDroppingDate": "expected dropping date",
+  "copyWillSentTo": "a copy will be sent to",
+  "received&Pending": "your book borrow request has been received and is now pending. we are preparing your book for shipment, and you will be notified once it is on its way. thank you for your patience!",
   "weHaveReceivedBookReturn": "we have received your book return request. please ensure the book is in good condition and ready for pickup. our delivery agency will contact you soon to arrange the return of book you've finished.",
   "bookOnItsWay": "\"your book is on its way! Our delivery agency will contact you soon. Enjoy your reading!\"",
   "requestBeingProcessed": "\"your request is currently being processed. Once your request it confirmed, your book will be shipped and on its way o you!\"",
@@ -46,7 +64,13 @@
   "joinList": "join waiting list",
   "borrowDate": "borrow date",
   "noAddress": "no address defined",
-  "readAgain": "want to read it again ?",
+  "readAgain": "read it again !",
   "canceledOn": "canceled on",
-  "cancelReq": "cancel request"
+  "cancelReq": "cancel request",
+  "latestAdditions": "discover latest additions",
+  "whyCancelReq": "we see that you want to cancel your book request. could you let us know why? your feedback helps us improve our service!",
+  "cancelNow": "cancel now",
+  "happyReading": "happy reading !",
+  "borrowAgain": "borrow this book again",
+  "upgradeForMore": "upgrade plan for more books"
 }

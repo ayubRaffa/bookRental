@@ -29,7 +29,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
       <div className={" flex flex-col gap-3 "}>
         <p>
           {
-            t("user:signOutConfirm")
+            t('user:signOutConfirm')
           }
         </p>
         <div className="flex justify-center gap-6">
@@ -43,7 +43,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
             {mutation.isPending
               ? <LoaderDiv loader={"dots"} />
               : <p>{
-                t("yes")
+                t('yes')
               }</p>
             }
           </button>
@@ -53,7 +53,7 @@ export function LogOut({ signOutConfirm, setSignOutConfirm }: { signOutConfirm: 
             onClick={() => { setSignOutConfirm(false) }}
           >
             <p>{
-              t("no")
+              t('no')
             }</p>
           </button>
         </div>

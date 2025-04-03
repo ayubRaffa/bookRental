@@ -1,4 +1,18 @@
 {
+  "header": {
+    "filter&sort": "filter & sort",
+    "search&filter": "search&filter"
+  },
+  "subHeader": {
+    "filter&sort": "Welcome to your portal for discovering new worlds! <br /> Use our book-Finder to filter by genre, author, series and more, and let us guide you to your next unforgettable read. <br /> Whether you're after a thrilling adventure, heartfelt stories, or something entirely new, start your journey ere and find the stores that resonate with you"
+  },
+  "sections": {
+    "sort&filter": "sort and Filter",
+    "": "",
+    "": "",
+    "": "",
+    "": ""
+  },
   "PrimaryGenresData": [
     {
       "id": "Fiction",
@@ -62,6 +76,7 @@
     "500": "between 100 and 500",
     "1000": "1000 page or more"
   },
+  "books": "books",
   "categories": "//todo",
   "filter": "",
   "resetFilter": "reset filter",

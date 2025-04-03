@@ -1,4 +1,4 @@
-import { BiLoader } from "react-icons/bi"
+
 
 function LoaderDiv({ className = '', accent, loader }: { loader: "bars" | "dots", accent?: boolean, className?: string }) {
   return (

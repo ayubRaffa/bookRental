@@ -37,7 +37,7 @@ export function PickUpDate({ date, setDate, type }: {
           }}>
             <em>
               {
-                t("change")
+                t('change')
               }
             </em>
           </button >
@@ -48,8 +48,8 @@ export function PickUpDate({ date, setDate, type }: {
         }}>
           <em>
             {type === "return"
-              ? t("rentals:srd")
-              : t("rentals:sdd")}
+              ? t('rentals:srd')
+              : t('rentals:sdd')}
           </em>
         </button >
       </>
@@ -58,21 +58,21 @@ export function PickUpDate({ date, setDate, type }: {
         <div>
           <span>
             {type === "return"
-              ? t("rentals:cwypReturn")
-              : t("rentals:cwyptReceive")}
+              ? t('rentals:cwypReturn')
+              : t('rentals:cwyptReceive')}
           </span>
           <div className={"flex gap-4 flex-wrap py-4 items-center"}>
             <small>
               {type === "return"
-                ? t("rentals:returnBook")
-                : t("rentals:deliverBook")}
+                ? t('rentals:returnBook')
+                : t('rentals:deliverBook')}
 
             </small>
             <button className={`text-background rounded px-2 ${date?.toDateString() === tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`} onClick={() => {
               setDate(tomorrow)
             }}>
               {
-                t("rentals:tomorrow")
+                t('rentals:tomorrow')
               }
             </button>
             <small>
@@ -82,12 +82,12 @@ export function PickUpDate({ date, setDate, type }: {
               setDate(nextDate)
             }}>
               {
-                t("rentals:tnd")
+                t('rentals:tnd')
               }
             </button>
             <small>
               {
-                t("rentals:osapd")
+                t('rentals:osapd')
               }
             </small>
             <label htmlFor="datePicker" className={"flex gap-2 items-center "}>

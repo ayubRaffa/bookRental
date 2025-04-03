@@ -8,10 +8,6 @@ export function SigningWithGoogle({ title }: { title?: string }) {
 
   const mutation = useMutation({
     mutationFn: GoogleSignUpMutationFn,
-    onSettled(data, error, variables, context) {
-      console.log("🚀 ~ onSettled ~ data, error, variables, context:", data, error, variables, context)
-    },
-
   })
 
 

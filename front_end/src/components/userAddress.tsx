@@ -59,7 +59,7 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
         <em className={"text-accent"}>
           <small>
             {
-              t("update")
+              t('update')
             }
           </small>
         </em>
@@ -74,9 +74,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
           }}
         >
           <span>{
-            t("user:address.ua")
+            t('user:address.ua')
           }</span>
-          <div className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
+          <div className="[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg">
             <form.Field
               name="street1"
               validators={{
@@ -90,20 +90,20 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                       <div className="flex gap-2 items-baseline">
                         <small>
                           {
-                            t("user:address.sa")
+                            t('user:address.sa')
                           }
                         </small>
                         <small>:</small>
                       </div>
                       <input
                         type="text"
-                        placeholder='street adresse, P,O. box, company name, c/o'
+                        placeholder={t('user:address.P,O')}
                         id={"street"}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className='bg-transparent w-full text-start '
+                        className="bg-transparent w-full text-start "
                       />
                       <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                     </div>
@@ -132,14 +132,14 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                       <div className={"flex gap-2"}>
                         <small>
                           {
-                            t("user:address.unit")
+                            t('user:address.unit')
                           }
                         </small>
                         <small>:</small>
                       </div>
                       <input
                         type={'text'}
-                        placeholder='apartment, suite, unit, building, floor, hotel, etc'
+                        placeholder={t('user:address.asubfhe')}
                         id={"unit"}
                         name={field.name}
                         value={field.state.value}
@@ -165,7 +165,7 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
                   {
-                    t("user:address.saa")
+                    t('user:address.saa')
                   }
                 </span>
               </Checkbox>
@@ -184,9 +184,9 @@ export function UpdateAddress({ street1, unit, id }: { street1: string, unit: st
                     {isSubmitting ? (
                       <LoaderDiv loader={"dots"} />
                     ) : (
-                      <strong className='rounded p-0.5 underline'>
+                      <strong className="rounded p-0.5 underline">
                         {
-                          t("update")
+                          t('update')
                         }
                       </strong>
                     )}
@@ -233,7 +233,7 @@ export function DeleteAddress({ id }: { id: string }) {
       }}>
         <em className={"text-accent"}>
           <small>{
-            t("delete")
+            t('delete')
           }</small>
         </em>
       </button>
@@ -243,7 +243,7 @@ export function DeleteAddress({ id }: { id: string }) {
             className={"flex flex-col items-stretch gap-4"}
           >
             <span>{
-              t("user:address.d")
+              t('user:address.d')
             }</span>
             {user.info?.addresses.list.map(e => {
               return e.id === id && (
@@ -254,7 +254,7 @@ export function DeleteAddress({ id }: { id: string }) {
                       <div className="flex justify-between items-baseline">
                         <small>
                           {
-                            t("user:address.sa")
+                            t('user:address.sa')
                           }
                         </small>
                         <small>:</small>
@@ -271,7 +271,7 @@ export function DeleteAddress({ id }: { id: string }) {
                       <div className={"flex gap-2"}>
                         <small>
                           {
-                            t("user:address.unit")
+                            t('user:address.unit')
                           }
                         </small>
                         <small>:</small>
@@ -286,7 +286,7 @@ export function DeleteAddress({ id }: { id: string }) {
                     {user.info?.addresses.active_address === id ? (
                       <strong className={"text-accent"}>
                         {
-                          t("user:address.aa")
+                          t('user:address.aa')
                         }
                       </strong>
                     ) : ""}
@@ -302,11 +302,11 @@ export function DeleteAddress({ id }: { id: string }) {
             }}
             className={"self-center mt-6 px-10 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary"}
             type="submit" >
-            <strong className='rounded p-0.5 underline'>
+            <strong className="rounded p-0.5 underline">
               {mutation.isPending ? (
                 <LoaderDiv loader={"dots"} />
               ) :
-                t("user:address.d")
+                t('user:address.d')
               }
             </strong>
 
@@ -368,7 +368,7 @@ export function AddUserAdresses() {
         <em className={"text-accent"}>
           <small>
             {
-              t("add+")
+              t('add+')
             }
           </small>
         </em>
@@ -383,9 +383,9 @@ export function AddUserAdresses() {
           }}
         >
           <span>{
-            t("user:address.ana")
+            t('user:address.ana')
           }</span>
-          <div className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
+          <div className="[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg">
             <form.Field
               name="street"
               validators={{
@@ -399,20 +399,20 @@ export function AddUserAdresses() {
                       <div className="flex gap-2 items-baseline">
                         <small>
                           {
-                            t("user:address.sa")
+                            t('user:address.sa')
                           }
                         </small>
                         <small>:</small>
                       </div>
                       <input
                         type="text"
-                        placeholder='street adresse, P,O. box, company name, c/o'
+                        placeholder={t('user:address.P,O')}
                         id={"street"}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className='bg-transparent w-full text-start'
+                        className="bg-transparent w-full text-start"
                       />
                       <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                     </div>
@@ -441,20 +441,20 @@ export function AddUserAdresses() {
                       <div className={"flex gap-2"}>
                         <small>
                           {
-                            t("user:address.unit")
+                            t('user:address.unit')
                           }
                         </small>
                         <small>:</small>
                       </div>
                       <input
-                        type={'text'}
-                        placeholder='apartment, suite, unit, building, floor, hotel, etc'
+                        type={"text"}
+                        placeholder={t('user:address.asubfhe')}
                         id={"unit"}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className='bg-transparent w-full text-start '
+                        className="bg-transparent w-full text-start "
                       />
                       <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                     </div>
@@ -474,7 +474,7 @@ export function AddUserAdresses() {
               <Checkbox active={active} onChange={() => { setActive(e => !e) }} >
                 <span>
                   {
-                    t("user:address.saa")
+                    t('user:address.saa')
                   }
                 </span>
               </Checkbox>
@@ -493,9 +493,9 @@ export function AddUserAdresses() {
                     {isSubmitting ? (
                       <LoaderDiv loader={"dots"} />
                     ) : (
-                      <strong className='rounded p-0.5 underline'>
+                      <strong className="rounded p-0.5 underline">
                         {
-                          t("user:address.add")
+                          t('user:address.add')
                         }
                       </strong>
                     )}
@@ -543,7 +543,7 @@ export function ReplaceAdresse() {
       }}>
         <em className={"text-accent"}>
           <small>{
-            t("user:address.replace")
+            t('user:address.replace')
           }</small>
         </em>
       </button>
@@ -553,7 +553,7 @@ export function ReplaceAdresse() {
             className={"flex flex-col items-stretch gap-4"}
           >
             <span>{
-              t("user:address.d")
+              t('user:address.d')
             }</span>
             {user.info?.addresses.list.map(e => {
               return (
@@ -561,14 +561,14 @@ export function ReplaceAdresse() {
                   mutation.mutate({ active_Address_id: e.id })
                 }}
                   key={`user.info.addresses.${e.id}`}
-                  className='[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg'>
+                  className="[&_input]:min-w-48 text-current flex flex-col gap-2  py-1 px-2 rounded-lg">
                   <label htmlFor="street" className="flex gap-3 items-center p-2 " >
                     <BiStreetView className="text-2xl  md:text-3xl shrink-0" />
                     <div className={"flex flex-col grow"}>
                       <div className="flex gap-2 items-baseline">
                         <small>
                           {
-                            t("user:address.sa")
+                            t('user:address.sa')
                           }
                         </small>
                         <small>:</small>
@@ -585,7 +585,7 @@ export function ReplaceAdresse() {
                       <div className={"flex gap-2"}>
                         <small>
                           {
-                            t("user:address.unit")
+                            t('user:address.unit')
                           }
                         </small>
                         <small>:</small>
@@ -600,7 +600,7 @@ export function ReplaceAdresse() {
                     {mutation.isPending ? <LoaderDiv loader={"dots"} /> : user.info?.addresses.active_address === e.id ? (
                       <strong className={"text-accent"}>
                         {
-                          t("user:address.aa")
+                          t('user:address.aa')
                         }
                       </strong>
                     ) : ""}

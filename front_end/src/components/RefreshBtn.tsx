@@ -57,7 +57,7 @@ export const RefreshSubscription = ({ setReRender, auto }: { auto?: boolean, set
 
 
   return (
-    <div className={'flex justify-end'}>
+    <div className={"flex justify-end"}>
       <button onClick={() => {
         refetch()
       }}

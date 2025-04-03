@@ -11,15 +11,18 @@ import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { newUserData } from "@/lib/user"
 import { pauseSubscriptionFn } from "@/lib/userQueries/paymentsOptions"
+// import { t } from "i18next"
+import { useTranslation } from "react-i18next"
 
 export function CancelSub() {
+  const { t } = useTranslation(["plans"])
   const [user, dispatch] = useRouteContext({
     from: "__root__", select(search) {
       return search.userState
     },
   })
   const [Show, setShow] = useState(false)
-  const [Reason, setReason] = useState("not enough book variety")
+  const [Reason, setReason] = useState(t("cancelSub.reason", { returnObjects: true })[1])
   // console.log("🚀 ~ CancelSub ~ Reason:", Reason)
 
   const mutationPauseSubscription = useMutation({
@@ -36,7 +39,9 @@ export function CancelSub() {
         setShow((e) => (!e))
       }} className={"underline self-center mx-auto"}>
         <small>
-          cancel/pause Subscription
+          {
+            t('cancelSub.cancel/pause')
+          }
         </small>
       </button>
       <Dialog show={Show} setShow={setShow}>
@@ -44,13 +49,24 @@ export function CancelSub() {
           <div className={"flex gap-2"}>
             <FiAlertCircle className={"text-red-700 size-10"} />
             <h3>
-              are you sure you want to pause your subscription !?
+              {
+                t('cancelSub.areYouSure')
+              }
             </h3>
           </div>
           <h4 className={"flex gap-2 items-center py-2"}>
-            what happens if you cancel/pause
+            {
+              t('cancelSub.whatIf')
+            }
           </h4>
-          <small>features:</small>
+          <div className={"flex gap-2"}>
+            <small>
+              {
+                t('features')
+              }
+            </small>
+            <small>:</small>
+          </div>
           {["you will lose access to book rentals after your current billing cycle",
             "your reading history will be saved, but you won't be able to rent new books.",
             "you can reactivate your subscription anytime"
@@ -70,32 +86,30 @@ export function CancelSub() {
         <div className="border-y" />
         <div>
           <h4 className={"flex gap-2 items-center py-2"}>
-            we'd love to hear why you're leave:
+            {
+              t('cancelSub.WedeLoveToNowWhy')
+            }
           </h4>
           <div>
-            {["too expensive",
-              "not enough book variety",
-              "not using the service enough",
-              "found a better alternative",
-              "other:"].map((e) => (
-                <label htmlFor={e} className={"flex items-center gap-2"}>
-                  <input
-                    id={e}
-                    type="radio"
-                    name="cancelReason"
-                    value={e}
-                    checked={e === Reason}
-                    onChange={(e) => {
-                      setReason(e.currentTarget.value)
-                    }}
-                    className="opacity-0 "
-                  />
-                  {e === Reason
-                    ? <TbCheckbox className={"stroke-accent size-6"} />
-                    : <MdOutlineCheckBoxOutlineBlank className={"stroke-accent size-6"} />}
-                  {e}
-                </label>
-              ))}
+            {t('plans:cancelSub.reason', { returnObjects: true }).map((e) => (
+              <label htmlFor={e} className={"flex items-center gap-2"}>
+                <input
+                  id={e}
+                  type="radio"
+                  name="cancelReason"
+                  value={e}
+                  checked={e === Reason}
+                  onChange={(e) => {
+                    setReason(e.currentTarget.value)
+                  }}
+                  className="opacity-0 "
+                />
+                {e === Reason
+                  ? <TbCheckbox className={"stroke-accent size-6"} />
+                  : <MdOutlineCheckBoxOutlineBlank className={"stroke-accent size-6"} />}
+                {e}
+              </label>
+            ))}
           </div>
           <textarea
             cols={80}
@@ -103,9 +117,9 @@ export function CancelSub() {
             onChange={(e) => {
               setReason(e.target.value)
             }}
-            className={`${Reason === "other:" ? "" : "size-0 opacity-0"} basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6`}
+            className={`${Reason.includes(":") ? "" : "size-0 opacity-0"} basis-full mx-4 w-full bg-transparent border rounded-lg p-2 pb-6`}
 
-            placeholder={" why would you like to cancel your book request?"}
+            placeholder={t('cancelSub.why')}
           // defaultValue={Reason}
           >
           </textarea>
@@ -118,7 +132,9 @@ export function CancelSub() {
                 mutationPauseSubscription.mutate(user.info!.subscription!.payPal_subscription_id)
               }>
                 <span>
-                  confirm Deactivation
+                  {
+                    t('plans:cancelSub.confirme')
+                  }
                 </span>
               </button>}
 
@@ -129,15 +145,21 @@ export function CancelSub() {
           <div className={"flex gap-2"}>
             <PiSealCheck className={"text-green-700 size-10"} />
             <h3>
-              your subscription has been deactivated.
+              {
+                t('plans:cancelSub.successfullyDisabled')
+              }
             </h3>
           </div>
           <h4>
-            your can reactivate anytime in your account settings.
+            {
+              t('cancelSub.reactiveAnytime')
+            }
           </h4>
           <Link to={"/user/account"}>
             <span>
-              Go to account Settings
+              {
+                t('backToAccount')
+              }
             </span>
           </Link>
         </div>

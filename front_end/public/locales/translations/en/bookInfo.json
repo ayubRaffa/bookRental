@@ -1,4 +1,5 @@
 {
+	"BookInfo": "book info",
 	"languages": "langue prise en charge",
 	"genres": "catégorie",
 	"rating": "notation",
@@ -17,6 +18,8 @@
 	"shareAt": "partagez:",
 	"averagePlaytime": "temps de jeu moyen",
 	"gameRatings": "evaluations de jeu",
+	"numOfPages": "number of pages",
+	"likes": "likes",
 	"charts": {
 		"ratings": "rating",
 		"ratingCounts": "number of votes",
@@ -28,28 +31,19 @@
 		"playing": "joue actuellement",
 		"dropped": "Dropper"
 	},
-	"description": "à propos du jeu...",
-	"readMore": "lire plus",
+	"readMore": "lire plus ...",
 	"gameInfo": "informations sur le jeu",
 	"deals": "offres disponibles",
 	"releaseDate": "date de publication",
-	"systemRequirement": "configuration requise",
 	"screenShots": "captures d'écran",
-	"game": "le jeu {{Game}} en français",
-	"buyFullVersion": {
-		"1": "Je vais opter pour la version originale",
-		"2": "Trouvez-moi les meilleures offres!"
-	},
-	"downloadFreeVersion": "Télécharger la version gratuite (crack)",
 	"dontShowAgain": "Ne pas montrer de nouveau",
-	"freeGamesDisclaimerDialog": "la version gratuite peut contenir certains programmes malveillants,<br/> assurez-vous d'avoir le dernier antivirus installé",
 	"youMayLikeAlso": "Vous aimerez peut-être aussi",
 	"stats": {
 		"summary": {
-			"s1": "Des joueurs ont trouvé ce jeu exceptionnel",
-			"s2": "Des joueurs recommandent de découvrir ce jeu.",
-			"s3": "Des joueurs trouvent ce jeu un jeu moyen",
-			"s4": "Des joueurs n'ont pas aimé ce jeu",
+			"s1": "of readers find this book exceptional",
+			"s2": "of readers do recommend this book",
+			"s3": "of readers find this book  average",
+			"s4": "of readers didn&apos;t like this book",
 			"p1": "n'ont pas encore joué à ce jeu",
 			"p2": "A déjà battu le jeu",
 			"p3": "veulent jouer ce jeu",
@@ -58,17 +52,15 @@
 			"p6": "Possèdent ce jeu"
 		}
 	},
+	"review": "review",
+	"bookReview": "book review",
 	"section": "section",
 	"sections": {
-		"gameInfo": "section info de jeu",
-		"tags": "section tags",
-		"screenshots": "Section Captures d'écran",
-		"gameRatings": "section évaluations",
-		"getTheGame": "section des téléchargements",
-		"similarGames": "section jeu similaire"
+		"quotes": "quotes",
+		"ratings": "ratings",
+		"description": "à propos du jeu...",
+		"reviews": "reviews"
 	},
-	"similarGames": "jeu similaire",
-	"getTheGame": "Télécharger le jeu",
 	"moreOnYoutube": {
 		"0": "Voir plus de vidéos sur",
 		"1": "sur"

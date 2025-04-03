@@ -4,6 +4,7 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { BookArticle } from './BookArticle'
+import { t } from 'i18next'
 
 export const FilterResults = () => {
   const search = Route.useSearch()
@@ -17,7 +18,11 @@ export const FilterResults = () => {
         {data.pages.map((group) => (
           <Fragment key={`GamesData?.pages_${group.nextPage}`}>
             <div >
-              <small>books</small>
+              <small>
+                {
+                  t("books:books")
+                }
+              </small>
               <div className={"articlesContainer"}>
                 {group?.results.map((article) => (
                   <Fragment key={`GamesData?.pages_article_${article.details.title}`}>
@@ -40,11 +45,17 @@ export const FilterResults = () => {
           >
             {isFetchingNextPage ? (
               <div>
-                loading next page
+                {
+                  t("books:loadingNextPage")
+                }
               </div>
             )
               :
-              <div>fetch next page</div>
+              <div>
+                {
+                  t("books:fetchNextPage")
+                }
+              </div>
             }
           </button>
         )}

@@ -10,6 +10,7 @@ import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { ReactivateSubscriptionFn } from "@/lib/userQueries/paymentsOptions"
 import { newUserData } from "@/lib/user"
+import { t } from "i18next"
 
 export function ReactivateSub() {
   const [user, dispatch] = useRouteContext({
@@ -37,7 +38,9 @@ export function ReactivateSub() {
       }} className={"underline self-center mx-auto my-2"}>
         <strong>
           <em>
-            request Subscription reactivation
+            {
+              t('plans:reactiveSub.reactivateReq')
+            }
           </em>
         </strong>
       </button>
@@ -47,16 +50,17 @@ export function ReactivateSub() {
             <div className={"flex gap-2"}>
               <FiAlertCircle className={"text-green-700 size-10"} />
               <h3>
-                subscription reactivation request !
+                {
+                  t('plans:reactiveSub.reactivateReq')
+                }
               </h3>
             </div>
             <h4 className={"flex gap-2 items-center py-2"}>
-              by reactivation your subscription, you will
+              {
+                t('plans:reactiveSub.why')
+              }
             </h4>
-            {["Regain access to book rentals immediately",
-              "keep your reading history and preference.",
-              "be charged only the monthly fee upon reactivation"
-            ]?.map((e) => {
+            {t('plans:reactiveSub.reason', { returnObjects: true })?.map((e) => {
               return (
                 <div key={`plan.features.${e}`} className={'flex gap-3 px-3'}>
                   <FaCheck className={'fill-accent'} />
@@ -71,13 +75,19 @@ export function ReactivateSub() {
           </div>
           <div className="border-y" />
           <div className={"flex items-center gap-2"}>
-            <em>
+            <em className={"flex gap-2"}>
               <strong>
-                note!
+
+                {
+                  t('note')
+                }
               </strong>
+              <small>:</small>
             </em>
             <span>
-              your billing cycle will restart today
+              {
+                t('plans:reactiveSub.note')
+              }
             </span>
           </div>
           {mutationReactivateSubscription.isPending
@@ -88,7 +98,11 @@ export function ReactivateSub() {
                 mutationReactivateSubscription.mutate(user.info!.subscription!.payPal_subscription_id)
               }>
                 <strong>
-                  <em> confirm !</em>
+                  <em>
+                    {
+                      t('plans:reactiveSub.confirm')
+                    }
+                  </em>
                 </strong>
               </button>}
           {/* <Link to={"/user/revisePlan"} className={"underline"}>
@@ -103,15 +117,21 @@ export function ReactivateSub() {
           <div className={"flex gap-2"}>
             <PiSealCheck className={"text-green-700 size-10"} />
             <h3>
-              your subscription is active again!
+              {
+                t('plans:reactiveSub.isActiveAgain')
+              }
             </h3>
           </div>
           <h4>
-            you can now rent books. happy reading!
+            {
+              t('plans:reactiveSub.youCanRentNow')
+            }
           </h4>
           <Link to={"/user/bookmarks"}>
             <span>
-              Go to my bookmarks
+              {
+                t('plans:toBookMarks')
+              }
             </span>
           </Link>
         </div>

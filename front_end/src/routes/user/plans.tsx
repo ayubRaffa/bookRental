@@ -30,16 +30,16 @@ function C() {
   const [, setReRender] = useState(false)
 
   return (
-    <Section noWrap title={'subscription plan'} noBorder icon={<FiUnlock />}>
+    <Section noWrap title={t('plans:title')} noBorder icon={<FiUnlock />}>
       <div className="pt-12 md:max-w-screen-md">
         <h1 className="text-center">
           {
-            t("plans:slogans.1")
+            t('plans:slogans.1')
           }
         </h1>
         <p className="text-center  self-center pb-2">
           {
-            t("plans:desc.1")
+            t('plans:desc.1')
           }
         </p>
         <Features />
@@ -59,9 +59,9 @@ export function Faq() {
   return (
     <>
       <span>{
-        t("plans:FAskedQ")
+        t('plans:FAskedQ')
       }</span>
-      {t("plans:faq", { returnObjects: true }).map((e, i) => {
+      {t('plans:faq', { returnObjects: true }).map((e, i) => {
         return (
           <div key={`faq.${e.q}`} className={'my-2 py-4 px-2'}>
             <button
@@ -73,9 +73,9 @@ export function Faq() {
               <TfiAngleRight
                 className={`size-3 ${Unfold === i ? 'rotate-90' : ''}`}
               />
-              <strong className={'text-start'}>{e.q}</strong>
+              <strong className={"text-start"}>{e.q}</strong>
             </button>
-            <div className={`${Unfold === i ? 'block' : 'hidden'} px-8 py-2`}>
+            <div className={`${Unfold === i ? "block" : "hidden"} px-8 py-2`}>
               <p>{e.a}</p>
 
             </div>

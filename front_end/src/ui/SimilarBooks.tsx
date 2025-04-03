@@ -3,8 +3,8 @@ import LoaderDiv from "@/components/loadersMaterials/LoaderDiv"
 import { SimilarBookOptions } from "@/lib/Queries/booksQueries"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useLocation } from "@tanstack/react-router"
-import { Trans } from "react-i18next"
 import { baseUrls } from "../../../utils/constants"
+import { t } from "i18next"
 
 
 export function SimilarBooks({ id }: { id: string }) {
@@ -22,7 +22,9 @@ export function SimilarBooks({ id }: { id: string }) {
         <>
           <div className="flex justify-between items-center">
             <small className="p-2">
-              <Trans ns="gameDetails" i18nKey="youMayLikeAlso">you may like also</Trans>
+              {
+              t("bookInfo:youMayLikeAlso")
+              }
             </small>
           </div>
           <div

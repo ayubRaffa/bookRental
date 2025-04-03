@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import { useEffect, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
 import { FaSun, FaTimesCircle } from 'react-icons/fa'
@@ -34,7 +35,6 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
   function closeFn() {
     if (onClose) onClose();
     if (setShow) setShow(false); else if (setShowIndex) setShowIndex(0); else dialogRef.current!.hidden = true
-    console.log("🚀 ~ closeFn ~ dialogRef.current:", dialogRef.current)
 
   }
 
@@ -86,7 +86,7 @@ function Dialog({ onClose, title, show, setShow, setShowIndex, dark = false, chi
               closeFn()
             }} className='block float-end underline'>
               <span>
-                close
+                {t('close')}
               </span>
             </button>
           </div>

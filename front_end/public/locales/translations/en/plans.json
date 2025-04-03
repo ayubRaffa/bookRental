@@ -1,5 +1,6 @@
 {
   "header": "subscription plans",
+  "title": "subscription plan",
   "slogans": {
     "1": "books delivered, dreams unlocked",
     "2": "discover, read, repeat - join now",
@@ -80,5 +81,37 @@
   "payYearly": "pay yearly",
   "20off": "20% off",
   "selectPlan": "select plan",
-  "features": "features"
+  "features": "features",
+  "cancelSub": {
+    "cancel/pause": "cancel/pause Subscription",
+    "WedeLoveToNowWhy": "we'd love to hear why you're leave",
+    "why": "why would you like to cancel your book request?",
+    "areYouSure": "are you sure you want to pause your subscription !?",
+    "whatIf": "what happens if you cancel/pause",
+    "reason": [
+      "too expensive",
+      "not enough book variety",
+      "not using the service enough",
+      "found a better alternative",
+      "other:"
+    ],
+    "confirme": "confirm Deactivation",
+    "successfullyDisabled": "your subscription has been deactivated.",
+    "reactiveAnytime": "your can reactivate anytime in your account settings."
+  },
+  "reactiveSub": {
+    "reactivateReq": "request Subscription reactivation",
+    "why": "by reactivation your subscription, you will",
+    "reason": [
+      "Regain access to book rentals immediately",
+      "keep your reading history and preference.",
+      "be charged only the monthly fee upon reactivation"
+    ],
+    "note": "your billing cycle will restart today",
+    "confirm": "confirm reactivation !",
+    "isActiveAgain": "your subscription is active again!",
+    "youCanRentNow": "you can now rent books again. happy reading!"
+  },
+  "toBookMarks": "Go to my bookmarks",
+  "backToAccount": "Go to account Settings"
 }

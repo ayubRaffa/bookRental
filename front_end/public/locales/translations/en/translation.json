@@ -52,7 +52,7 @@
 		"remains": "restants",
 		"willResetAt": "Réinitialiser après",
 		"signUpToDownload": "inscrivez-vous",
-		"recentSearch": "historique des recherches",
+		"history": "historique des recherches",
 		"goUp": "remonter"
 	},
 	"specs": {
@@ -71,20 +71,19 @@
 		"laptop": "laptop",
 		"deskTop": "deskTop"
 	},
-	"article": {
-		"size": "taille",
-		"moreGames": "jeux similaires",
-		"moreInfo": "plus de détails...",
-		"showLess": "Afficher moins...",
-		"genres": "catégorie",
-		"date": "actualisé en",
-		"cpu": "processeur (cpu)",
-		"gpu": "carte graphique (gpu)",
-		"ram": "mémoire vive (Ram)",
-		"hardDrive": "disque dur",
-		"fullRes": "pleine résolution",
-		"os": "os",
-		"whatYouThinkAboutTheGame": "dites-nous ce que vous pensez de ce jeu"
+	"RentalStatus": {
+		"pending": "pending...",
+		"delivering": "delivering...",
+		"delivered": "delivered",
+		"reading": "reading...",
+		"returning": "returning...",
+		"returned": "finished",
+		"canceled": "canceled"
+	},
+	"articles": {
+		"available": "available",
+		"unavailable": "unavailable",
+		"position": "position"
 	},
 	"meta": {
 		"userInfo": "Page d’abonné - {{V}}",
@@ -136,7 +135,8 @@
 		"500": "semble que le serveur est en panne pour le moment, veuillez réessayer plus tard",
 		"reload": "recharger la page",
 		"clear&Reload": "effacer le cache et recharger la page (en dernier recours)",
-		"issuePersist": "problème persiste ?"
+		"issuePersist": "problème persiste ?",
+		"startOver": "start over"
 	},
 	"ok": "ok",
 	"dark": "mode sombre",

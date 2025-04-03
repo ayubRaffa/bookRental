@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router';
-import { seriesArticle } from '../../../@types/types'
+import { SERIES } from '../../../@types/types'
 import { useState } from 'react';
 
 
-export function SeriesArticle({ series }: { series: seriesArticle, }) {
+export function SeriesArticle({ series }: { series: SERIES["storedData"], }) {
   const [ShowMore, setShowMore] = useState(false)
   return (
     <>
@@ -30,7 +30,7 @@ export function SeriesArticle({ series }: { series: seriesArticle, }) {
           setShowMore(e => !e)
         }}>
           <small>
-            {!ShowMore ? '... shw mre' : 'shw less...'}
+            {!ShowMore ? '... show more' : 'show less...'}
           </small>
         </button>
       </article >

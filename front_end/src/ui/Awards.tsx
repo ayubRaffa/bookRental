@@ -1,13 +1,14 @@
-import { z } from "zod"
 import { useState } from "react"
 import { format } from "date-fns"
 import { FaAward, FaMedal, FaTrophy } from "react-icons/fa"
 import { WORK } from "../../../@types/types"
+import { LANGUAGES } from "../../../utils/constants"
+import { useTranslation } from "react-i18next"
 
 
 
 export function Awards({ awards }: { awards: WORK["storedData"]["awardsWon"] }) {
-  console.log("🚀 ~ Awards ~ awards:", awards)
+const {i18n:{language}} = useTranslation()
   const [Sh, setSh] = useState(false)
   const sortedAwards = awards.sort((a, b) => {
     return b.awardedAt - a.awardedAt
@@ -26,7 +27,7 @@ export function Awards({ awards }: { awards: WORK["storedData"]["awardsWon"] }) 
                 ? format(
                   new Date(e.awardedAt),
                   'yyyy',
-                  // { locale: locals[language === 'ar' ? 'ar' : language === 'fr' ? 'fr' : 'en'] },
+                  { locale: LANGUAGES.find((e) => e.code === language)?.locale },
                 )
                 : '__'}
             </small>
