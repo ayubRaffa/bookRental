@@ -49,22 +49,22 @@
   ],
   "sortBy": "sort by",
   "sorting": {
-    "most-read": "",
-    "most-reviewed": "",
-    "rating": "",
-    "recently-added": "",
-    "book-pages": ""
+    "most-read": "most read",
+    "most-reviewed": "most reviewed",
+    "rating": "highest rating",
+    "recently-added": "recently added",
+    "book-pages": "book pages"
   },
   "inLang": {
-    "Arabic": "",
-    "English": "",
-    "French": ""
+    "Arabic": "Arabic",
+    "English": "English",
+    "French": "French"
   },
   "copyConditions": {
-    "like-new": "",
-    "new": "",
-    "ok": "",
-    "worn": ""
+    "like-new": "like new",
+    "new": "new",
+    "ok": "ok",
+    "worn": "worn"
   },
   "PageNumSelecting": {
     "25": "less than 25 pages",

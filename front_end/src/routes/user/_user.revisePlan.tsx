@@ -11,6 +11,7 @@ import { formatDistance, formatDistanceToNow } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { CancelSub } from '@/components/subs/cancelSub'
 import { ReactivateSub } from '@/components/subs/reactivateSub'
+import { t } from 'i18next'
 // import { t } from 'i18next'
 // import { plansInfo } from '@/utils/consts'
 
@@ -24,7 +25,7 @@ export const Route = createFileRoute('/user/_user/revisePlan')({
 
 
 function C() {
-  const { i18n: { language }, t } = useTranslation(["plans"])
+  const { i18n: { language } } = useTranslation(["plans", "consts"])
   const [, setReRender] = useState(false)
 
 
@@ -38,22 +39,19 @@ function C() {
 
 
   return (
-    <Section noWrap title={'upgrade/downgrade plan'} noBorder icon={<FiUnlock />}>
+    <Section noWrap title={t('plans:U/D_plan')} noBorder icon={<FiUnlock />}>
       <div className="lg:max-w-lg md:min-w-[40re m]  mx-auto">
         {/* //todo */}
-        <h1 className="text-center">{t("plans:slogans.4")
-        }</h1>
+        <h1 className="text-center">{t('consts:slogans.4')}</h1>
         <p className="text-center  self-center pb-2">
-          {t("plans:desc.3")
-          }
+          {t('consts:desc.3')}
         </p>
         <RefreshSubscription setReRender={setReRender} />
         <div className={"flex flex-col items-stretch gap-12"}>
           {subscribedPlan && <div>
             <div className={"flex gap-2"}>
               <small className={"px-5"}>
-                {t("currentPlan")
-                }
+                {t('plans:currentPlan')}
               </small>
               <small>:</small>
             </div>
@@ -61,9 +59,9 @@ function C() {
               ?
               <div>
                 <div className={"border-2 border-accent text-primary bg-gradient-to-r from-accent to-secondary p-2 flex justify-between items-center rounded-2xl"} >
-                  <div className={'flex gap-2 items-center'}>
-                    <IoIosRadioButtonOn className={'fill-white'} />
-                    <div className={'flex gap-2 items-center'}>
+                  <div className={"flex gap-2 items-center"}>
+                    <IoIosRadioButtonOn className={"fill-white"} />
+                    <div className={"flex gap-2 items-center"}>
                       <strong>
                         {subscribedPlan.label}
                       </strong>
@@ -80,8 +78,7 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("monthlyFee")
-                        }
+                        {t('plans:monthlyFee')}
                       </small>
                       <small>:</small>
                       <div className={"self-e nd"}>
@@ -93,15 +90,13 @@ function C() {
                         </em>
                         <small>/</small>
                         <small>
-                          {t("month")
-                          }
+                          {t('plans:month')}
                         </small>
                       </div>
                     </div>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("period")
-                        }
+                        {t('plans:period')}
                       </small>
                       <small>:</small>
                       <em>
@@ -112,16 +107,14 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("MaxPerMonth")
-                        }
+                        {t('plans:MaxPerMonth')}
                       </small>
                       <small>:</small>
                       <em>{subscribedPlan.max_books_per_month}</em>
                     </div>
                     <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("maxConcurrent")
-                        }
+                        {t('plans:maxConcurrent')}
                       </small>
                       <small>:</small>
                       <em>
@@ -133,8 +126,7 @@ function C() {
                   <div className={"py-2 flex gap-2 flex-wrap justify-between"}>
                     {subscription?.start_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("startDate")
-                        }
+                        {t('plans:startDate')}
                       </small>
                       <small>:</small>
                       <em>
@@ -144,8 +136,7 @@ function C() {
                     </div>}
                     {subscription?.expiration_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("expDate")
-                        }
+                        {t('plans:expDate')}
                       </small>
                       <small>:</small>
                       <em>
@@ -155,8 +146,7 @@ function C() {
                     </div>}
                     {subscription?.next_billing_time && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("nextBillingDate")
-                        }
+                        {t('plans:nextBillingDate')}
                       </small>
                       <small>:</small>
                       <em>
@@ -166,8 +156,7 @@ function C() {
                     </div>}
                     {subscription?.suspension_date && <div className={"flex gap-2 items-center"}>
                       <small>
-                        {t("susDate")
-                        }
+                        {t('plans:susDate')}
                       </small>
                       <small>:</small>
                       <em>
@@ -180,23 +169,19 @@ function C() {
               : <div className={"px-8 py-2"}>
                 <em>
                   <strong className={"err"}>
-                    {t("noActiveSub")
-                    }
+                    {t('plans:noActiveSub')}
                   </strong>
                 </em>
                 <div className={""}>
                   <div className={"flex gap-2 items-center"}>
-                    <small>
-                      {t("subPlan")
-                      }
+                    <small>                      {t('plans:subPlan')}
                     </small>
                     <small>:</small>
                     <span>{subscribedPlan.label}</span>
                   </div>
                   <div className={"flex gap-2 items-center"}>
                     <small>
-                      {t("subStatus")
-                      }
+                      {t('plans:subStatus')}
                     </small>
                     <small>:</small>
                     <em>
@@ -215,8 +200,7 @@ function C() {
           <div className="relative h-0.5 my-12  bg-secondary opacity-50">
             <div className={"absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-background"}>
               <span>
-                {t("upgradePlan")
-                }
+                {t('plans:upgradePlan')}
               </span>
               <GiUpgrade className={"scale-125 rotate-180 size-12 opacity-50 text-center mx-auto"} />
             </div>

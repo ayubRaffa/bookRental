@@ -76,7 +76,7 @@ i18next
       // })
     },
     react: { useSuspense: false },
-    // debug: true,
+    debug: true,
   });
 
 const queryClient = new QueryClient({

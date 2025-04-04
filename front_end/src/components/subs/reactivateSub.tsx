@@ -29,6 +29,8 @@ export function ReactivateSub() {
     },
   })
 
+  const tObject = t('plans:reactiveSub.reason', { returnObjects: true })
+
 
 
   return (
@@ -54,7 +56,7 @@ export function ReactivateSub() {
             <h4 className={"flex gap-2 items-center py-2"}>
               {t('plans:reactiveSub.why')}
             </h4>
-            {t('plans:reactiveSub.reason', { returnObjects: true })?.map((e) => {
+            {typeof tObject === "object" && tObject?.map((e) => {
               return (
                 <div key={`plan.features.${e}`} className={'flex gap-3 px-3'}>
                   <FaCheck className={'fill-accent'} />

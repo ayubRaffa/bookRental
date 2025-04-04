@@ -200,6 +200,9 @@
   select {
     @apply appearance-none border-none outline-none bg-transparent lg:max-w-56 min-w-20;
   }
+  textarea{
+    font-family: var(--font-span)
+  }
   em {
     @apply font-mono text-accent;
   }
@@ -273,8 +276,8 @@
   .primaryBtn {
     @apply self-center  px-10 py-2 rounded-2xl bg-teint bg-gradient-to-r from-accent to-secondary text-primary;
   }
-  .secondaryBtn{
-    @apply underline underline-offset-2 font-mono text-accent
+  .secondaryBtn {
+    @apply underline underline-offset-2 font-mono text-accent;
   }
   ::-webkit-scrollbar {
     @apply w-2 bg-transparent;

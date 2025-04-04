@@ -28,13 +28,7 @@ import { z } from 'zod'
 import { primaryGenres, sortBy as sb } from '../../../../schema/queries'
 import { t } from 'i18next'
 
-export const sorting: z.infer<typeof sb>[] = [
-  "most-read",
-  "most-reviewed",
-  "rating",
-  "recently-added",
-  // "book-pages"
-]
+
 
 export const Route = createFileRoute("/books/_books/_filters")({
   component: C,
@@ -67,7 +61,14 @@ function C() {
     },
   })
 
-
+  const tObject = t('books:PrimaryGenresData', { returnObjects: true })
+  const sorting: z.infer<typeof sb>[] = [
+    "most-read",
+    "most-reviewed",
+    "rating",
+    "recently-added",
+    // "book-pages"
+  ]
 
   return (
     <>
@@ -78,7 +79,7 @@ function C() {
         </small>
       </div>
       <section className="mb-3 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {t('books:PrimaryGenresData', { returnObjects: true }).map((e) => (
+        {typeof tObject === "object" && tObject.map((e) => (
           <button
             className={` flex flex-col border-b rounded-md  shadow-sm p-3
               ${user?.preferences?.primaryGenres.includes(e.id as z.infer<typeof primaryGenres>[0])
@@ -190,9 +191,9 @@ function C() {
                 defaultValue="default"
               >
                 {/* <option value="default" className="cursor-wait invisible hidden">___</option> */}
-                {sorting.map((ar) => (
-                  <option value={ar} className="text-sm" key={ar}>
-                    {t(`books:sorting.${ar}`)}
+                {sorting.map((s) => (
+                  <option value={s} className="text-sm" key={`sorting.${s}`}>
+                    {t(`books:sorting.${s}`)}
                   </option>
                 ))}
               </select>

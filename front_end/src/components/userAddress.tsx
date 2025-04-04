@@ -375,16 +375,17 @@ export function AddUserAdresses() {
                         </small>
                         <small>:</small>
                       </div>
-                      <input
-                        type="text"
-                        placeholder={t('user:address.P,O')}
+                      <textarea
                         id={"street"}
+                        cols={50}
+                        rows={3}
+                        placeholder={t('user:address.P,O')}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className="bg-transparent w-full text-start"
-                      />
+                        className="bg-transparent w-full text-start  "
+                      ></textarea>
                       <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                     </div>
                     {!field.state.meta.isTouched ? (
@@ -415,16 +416,17 @@ export function AddUserAdresses() {
                         </small>
                         <small>:</small>
                       </div>
-                      <input
-                        type={"text"}
-                        placeholder={t('user:address.asubfhe')}
+                      <textarea
                         id={"unit"}
+                        cols={50}
+                        rows={3}
+                        placeholder={t('user:address.asubfhe')}
                         name={field.name}
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        className="bg-transparent w-full text-start "
-                      />
+                        className="bg-transparent w-full text-start"
+                      ></textarea>
                       <em className={"err"}>{field.state.meta.isDirty && field.state.meta.errorMap.onBlur?.valueOf()} </em>
                     </div>
                     {!field.state.meta.isTouched ? (
