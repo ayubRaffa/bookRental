@@ -12,6 +12,7 @@ import { FaTimes } from "react-icons/fa"
 import Checkbox from "./CheckBox"
 import LoaderDiv from "./loadersMaterials/LoaderDiv"
 import { t } from "i18next"
+import { useTranslation } from "react-i18next"
 
 export function UpdateAddress({ street1, unit, id }: { street1: string, unit: string, id: string }) {
   const [user, dispatch] = useRouteContext({
@@ -299,6 +300,7 @@ export function DeleteAddress({ id }: { id: string }) {
 }
 
 export function AddUserAdresses() {
+  useTranslation(["user"])
   const [user, dispatch] = useRouteContext({
     from: '__root__', select(search) {
       return search.userState

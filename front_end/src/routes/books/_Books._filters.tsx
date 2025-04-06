@@ -1,4 +1,3 @@
-import { ErrorC } from '@/components/errs/ErrorC'
 import { GenresOptions } from '@/lib/Queries/booksQueries'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import {

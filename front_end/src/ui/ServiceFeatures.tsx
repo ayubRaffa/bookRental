@@ -7,7 +7,7 @@ import { BiLogOut } from "react-icons/bi"
 import { FaShippingFast } from "react-icons/fa"
 import { RiInfinityLine } from "react-icons/ri"
 
-export function Features({ opacity = '100%' }: { opacity?: string }) {
+export function Features({ opacity = '100%', extended }: { extended?: boolean, opacity?: string }) {
   const { t } = useTranslation(["consts"])
   const [Feature, setFeature] = useState<{ Icon: string, feature: string, desc: string } | null>(
     null,
@@ -21,27 +21,38 @@ export function Features({ opacity = '100%' }: { opacity?: string }) {
 
   return (
     <section
-      className="pb-16 flex justify-center gap-3 mx-auto">
+      className={` pb-16 flex justify-center gap-3 mx-auto ${extended ? "flex-wrap md:flex-nowrap" : ""}`}>
       {typeof f === "object" && f?.map((e, i) => (
-        <button
-          style={{ opacity }}
-          onClick={() => setFeature({ ...e })}
+        <div
           className={` flex flex-col ${i === 9 ? "activeFilter2 " : "border-border [&>.name]:text-accent"} border-b rounded-md  shadow-sm p-3`}
-          key={`features_${e.feature}`}
         >
-          <div className={"flex gap-3 items-center justify-start"}>
-            {e.Icon == "FaShippingFast"
-              ? <FaShippingFast className={"fill-accent size-5 shrink-0"} />
-              : e.Icon === "RiInfinityLine"
-                ? <RiInfinityLine className={"fill-accent size-5 shrink-0"} />
-                : <BiLogOut className={"fill-accent size-5 shrink-0"} />}
-            <strong className="name text-start">{e.feature}</strong>
-          </div>
-          <small className="opacity-75 hidden font-thin whitespace-pre-wrap">
-            {e.desc}
-          </small>
-        </button>
+          <button
+            style={{ opacity }}
+            onClick={() => setFeature({ ...e })}
+            key={`features_${e.feature}`}
+          >
+            <div className={"flex gap-3 items-center justify-start"}>
+              {e.Icon == "FaShippingFast"
+                ? <FaShippingFast className={"fill-accent size-5 shrink-0"} />
+                : e.Icon === "RiInfinityLine"
+                  ? <RiInfinityLine className={"fill-accent size-5 shrink-0"} />
+                  : <BiLogOut className={"fill-accent size-5 shrink-0"} />}
+              <strong className="name text-start">{e.feature}</strong>
+            </div>
+            <small className="opacity-75 hidden font-thin whitespace-pre-wrap">
+              {e.desc}
+            </small>
+            <div className={"text-start"}>
+              {extended
+                ? <span className={"text-sm"}>
+                  {e.desc.substring(0, 75)}
+                </span>
+                : <></>}
+            </div>
+          </button>
+        </div>
       ))}
+
       {Feature ? (
         <Dialog show={OpenD} setShow={setOpenD}>
           <div>

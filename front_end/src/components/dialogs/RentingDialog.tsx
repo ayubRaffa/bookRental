@@ -6,7 +6,7 @@ import { BookDetailsOptions } from "@/lib/Queries/booksQueries"
 import { Link, useNavigate, useRouteContext } from "@tanstack/react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { bookRentFn, bookReturnFn, CancelBorrowFn, JoinWaitLitFn } from "@/lib/userQueries/userMutateOptions"
-import { LuCheckCircle, LuXCircle } from "react-icons/lu"
+import { LuCheckCircle, LuUserCheck2, LuXCircle } from "react-icons/lu"
 import { ErrorC } from "../errs/ErrorC"
 import { newUserData } from "@/lib/user"
 import { plans } from "../../../../utils/constants"
@@ -256,13 +256,13 @@ function ReturnBook({ activeAddress, rent_id, setOnSuccess }: {
             </>
           )
           : user.status === "loggedIn"
-            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
+            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"primaryBtn"}  >
               <strong className={" underline  capitalize"}>
-                subscribe to borrow a copy now !
+               {t('rentals:subToBorrow')}
               </strong>
             </Link>
             : (
-              <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
+              <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"primaryBtn"}  >
                 <strong className={" underline  capitalize"}>
                   {t('rentals:sighUpToBorrow')}
                 </strong>
@@ -574,13 +574,13 @@ function BorrowBook({ activeAddress, borrowAgain, book_id, setOnSuccess }: {
             )}
           </>
           : user.status === "loggedIn"
-            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"py-2 rounded-lg text-primary text-center bg-accent"}  >
+            ? <Link to={"/user/plans"} state={{ __tempKey: location.pathname }} className={"primaryBtn"}  >
               <strong className={" underline  capitalize"}>
                 {t('rentals:subToBorrow')}
               </strong>
             </Link>
             : (
-              <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"py-2 px-4 rounded-lg text-primary text-center bg-accent"}  >
+              <Link to={"/user/account"} state={{ __tempKey: location.pathname }} className={"primaryBtn"}  >
                 <strong className={" underline  capitalize"}>
                   {t('rentals:sighUpToBorrow')}
                 </strong>
@@ -673,11 +673,12 @@ function JoinWaitingList({ book_id }: { book_id: string }) {
             </strong>
           </Link>
           : user.info?.waitList?.find(e => e.book_id === book_id)
-            ? <>
+            ? <div className={"flex gap-2 py-4 px-8 items-center"}>
+              <LuUserCheck2 className={"size-8 stroke-accent"} />
               <p className={"p-4"}>
                 {t('rentals:addedToList')}
               </p>
-            </> : joinWaitingListMutation.isPending
+            </div> : joinWaitingListMutation.isPending
               ? <LoaderDiv loader={"dots"} accent />
               : joinWaitingListMutation.error
                 ? <ErrorC error={joinWaitingListMutation.error} reset={joinWaitingListMutation.reset} />

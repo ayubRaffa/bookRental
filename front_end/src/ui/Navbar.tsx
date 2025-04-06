@@ -265,22 +265,22 @@ export function LeftNavBar({ setActive }:
 
       <SearchHistory />
       {user.info?.subscription
-        ? <Link to={"/user/revisePlan"} className={"flex items-center gap-2 justify-center py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+        ? <Link to={"/user/revisePlan"} className={"flex items-center gap-2 justify-center primaryBtn"}  >
           <GiUpgrade className={"size-5"} />
           <strong className={" underline  capitalize"}>
-            <Trans i18nKey="aside.upgrade">Upgrade for more books</Trans>
+            {t('aside.upgrade')}
           </strong>
         </Link>
         : user.status === "loggedIn"
-          ? <Link to={"/user/plans"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
-            <strong className={" underline  uppercase"}>
-              <Trans i18nKey="subscribe">subscribe</Trans>
+          ? <Link to={"/user/plans"} className={"primaryBtn"}  >
+            <strong className={" underline underline-offset-2 capitalize"}>
+              {t('subscribe')}
             </strong>
           </Link>
           : (
-            <Link to={"/user/account"} className={"py-2 my-4 rounded-lg text-primary text-center bg-accent"}  >
+            <Link to={"/user/account"} className={"primaryBtn"}  >
               <strong className={" underline  uppercase"}>
-                <Trans i18nKey="signUpNow">sign Up now</Trans>
+                {t('signUpNow')}
               </strong>
             </Link>
           )}
@@ -325,8 +325,7 @@ export function RightNavBar({ setActive }:
       <div className="border-b-2 lg:hidden" />
 
       <h4 className={"lg:max-w-32 lg:text- py-2  capitalize italic text-teint underline underline-offset-8 font-ex trabold"}>
-        {t("plans:slogans.7")
-        }
+        //todo  {t("plans:slogans.7")}
       </h4>
 
       <nav className="flex flex-col items-end   gap-8 py-8 [&>a]:capitalize "

@@ -69,7 +69,7 @@ export function ReactivateSub() {
               )
             })}
           </div>
-          <div className="border-y" />
+          <div className="border-y object-contain" />
           <div className={"flex items-center gap-2"}>
             <em className={"flex gap-2"}>
               <strong>

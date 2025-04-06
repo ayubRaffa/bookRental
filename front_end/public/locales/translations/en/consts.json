@@ -60,5 +60,43 @@
     "2": "Discover endless adventures, knowledge, and inspiration with our book rental plans. Choose a subscription that fits your reading habits and enjoy access to a wide selection of books delivered right to your doorstep. From casual readers to avid book lovers, there’s a plan for everyone. Join now and start your journey through the pages of your next favorite story!",
     "3": "upgrade or downgrade your subscription plan effortlessly. whether you're looking for more books to dive into or prefer to keep it simple  we make it easy to adjust your plan to fit your lifestyle. explore new possibilities today!",
     "4": "take control of your book rental experience. Switch between plans to match your reading habits--whether you're and occasional reader or a book enthusiast, we've got the perfect plan for you. adjust anytime and keep your journey going"
-  }
+  },
+  "HowTo": [
+    [
+      "create Account",
+      "Create an account or log in to your existing one",
+      {
+        "text": "Create Account",
+        "to": "/user/account"
+      }
+    ],
+    [
+      "choose a Subscription Plan",
+      "Select a plan that suits your reading needs.",
+      {
+        "text": "How Much !",
+        "to": "/user/plans"
+      }
+    ],
+    [
+      "Browse Books",
+      "Explore out catalog and find what you want to read",
+      {
+        "text": "explore Collections",
+        "to": "/books/filter"
+      }
+    ],
+    [
+      "Request/ swap Book",
+      "Submit your request and wait for approval "
+    ],
+    [
+      "Exchange & Repeat",
+      "exchange the book for another now and continue your journey ..."
+    ],
+    [
+      "Receive & Read",
+      "Book is delivered -- enjoy your reading!"
+    ]
+  ]
 }

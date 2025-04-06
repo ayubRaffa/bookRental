@@ -83,6 +83,7 @@ export function PickUpDate({ date, setDate, type }: {
               {t('rentals:osapd')}
             </small>
             <label htmlFor="datePicker" className={"flex gap-2 items-center "}>
+              {/* //todo date picker ui */}
               <DatePicker
                 className={`text-background rounded pb-0   ${date && date?.toDateString() !== nextDate?.toDateString() && date?.toDateString() !== tomorrow.toDateString() ? 'bg-accent ' : "bg-accent-light"}`}
                 icon={<MdDateRange className={"text-white "} />}

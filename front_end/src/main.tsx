@@ -35,7 +35,7 @@ declare module "i18next" {
       rentals: typeof import("../public/locales/translations/en/rentals.json")
       books: typeof import("../public/locales/translations/en/books.json")
       consts: typeof import("../public/locales/translations/en/consts.json")
-      // howTo: typeof import("../public/locales/translations/en/howTo.json")
+      home: typeof import("../public/locales/translations/en/home.json")
       // ns2: typeof ns2;
     };
     // other
